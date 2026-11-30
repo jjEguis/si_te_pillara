@@ -23,6 +23,342 @@
           "label": "Un reto deportivo"
         }
       ]
+    },
+    {
+      "id": "future-open-02",
+      "type": "open",
+      "prompt": "¿Qué se te viene a la mente cuando piensas en una escapada?"
+    },
+    {
+      "id": "future-multiple-02",
+      "type": "multiple",
+      "prompt": "¿Con qué opción te quedas si hablamos de una escapada?",
+      "options": [
+        {
+          "id": "1",
+          "label": "Montaña"
+        },
+        {
+          "id": "2",
+          "label": "Playa"
+        },
+        {
+          "id": "3",
+          "label": "Ciudad"
+        }
+      ]
+    },
+    {
+      "id": "future-open-03",
+      "type": "open",
+      "prompt": "¿Qué se te viene a la mente cuando piensas en un pasatiempo compartido?"
+    },
+    {
+      "id": "future-multiple-03",
+      "type": "multiple",
+      "prompt": "¿Con qué opción te quedas si hablamos de un pasatiempo compartido?",
+      "options": [
+        {
+          "id": "1",
+          "label": "Cocinar"
+        },
+        {
+          "id": "2",
+          "label": "Jardinería"
+        },
+        {
+          "id": "3",
+          "label": "Fotografía"
+        }
+      ]
+    },
+    {
+      "id": "future-open-04",
+      "type": "open",
+      "prompt": "¿Qué se te viene a la mente cuando piensas en un viaje largo?"
+    },
+    {
+      "id": "future-multiple-04",
+      "type": "multiple",
+      "prompt": "¿Con qué opción te quedas si hablamos de un viaje largo?",
+      "options": [
+        {
+          "id": "1",
+          "label": "En tren"
+        },
+        {
+          "id": "2",
+          "label": "En auto"
+        },
+        {
+          "id": "3",
+          "label": "En avión"
+        }
+      ]
+    },
+    {
+      "id": "future-open-05",
+      "type": "open",
+      "prompt": "¿Qué se te viene a la mente cuando piensas en un hogar cómodo?"
+    },
+    {
+      "id": "future-multiple-05",
+      "type": "multiple",
+      "prompt": "¿Con qué opción te quedas si hablamos de un hogar cómodo?",
+      "options": [
+        {
+          "id": "1",
+          "label": "Mucha luz"
+        },
+        {
+          "id": "2",
+          "label": "Un jardín"
+        },
+        {
+          "id": "3",
+          "label": "Una buena cocina"
+        }
+      ]
+    },
+    {
+      "id": "future-open-06",
+      "type": "open",
+      "prompt": "¿Qué se te viene a la mente cuando piensas en una tradición nueva?"
+    },
+    {
+      "id": "future-multiple-06",
+      "type": "multiple",
+      "prompt": "¿Con qué opción te quedas si hablamos de una tradición nueva?",
+      "options": [
+        {
+          "id": "1",
+          "label": "Un desayuno mensual"
+        },
+        {
+          "id": "2",
+          "label": "Una noche de juegos"
+        },
+        {
+          "id": "3",
+          "label": "Un paseo semanal"
+        }
+      ]
+    },
+    {
+      "id": "future-open-07",
+      "type": "open",
+      "prompt": "¿Qué se te viene a la mente cuando piensas en una meta de aprendizaje?"
+    },
+    {
+      "id": "future-multiple-07",
+      "type": "multiple",
+      "prompt": "¿Con qué opción te quedas si hablamos de una meta de aprendizaje?",
+      "options": [
+        {
+          "id": "1",
+          "label": "Un idioma"
+        },
+        {
+          "id": "2",
+          "label": "Un instrumento"
+        },
+        {
+          "id": "3",
+          "label": "Una receta"
+        }
+      ]
+    },
+    {
+      "id": "future-open-08",
+      "type": "open",
+      "prompt": "¿Qué se te viene a la mente cuando piensas en una celebración futura?"
+    },
+    {
+      "id": "future-multiple-08",
+      "type": "multiple",
+      "prompt": "¿Con qué opción te quedas si hablamos de una celebración futura?",
+      "options": [
+        {
+          "id": "1",
+          "label": "Una reunión pequeña"
+        },
+        {
+          "id": "2",
+          "label": "Un viaje"
+        },
+        {
+          "id": "3",
+          "label": "Una comida especial"
+        }
+      ]
+    },
+    {
+      "id": "future-open-09",
+      "type": "open",
+      "prompt": "¿Qué se te viene a la mente cuando piensas en una mañana ideal?"
+    },
+    {
+      "id": "future-multiple-09",
+      "type": "multiple",
+      "prompt": "¿Con qué opción te quedas si hablamos de una mañana ideal?",
+      "options": [
+        {
+          "id": "1",
+          "label": "Pasear temprano"
+        },
+        {
+          "id": "2",
+          "label": "Desayunar con calma"
+        },
+        {
+          "id": "3",
+          "label": "Dormir un poco más"
+        }
+      ]
+    },
+    {
+      "id": "future-open-10",
+      "type": "open",
+      "prompt": "¿Qué se te viene a la mente cuando piensas en un ahorro compartido?"
+    },
+    {
+      "id": "future-multiple-10",
+      "type": "multiple",
+      "prompt": "¿Con qué opción te quedas si hablamos de un ahorro compartido?",
+      "options": [
+        {
+          "id": "1",
+          "label": "Un viaje"
+        },
+        {
+          "id": "2",
+          "label": "Un proyecto en casa"
+        },
+        {
+          "id": "3",
+          "label": "Un curso"
+        }
+      ]
+    },
+    {
+      "id": "future-open-11",
+      "type": "open",
+      "prompt": "¿Qué se te viene a la mente cuando piensas en una actividad al aire libre?"
+    },
+    {
+      "id": "future-multiple-11",
+      "type": "multiple",
+      "prompt": "¿Con qué opción te quedas si hablamos de una actividad al aire libre?",
+      "options": [
+        {
+          "id": "1",
+          "label": "Senderismo"
+        },
+        {
+          "id": "2",
+          "label": "Un picnic"
+        },
+        {
+          "id": "3",
+          "label": "Ciclismo"
+        }
+      ]
+    },
+    {
+      "id": "future-open-12",
+      "type": "open",
+      "prompt": "¿Qué se te viene a la mente cuando piensas en una ciudad para explorar?"
+    },
+    {
+      "id": "future-multiple-12",
+      "type": "multiple",
+      "prompt": "¿Con qué opción te quedas si hablamos de una ciudad para explorar?",
+      "options": [
+        {
+          "id": "1",
+          "label": "Grande"
+        },
+        {
+          "id": "2",
+          "label": "Costera"
+        },
+        {
+          "id": "3",
+          "label": "Histórica"
+        }
+      ]
+    },
+    {
+      "id": "future-open-13",
+      "type": "open",
+      "prompt": "¿Qué se te viene a la mente cuando piensas en un proyecto creativo?"
+    },
+    {
+      "id": "future-multiple-13",
+      "type": "multiple",
+      "prompt": "¿Con qué opción te quedas si hablamos de un proyecto creativo?",
+      "options": [
+        {
+          "id": "1",
+          "label": "Un álbum"
+        },
+        {
+          "id": "2",
+          "label": "Un video"
+        },
+        {
+          "id": "3",
+          "label": "Un mural"
+        }
+      ]
+    },
+    {
+      "id": "future-open-14",
+      "type": "open",
+      "prompt": "¿Qué se te viene a la mente cuando piensas en una forma de celebrar un logro?"
+    },
+    {
+      "id": "future-multiple-14",
+      "type": "multiple",
+      "prompt": "¿Con qué opción te quedas si hablamos de una forma de celebrar un logro?",
+      "options": [
+        {
+          "id": "1",
+          "label": "Una carta"
+        },
+        {
+          "id": "2",
+          "label": "Un plan juntos"
+        },
+        {
+          "id": "3",
+          "label": "Una llamada"
+        }
+      ]
+    },
+    {
+      "id": "future-open-15",
+      "type": "open",
+      "prompt": "¿Qué se te viene a la mente cuando piensas en un fin de semana tranquilo?"
+    },
+    {
+      "id": "future-multiple-15",
+      "type": "multiple",
+      "prompt": "¿Con qué opción te quedas si hablamos de un fin de semana tranquilo?",
+      "options": [
+        {
+          "id": "1",
+          "label": "Leer"
+        },
+        {
+          "id": "2",
+          "label": "Cocinar"
+        },
+        {
+          "id": "3",
+          "label": "Visitar un lugar cercano"
+        }
+      ]
     }
   ]
 }

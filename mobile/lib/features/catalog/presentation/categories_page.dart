@@ -210,7 +210,7 @@ class _CategoryPreview extends StatelessWidget {
               return Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
-                  for (final question in snapshot.data!)
+                  for (final question in snapshot.data!.take(2))
                     Padding(
                       padding: const EdgeInsets.only(bottom: 10),
                       child: GlassCard(

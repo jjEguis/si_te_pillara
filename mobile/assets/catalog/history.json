@@ -23,6 +23,342 @@
           "label": "Ver fotos juntos"
         }
       ]
+    },
+    {
+      "id": "history-open-02",
+      "type": "open",
+      "prompt": "¿Qué se te viene a la mente cuando piensas en una primera cita?"
+    },
+    {
+      "id": "history-multiple-02",
+      "type": "multiple",
+      "prompt": "¿Con qué opción te quedas si hablamos de una primera cita?",
+      "options": [
+        {
+          "id": "1",
+          "label": "Caminar"
+        },
+        {
+          "id": "2",
+          "label": "Tomar café"
+        },
+        {
+          "id": "3",
+          "label": "Ir al cine"
+        }
+      ]
+    },
+    {
+      "id": "history-open-03",
+      "type": "open",
+      "prompt": "¿Qué se te viene a la mente cuando piensas en un aniversario?"
+    },
+    {
+      "id": "history-multiple-03",
+      "type": "multiple",
+      "prompt": "¿Con qué opción te quedas si hablamos de un aniversario?",
+      "options": [
+        {
+          "id": "1",
+          "label": "Una cena"
+        },
+        {
+          "id": "2",
+          "label": "Una escapada"
+        },
+        {
+          "id": "3",
+          "label": "Un plan en casa"
+        }
+      ]
+    },
+    {
+      "id": "history-open-04",
+      "type": "open",
+      "prompt": "¿Qué se te viene a la mente cuando piensas en una foto favorita?"
+    },
+    {
+      "id": "history-multiple-04",
+      "type": "multiple",
+      "prompt": "¿Con qué opción te quedas si hablamos de una foto favorita?",
+      "options": [
+        {
+          "id": "1",
+          "label": "Un viaje"
+        },
+        {
+          "id": "2",
+          "label": "Una celebración"
+        },
+        {
+          "id": "3",
+          "label": "Un día cualquiera"
+        }
+      ]
+    },
+    {
+      "id": "history-open-05",
+      "type": "open",
+      "prompt": "¿Qué se te viene a la mente cuando piensas en una tradición compartida?"
+    },
+    {
+      "id": "history-multiple-05",
+      "type": "multiple",
+      "prompt": "¿Con qué opción te quedas si hablamos de una tradición compartida?",
+      "options": [
+        {
+          "id": "1",
+          "label": "Cocinar"
+        },
+        {
+          "id": "2",
+          "label": "Salir a caminar"
+        },
+        {
+          "id": "3",
+          "label": "Ver una serie"
+        }
+      ]
+    },
+    {
+      "id": "history-open-06",
+      "type": "open",
+      "prompt": "¿Qué se te viene a la mente cuando piensas en un regalo memorable?"
+    },
+    {
+      "id": "history-multiple-06",
+      "type": "multiple",
+      "prompt": "¿Con qué opción te quedas si hablamos de un regalo memorable?",
+      "options": [
+        {
+          "id": "1",
+          "label": "Una carta"
+        },
+        {
+          "id": "2",
+          "label": "Una salida"
+        },
+        {
+          "id": "3",
+          "label": "Un detalle práctico"
+        }
+      ]
+    },
+    {
+      "id": "history-open-07",
+      "type": "open",
+      "prompt": "¿Qué se te viene a la mente cuando piensas en una primera conversación?"
+    },
+    {
+      "id": "history-multiple-07",
+      "type": "multiple",
+      "prompt": "¿Con qué opción te quedas si hablamos de una primera conversación?",
+      "options": [
+        {
+          "id": "1",
+          "label": "Películas"
+        },
+        {
+          "id": "2",
+          "label": "Comida"
+        },
+        {
+          "id": "3",
+          "label": "Viajes"
+        }
+      ]
+    },
+    {
+      "id": "history-open-08",
+      "type": "open",
+      "prompt": "¿Qué se te viene a la mente cuando piensas en un recuerdo divertido?"
+    },
+    {
+      "id": "history-multiple-08",
+      "type": "multiple",
+      "prompt": "¿Con qué opción te quedas si hablamos de un recuerdo divertido?",
+      "options": [
+        {
+          "id": "1",
+          "label": "Una anécdota"
+        },
+        {
+          "id": "2",
+          "label": "Un juego"
+        },
+        {
+          "id": "3",
+          "label": "Un malentendido"
+        }
+      ]
+    },
+    {
+      "id": "history-open-09",
+      "type": "open",
+      "prompt": "¿Qué se te viene a la mente cuando piensas en un lugar especial?"
+    },
+    {
+      "id": "history-multiple-09",
+      "type": "multiple",
+      "prompt": "¿Con qué opción te quedas si hablamos de un lugar especial?",
+      "options": [
+        {
+          "id": "1",
+          "label": "Un parque"
+        },
+        {
+          "id": "2",
+          "label": "Una casa"
+        },
+        {
+          "id": "3",
+          "label": "Un restaurante"
+        }
+      ]
+    },
+    {
+      "id": "history-open-10",
+      "type": "open",
+      "prompt": "¿Qué se te viene a la mente cuando piensas en una salida improvisada?"
+    },
+    {
+      "id": "history-multiple-10",
+      "type": "multiple",
+      "prompt": "¿Con qué opción te quedas si hablamos de una salida improvisada?",
+      "options": [
+        {
+          "id": "1",
+          "label": "Pasear"
+        },
+        {
+          "id": "2",
+          "label": "Comer fuera"
+        },
+        {
+          "id": "3",
+          "label": "Visitar un museo"
+        }
+      ]
+    },
+    {
+      "id": "history-open-11",
+      "type": "open",
+      "prompt": "¿Qué se te viene a la mente cuando piensas en una primera celebración?"
+    },
+    {
+      "id": "history-multiple-11",
+      "type": "multiple",
+      "prompt": "¿Con qué opción te quedas si hablamos de una primera celebración?",
+      "options": [
+        {
+          "id": "1",
+          "label": "Un cumpleaños"
+        },
+        {
+          "id": "2",
+          "label": "Una fiesta"
+        },
+        {
+          "id": "3",
+          "label": "Un logro"
+        }
+      ]
+    },
+    {
+      "id": "history-open-12",
+      "type": "open",
+      "prompt": "¿Qué se te viene a la mente cuando piensas en una canción que recuerdas?"
+    },
+    {
+      "id": "history-multiple-12",
+      "type": "multiple",
+      "prompt": "¿Con qué opción te quedas si hablamos de una canción que recuerdas?",
+      "options": [
+        {
+          "id": "1",
+          "label": "Una canción tranquila"
+        },
+        {
+          "id": "2",
+          "label": "Una canción alegre"
+        },
+        {
+          "id": "3",
+          "label": "Una canción nostálgica"
+        }
+      ]
+    },
+    {
+      "id": "history-open-13",
+      "type": "open",
+      "prompt": "¿Qué se te viene a la mente cuando piensas en una tarde que repetirías?"
+    },
+    {
+      "id": "history-multiple-13",
+      "type": "multiple",
+      "prompt": "¿Con qué opción te quedas si hablamos de una tarde que repetirías?",
+      "options": [
+        {
+          "id": "1",
+          "label": "Una tarde en casa"
+        },
+        {
+          "id": "2",
+          "label": "Una visita"
+        },
+        {
+          "id": "3",
+          "label": "Una aventura"
+        }
+      ]
+    },
+    {
+      "id": "history-open-14",
+      "type": "open",
+      "prompt": "¿Qué se te viene a la mente cuando piensas en un recuerdo de vacaciones?"
+    },
+    {
+      "id": "history-multiple-14",
+      "type": "multiple",
+      "prompt": "¿Con qué opción te quedas si hablamos de un recuerdo de vacaciones?",
+      "options": [
+        {
+          "id": "1",
+          "label": "El camino"
+        },
+        {
+          "id": "2",
+          "label": "Los paisajes"
+        },
+        {
+          "id": "3",
+          "label": "La comida"
+        }
+      ]
+    },
+    {
+      "id": "history-open-15",
+      "type": "open",
+      "prompt": "¿Qué se te viene a la mente cuando piensas en un recuerdo que guardarías?"
+    },
+    {
+      "id": "history-multiple-15",
+      "type": "multiple",
+      "prompt": "¿Con qué opción te quedas si hablamos de un recuerdo que guardarías?",
+      "options": [
+        {
+          "id": "1",
+          "label": "Una foto"
+        },
+        {
+          "id": "2",
+          "label": "Una nota"
+        },
+        {
+          "id": "3",
+          "label": "Un recuerdo sin objeto"
+        }
+      ]
     }
   ]
 }

@@ -23,6 +23,342 @@
           "label": "Un lugar tranquilo"
         }
       ]
+    },
+    {
+      "id": "unfiltered-open-02",
+      "type": "open",
+      "prompt": "¿Qué se te viene a la mente cuando piensas en una petición difícil?"
+    },
+    {
+      "id": "unfiltered-multiple-02",
+      "type": "multiple",
+      "prompt": "¿Con qué opción te quedas si hablamos de una petición difícil?",
+      "options": [
+        {
+          "id": "1",
+          "label": "Por escrito"
+        },
+        {
+          "id": "2",
+          "label": "En un paseo"
+        },
+        {
+          "id": "3",
+          "label": "En una conversación tranquila"
+        }
+      ]
+    },
+    {
+      "id": "unfiltered-open-03",
+      "type": "open",
+      "prompt": "¿Qué se te viene a la mente cuando piensas en un malentendido?"
+    },
+    {
+      "id": "unfiltered-multiple-03",
+      "type": "multiple",
+      "prompt": "¿Con qué opción te quedas si hablamos de un malentendido?",
+      "options": [
+        {
+          "id": "1",
+          "label": "Aclararlo enseguida"
+        },
+        {
+          "id": "2",
+          "label": "Tomar una pausa"
+        },
+        {
+          "id": "3",
+          "label": "Hablar al día siguiente"
+        }
+      ]
+    },
+    {
+      "id": "unfiltered-open-04",
+      "type": "open",
+      "prompt": "¿Qué se te viene a la mente cuando piensas en una muestra de cariño?"
+    },
+    {
+      "id": "unfiltered-multiple-04",
+      "type": "multiple",
+      "prompt": "¿Con qué opción te quedas si hablamos de una muestra de cariño?",
+      "options": [
+        {
+          "id": "1",
+          "label": "Palabras"
+        },
+        {
+          "id": "2",
+          "label": "Un gesto"
+        },
+        {
+          "id": "3",
+          "label": "Tiempo juntos"
+        }
+      ]
+    },
+    {
+      "id": "unfiltered-open-05",
+      "type": "open",
+      "prompt": "¿Qué se te viene a la mente cuando piensas en una forma de pedir espacio?"
+    },
+    {
+      "id": "unfiltered-multiple-05",
+      "type": "multiple",
+      "prompt": "¿Con qué opción te quedas si hablamos de una forma de pedir espacio?",
+      "options": [
+        {
+          "id": "1",
+          "label": "Un mensaje directo"
+        },
+        {
+          "id": "2",
+          "label": "Una conversación breve"
+        },
+        {
+          "id": "3",
+          "label": "Un acuerdo previo"
+        }
+      ]
+    },
+    {
+      "id": "unfiltered-open-06",
+      "type": "open",
+      "prompt": "¿Qué se te viene a la mente cuando piensas en un tema nuevo?"
+    },
+    {
+      "id": "unfiltered-multiple-06",
+      "type": "multiple",
+      "prompt": "¿Con qué opción te quedas si hablamos de un tema nuevo?",
+      "options": [
+        {
+          "id": "1",
+          "label": "Hablarlo poco a poco"
+        },
+        {
+          "id": "2",
+          "label": "Buscar ejemplos"
+        },
+        {
+          "id": "3",
+          "label": "Elegir un momento tranquilo"
+        }
+      ]
+    },
+    {
+      "id": "unfiltered-open-07",
+      "type": "open",
+      "prompt": "¿Qué se te viene a la mente cuando piensas en un desacuerdo sobre planes?"
+    },
+    {
+      "id": "unfiltered-multiple-07",
+      "type": "multiple",
+      "prompt": "¿Con qué opción te quedas si hablamos de un desacuerdo sobre planes?",
+      "options": [
+        {
+          "id": "1",
+          "label": "Un turno para cada idea"
+        },
+        {
+          "id": "2",
+          "label": "Una tercera opción"
+        },
+        {
+          "id": "3",
+          "label": "Cambiar de fecha"
+        }
+      ]
+    },
+    {
+      "id": "unfiltered-open-08",
+      "type": "open",
+      "prompt": "¿Qué se te viene a la mente cuando piensas en una contribución en casa?"
+    },
+    {
+      "id": "unfiltered-multiple-08",
+      "type": "multiple",
+      "prompt": "¿Con qué opción te quedas si hablamos de una contribución en casa?",
+      "options": [
+        {
+          "id": "1",
+          "label": "Organizar"
+        },
+        {
+          "id": "2",
+          "label": "Cocinar"
+        },
+        {
+          "id": "3",
+          "label": "Hacer compras"
+        }
+      ]
+    },
+    {
+      "id": "unfiltered-open-09",
+      "type": "open",
+      "prompt": "¿Qué se te viene a la mente cuando piensas en un gesto inesperado?"
+    },
+    {
+      "id": "unfiltered-multiple-09",
+      "type": "multiple",
+      "prompt": "¿Con qué opción te quedas si hablamos de un gesto inesperado?",
+      "options": [
+        {
+          "id": "1",
+          "label": "Un detalle"
+        },
+        {
+          "id": "2",
+          "label": "Un mensaje"
+        },
+        {
+          "id": "3",
+          "label": "Un plan sorpresa"
+        }
+      ]
+    },
+    {
+      "id": "unfiltered-open-10",
+      "type": "open",
+      "prompt": "¿Qué se te viene a la mente cuando piensas en una conversación importante?"
+    },
+    {
+      "id": "unfiltered-multiple-10",
+      "type": "multiple",
+      "prompt": "¿Con qué opción te quedas si hablamos de una conversación importante?",
+      "options": [
+        {
+          "id": "1",
+          "label": "En casa"
+        },
+        {
+          "id": "2",
+          "label": "Durante un paseo"
+        },
+        {
+          "id": "3",
+          "label": "Por llamada"
+        }
+      ]
+    },
+    {
+      "id": "unfiltered-open-11",
+      "type": "open",
+      "prompt": "¿Qué se te viene a la mente cuando piensas en un momento de poca energía?"
+    },
+    {
+      "id": "unfiltered-multiple-11",
+      "type": "multiple",
+      "prompt": "¿Con qué opción te quedas si hablamos de un momento de poca energía?",
+      "options": [
+        {
+          "id": "1",
+          "label": "Un rato a solas"
+        },
+        {
+          "id": "2",
+          "label": "Un abrazo"
+        },
+        {
+          "id": "3",
+          "label": "Una conversación corta"
+        }
+      ]
+    },
+    {
+      "id": "unfiltered-open-12",
+      "type": "open",
+      "prompt": "¿Qué se te viene a la mente cuando piensas en un límite personal?"
+    },
+    {
+      "id": "unfiltered-multiple-12",
+      "type": "multiple",
+      "prompt": "¿Con qué opción te quedas si hablamos de un límite personal?",
+      "options": [
+        {
+          "id": "1",
+          "label": "Decirlo en el momento"
+        },
+        {
+          "id": "2",
+          "label": "Explicarlo con ejemplos"
+        },
+        {
+          "id": "3",
+          "label": "Hablar de antemano"
+        }
+      ]
+    },
+    {
+      "id": "unfiltered-open-13",
+      "type": "open",
+      "prompt": "¿Qué se te viene a la mente cuando piensas en un día de silencio?"
+    },
+    {
+      "id": "unfiltered-multiple-13",
+      "type": "multiple",
+      "prompt": "¿Con qué opción te quedas si hablamos de un día de silencio?",
+      "options": [
+        {
+          "id": "1",
+          "label": "Escuchar música"
+        },
+        {
+          "id": "2",
+          "label": "Leer juntos"
+        },
+        {
+          "id": "3",
+          "label": "Salir a caminar"
+        }
+      ]
+    },
+    {
+      "id": "unfiltered-open-14",
+      "type": "open",
+      "prompt": "¿Qué se te viene a la mente cuando piensas en una disculpa?"
+    },
+    {
+      "id": "unfiltered-multiple-14",
+      "type": "multiple",
+      "prompt": "¿Con qué opción te quedas si hablamos de una disculpa?",
+      "options": [
+        {
+          "id": "1",
+          "label": "Una conversación"
+        },
+        {
+          "id": "2",
+          "label": "Una nota"
+        },
+        {
+          "id": "3",
+          "label": "Un gesto concreto"
+        }
+      ]
+    },
+    {
+      "id": "unfiltered-open-15",
+      "type": "open",
+      "prompt": "¿Qué se te viene a la mente cuando piensas en un cambio de planes?"
+    },
+    {
+      "id": "unfiltered-multiple-15",
+      "type": "multiple",
+      "prompt": "¿Con qué opción te quedas si hablamos de un cambio de planes?",
+      "options": [
+        {
+          "id": "1",
+          "label": "Avisar temprano"
+        },
+        {
+          "id": "2",
+          "label": "Buscar otro plan"
+        },
+        {
+          "id": "3",
+          "label": "Aplazarlo"
+        }
+      ]
     }
   ]
 }

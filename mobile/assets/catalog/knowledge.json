@@ -23,6 +23,342 @@
           "label": "Con amigos"
         }
       ]
+    },
+    {
+      "id": "knowledge-open-02",
+      "type": "open",
+      "prompt": "¿Qué se te viene a la mente cuando piensas en una mañana libre?"
+    },
+    {
+      "id": "knowledge-multiple-02",
+      "type": "multiple",
+      "prompt": "¿Con qué opción te quedas si hablamos de una mañana libre?",
+      "options": [
+        {
+          "id": "1",
+          "label": "Dormir"
+        },
+        {
+          "id": "2",
+          "label": "Leer"
+        },
+        {
+          "id": "3",
+          "label": "Hacer ejercicio"
+        }
+      ]
+    },
+    {
+      "id": "knowledge-open-03",
+      "type": "open",
+      "prompt": "¿Qué se te viene a la mente cuando piensas en un desayuno ideal?"
+    },
+    {
+      "id": "knowledge-multiple-03",
+      "type": "multiple",
+      "prompt": "¿Con qué opción te quedas si hablamos de un desayuno ideal?",
+      "options": [
+        {
+          "id": "1",
+          "label": "Pan"
+        },
+        {
+          "id": "2",
+          "label": "Fruta"
+        },
+        {
+          "id": "3",
+          "label": "Huevos"
+        }
+      ]
+    },
+    {
+      "id": "knowledge-open-04",
+      "type": "open",
+      "prompt": "¿Qué se te viene a la mente cuando piensas en un día lluvioso?"
+    },
+    {
+      "id": "knowledge-multiple-04",
+      "type": "multiple",
+      "prompt": "¿Con qué opción te quedas si hablamos de un día lluvioso?",
+      "options": [
+        {
+          "id": "1",
+          "label": "Ver una película"
+        },
+        {
+          "id": "2",
+          "label": "Salir con sombrilla"
+        },
+        {
+          "id": "3",
+          "label": "Escuchar música"
+        }
+      ]
+    },
+    {
+      "id": "knowledge-open-05",
+      "type": "open",
+      "prompt": "¿Qué se te viene a la mente cuando piensas en un plan de fin de semana?"
+    },
+    {
+      "id": "knowledge-multiple-05",
+      "type": "multiple",
+      "prompt": "¿Con qué opción te quedas si hablamos de un plan de fin de semana?",
+      "options": [
+        {
+          "id": "1",
+          "label": "Descansar"
+        },
+        {
+          "id": "2",
+          "label": "Visitar amigos"
+        },
+        {
+          "id": "3",
+          "label": "Salir a conocer un lugar"
+        }
+      ]
+    },
+    {
+      "id": "knowledge-open-06",
+      "type": "open",
+      "prompt": "¿Qué se te viene a la mente cuando piensas en un género de película?"
+    },
+    {
+      "id": "knowledge-multiple-06",
+      "type": "multiple",
+      "prompt": "¿Con qué opción te quedas si hablamos de un género de película?",
+      "options": [
+        {
+          "id": "1",
+          "label": "Comedia"
+        },
+        {
+          "id": "2",
+          "label": "Aventura"
+        },
+        {
+          "id": "3",
+          "label": "Misterio"
+        }
+      ]
+    },
+    {
+      "id": "knowledge-open-07",
+      "type": "open",
+      "prompt": "¿Qué se te viene a la mente cuando piensas en un sabor de helado?"
+    },
+    {
+      "id": "knowledge-multiple-07",
+      "type": "multiple",
+      "prompt": "¿Con qué opción te quedas si hablamos de un sabor de helado?",
+      "options": [
+        {
+          "id": "1",
+          "label": "Chocolate"
+        },
+        {
+          "id": "2",
+          "label": "Vainilla"
+        },
+        {
+          "id": "3",
+          "label": "Fruta"
+        }
+      ]
+    },
+    {
+      "id": "knowledge-open-08",
+      "type": "open",
+      "prompt": "¿Qué se te viene a la mente cuando piensas en una hora para tomar un descanso?"
+    },
+    {
+      "id": "knowledge-multiple-08",
+      "type": "multiple",
+      "prompt": "¿Con qué opción te quedas si hablamos de una hora para tomar un descanso?",
+      "options": [
+        {
+          "id": "1",
+          "label": "Por la mañana"
+        },
+        {
+          "id": "2",
+          "label": "Al mediodía"
+        },
+        {
+          "id": "3",
+          "label": "Por la tarde"
+        }
+      ]
+    },
+    {
+      "id": "knowledge-open-09",
+      "type": "open",
+      "prompt": "¿Qué se te viene a la mente cuando piensas en una actividad relajante?"
+    },
+    {
+      "id": "knowledge-multiple-09",
+      "type": "multiple",
+      "prompt": "¿Con qué opción te quedas si hablamos de una actividad relajante?",
+      "options": [
+        {
+          "id": "1",
+          "label": "Meditar"
+        },
+        {
+          "id": "2",
+          "label": "Caminar"
+        },
+        {
+          "id": "3",
+          "label": "Dibujar"
+        }
+      ]
+    },
+    {
+      "id": "knowledge-open-10",
+      "type": "open",
+      "prompt": "¿Qué se te viene a la mente cuando piensas en una comida rápida?"
+    },
+    {
+      "id": "knowledge-multiple-10",
+      "type": "multiple",
+      "prompt": "¿Con qué opción te quedas si hablamos de una comida rápida?",
+      "options": [
+        {
+          "id": "1",
+          "label": "Pizza"
+        },
+        {
+          "id": "2",
+          "label": "Empanadas"
+        },
+        {
+          "id": "3",
+          "label": "Sándwich"
+        }
+      ]
+    },
+    {
+      "id": "knowledge-open-11",
+      "type": "open",
+      "prompt": "¿Qué se te viene a la mente cuando piensas en un día de mucho trabajo?"
+    },
+    {
+      "id": "knowledge-multiple-11",
+      "type": "multiple",
+      "prompt": "¿Con qué opción te quedas si hablamos de un día de mucho trabajo?",
+      "options": [
+        {
+          "id": "1",
+          "label": "Silencio"
+        },
+        {
+          "id": "2",
+          "label": "Música"
+        },
+        {
+          "id": "3",
+          "label": "Una conversación breve"
+        }
+      ]
+    },
+    {
+      "id": "knowledge-open-12",
+      "type": "open",
+      "prompt": "¿Qué se te viene a la mente cuando piensas en un deporte para practicar?"
+    },
+    {
+      "id": "knowledge-multiple-12",
+      "type": "multiple",
+      "prompt": "¿Con qué opción te quedas si hablamos de un deporte para practicar?",
+      "options": [
+        {
+          "id": "1",
+          "label": "Natación"
+        },
+        {
+          "id": "2",
+          "label": "Ciclismo"
+        },
+        {
+          "id": "3",
+          "label": "Fútbol"
+        }
+      ]
+    },
+    {
+      "id": "knowledge-open-13",
+      "type": "open",
+      "prompt": "¿Qué se te viene a la mente cuando piensas en un plan cultural?"
+    },
+    {
+      "id": "knowledge-multiple-13",
+      "type": "multiple",
+      "prompt": "¿Con qué opción te quedas si hablamos de un plan cultural?",
+      "options": [
+        {
+          "id": "1",
+          "label": "Museo"
+        },
+        {
+          "id": "2",
+          "label": "Concierto"
+        },
+        {
+          "id": "3",
+          "label": "Teatro"
+        }
+      ]
+    },
+    {
+      "id": "knowledge-open-14",
+      "type": "open",
+      "prompt": "¿Qué se te viene a la mente cuando piensas en un tipo de libro?"
+    },
+    {
+      "id": "knowledge-multiple-14",
+      "type": "multiple",
+      "prompt": "¿Con qué opción te quedas si hablamos de un tipo de libro?",
+      "options": [
+        {
+          "id": "1",
+          "label": "Novela"
+        },
+        {
+          "id": "2",
+          "label": "Biografía"
+        },
+        {
+          "id": "3",
+          "label": "Ensayo"
+        }
+      ]
+    },
+    {
+      "id": "knowledge-open-15",
+      "type": "open",
+      "prompt": "¿Qué se te viene a la mente cuando piensas en un clima agradable?"
+    },
+    {
+      "id": "knowledge-multiple-15",
+      "type": "multiple",
+      "prompt": "¿Con qué opción te quedas si hablamos de un clima agradable?",
+      "options": [
+        {
+          "id": "1",
+          "label": "Fresco"
+        },
+        {
+          "id": "2",
+          "label": "Cálido"
+        },
+        {
+          "id": "3",
+          "label": "Templado"
+        }
+      ]
     }
   ]
 }
