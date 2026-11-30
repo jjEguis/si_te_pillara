@@ -1,0 +1,28 @@
+{
+  "questions": [
+    {
+      "id": "knowledge-open-01",
+      "type": "open",
+      "prompt": "¿Qué pequeño detalle suele alegrarte el día?"
+    },
+    {
+      "id": "knowledge-multiple-01",
+      "type": "multiple",
+      "prompt": "¿Cómo prefieres pasar una tarde libre?",
+      "options": [
+        {
+          "id": "1",
+          "label": "En casa"
+        },
+        {
+          "id": "2",
+          "label": "Al aire libre"
+        },
+        {
+          "id": "3",
+          "label": "Con amigos"
+        }
+      ]
+    }
+  ]
+}

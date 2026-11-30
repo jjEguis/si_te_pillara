@@ -1,0 +1,28 @@
+{
+  "questions": [
+    {
+      "id": "future-open-01",
+      "type": "open",
+      "prompt": "¿Qué lugar te gustaría visitar juntos algún día?"
+    },
+    {
+      "id": "future-multiple-01",
+      "type": "multiple",
+      "prompt": "¿Qué proyecto te gustaría empezar en pareja?",
+      "options": [
+        {
+          "id": "1",
+          "label": "Un huerto"
+        },
+        {
+          "id": "2",
+          "label": "Un álbum de recuerdos"
+        },
+        {
+          "id": "3",
+          "label": "Un reto deportivo"
+        }
+      ]
+    }
+  ]
+}

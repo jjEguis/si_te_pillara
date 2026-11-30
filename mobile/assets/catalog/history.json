@@ -1,0 +1,28 @@
+{
+  "questions": [
+    {
+      "id": "history-open-01",
+      "type": "open",
+      "prompt": "¿Qué momento juntos recuerdas con especial cariño?"
+    },
+    {
+      "id": "history-multiple-01",
+      "type": "multiple",
+      "prompt": "¿Qué plan harías para recordar una fecha especial?",
+      "options": [
+        {
+          "id": "1",
+          "label": "Preparar una cena"
+        },
+        {
+          "id": "2",
+          "label": "Salir a caminar"
+        },
+        {
+          "id": "3",
+          "label": "Ver fotos juntos"
+        }
+      ]
+    }
+  ]
+}
