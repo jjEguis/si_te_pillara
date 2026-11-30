@@ -21,8 +21,9 @@ const (
 )
 
 type Identity struct {
-	UserID    uuid.UUID
-	SessionID uuid.UUID
+	UserID     uuid.UUID
+	SessionID  uuid.UUID
+	AccessHash []byte
 }
 
 func WithIdentity(r *http.Request, user Identity) *http.Request {

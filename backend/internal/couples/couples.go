@@ -2,6 +2,7 @@ package couples
 
 import (
 	"bytes"
+	"context"
 	"database/sql"
 	"errors"
 	"net/http"
@@ -18,8 +19,10 @@ import (
 const codeBytes = 16
 
 type Handler struct {
-	DB      *sql.DB
-	Queries *dbgen.Queries
+	OnChange func([]uuid.UUID)
+	EndGames func(context.Context, *sql.Tx, uuid.UUID) error
+	DB       *sql.DB
+	Queries  *dbgen.Queries
 }
 
 type link struct {
@@ -166,6 +169,9 @@ func (h Handler) Join(w http.ResponseWriter, r *http.Request) {
 		httpapi.Internal(w, r, err)
 		return
 	}
+	if h.OnChange != nil {
+		h.OnChange([]uuid.UUID{creator, member})
+	}
 	httpapi.JSON(w, http.StatusOK, link{ID: couple.ID, PartnerID: creator, CreatedAt: couple.CreatedAt.UTC()})
 }
 
@@ -196,6 +202,15 @@ func (h Handler) Delete(w http.ResponseWriter, r *http.Request) {
 		httpapi.Internal(w, r, err)
 		return
 	}
+	peer, err := q.FindActiveCouple(ctx, userID)
+	if errors.Is(err, sql.ErrNoRows) {
+		notLinked(w, r)
+		return
+	}
+	if err != nil {
+		httpapi.Internal(w, r, err)
+		return
+	}
 	id, err := q.EndCouple(ctx, userID)
 	if errors.Is(err, sql.ErrNoRows) {
 		notLinked(w, r)
@@ -206,12 +221,18 @@ func (h Handler) Delete(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	err = q.DeactivateMembers(ctx, id)
+	if err == nil && h.EndGames != nil {
+		err = h.EndGames(ctx, tx, id)
+	}
 	if err == nil {
 		err = tx.Commit()
 	}
 	if err != nil {
 		httpapi.Internal(w, r, err)
 		return
+	}
+	if h.OnChange != nil {
+		h.OnChange([]uuid.UUID{userID, peer.PartnerID})
 	}
 	w.WriteHeader(http.StatusNoContent)
 }

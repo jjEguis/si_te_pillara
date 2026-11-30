@@ -15,7 +15,7 @@ SET access_hash = sqlc.arg(next_access_hash), refresh_hash = sqlc.arg(next_refre
     access_expires_at = LEAST(expires_at, statement_timestamp() + interval '15 minutes')
 WHERE refresh_hash = sqlc.arg(current_refresh_hash)
   AND expires_at > statement_timestamp() AND revoked_at IS NULL
-RETURNING access_expires_at, expires_at;
+RETURNING id, access_expires_at, expires_at;
 
 -- name: FindSession :one
 SELECT id, user_id FROM sessions

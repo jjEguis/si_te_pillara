@@ -11,6 +11,14 @@ import (
 	"github.com/google/uuid"
 )
 
+type Answer struct {
+	TurnID     uuid.UUID
+	UserID     uuid.UUID
+	OptionID   uuid.NullUUID
+	AnswerText sql.NullString
+	CreatedAt  time.Time
+}
+
 type Category struct {
 	ID          uuid.UUID
 	Slug        string
@@ -36,6 +44,34 @@ type CoupleMember struct {
 type Credential struct {
 	UserID       uuid.UUID
 	PasswordHash []byte
+}
+
+type Game struct {
+	ID            uuid.UUID
+	CoupleID      uuid.UUID
+	CategoryID    uuid.UUID
+	CreatedBy     uuid.UUID
+	Mode          string
+	QuestionType  string
+	QuestionCount int32
+	Status        string
+	Version       int64
+	CurrentTurn   int32
+	CreatedAt     time.Time
+	CompletedAt   sql.NullTime
+}
+
+type GameCommand struct {
+	UserID      uuid.UUID
+	Key         string
+	RequestHash []byte
+	GameID      uuid.UUID
+	ExpiresAt   time.Time
+}
+
+type GamePlayer struct {
+	GameID uuid.UUID
+	UserID uuid.UUID
 }
 
 type Invitation struct {
@@ -64,6 +100,13 @@ type QuestionOption struct {
 	Position   int32
 }
 
+type ScoreEvent struct {
+	TurnID uuid.UUID
+	UserID uuid.UUID
+	Delta  int32
+	Reason string
+}
+
 type Session struct {
 	ID              uuid.UUID
 	UserID          uuid.UUID
@@ -72,6 +115,22 @@ type Session struct {
 	AccessExpiresAt time.Time
 	ExpiresAt       time.Time
 	RevokedAt       sql.NullTime
+}
+
+type Turn struct {
+	ID          uuid.UUID
+	GameID      uuid.UUID
+	QuestionID  uuid.UUID
+	Ordinal     int32
+	SubjectID   uuid.UUID
+	PredictorID uuid.UUID
+	Status      string
+	Accepted    sql.NullBool
+}
+
+type TurnAcknowledgement struct {
+	TurnID uuid.UUID
+	UserID uuid.UUID
 }
 
 type User struct {

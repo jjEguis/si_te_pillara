@@ -309,7 +309,7 @@ func (q *Queries) ListCategories(ctx context.Context) ([]ListCategoriesRow, erro
 }
 
 const lockUser = `-- name: LockUser :one
-SELECT id FROM users WHERE id = $1 FOR UPDATE
+SELECT id FROM users WHERE id = $1 FOR NO KEY UPDATE
 `
 
 func (q *Queries) LockUser(ctx context.Context, id uuid.UUID) (uuid.UUID, error) {
@@ -385,7 +385,7 @@ SET access_hash = $1, refresh_hash = $2,
     access_expires_at = LEAST(expires_at, statement_timestamp() + interval '15 minutes')
 WHERE refresh_hash = $3
   AND expires_at > statement_timestamp() AND revoked_at IS NULL
-RETURNING access_expires_at, expires_at
+RETURNING id, access_expires_at, expires_at
 `
 
 type RotateSessionParams struct {
@@ -395,6 +395,7 @@ type RotateSessionParams struct {
 }
 
 type RotateSessionRow struct {
+	ID              uuid.UUID
 	AccessExpiresAt time.Time
 	ExpiresAt       time.Time
 }
@@ -402,6 +403,6 @@ type RotateSessionRow struct {
 func (q *Queries) RotateSession(ctx context.Context, arg RotateSessionParams) (RotateSessionRow, error) {
 	row := q.db.QueryRowContext(ctx, rotateSession, arg.NextAccessHash, arg.NextRefreshHash, arg.CurrentRefreshHash)
 	var i RotateSessionRow
-	err := row.Scan(&i.AccessExpiresAt, &i.ExpiresAt)
+	err := row.Scan(&i.ID, &i.AccessExpiresAt, &i.ExpiresAt)
 	return i, err
 }
