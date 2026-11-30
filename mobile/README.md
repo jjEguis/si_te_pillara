@@ -10,9 +10,20 @@ flutter run
 ```
 
 Para abrir la app en un navegador, ejecuta `flutter run -d chrome`.
-Las rutas del prototipo son `/home` y `/explore`. El botón principal de
-Inicio abre Categorías. Cada tarjeta muestra ejemplos de preguntas del
-catálogo y los accesos a Estadísticas y Pareja indican su disponibilidad.
+**Jugar ahora** abre la configuración de partida. En Categorías puedes
+ver ejemplos y comenzar con una categoría preseleccionada. La partida
+local funciona en un solo teléfono, con modo competitivo o casual y
+preguntas abiertas, de selección múltiple o mixtas. Puedes elegir 5, 10
+o 15 rondas. En competitivo, la persona que respondió valida los
+aciertos en las preguntas abiertas.
+
+En Estadísticas puedes consultar el historial de las últimas 30 partidas
+completadas en el dispositivo. Se guardan la fecha, el modo, los puntos
+y los totales de rondas jugadas y omitidas. La pantalla de resultados
+permite jugar de nuevo con la misma configuración.
+
+La [revisión de F2](../docs/review/f2/README.md) reúne las capturas y la
+verificación del flujo local.
 
 ## Catálogo provisional
 

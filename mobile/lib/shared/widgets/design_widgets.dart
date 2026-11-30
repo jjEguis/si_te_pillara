@@ -104,13 +104,15 @@ class PillButton extends StatelessWidget {
     required this.label,
     required this.onPressed,
     this.icon,
+    this.leadingLabel,
     this.primary = false,
     super.key,
   });
 
   final String label;
-  final VoidCallback onPressed;
+  final VoidCallback? onPressed;
   final IconData? icon;
+  final String? leadingLabel;
   final bool primary;
 
   @override
@@ -121,12 +123,14 @@ class PillButton extends StatelessWidget {
     return DecoratedBox(
       decoration: BoxDecoration(
         borderRadius: radius,
-        gradient: primary ? PillaraTokens.action : null,
-        color: primary ? null : const Color(0x7731242e),
+        gradient: primary && onPressed != null ? PillaraTokens.action : null,
+        color: primary && onPressed != null ? null : const Color(0x7731242e),
         border: Border.all(
-          color: primary ? const Color(0x80ffc0d2) : const Color(0xff68505e),
+          color: primary && onPressed != null
+              ? const Color(0x80ffc0d2)
+              : const Color(0xff68505e),
         ),
-        boxShadow: primary
+        boxShadow: primary && onPressed != null
             ? const [
                 BoxShadow(
                   color: Color(0x46dc6e9b),
@@ -142,6 +146,7 @@ class PillButton extends StatelessWidget {
           foregroundColor: primary
               ? const Color(0xff22101a)
               : PillaraTokens.ink,
+          disabledForegroundColor: PillaraTokens.muted,
           minimumSize: Size(double.infinity, primary ? 58 : 48),
           visualDensity: VisualDensity.standard,
           padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 9),
@@ -153,13 +158,39 @@ class PillButton extends StatelessWidget {
           ),
         ),
         child: Row(
-          mainAxisAlignment: MainAxisAlignment.center,
+          mainAxisAlignment: leadingLabel == null
+              ? MainAxisAlignment.center
+              : MainAxisAlignment.start,
           children: [
+            if (leadingLabel case final String label) ...[
+              ExcludeSemantics(
+                child: DecoratedBox(
+                  decoration: BoxDecoration(
+                    shape: BoxShape.circle,
+                    color: primary
+                        ? const Color(0x2522101a)
+                        : PillaraTokens.elevated,
+                  ),
+                  child: Padding(
+                    padding: const EdgeInsets.all(8),
+                    child: Text(label),
+                  ),
+                ),
+              ),
+              const SizedBox(width: 14),
+            ],
             if (!primary && icon != null) ...[
               Icon(icon, size: 21),
               const SizedBox(width: 8),
             ],
-            Flexible(child: Text(label, textAlign: TextAlign.center)),
+            Flexible(
+              child: Text(
+                label,
+                textAlign: leadingLabel == null
+                    ? TextAlign.center
+                    : TextAlign.start,
+              ),
+            ),
             if (primary && icon != null) ...[
               const SizedBox(width: 12),
               Icon(icon, size: 20),

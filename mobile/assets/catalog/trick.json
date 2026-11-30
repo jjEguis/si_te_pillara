@@ -23,6 +23,342 @@
           "label": "Aprender idiomas"
         }
       ]
+    },
+    {
+      "id": "trick-open-02",
+      "type": "open",
+      "prompt": "¿Qué se te viene a la mente cuando piensas en un superpoder?"
+    },
+    {
+      "id": "trick-multiple-02",
+      "type": "multiple",
+      "prompt": "¿Con qué opción te quedas si hablamos de un superpoder?",
+      "options": [
+        {
+          "id": "1",
+          "label": "Volar"
+        },
+        {
+          "id": "2",
+          "label": "Teletransportarte"
+        },
+        {
+          "id": "3",
+          "label": "Hablar con animales"
+        }
+      ]
+    },
+    {
+      "id": "trick-open-03",
+      "type": "open",
+      "prompt": "¿Qué se te viene a la mente cuando piensas en una mascota imaginaria?"
+    },
+    {
+      "id": "trick-multiple-03",
+      "type": "multiple",
+      "prompt": "¿Con qué opción te quedas si hablamos de una mascota imaginaria?",
+      "options": [
+        {
+          "id": "1",
+          "label": "Un dragón"
+        },
+        {
+          "id": "2",
+          "label": "Un fénix"
+        },
+        {
+          "id": "3",
+          "label": "Un unicornio"
+        }
+      ]
+    },
+    {
+      "id": "trick-open-04",
+      "type": "open",
+      "prompt": "¿Qué se te viene a la mente cuando piensas en una competencia insólita?"
+    },
+    {
+      "id": "trick-multiple-04",
+      "type": "multiple",
+      "prompt": "¿Con qué opción te quedas si hablamos de una competencia insólita?",
+      "options": [
+        {
+          "id": "1",
+          "label": "Doblar ropa"
+        },
+        {
+          "id": "2",
+          "label": "Armar rompecabezas"
+        },
+        {
+          "id": "3",
+          "label": "Inventar chistes"
+        }
+      ]
+    },
+    {
+      "id": "trick-open-05",
+      "type": "open",
+      "prompt": "¿Qué se te viene a la mente cuando piensas en un viaje en el tiempo?"
+    },
+    {
+      "id": "trick-multiple-05",
+      "type": "multiple",
+      "prompt": "¿Con qué opción te quedas si hablamos de un viaje en el tiempo?",
+      "options": [
+        {
+          "id": "1",
+          "label": "Al pasado"
+        },
+        {
+          "id": "2",
+          "label": "Al futuro"
+        },
+        {
+          "id": "3",
+          "label": "A tu infancia"
+        }
+      ]
+    },
+    {
+      "id": "trick-open-06",
+      "type": "open",
+      "prompt": "¿Qué se te viene a la mente cuando piensas en una comida para cien días?"
+    },
+    {
+      "id": "trick-multiple-06",
+      "type": "multiple",
+      "prompt": "¿Con qué opción te quedas si hablamos de una comida para cien días?",
+      "options": [
+        {
+          "id": "1",
+          "label": "Arroz"
+        },
+        {
+          "id": "2",
+          "label": "Pasta"
+        },
+        {
+          "id": "3",
+          "label": "Sopa"
+        }
+      ]
+    },
+    {
+      "id": "trick-open-07",
+      "type": "open",
+      "prompt": "¿Qué se te viene a la mente cuando piensas en un objeto que habla?"
+    },
+    {
+      "id": "trick-multiple-07",
+      "type": "multiple",
+      "prompt": "¿Con qué opción te quedas si hablamos de un objeto que habla?",
+      "options": [
+        {
+          "id": "1",
+          "label": "Tu taza"
+        },
+        {
+          "id": "2",
+          "label": "Tu almohada"
+        },
+        {
+          "id": "3",
+          "label": "Tus zapatos"
+        }
+      ]
+    },
+    {
+      "id": "trick-open-08",
+      "type": "open",
+      "prompt": "¿Qué se te viene a la mente cuando piensas en una película sobre tu vida?"
+    },
+    {
+      "id": "trick-multiple-08",
+      "type": "multiple",
+      "prompt": "¿Con qué opción te quedas si hablamos de una película sobre tu vida?",
+      "options": [
+        {
+          "id": "1",
+          "label": "Una comedia"
+        },
+        {
+          "id": "2",
+          "label": "Una aventura"
+        },
+        {
+          "id": "3",
+          "label": "Un documental"
+        }
+      ]
+    },
+    {
+      "id": "trick-open-09",
+      "type": "open",
+      "prompt": "¿Qué se te viene a la mente cuando piensas en un concurso televisivo?"
+    },
+    {
+      "id": "trick-multiple-09",
+      "type": "multiple",
+      "prompt": "¿Con qué opción te quedas si hablamos de un concurso televisivo?",
+      "options": [
+        {
+          "id": "1",
+          "label": "De memoria"
+        },
+        {
+          "id": "2",
+          "label": "De música"
+        },
+        {
+          "id": "3",
+          "label": "De cocina"
+        }
+      ]
+    },
+    {
+      "id": "trick-open-10",
+      "type": "open",
+      "prompt": "¿Qué se te viene a la mente cuando piensas en un medio de transporte fantástico?"
+    },
+    {
+      "id": "trick-multiple-10",
+      "type": "multiple",
+      "prompt": "¿Con qué opción te quedas si hablamos de un medio de transporte fantástico?",
+      "options": [
+        {
+          "id": "1",
+          "label": "Una nube"
+        },
+        {
+          "id": "2",
+          "label": "Una alfombra"
+        },
+        {
+          "id": "3",
+          "label": "Un cohete"
+        }
+      ]
+    },
+    {
+      "id": "trick-open-11",
+      "type": "open",
+      "prompt": "¿Qué se te viene a la mente cuando piensas en una profesión por un día?"
+    },
+    {
+      "id": "trick-multiple-11",
+      "type": "multiple",
+      "prompt": "¿Con qué opción te quedas si hablamos de una profesión por un día?",
+      "options": [
+        {
+          "id": "1",
+          "label": "Astronauta"
+        },
+        {
+          "id": "2",
+          "label": "Detective"
+        },
+        {
+          "id": "3",
+          "label": "Chef"
+        }
+      ]
+    },
+    {
+      "id": "trick-open-12",
+      "type": "open",
+      "prompt": "¿Qué se te viene a la mente cuando piensas en un idioma imaginario?"
+    },
+    {
+      "id": "trick-multiple-12",
+      "type": "multiple",
+      "prompt": "¿Con qué opción te quedas si hablamos de un idioma imaginario?",
+      "options": [
+        {
+          "id": "1",
+          "label": "El de los gatos"
+        },
+        {
+          "id": "2",
+          "label": "El de los pájaros"
+        },
+        {
+          "id": "3",
+          "label": "El de las plantas"
+        }
+      ]
+    },
+    {
+      "id": "trick-open-13",
+      "type": "open",
+      "prompt": "¿Qué se te viene a la mente cuando piensas en un reto de cinco minutos?"
+    },
+    {
+      "id": "trick-multiple-13",
+      "type": "multiple",
+      "prompt": "¿Con qué opción te quedas si hablamos de un reto de cinco minutos?",
+      "options": [
+        {
+          "id": "1",
+          "label": "Cantar"
+        },
+        {
+          "id": "2",
+          "label": "Dibujar"
+        },
+        {
+          "id": "3",
+          "label": "Contar una historia"
+        }
+      ]
+    },
+    {
+      "id": "trick-open-14",
+      "type": "open",
+      "prompt": "¿Qué se te viene a la mente cuando piensas en un invento doméstico?"
+    },
+    {
+      "id": "trick-multiple-14",
+      "type": "multiple",
+      "prompt": "¿Con qué opción te quedas si hablamos de un invento doméstico?",
+      "options": [
+        {
+          "id": "1",
+          "label": "Una sartén que cocina sola"
+        },
+        {
+          "id": "2",
+          "label": "Una cama que se tiende sola"
+        },
+        {
+          "id": "3",
+          "label": "Un armario que ordena todo"
+        }
+      ]
+    },
+    {
+      "id": "trick-open-15",
+      "type": "open",
+      "prompt": "¿Qué se te viene a la mente cuando piensas en un intercambio de habilidades?"
+    },
+    {
+      "id": "trick-multiple-15",
+      "type": "multiple",
+      "prompt": "¿Con qué opción te quedas si hablamos de un intercambio de habilidades?",
+      "options": [
+        {
+          "id": "1",
+          "label": "Bailar"
+        },
+        {
+          "id": "2",
+          "label": "Pintar"
+        },
+        {
+          "id": "3",
+          "label": "Reparar cosas"
+        }
+      ]
     }
   ]
 }

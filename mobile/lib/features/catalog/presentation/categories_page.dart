@@ -9,11 +9,13 @@ class CategoriesPage extends StatefulWidget {
   const CategoriesPage({
     required this.repository,
     required this.onBack,
+    required this.onPlay,
     super.key,
   });
 
   final CatalogRepository repository;
   final VoidCallback onBack;
+  final ValueChanged<CategoryId> onPlay;
 
   @override
   State<CategoriesPage> createState() => _CategoriesPageState();
@@ -118,8 +120,14 @@ class _CategoriesPageState extends State<CategoriesPage> {
       useSafeArea: true,
       showDragHandle: true,
       backgroundColor: PillaraTokens.surface,
-      builder: (context) =>
-          _CategoryPreview(category: category, questions: questions),
+      builder: (context) => _CategoryPreview(
+        category: category,
+        questions: questions,
+        onPlay: () {
+          Navigator.of(context).pop();
+          widget.onPlay(category.id);
+        },
+      ),
     );
   }
 }
@@ -175,10 +183,15 @@ class _CategoryFilters extends StatelessWidget {
 }
 
 class _CategoryPreview extends StatelessWidget {
-  const _CategoryPreview({required this.category, required this.questions});
+  const _CategoryPreview({
+    required this.category,
+    required this.questions,
+    required this.onPlay,
+  });
 
   final GameCategory category;
   final Future<List<CatalogQuestion>> questions;
+  final VoidCallback onPlay;
 
   @override
   Widget build(BuildContext context) => SafeArea(
@@ -210,7 +223,7 @@ class _CategoryPreview extends StatelessWidget {
               return Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
-                  for (final question in snapshot.data!)
+                  for (final question in snapshot.data!.take(2))
                     Padding(
                       padding: const EdgeInsets.only(bottom: 10),
                       child: GlassCard(
@@ -241,6 +254,12 @@ class _CategoryPreview extends StatelessWidget {
                 ],
               );
             },
+          ),
+          const SizedBox(height: 8),
+          PillButton(
+            label: 'Jugar esta categoría',
+            primary: true,
+            onPressed: onPlay,
           ),
           const SizedBox(height: 8),
           PillButton(

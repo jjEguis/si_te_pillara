@@ -23,6 +23,342 @@
           "label": "Tiempo juntos"
         }
       ]
+    },
+    {
+      "id": "connection-open-02",
+      "type": "open",
+      "prompt": "¿Qué se te viene a la mente cuando piensas en una buena noticia?"
+    },
+    {
+      "id": "connection-multiple-02",
+      "type": "multiple",
+      "prompt": "¿Con qué opción te quedas si hablamos de una buena noticia?",
+      "options": [
+        {
+          "id": "1",
+          "label": "Contarla en persona"
+        },
+        {
+          "id": "2",
+          "label": "Enviar un audio"
+        },
+        {
+          "id": "3",
+          "label": "Hacer una llamada"
+        }
+      ]
+    },
+    {
+      "id": "connection-open-03",
+      "type": "open",
+      "prompt": "¿Qué se te viene a la mente cuando piensas en una visita a alguien querido?"
+    },
+    {
+      "id": "connection-multiple-03",
+      "type": "multiple",
+      "prompt": "¿Con qué opción te quedas si hablamos de una visita a alguien querido?",
+      "options": [
+        {
+          "id": "1",
+          "label": "Compartir una comida"
+        },
+        {
+          "id": "2",
+          "label": "Dar un paseo"
+        },
+        {
+          "id": "3",
+          "label": "Conversar en casa"
+        }
+      ]
+    },
+    {
+      "id": "connection-open-04",
+      "type": "open",
+      "prompt": "¿Qué se te viene a la mente cuando piensas en una tarde de conexión?"
+    },
+    {
+      "id": "connection-multiple-04",
+      "type": "multiple",
+      "prompt": "¿Con qué opción te quedas si hablamos de una tarde de conexión?",
+      "options": [
+        {
+          "id": "1",
+          "label": "Conversar"
+        },
+        {
+          "id": "2",
+          "label": "Hacer algo creativo"
+        },
+        {
+          "id": "3",
+          "label": "Escuchar música"
+        }
+      ]
+    },
+    {
+      "id": "connection-open-05",
+      "type": "open",
+      "prompt": "¿Qué se te viene a la mente cuando piensas en un día importante?"
+    },
+    {
+      "id": "connection-multiple-05",
+      "type": "multiple",
+      "prompt": "¿Con qué opción te quedas si hablamos de un día importante?",
+      "options": [
+        {
+          "id": "1",
+          "label": "Ir acompañado"
+        },
+        {
+          "id": "2",
+          "label": "Recibir un mensaje"
+        },
+        {
+          "id": "3",
+          "label": "Celebrarlo al final"
+        }
+      ]
+    },
+    {
+      "id": "connection-open-06",
+      "type": "open",
+      "prompt": "¿Qué se te viene a la mente cuando piensas en un momento de estrés?"
+    },
+    {
+      "id": "connection-multiple-06",
+      "type": "multiple",
+      "prompt": "¿Con qué opción te quedas si hablamos de un momento de estrés?",
+      "options": [
+        {
+          "id": "1",
+          "label": "Escucha"
+        },
+        {
+          "id": "2",
+          "label": "Ayuda práctica"
+        },
+        {
+          "id": "3",
+          "label": "Una pausa"
+        }
+      ]
+    },
+    {
+      "id": "connection-open-07",
+      "type": "open",
+      "prompt": "¿Qué se te viene a la mente cuando piensas en un detalle de gratitud?"
+    },
+    {
+      "id": "connection-multiple-07",
+      "type": "multiple",
+      "prompt": "¿Con qué opción te quedas si hablamos de un detalle de gratitud?",
+      "options": [
+        {
+          "id": "1",
+          "label": "Decirlo"
+        },
+        {
+          "id": "2",
+          "label": "Escribirlo"
+        },
+        {
+          "id": "3",
+          "label": "Mostrarlo con un gesto"
+        }
+      ]
+    },
+    {
+      "id": "connection-open-08",
+      "type": "open",
+      "prompt": "¿Qué se te viene a la mente cuando piensas en un recuerdo familiar?"
+    },
+    {
+      "id": "connection-multiple-08",
+      "type": "multiple",
+      "prompt": "¿Con qué opción te quedas si hablamos de un recuerdo familiar?",
+      "options": [
+        {
+          "id": "1",
+          "label": "Fotos"
+        },
+        {
+          "id": "2",
+          "label": "Historias"
+        },
+        {
+          "id": "3",
+          "label": "Una comida típica"
+        }
+      ]
+    },
+    {
+      "id": "connection-open-09",
+      "type": "open",
+      "prompt": "¿Qué se te viene a la mente cuando piensas en un silencio cómodo?"
+    },
+    {
+      "id": "connection-multiple-09",
+      "type": "multiple",
+      "prompt": "¿Con qué opción te quedas si hablamos de un silencio cómodo?",
+      "options": [
+        {
+          "id": "1",
+          "label": "Leer cerca"
+        },
+        {
+          "id": "2",
+          "label": "Mirar el paisaje"
+        },
+        {
+          "id": "3",
+          "label": "Escuchar música"
+        }
+      ]
+    },
+    {
+      "id": "connection-open-10",
+      "type": "open",
+      "prompt": "¿Qué se te viene a la mente cuando piensas en una conversación larga?"
+    },
+    {
+      "id": "connection-multiple-10",
+      "type": "multiple",
+      "prompt": "¿Con qué opción te quedas si hablamos de una conversación larga?",
+      "options": [
+        {
+          "id": "1",
+          "label": "En el sofá"
+        },
+        {
+          "id": "2",
+          "label": "En un parque"
+        },
+        {
+          "id": "3",
+          "label": "En una mesa"
+        }
+      ]
+    },
+    {
+      "id": "connection-open-11",
+      "type": "open",
+      "prompt": "¿Qué se te viene a la mente cuando piensas en un cambio importante?"
+    },
+    {
+      "id": "connection-multiple-11",
+      "type": "multiple",
+      "prompt": "¿Con qué opción te quedas si hablamos de un cambio importante?",
+      "options": [
+        {
+          "id": "1",
+          "label": "Hablar desde el principio"
+        },
+        {
+          "id": "2",
+          "label": "Preparar un plan"
+        },
+        {
+          "id": "3",
+          "label": "Pedir tiempo"
+        }
+      ]
+    },
+    {
+      "id": "connection-open-12",
+      "type": "open",
+      "prompt": "¿Qué se te viene a la mente cuando piensas en una rutina de cuidado?"
+    },
+    {
+      "id": "connection-multiple-12",
+      "type": "multiple",
+      "prompt": "¿Con qué opción te quedas si hablamos de una rutina de cuidado?",
+      "options": [
+        {
+          "id": "1",
+          "label": "Preparar comida"
+        },
+        {
+          "id": "2",
+          "label": "Enviar un mensaje"
+        },
+        {
+          "id": "3",
+          "label": "Hacer una pausa juntos"
+        }
+      ]
+    },
+    {
+      "id": "connection-open-13",
+      "type": "open",
+      "prompt": "¿Qué se te viene a la mente cuando piensas en un gesto de confianza?"
+    },
+    {
+      "id": "connection-multiple-13",
+      "type": "multiple",
+      "prompt": "¿Con qué opción te quedas si hablamos de un gesto de confianza?",
+      "options": [
+        {
+          "id": "1",
+          "label": "Escuchar con calma"
+        },
+        {
+          "id": "2",
+          "label": "Cumplir un acuerdo"
+        },
+        {
+          "id": "3",
+          "label": "Compartir una historia"
+        }
+      ]
+    },
+    {
+      "id": "connection-open-14",
+      "type": "open",
+      "prompt": "¿Qué se te viene a la mente cuando piensas en un tiempo libre compartido?"
+    },
+    {
+      "id": "connection-multiple-14",
+      "type": "multiple",
+      "prompt": "¿Con qué opción te quedas si hablamos de un tiempo libre compartido?",
+      "options": [
+        {
+          "id": "1",
+          "label": "Sin pantallas"
+        },
+        {
+          "id": "2",
+          "label": "Al aire libre"
+        },
+        {
+          "id": "3",
+          "label": "Con un juego"
+        }
+      ]
+    },
+    {
+      "id": "connection-open-15",
+      "type": "open",
+      "prompt": "¿Qué se te viene a la mente cuando piensas en un logro reciente?"
+    },
+    {
+      "id": "connection-multiple-15",
+      "type": "multiple",
+      "prompt": "¿Con qué opción te quedas si hablamos de un logro reciente?",
+      "options": [
+        {
+          "id": "1",
+          "label": "Una felicitación"
+        },
+        {
+          "id": "2",
+          "label": "Una comida"
+        },
+        {
+          "id": "3",
+          "label": "Un paseo"
+        }
+      ]
     }
   ]
 }

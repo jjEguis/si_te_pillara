@@ -4,7 +4,7 @@ Crear monorepo, Flutter app, Go module, .gitignore, CI, documentación. Fijar ve
 ## F1 — frontend visual (primera tarea)
 Implementar tokens, fuentes/fallback, componentes, Inicio y Explorar con datos mock. Capturas reales y revisión del propietario. No implementar backend todavía. Aceptación: flutter analyze y flutter test, navegación funcional, sin overflow, contraste y comparación visual documentados.
 ## F2 — juego local
-Setup local/online, competitivo/casual, selección y abiertas, motor determinista, turnos, handoff, reveal, resultados, historial mínimo. Seed de al menos 10 preguntas por categoría para habilitar ambas cantidades. Tests de empate, omisión espejo, abandono, puntuación y ocultación. Pruebas widget e integración.
+Setup local/online, competitivo/casual, selección y abiertas, motor determinista, turnos, handoff, reveal, resultados, historial mínimo. Catálogo provisional con 15 preguntas abiertas y 15 de selección múltiple por categoría para habilitar partidas de 5, 10 o 15 rondas. Tests de empate, omisión espejo, abandono, puntuación y ocultación. Pruebas widget e integración.
 ## F3 — backend base
 Compose PostgreSQL, migraciones, auth, users, couples, catalog. OpenAPI validado. Tests integración DB real, autorización, expiración y consumo concurrente de código. `go test ./...`, `go vet ./...`.
 ## F4 — juego remoto
