@@ -4,14 +4,18 @@ import (
 	"context"
 	"database/sql"
 	"net/http"
+	"os"
 	"time"
 
 	"github.com/go-chi/chi/v5"
+	"github.com/google/uuid"
 	"github.com/jjEguis/si_te_pillara/backend/internal/auth"
 	"github.com/jjEguis/si_te_pillara/backend/internal/catalog"
 	"github.com/jjEguis/si_te_pillara/backend/internal/couples"
+	"github.com/jjEguis/si_te_pillara/backend/internal/games"
 	"github.com/jjEguis/si_te_pillara/backend/internal/platform/database/dbgen"
 	"github.com/jjEguis/si_te_pillara/backend/internal/platform/httpapi"
+	"github.com/jjEguis/si_te_pillara/backend/internal/realtime"
 	"github.com/jjEguis/si_te_pillara/backend/internal/users"
 )
 
@@ -19,11 +23,17 @@ func New(db *sql.DB) http.Handler {
 	q := dbgen.New(db)
 	accounts := auth.New(db, q)
 	profiles := users.Handler{Queries: q}
-	pairs := couples.Handler{DB: db, Queries: q}
+	origin := httpapi.Origins(os.Getenv("WEB_ORIGIN"))
+	hub := realtime.New(db, accounts.Authenticate, accounts.Valid, origin)
+	accounts.OnRevoke = hub.Revoke
+	remote := games.Service{DB: db, Publish: hub.Publish}
+	pairs := couples.Handler{DB: db, Queries: q, EndGames: games.EndCouple,
+		OnChange: func(users []uuid.UUID) { hub.Publish(games.Event{Type: "couple.changed"}, users) }}
 	categories := catalog.Handler{Queries: q}
 
 	router := chi.NewRouter()
 	router.Use(httpapi.RequestID)
+	router.Use(httpapi.CORS(origin))
 	router.Use(func(next http.Handler) http.Handler {
 		return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 			ctx, cancel := context.WithTimeout(r.Context(), 5*time.Second)
@@ -51,11 +61,14 @@ func New(db *sql.DB) http.Handler {
 	})
 	router.Route("/v1", func(v1 chi.Router) {
 		v1.Get("/categories", categories.List)
+		v1.With(httpapi.LimitIP(90, time.Minute)).Get("/realtime", hub.Connect)
 		v1.With(httpapi.LimitIP(10, time.Minute)).Post("/auth/register", accounts.Register)
 		v1.With(httpapi.LimitIP(20, time.Minute)).Post("/auth/login", accounts.Login)
 		v1.With(httpapi.LimitIP(30, time.Minute)).Post("/auth/refresh", accounts.Refresh)
 		v1.Group(func(private chi.Router) {
 			private.Use(accounts.Require)
+			remote.Bind(private)
+			private.With(httpapi.LimitIP(60, time.Minute)).Post("/realtime/tickets", hub.Ticket)
 			private.Post("/auth/logout", accounts.Logout)
 			private.Get("/me", profiles.Get)
 			private.Patch("/me", profiles.Patch)

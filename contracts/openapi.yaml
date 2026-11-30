@@ -1,8 +1,8 @@
 openapi: 3.1.0
 info:
   title: Si te pillara API
-  version: 0.1.0
-  description: Contrato de la API base del proyecto Si te pillara.
+  version: 0.2.0
+  description: Contrato de la API de cuentas, parejas y partidas remotas de Si te pillara.
 servers:
 - url: http://localhost:8086
   description: Entorno de desarrollo con Docker Compose.
@@ -11,6 +11,8 @@ tags:
 - name: Cuentas
 - name: Parejas
 - name: Catálogo
+- name: Partidas
+- name: Avisos
 paths:
   /healthz:
     get:
@@ -315,6 +317,478 @@ paths:
                 $ref: '#/components/schemas/CategoryList'
         default:
           $ref: '#/components/responses/Error'
+  /v1/games:
+    post:
+      operationId: createGame
+      tags:
+      - Partidas
+      summary: Invita a tu pareja a una partida
+      security:
+      - bearerAuth: []
+      parameters:
+      - name: Idempotency-Key
+        in: header
+        schema:
+          type: string
+          pattern: ^[A-Za-z0-9_-]{8,128}$
+        required: false
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/GameCreate'
+      responses:
+        '201':
+          description: Solicitud completada.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/GameSnapshot'
+        '400':
+          $ref: '#/components/responses/Error'
+        '401':
+          $ref: '#/components/responses/Error'
+        '403':
+          $ref: '#/components/responses/Error'
+        '404':
+          $ref: '#/components/responses/Error'
+        '409':
+          $ref: '#/components/responses/Error'
+        default:
+          $ref: '#/components/responses/Error'
+    get:
+      operationId: listGames
+      tags:
+      - Partidas
+      summary: Consulta invitaciones vigentes o historial
+      security:
+      - bearerAuth: []
+      parameters:
+      - name: status
+        in: query
+        schema:
+          type: string
+          enum:
+          - live
+          - waiting
+          - active
+          - completed
+          - cancelled
+          default: live
+        required: false
+      - name: cursor
+        in: query
+        schema:
+          type: string
+        required: false
+      - name: limit
+        in: query
+        schema:
+          type: integer
+          minimum: 1
+          maximum: 50
+          default: 20
+        required: false
+      responses:
+        '200':
+          description: Solicitud completada.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/GamePage'
+        '400':
+          $ref: '#/components/responses/Error'
+        '401':
+          $ref: '#/components/responses/Error'
+        '403':
+          $ref: '#/components/responses/Error'
+        '404':
+          $ref: '#/components/responses/Error'
+        '409':
+          $ref: '#/components/responses/Error'
+        default:
+          $ref: '#/components/responses/Error'
+  /v1/games/{id}:
+    get:
+      operationId: getGame
+      tags:
+      - Partidas
+      summary: Consulta el estado filtrado de la partida
+      security:
+      - bearerAuth: []
+      parameters:
+      - name: id
+        in: path
+        schema:
+          type: string
+          format: uuid
+        required: true
+      responses:
+        '200':
+          description: Solicitud completada.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/GameSnapshot'
+        '400':
+          $ref: '#/components/responses/Error'
+        '401':
+          $ref: '#/components/responses/Error'
+        '403':
+          $ref: '#/components/responses/Error'
+        '404':
+          $ref: '#/components/responses/Error'
+        '409':
+          $ref: '#/components/responses/Error'
+        default:
+          $ref: '#/components/responses/Error'
+  /v1/games/{id}/join:
+    post:
+      operationId: joinGame
+      tags:
+      - Partidas
+      summary: Acepta la partida
+      security:
+      - bearerAuth: []
+      parameters:
+      - name: id
+        in: path
+        schema:
+          type: string
+          format: uuid
+        required: true
+      - name: Idempotency-Key
+        in: header
+        schema:
+          type: string
+          pattern: ^[A-Za-z0-9_-]{8,128}$
+        required: false
+      responses:
+        '200':
+          description: Solicitud completada.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/GameSnapshot'
+        '400':
+          $ref: '#/components/responses/Error'
+        '401':
+          $ref: '#/components/responses/Error'
+        '403':
+          $ref: '#/components/responses/Error'
+        '404':
+          $ref: '#/components/responses/Error'
+        '409':
+          $ref: '#/components/responses/Error'
+        default:
+          $ref: '#/components/responses/Error'
+  /v1/games/{id}/cancel:
+    post:
+      operationId: cancelGame
+      tags:
+      - Partidas
+      summary: Abandona la partida
+      security:
+      - bearerAuth: []
+      parameters:
+      - name: id
+        in: path
+        schema:
+          type: string
+          format: uuid
+        required: true
+      - name: Idempotency-Key
+        in: header
+        schema:
+          type: string
+          pattern: ^[A-Za-z0-9_-]{8,128}$
+        required: false
+      responses:
+        '200':
+          description: Solicitud completada.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/GameSnapshot'
+        '400':
+          $ref: '#/components/responses/Error'
+        '401':
+          $ref: '#/components/responses/Error'
+        '403':
+          $ref: '#/components/responses/Error'
+        '404':
+          $ref: '#/components/responses/Error'
+        '409':
+          $ref: '#/components/responses/Error'
+        default:
+          $ref: '#/components/responses/Error'
+  /v1/games/{id}/turns/{turnId}/answers:
+    post:
+      operationId: answerTurn
+      tags:
+      - Partidas
+      summary: Confirma una respuesta o predicción
+      security:
+      - bearerAuth: []
+      parameters:
+      - name: id
+        in: path
+        schema:
+          type: string
+          format: uuid
+        required: true
+      - name: turnId
+        in: path
+        schema:
+          type: string
+          format: uuid
+        required: true
+      - name: Idempotency-Key
+        in: header
+        schema:
+          type: string
+          pattern: ^[A-Za-z0-9_-]{8,128}$
+        required: true
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/GameAnswer'
+      responses:
+        '200':
+          description: Solicitud completada.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/GameSnapshot'
+        '400':
+          $ref: '#/components/responses/Error'
+        '401':
+          $ref: '#/components/responses/Error'
+        '403':
+          $ref: '#/components/responses/Error'
+        '404':
+          $ref: '#/components/responses/Error'
+        '409':
+          $ref: '#/components/responses/Error'
+        default:
+          $ref: '#/components/responses/Error'
+  /v1/games/{id}/turns/{turnId}/validate:
+    post:
+      operationId: validateTurn
+      tags:
+      - Partidas
+      summary: Valida un acierto abierto
+      security:
+      - bearerAuth: []
+      parameters:
+      - name: id
+        in: path
+        schema:
+          type: string
+          format: uuid
+        required: true
+      - name: turnId
+        in: path
+        schema:
+          type: string
+          format: uuid
+        required: true
+      - name: Idempotency-Key
+        in: header
+        schema:
+          type: string
+          pattern: ^[A-Za-z0-9_-]{8,128}$
+        required: false
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/GameVerdict'
+      responses:
+        '200':
+          description: Solicitud completada.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/GameSnapshot'
+        '400':
+          $ref: '#/components/responses/Error'
+        '401':
+          $ref: '#/components/responses/Error'
+        '403':
+          $ref: '#/components/responses/Error'
+        '404':
+          $ref: '#/components/responses/Error'
+        '409':
+          $ref: '#/components/responses/Error'
+        default:
+          $ref: '#/components/responses/Error'
+  /v1/games/{id}/turns/{turnId}/ack:
+    post:
+      operationId: acknowledgeTurn
+      tags:
+      - Partidas
+      summary: Confirma el avance
+      security:
+      - bearerAuth: []
+      parameters:
+      - name: id
+        in: path
+        schema:
+          type: string
+          format: uuid
+        required: true
+      - name: turnId
+        in: path
+        schema:
+          type: string
+          format: uuid
+        required: true
+      - name: Idempotency-Key
+        in: header
+        schema:
+          type: string
+          pattern: ^[A-Za-z0-9_-]{8,128}$
+        required: false
+      responses:
+        '200':
+          description: Solicitud completada.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/GameSnapshot'
+        '400':
+          $ref: '#/components/responses/Error'
+        '401':
+          $ref: '#/components/responses/Error'
+        '403':
+          $ref: '#/components/responses/Error'
+        '404':
+          $ref: '#/components/responses/Error'
+        '409':
+          $ref: '#/components/responses/Error'
+        default:
+          $ref: '#/components/responses/Error'
+  /v1/games/{id}/turns/{turnId}/skip:
+    post:
+      operationId: skipTurn
+      tags:
+      - Partidas
+      summary: Omite la pregunta y su turno espejo
+      security:
+      - bearerAuth: []
+      parameters:
+      - name: id
+        in: path
+        schema:
+          type: string
+          format: uuid
+        required: true
+      - name: turnId
+        in: path
+        schema:
+          type: string
+          format: uuid
+        required: true
+      - name: Idempotency-Key
+        in: header
+        schema:
+          type: string
+          pattern: ^[A-Za-z0-9_-]{8,128}$
+        required: false
+      responses:
+        '200':
+          description: Solicitud completada.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/GameSnapshot'
+        '400':
+          $ref: '#/components/responses/Error'
+        '401':
+          $ref: '#/components/responses/Error'
+        '403':
+          $ref: '#/components/responses/Error'
+        '404':
+          $ref: '#/components/responses/Error'
+        '409':
+          $ref: '#/components/responses/Error'
+        default:
+          $ref: '#/components/responses/Error'
+  /v1/statistics/me:
+    get:
+      operationId: coupleStatistics
+      tags:
+      - Partidas
+      summary: Consulta resultados competitivos de tu pareja actual
+      security:
+      - bearerAuth: []
+      responses:
+        '200':
+          description: Solicitud completada.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CoupleStats'
+        '400':
+          $ref: '#/components/responses/Error'
+        '401':
+          $ref: '#/components/responses/Error'
+        '403':
+          $ref: '#/components/responses/Error'
+        '404':
+          $ref: '#/components/responses/Error'
+        '409':
+          $ref: '#/components/responses/Error'
+        default:
+          $ref: '#/components/responses/Error'
+  /v1/realtime:
+    get:
+      operationId: connectRealtime
+      tags:
+      - Avisos
+      summary: Abre WebSocket con Bearer o un ticket de un solo uso
+      responses:
+        '101':
+          description: Canal de avisos abierto.
+        '400':
+          $ref: '#/components/responses/Error'
+        '401':
+          $ref: '#/components/responses/Error'
+        '403':
+          $ref: '#/components/responses/Error'
+        '404':
+          $ref: '#/components/responses/Error'
+        '409':
+          $ref: '#/components/responses/Error'
+        default:
+          $ref: '#/components/responses/Error'
+      description: Se requiere Authorization Bearer o un ticket en el subprotocolo, según contracts/realtime.md.
+  /v1/realtime/tickets:
+    post:
+      operationId: issueSocketTicket
+      tags:
+      - Avisos
+      summary: Emite un ticket de WebSocket de un solo uso
+      security:
+      - bearerAuth: []
+      responses:
+        '201':
+          description: Solicitud completada.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SocketTicket'
+        '401':
+          $ref: '#/components/responses/Error'
+        '429':
+          $ref: '#/components/responses/Error'
+        default:
+          $ref: '#/components/responses/Error'
 components:
   securitySchemes:
     bearerAuth:
@@ -534,3 +1008,337 @@ components:
           type: array
           items:
             $ref: '#/components/schemas/Category'
+    GameCreate:
+      type: object
+      additionalProperties: false
+      properties:
+        categoryId:
+          type: string
+          format: uuid
+        questionCount:
+          type: integer
+          enum:
+          - 5
+          - 10
+          - 15
+        mode:
+          type: string
+          enum:
+          - competitive
+          - casual
+          default: competitive
+        questionType:
+          type: string
+          enum:
+          - multiple
+          - open
+          - mixed
+          default: mixed
+      required:
+      - categoryId
+      - questionCount
+    GameSummary:
+      type: object
+      additionalProperties: false
+      properties:
+        gameId:
+          type: string
+          format: uuid
+        categoryId:
+          type: string
+          format: uuid
+        categoryTitle:
+          type: string
+        createdBy:
+          type: string
+          format: uuid
+        mode:
+          type: string
+          enum:
+          - competitive
+          - casual
+        questionType:
+          type: string
+          enum:
+          - multiple
+          - open
+          - mixed
+        questionCount:
+          type: integer
+          enum:
+          - 5
+          - 10
+          - 15
+        status:
+          type: string
+          enum:
+          - WAITING
+          - ACTIVE
+          - COMPLETED
+          - CANCELLED
+        version:
+          type: integer
+          minimum: 1
+        createdAt:
+          type: string
+          format: date-time
+        completedAt:
+          type: string
+          format: date-time
+      required:
+      - gameId
+      - categoryId
+      - categoryTitle
+      - createdBy
+      - mode
+      - questionType
+      - questionCount
+      - status
+      - version
+      - createdAt
+    GameSnapshot:
+      type: object
+      additionalProperties: false
+      properties:
+        gameId:
+          type: string
+          format: uuid
+        categoryId:
+          type: string
+          format: uuid
+        categoryTitle:
+          type: string
+        createdBy:
+          type: string
+          format: uuid
+        mode:
+          type: string
+          enum:
+          - competitive
+          - casual
+        questionType:
+          type: string
+          enum:
+          - multiple
+          - open
+          - mixed
+        questionCount:
+          type: integer
+          enum:
+          - 5
+          - 10
+          - 15
+        status:
+          type: string
+          enum:
+          - WAITING
+          - ACTIVE
+          - COMPLETED
+          - CANCELLED
+        version:
+          type: integer
+          minimum: 1
+        createdAt:
+          type: string
+          format: date-time
+        completedAt:
+          type: string
+          format: date-time
+        players:
+          type: array
+          items:
+            $ref: '#/components/schemas/GamePlayer'
+        turn:
+          $ref: '#/components/schemas/GameTurn'
+        playedRounds:
+          type: integer
+          minimum: 0
+        skippedRounds:
+          type: integer
+          minimum: 0
+      required:
+      - gameId
+      - categoryId
+      - categoryTitle
+      - createdBy
+      - mode
+      - questionType
+      - questionCount
+      - status
+      - version
+      - createdAt
+      - players
+      - playedRounds
+      - skippedRounds
+    GamePlayer:
+      type: object
+      additionalProperties: false
+      properties:
+        userId:
+          type: string
+          format: uuid
+        displayName:
+          type: string
+        score:
+          type: integer
+          minimum: 0
+      required:
+      - userId
+      - displayName
+      - score
+    GameTurn:
+      type: object
+      additionalProperties: false
+      properties:
+        id:
+          type: string
+          format: uuid
+        ordinal:
+          type: integer
+          minimum: 0
+        status:
+          type: string
+          enum:
+          - OPEN
+          - REVEALED
+        type:
+          type: string
+          enum:
+          - open
+          - multiple
+        prompt:
+          type: string
+        role:
+          type: string
+          enum:
+          - subject
+          - predictor
+        options:
+          type: array
+          items:
+            $ref: '#/components/schemas/GameOption'
+        ownAnswered:
+          type: boolean
+        partnerAnswered:
+          type: boolean
+        ownAcknowledged:
+          type: boolean
+        reveal:
+          $ref: '#/components/schemas/GameReveal'
+      required:
+      - id
+      - ordinal
+      - status
+      - type
+      - prompt
+      - role
+      - options
+      - ownAnswered
+      - partnerAnswered
+      - ownAcknowledged
+    GameOption:
+      type: object
+      additionalProperties: false
+      properties:
+        id:
+          type: string
+          format: uuid
+        label:
+          type: string
+      required:
+      - id
+      - label
+    GameReveal:
+      type: object
+      additionalProperties: false
+      properties:
+        answer:
+          type: string
+        prediction:
+          type: string
+        accepted:
+          type: boolean
+      required:
+      - answer
+      - prediction
+    GameAnswer:
+      oneOf:
+      - type: object
+        additionalProperties: false
+        properties:
+          optionId:
+            type: string
+            format: uuid
+        required:
+        - optionId
+      - type: object
+        additionalProperties: false
+        properties:
+          answerText:
+            type: string
+            minLength: 1
+            maxLength: 120
+        required:
+        - answerText
+    GameVerdict:
+      type: object
+      additionalProperties: false
+      properties:
+        accepted:
+          type: boolean
+      required:
+      - accepted
+    GamePage:
+      type: object
+      additionalProperties: false
+      properties:
+        games:
+          type: array
+          items:
+            $ref: '#/components/schemas/GameSummary'
+        nextCursor:
+          type: string
+      required:
+      - games
+    CoupleStats:
+      type: object
+      additionalProperties: false
+      properties:
+        matches:
+          type: integer
+          minimum: 0
+        competitive:
+          type: integer
+          minimum: 0
+        ownWins:
+          type: integer
+          minimum: 0
+        partnerWins:
+          type: integer
+          minimum: 0
+        ties:
+          type: integer
+          minimum: 0
+        correct:
+          type: integer
+          minimum: 0
+        opportunities:
+          type: integer
+          minimum: 0
+      required:
+      - matches
+      - competitive
+      - ownWins
+      - partnerWins
+      - ties
+      - correct
+      - opportunities
+    SocketTicket:
+      type: object
+      additionalProperties: false
+      properties:
+        ticket:
+          type: string
+          pattern: ^[A-Za-z0-9_-]{32}$
+      required:
+      - ticket

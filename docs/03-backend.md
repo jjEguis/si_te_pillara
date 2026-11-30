@@ -10,6 +10,17 @@ rutas disponibles. El catálogo inicial usa las seis categorías y las
 180 preguntas provisionales de F2. La lista pública entrega solo
 categorías y cantidades por tipo de pregunta.
 
+## Implementación de F4
+
+Las partidas remotas se guardan en PostgreSQL con sus turnos, puntos y
+confirmaciones de avance. La reejecución con una misma clave devuelve
+el snapshot vigente sin volver a aplicar el comando. Una clave usada
+para otra solicitud devuelve conflicto. El historial entrega resúmenes
+y excluye las respuestas, que se borran cuando la partida termina o
+se abandona. Desvincular cancela las partidas pendientes en la misma
+transacción. El [contrato de avisos](../contracts/realtime.md) cubre
+la conexión de Flutter y la recuperación de avisos perdidos.
+
 ## Modelo relacional inicial
 - users(id, email UNIQUE normalizado, display_name, created_at); credentials(user_id, password_hash) pertenece a auth
 - sessions(id, user_id, access_hash, refresh_hash, access_expires_at, expires_at, revoked_at)
@@ -17,13 +28,13 @@ categorías y cantidades por tipo de pregunta.
 - invitations(id,couple_id,code_hash,expires_at,used_at,created_by), código aleatorio de alta entropía y rate limit
 - categories(id,slug UNIQUE,title,description,active)
 - questions(id,category_id,slug,version,prompt,type,active), opciones question_options(id,question_id,label,position); cambios de contenido crean nueva versión, no mutar preguntas usadas
-- games(id,couple_id,status,version,mode,question_type,created_by,question_count,current_turn,created_at,completed_at)
-- game_players(game_id,user_id,score), PK compuesta
-- turns(id,game_id,question_id,ordinal,subject_id,predictor_id,status), UNIQUE(game_id,ordinal)
+- games(id,couple_id,category_id,status,version,mode,question_type,created_by,question_count,current_turn,created_at,completed_at)
+- game_players(game_id,user_id), PK compuesta; los puntos se obtienen de score_events
+- turns(id,game_id,question_id,ordinal,subject_id,predictor_id,status,accepted), UNIQUE(game_id,ordinal)
 - answers(turn_id,user_id,option_id,answer_text,created_at), PK(turn_id,user_id); exactamente uno según tipo de pregunta
 - turn_acknowledgements(turn_id,user_id), PK compuesta
 - score_events(turn_id,user_id,delta,reason), UNIQUE(turn_id,user_id,reason)
-- idempotency_keys(user_id,key,request_hash,response_status,response_body,expires_at), PK compuesta; no almacenar secretos en respuesta cacheada.
+- game_commands(user_id,key,request_hash,game_id,expires_at), PK compuesta; se devuelve el snapshot vigente y no se cachea el cuerpo.
 Restricciones FK, CHECK de estados, puntos no negativos, roles distintos, pertenencia de opción a pregunta validada en servicio o FK compuesta. Índices por pareja/estado, categoría activa y sesiones. Migraciones versionadas y seed ficticio.
 
 ## API propuesta
@@ -45,11 +56,13 @@ Restricciones FK, CHECK de estados, puntos no negativos, roles distintos, perten
 | GET /v1/games/{id} | Snapshot filtrado |
 | POST /v1/games/{id}/turns/{turnId}/answers | Confirmar respuesta |
 | POST /v1/games/{id}/turns/{turnId}/skip | Omitir pregunta |
+| POST /v1/games/{id}/turns/{turnId}/validate | Validar acierto abierto |
 | POST /v1/games/{id}/turns/{turnId}/ack | Confirmar avance |
 | POST /v1/games/{id}/cancel | Abandonar |
 | GET /v1/games?status=completed&cursor=... | Historial |
 | GET /v1/statistics/me | Estadísticas de pareja |
 | GET /v1/realtime | Upgrade WSS autenticado |
+| POST /v1/realtime/tickets | Emitir ticket de un solo uso para el navegador |
 
 Ejemplo creación: `{ "categoryId":"uuid", "questionCount":5 }`. Respuesta 201 con snapshot. Enviar respuesta: `{ "optionId":"uuid" }` o `{ "answerText":"texto" }`, header Idempotency-Key. Snapshot contiene gameId,status,version,players,turn (id,ordinal,prompt,options,role,ownAnswered,partnerAnswered). Solo REVEALED incluye ambas opciones y puntos del turno. No enviar preguntas futuras ni respuestas privadas. Error uniforme `{ "error": { "code":"TURN_CLOSED", "message":"...", "requestId":"..." } }`. 400 entrada, 401 sesión, 403 permiso, 404 recurso no visible, 409 conflicto, 429 límite. Cursor opaco y límite máximo 50.
 

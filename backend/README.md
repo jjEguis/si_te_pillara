@@ -11,10 +11,12 @@ curl -fsS http://localhost:8086/v1/categories
 La API y PostgreSQL se publican en loopback. Los puertos por defecto son
 `8086` y `55433`. Usa [.env.example](../.env.example) si necesitas
 cambiar la configuración local. La API aplica las migraciones de Goose
-al iniciar y carga las seis categorías provisionales. El frontend Flutter
-sigue usando su catálogo local en esta fase.
+al iniciar y carga las seis categorías provisionales. Flutter usa la API
+para cuentas, pareja y partidas en línea. El juego en un teléfono usa
+el catálogo local.
 
-El [contrato OpenAPI](../contracts/openapi.yaml) define los recursos de F3.
+El [contrato OpenAPI](../contracts/openapi.yaml) define los recursos REST.
+El [contrato de avisos](../contracts/realtime.md) describe la conexión WebSocket.
 El registro y el inicio de sesión devuelven tokens opacos de acceso y
 renovación. Envía el de acceso en `Authorization: Bearer <token>`. La
 renovación sustituye ambos tokens y la sesión conserva su vencimiento
@@ -23,7 +25,7 @@ La otra cuenta lo canjea con `POST /v1/couples/join`. Emitir otro código
 reemplaza al anterior y desvincular termina el vínculo para ambas cuentas.
 
 En producción se requiere un proxy HTTPS y PostgreSQL en red privada. El
-límite de intentos de F3 usa la IP de conexión directa y se mantiene en
+límite de intentos usa la IP de conexión directa y se mantiene en
 memoria para una instancia. El proxy debe aplicar los límites por cliente
 cuando represente varias IP de origen. La eliminación de cuenta y la
 retención de datos quedan sujetas a la política de publicación.

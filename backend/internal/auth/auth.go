@@ -18,10 +18,11 @@ import (
 const tokenBytes = 32
 
 type Handler struct {
-	db      *sql.DB
-	queries *dbgen.Queries
-	work    chan struct{}
-	dummy   []byte
+	OnRevoke func(uuid.UUID)
+	db       *sql.DB
+	queries  *dbgen.Queries
+	work     chan struct{}
+	dummy    []byte
 }
 
 func New(db *sql.DB, q *dbgen.Queries) *Handler {
@@ -181,21 +182,33 @@ func (h *Handler) Refresh(w http.ResponseWriter, r *http.Request) {
 		httpapi.Internal(w, r, err)
 		return
 	}
+	if h.OnRevoke != nil {
+		h.OnRevoke(row.ID)
+	}
 	httpapi.JSON(w, http.StatusOK, session{
 		AccessToken: access, RefreshToken: refresh,
 		AccessExpiresAt: row.AccessExpiresAt.UTC(), RefreshExpiresAt: row.ExpiresAt.UTC(),
 	})
 }
 
+func (h *Handler) Authenticate(ctx context.Context, header string) (httpapi.Identity, error) {
+	scheme, code, valid := strings.Cut(header, " ")
+	hash := tokens.Hash(code, tokenBytes)
+	if !valid || !strings.EqualFold(scheme, "Bearer") || hash == nil {
+		return httpapi.Identity{}, sql.ErrNoRows
+	}
+	row, err := h.queries.FindSession(ctx, hash)
+	return httpapi.Identity{UserID: row.UserID, SessionID: row.ID, AccessHash: hash}, err
+}
+
+func (h *Handler) Valid(ctx context.Context, user httpapi.Identity) bool {
+	row, err := h.queries.FindSession(ctx, user.AccessHash)
+	return err == nil && row.UserID == user.UserID && row.ID == user.SessionID
+}
+
 func (h *Handler) Require(next http.Handler) http.Handler {
 	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-		scheme, code, valid := strings.Cut(r.Header.Get("Authorization"), " ")
-		hash := tokens.Hash(code, tokenBytes)
-		if !valid || !strings.EqualFold(scheme, "Bearer") || hash == nil {
-			httpapi.Unauthorized(w, r)
-			return
-		}
-		row, err := h.queries.FindSession(r.Context(), hash)
+		user, err := h.Authenticate(r.Context(), r.Header.Get("Authorization"))
 		if errors.Is(err, sql.ErrNoRows) {
 			httpapi.Unauthorized(w, r)
 			return
@@ -204,7 +217,7 @@ func (h *Handler) Require(next http.Handler) http.Handler {
 			httpapi.Internal(w, r, err)
 			return
 		}
-		next.ServeHTTP(w, httpapi.WithIdentity(r, httpapi.Identity{UserID: row.UserID, SessionID: row.ID}))
+		next.ServeHTTP(w, httpapi.WithIdentity(r, user))
 	})
 }
 
@@ -212,6 +225,9 @@ func (h *Handler) Logout(w http.ResponseWriter, r *http.Request) {
 	if err := h.queries.RevokeSession(r.Context(), httpapi.User(r).SessionID); err != nil {
 		httpapi.Internal(w, r, err)
 		return
+	}
+	if h.OnRevoke != nil {
+		h.OnRevoke(httpapi.User(r).SessionID)
 	}
 	w.WriteHeader(http.StatusNoContent)
 }

@@ -1,0 +1,360 @@
+import 'dart:async';
+import 'dart:convert';
+import 'dart:math';
+
+import 'package:dio/dio.dart';
+import 'package:flutter_secure_storage/flutter_secure_storage.dart';
+import 'package:web_socket_channel/web_socket_channel.dart';
+
+import '../../catalog/domain/catalog.dart';
+import '../../game/domain/local_game.dart';
+
+const _base = String.fromEnvironment(
+  'API_BASE_URL',
+  defaultValue: 'http://localhost:8086',
+);
+
+class OnlineError implements Exception {
+  const OnlineError(this.code, this.message);
+  final String code;
+  final String message;
+}
+
+const _sessionRequired = OnlineError(
+  'UNAUTHORIZED',
+  'Inicia sesión para jugar en línea.',
+);
+
+class OnlineRepository {
+  OnlineRepository()
+    : _http = Dio(
+        BaseOptions(
+          baseUrl: _base,
+          connectTimeout: const Duration(seconds: 5),
+          receiveTimeout: const Duration(seconds: 8),
+        ),
+      );
+
+  static const _sessionKey = 'pillara.online.session';
+  final _storage = const FlutterSecureStorage();
+  final Dio _http;
+  Map<String, dynamic>? _session;
+  Future<void>? _restore;
+  Future<void>? _renew;
+
+  Future<void> _load() async {
+    final saved = await _storage.read(key: _sessionKey);
+    if (saved != null) _session = jsonDecode(saved) as Map<String, dynamic>;
+  }
+
+  Future<void> _save(Map<String, dynamic> value) async {
+    _session = value;
+    _restore ??= Future<void>.value();
+    await _storage.write(key: _sessionKey, value: jsonEncode(value));
+  }
+
+  Future<void> _forget() async {
+    _session = null;
+    _restore ??= Future<void>.value();
+    await _storage.delete(key: _sessionKey);
+  }
+
+  Future<Map<String, dynamic>> _request(
+    String method,
+    String path, {
+    bool auth = true,
+    Map<String, Object?>? data,
+    String? key,
+    String? token,
+  }) async {
+    try {
+      final result = await _http.request<Map<String, dynamic>>(
+        path,
+        data: data,
+        options: Options(
+          method: method,
+          headers: {
+            if (auth && token != null) 'Authorization': 'Bearer $token',
+            'Idempotency-Key': ?key,
+          },
+        ),
+      );
+      return result.data ?? const {};
+    } on DioException catch (e) {
+      if (e.response?.data case {
+        'error': {'code': final String code, 'message': final String message},
+      }) {
+        throw OnlineError(code, message);
+      }
+      throw const OnlineError(
+        'CONNECTION',
+        'No pudimos conectar. Revisa tu conexión e inténtalo de nuevo.',
+      );
+    }
+  }
+
+  Future<void> _refresh() async {
+    final token = _session?['refreshToken'] as String?;
+    if (token == null) throw _sessionRequired;
+    try {
+      final result = await _request(
+        'POST',
+        '/v1/auth/refresh',
+        auth: false,
+        data: {'refreshToken': token},
+      );
+      if (_session?['refreshToken'] != token) throw _sessionRequired;
+      await _save(result);
+    } on OnlineError catch (error) {
+      if (error.code == 'UNAUTHORIZED' && _session?['refreshToken'] == token) {
+        await _forget();
+      }
+      rethrow;
+    }
+  }
+
+  Future<Map<String, dynamic>> _send(
+    String method,
+    String path, {
+    Map<String, Object?>? data,
+    String? key,
+  }) async {
+    await (_restore ??= _load());
+    final access = _session?['accessToken'] as String?;
+    if (access == null) throw _sessionRequired;
+    try {
+      return await _request(method, path, data: data, key: key, token: access);
+    } on OnlineError catch (error) {
+      if (error.code != 'UNAUTHORIZED') rethrow;
+      if (_session?['accessToken'] == access) {
+        await (_renew ??= _refresh().whenComplete(() => _renew = null));
+      }
+      final updated = _session?['accessToken'] as String?;
+      if (updated == null) throw _sessionRequired;
+      return _request(method, path, data: data, key: key, token: updated);
+    }
+  }
+
+  Future<void> account(String email, String password, {String? name}) async =>
+      _save(
+        await _request(
+          'POST',
+          '/v1/auth/${name == null ? 'login' : 'register'}',
+          auth: false,
+          data: {'email': email, 'password': password, 'displayName': ?name},
+        ),
+      );
+
+  Future<void> logout() async {
+    try {
+      await _send('POST', '/v1/auth/logout');
+    } finally {
+      await _forget();
+    }
+  }
+
+  Future<({String id, String name})> profile() async {
+    final value = await _send('GET', '/v1/me');
+    return (id: value['id'] as String, name: value['displayName'] as String);
+  }
+
+  Future<bool> paired() async {
+    try {
+      await _send('GET', '/v1/couples/me');
+      return true;
+    } on OnlineError catch (e) {
+      if (e.code == 'NO_ACTIVE_COUPLE') return false;
+      rethrow;
+    }
+  }
+
+  Future<String> invite() async =>
+      (await _send('POST', '/v1/couples/invitations'))['code'] as String;
+  Future<void> joinCouple(String code) async {
+    await _send('POST', '/v1/couples/join', data: {'code': code});
+  }
+
+  Future<void> unlink() async {
+    await _send('DELETE', '/v1/couples/me');
+  }
+
+  Future<OnlineGame> create(
+    CategoryId category,
+    GameMode mode,
+    QuestionKind kind,
+    int count,
+    String key,
+  ) async {
+    final catalog = await _request('GET', '/v1/categories', auth: false);
+    final categories = (catalog['categories'] as List)
+        .cast<Map<String, dynamic>>();
+    final id = categories
+        .where((entry) => entry['slug'] == category.name)
+        .firstOrNull?['id'];
+    if (id == null) {
+      throw const OnlineError(
+        'CATEGORY_UNAVAILABLE',
+        'Esta categoría no está disponible en línea.',
+      );
+    }
+    return _create(id as String, mode.name, kind.name, count, key);
+  }
+
+  Future<OnlineGame> rematch(OnlineGame game, String key) =>
+      _create(game.categoryId, game.mode, game.questionType, game.count, key);
+
+  Future<OnlineGame> _create(
+    String id,
+    String mode,
+    String kind,
+    int count,
+    String key,
+  ) async => OnlineGame(
+    await _send(
+      'POST',
+      '/v1/games',
+      key: key,
+      data: {
+        'categoryId': id,
+        'mode': mode,
+        'questionType': kind,
+        'questionCount': count,
+      },
+    ),
+  );
+
+  Future<OnlineGame> get(String id) async =>
+      OnlineGame(await _send('GET', '/v1/games/$id'));
+  Future<OnlineGame> play(
+    String id,
+    String action,
+    String key, {
+    String? turn,
+    Map<String, Object?>? data,
+  }) async => OnlineGame(
+    await _send(
+      'POST',
+      '/v1/games/$id/${turn == null ? action : 'turns/$turn/$action'}',
+      key: key,
+      data: data,
+    ),
+  );
+
+  Future<({List<OnlineGame> games, String? next})> list({
+    bool history = false,
+    String? cursor,
+  }) async {
+    final params = Uri(
+      queryParameters: {
+        'status': history ? 'completed' : 'live',
+        'cursor': ?cursor,
+      },
+    );
+    final data = await _send('GET', '/v1/games?${params.query}');
+    return (
+      games: (data['games'] as List)
+          .cast<Map<String, dynamic>>()
+          .map(OnlineGame.new)
+          .toList(),
+      next: data['nextCursor'] as String?,
+    );
+  }
+
+  Future<({int matches, int wins, int losses, int ties})> statistics() async {
+    final data = await _send('GET', '/v1/statistics/me');
+    return (
+      matches: data['matches'] as int,
+      wins: data['ownWins'] as int,
+      losses: data['partnerWins'] as int,
+      ties: data['ties'] as int,
+    );
+  }
+
+  Future<WebSocketChannel> subscribe() async {
+    final value = await _send('POST', '/v1/realtime/tickets');
+    final base = Uri.parse(_base);
+    final uri = base.replace(
+      scheme: base.scheme == 'https' ? 'wss' : 'ws',
+      path: '/v1/realtime',
+    );
+    return WebSocketChannel.connect(
+      uri,
+      protocols: ['pillara.v1', 'ticket.${value['ticket']}'],
+    );
+  }
+}
+
+String commandKey() {
+  final random = Random.secure();
+  return List.generate(
+    16,
+    (_) => random.nextInt(256).toRadixString(16).padLeft(2, '0'),
+  ).join();
+}
+
+class OnlineGame {
+  OnlineGame(Map<String, dynamic> json)
+    : id = json['gameId'] as String,
+      title = json['categoryTitle'] as String,
+      categoryId = json['categoryId'] as String,
+      mode = json['mode'] as String,
+      questionType = json['questionType'] as String,
+      createdBy = json['createdBy'] as String,
+      status = json['status'] as String,
+      competitive = json['mode'] == 'competitive',
+      count = json['questionCount'] as int,
+      version = json['version'] as int,
+      turn = switch (json['turn']) {
+        final Map<String, dynamic> current => OnlineTurn(current),
+        _ => null,
+      },
+      played = json['playedRounds'] as int?,
+      skipped = json['skippedRounds'] as int?,
+      players = ((json['players'] ?? []) as List)
+          .cast<Map<String, dynamic>>()
+          .map(
+            (p) => (name: p['displayName'] as String, score: p['score'] as int),
+          )
+          .toList();
+
+  final String id, title, createdBy, status, categoryId, mode, questionType;
+  final bool competitive;
+  final int count, version;
+  final int? played, skipped;
+  final OnlineTurn? turn;
+  final List<({String name, int score})> players;
+}
+
+class OnlineTurn {
+  OnlineTurn(Map<String, dynamic> json)
+    : id = json['id'] as String,
+      ordinal = json['ordinal'] as int,
+      prompt = json['prompt'] as String,
+      open = json['type'] == 'open',
+      subject = json['role'] == 'subject',
+      ownAnswered = json['ownAnswered'] as bool,
+      partnerAnswered = json['partnerAnswered'] as bool,
+      acknowledged = json['ownAcknowledged'] as bool,
+      reveal = switch (json['reveal']) {
+        {
+          'answer': final String answer,
+          'prediction': final String prediction,
+        } =>
+          (
+            answer: answer,
+            prediction: prediction,
+            accepted: (json['reveal'] as Map)['accepted'] as bool?,
+          ),
+        _ => null,
+      },
+      options = (json['options'] as List)
+          .cast<Map<String, dynamic>>()
+          .map((o) => (id: o['id'] as String, label: o['label'] as String))
+          .toList();
+
+  final String id, prompt;
+  final int ordinal;
+  final bool open, subject, ownAnswered, partnerAnswered, acknowledged;
+  final ({String answer, String prediction, bool? accepted})? reveal;
+  final List<({String id, String label})> options;
+}

@@ -14,4 +14,4 @@ UPDATE users SET display_name = $2 WHERE id = $1
 RETURNING id, email, display_name, created_at;
 
 -- name: LockUser :one
-SELECT id FROM users WHERE id = $1 FOR UPDATE;
+SELECT id FROM users WHERE id = $1 FOR NO KEY UPDATE;
