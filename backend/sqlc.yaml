@@ -1,0 +1,15 @@
+version: "2"
+sql:
+  - engine: postgresql
+    schema: migrations
+    queries:
+      - internal/users/queries.sql
+      - internal/auth/queries.sql
+      - internal/couples/queries.sql
+      - internal/catalog/queries.sql
+    gen:
+      go:
+        package: dbgen
+        out: internal/platform/database/dbgen
+        sql_package: database/sql
+        emit_empty_slices: true

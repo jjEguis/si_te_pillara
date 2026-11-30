@@ -2,13 +2,21 @@
 ## Stack
 Go estable compatible con entorno (fijar versión en go.mod), Chi, pgx, sqlc, Goose, PostgreSQL, Gorilla WebSocket, slog. Contrato OpenAPI antes de conectar Flutter. Dependencias mínimas. UUID, UTC, JSON camelCase, API /v1.
 
+## Implementación de F3
+
+La [API base](../backend/README.md) cubre sesiones, perfiles, vínculos y
+categorías. El [contrato OpenAPI](../contracts/openapi.yaml) describe las
+rutas disponibles. El catálogo inicial usa las seis categorías y las
+180 preguntas provisionales de F2. La lista pública entrega solo
+categorías y cantidades por tipo de pregunta.
+
 ## Modelo relacional inicial
-- users(id, email UNIQUE normalizado, display_name, password_hash, created_at)
-- sessions(id, user_id, refresh_hash, expires_at, revoked_at)
+- users(id, email UNIQUE normalizado, display_name, created_at); credentials(user_id, password_hash) pertenece a auth
+- sessions(id, user_id, access_hash, refresh_hash, access_expires_at, expires_at, revoked_at)
 - couples(id, status, created_at, ended_at); couple_members(couple_id,user_id,active), índice único parcial user_id WHERE active
 - invitations(id,couple_id,code_hash,expires_at,used_at,created_by), código aleatorio de alta entropía y rate limit
 - categories(id,slug UNIQUE,title,description,active)
-- questions(id,category_id,version,prompt,type,active), opciones question_options(id,question_id,label,position); cambios de contenido crean nueva versión, no mutar preguntas usadas
+- questions(id,category_id,slug,version,prompt,type,active), opciones question_options(id,question_id,label,position); cambios de contenido crean nueva versión, no mutar preguntas usadas
 - games(id,couple_id,status,version,mode,question_type,created_by,question_count,current_turn,created_at,completed_at)
 - game_players(game_id,user_id,score), PK compuesta
 - turns(id,game_id,question_id,ordinal,subject_id,predictor_id,status), UNIQUE(game_id,ordinal)

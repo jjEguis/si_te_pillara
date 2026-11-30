@@ -1,0 +1,536 @@
+openapi: 3.1.0
+info:
+  title: Si te pillara API
+  version: 0.1.0
+  description: Contrato de la API base del proyecto Si te pillara.
+servers:
+- url: http://localhost:8086
+  description: Entorno de desarrollo con Docker Compose.
+tags:
+- name: Operación
+- name: Cuentas
+- name: Parejas
+- name: Catálogo
+paths:
+  /healthz:
+    get:
+      tags:
+      - Operación
+      operationId: health
+      summary: Comprueba que la API está en ejecución
+      responses:
+        '200':
+          description: Solicitud completada.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Health'
+        default:
+          $ref: '#/components/responses/Error'
+  /readyz:
+    get:
+      tags:
+      - Operación
+      operationId: ready
+      summary: Comprueba la conexión a PostgreSQL
+      responses:
+        '200':
+          description: Solicitud completada.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Health'
+        '503':
+          $ref: '#/components/responses/Error'
+        default:
+          $ref: '#/components/responses/Error'
+  /v1/auth/register:
+    post:
+      tags:
+      - Cuentas
+      operationId: register
+      summary: Crea una cuenta y emite una sesión
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Registration'
+      responses:
+        '201':
+          description: Cuenta creada.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Session'
+        '400':
+          $ref: '#/components/responses/Error'
+        '409':
+          $ref: '#/components/responses/Error'
+        '413':
+          $ref: '#/components/responses/Error'
+        '415':
+          $ref: '#/components/responses/Error'
+        '429':
+          $ref: '#/components/responses/Error'
+        default:
+          $ref: '#/components/responses/Error'
+  /v1/auth/login:
+    post:
+      tags:
+      - Cuentas
+      operationId: login
+      summary: Inicia sesión con correo y contraseña
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Login'
+      responses:
+        '200':
+          description: Solicitud completada.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Session'
+        '400':
+          $ref: '#/components/responses/Error'
+        '401':
+          $ref: '#/components/responses/Error'
+        '413':
+          $ref: '#/components/responses/Error'
+        '415':
+          $ref: '#/components/responses/Error'
+        '429':
+          $ref: '#/components/responses/Error'
+        default:
+          $ref: '#/components/responses/Error'
+  /v1/auth/refresh:
+    post:
+      tags:
+      - Cuentas
+      operationId: refresh
+      summary: Rota los tokens de una sesión vigente
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Refresh'
+      responses:
+        '200':
+          description: Solicitud completada.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Session'
+        '400':
+          $ref: '#/components/responses/Error'
+        '401':
+          $ref: '#/components/responses/Error'
+        '413':
+          $ref: '#/components/responses/Error'
+        '415':
+          $ref: '#/components/responses/Error'
+        '429':
+          $ref: '#/components/responses/Error'
+        default:
+          $ref: '#/components/responses/Error'
+  /v1/auth/logout:
+    post:
+      tags:
+      - Cuentas
+      operationId: logout
+      summary: Revoca toda la sesión del token de acceso
+      security:
+      - bearerAuth: []
+      responses:
+        '204':
+          description: Sesión revocada.
+        '401':
+          $ref: '#/components/responses/Error'
+        default:
+          $ref: '#/components/responses/Error'
+  /v1/me:
+    get:
+      tags:
+      - Cuentas
+      operationId: getProfile
+      summary: Consulta tu perfil
+      security:
+      - bearerAuth: []
+      responses:
+        '200':
+          description: Solicitud completada.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Profile'
+        '401':
+          $ref: '#/components/responses/Error'
+        default:
+          $ref: '#/components/responses/Error'
+    patch:
+      tags:
+      - Cuentas
+      operationId: updateProfile
+      summary: Actualiza tu nombre visible
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Rename'
+      security:
+      - bearerAuth: []
+      responses:
+        '200':
+          description: Solicitud completada.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Profile'
+        '400':
+          $ref: '#/components/responses/Error'
+        '401':
+          $ref: '#/components/responses/Error'
+        '413':
+          $ref: '#/components/responses/Error'
+        '415':
+          $ref: '#/components/responses/Error'
+        default:
+          $ref: '#/components/responses/Error'
+  /v1/couples/invitations:
+    post:
+      tags:
+      - Parejas
+      operationId: createInvitation
+      summary: Crea un código temporal y reemplaza tu invitación pendiente
+      security:
+      - bearerAuth: []
+      responses:
+        '201':
+          description: Invitación creada. El código se devuelve una sola vez.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Invitation'
+        '401':
+          $ref: '#/components/responses/Error'
+        '409':
+          $ref: '#/components/responses/Error'
+        '429':
+          $ref: '#/components/responses/Error'
+        default:
+          $ref: '#/components/responses/Error'
+  /v1/couples/join:
+    post:
+      tags:
+      - Parejas
+      operationId: joinCouple
+      summary: Canjea un código y vincula a las dos personas
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/InvitationCode'
+      security:
+      - bearerAuth: []
+      responses:
+        '200':
+          description: Solicitud completada.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Couple'
+        '400':
+          $ref: '#/components/responses/Error'
+        '401':
+          $ref: '#/components/responses/Error'
+        '403':
+          $ref: '#/components/responses/Error'
+        '404':
+          $ref: '#/components/responses/Error'
+        '409':
+          $ref: '#/components/responses/Error'
+        '413':
+          $ref: '#/components/responses/Error'
+        '415':
+          $ref: '#/components/responses/Error'
+        '429':
+          $ref: '#/components/responses/Error'
+        default:
+          $ref: '#/components/responses/Error'
+  /v1/couples/me:
+    get:
+      tags:
+      - Parejas
+      operationId: getCouple
+      summary: Consulta tu vínculo actual
+      security:
+      - bearerAuth: []
+      responses:
+        '200':
+          description: Solicitud completada.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Couple'
+        '401':
+          $ref: '#/components/responses/Error'
+        '404':
+          $ref: '#/components/responses/Error'
+        default:
+          $ref: '#/components/responses/Error'
+    delete:
+      tags:
+      - Parejas
+      operationId: unlinkCouple
+      summary: Termina el vínculo para ambos participantes
+      security:
+      - bearerAuth: []
+      responses:
+        '204':
+          description: Vínculo terminado.
+        '401':
+          $ref: '#/components/responses/Error'
+        '404':
+          $ref: '#/components/responses/Error'
+        default:
+          $ref: '#/components/responses/Error'
+  /v1/categories:
+    get:
+      tags:
+      - Catálogo
+      operationId: getCategories
+      summary: Lista categorías activas y cantidades por tipo de pregunta
+      responses:
+        '200':
+          description: Solicitud completada.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CategoryList'
+        default:
+          $ref: '#/components/responses/Error'
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      description: Token opaco de acceso de la sesión.
+  responses:
+    Error:
+      description: La solicitud no se pudo procesar.
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+  schemas:
+    Health:
+      type: object
+      additionalProperties: false
+      required:
+      - status
+      properties:
+        status:
+          type: string
+          const: ok
+    Error:
+      type: object
+      additionalProperties: false
+      required:
+      - error
+      properties:
+        error:
+          type: object
+          additionalProperties: false
+          required:
+          - code
+          - message
+          - requestId
+          properties:
+            code:
+              type: string
+            message:
+              type: string
+            requestId:
+              type: string
+              format: uuid
+    Registration:
+      type: object
+      additionalProperties: false
+      required:
+      - email
+      - password
+      - displayName
+      properties:
+        email:
+          type: string
+          format: email
+          maxLength: 254
+        password:
+          type: string
+          minLength: 12
+          maxLength: 128
+          description: Como máximo 128 bytes en UTF-8.
+        displayName:
+          type: string
+          minLength: 1
+          maxLength: 60
+    Login:
+      type: object
+      additionalProperties: false
+      required:
+      - email
+      - password
+      properties:
+        email:
+          type: string
+          format: email
+          maxLength: 254
+        password:
+          type: string
+          minLength: 12
+          maxLength: 128
+          description: Como máximo 128 bytes en UTF-8.
+    Refresh:
+      type: object
+      additionalProperties: false
+      required:
+      - refreshToken
+      properties:
+        refreshToken:
+          type: string
+          pattern: ^[A-Za-z0-9_-]{43}$
+    Session:
+      type: object
+      additionalProperties: false
+      required:
+      - accessToken
+      - refreshToken
+      - accessExpiresAt
+      - refreshExpiresAt
+      properties:
+        accessToken:
+          type: string
+          pattern: ^[A-Za-z0-9_-]{43}$
+        refreshToken:
+          type: string
+          pattern: ^[A-Za-z0-9_-]{43}$
+        accessExpiresAt:
+          type: string
+          format: date-time
+        refreshExpiresAt:
+          type: string
+          format: date-time
+    Profile:
+      type: object
+      additionalProperties: false
+      required:
+      - id
+      - email
+      - displayName
+      - createdAt
+      properties:
+        id:
+          type: string
+          format: uuid
+        email:
+          type: string
+          format: email
+          maxLength: 254
+        displayName:
+          type: string
+          minLength: 1
+          maxLength: 60
+        createdAt:
+          type: string
+          format: date-time
+    Rename:
+      type: object
+      additionalProperties: false
+      required:
+      - displayName
+      properties:
+        displayName:
+          type: string
+          minLength: 1
+          maxLength: 60
+    Invitation:
+      type: object
+      additionalProperties: false
+      required:
+      - code
+      - expiresAt
+      properties:
+        code:
+          type: string
+          pattern: ^[A-Za-z0-9_-]{22}$
+        expiresAt:
+          type: string
+          format: date-time
+    InvitationCode:
+      type: object
+      additionalProperties: false
+      required:
+      - code
+      properties:
+        code:
+          type: string
+          pattern: ^[A-Za-z0-9_-]{22}$
+    Couple:
+      type: object
+      additionalProperties: false
+      required:
+      - id
+      - partnerId
+      - createdAt
+      properties:
+        id:
+          type: string
+          format: uuid
+        partnerId:
+          type: string
+          format: uuid
+        createdAt:
+          type: string
+          format: date-time
+    Category:
+      type: object
+      additionalProperties: false
+      required:
+      - id
+      - slug
+      - title
+      - description
+      - openCount
+      - multipleCount
+      properties:
+        id:
+          type: string
+          format: uuid
+        slug:
+          type: string
+        title:
+          type: string
+        description:
+          type: string
+        openCount:
+          type: integer
+          minimum: 0
+        multipleCount:
+          type: integer
+          minimum: 0
+    CategoryList:
+      type: object
+      additionalProperties: false
+      required:
+      - categories
+      properties:
+        categories:
+          type: array
+          items:
+            $ref: '#/components/schemas/Category'
