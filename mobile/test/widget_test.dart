@@ -76,7 +76,12 @@ void main() {
         tester.widget<FloatingTabBar>(find.byType(FloatingTabBar)).active,
         PillaraTab.home,
       );
-      await tester.tap(find.text('Jugar ahora'));
+      await tester.tap(
+        find.descendant(
+          of: find.byType(FloatingTabBar),
+          matching: find.text('Categorías'),
+        ),
+      );
       await tester.pumpAndSettle();
 
       expect(find.text('Nuestra historia'), findsOneWidget);
@@ -102,6 +107,49 @@ void main() {
     });
   }
 
+  testWidgets('local match protects handoff, supports skip and completes', (
+    tester,
+  ) async {
+    await tester.binding.setSurfaceSize(const Size(390, 844));
+    addTearDown(() => tester.binding.setSurfaceSize(null));
+    await tester.pumpWidget(PillaraApp(repository: widgetRepository));
+    await tester.pumpAndSettle();
+
+    Future<void> tap(String text) async {
+      final widget = find.text(text);
+      await tester.ensureVisible(widget);
+      await tester.tap(widget);
+      await tester.pumpAndSettle();
+    }
+
+    await tap('Jugar ahora');
+    expect(find.text('Nueva partida'), findsOneWidget);
+    await tap('5');
+    await tap('Comenzar');
+    expect(find.text('Ronda 1 de 5'), findsOneWidget);
+    await tap('Preparar una cena');
+    await tap('Enviar respuesta');
+    expect(find.text('Pásale el teléfono a Jugador 2'), findsOneWidget);
+    expect(find.text('Preparar una cena'), findsNothing);
+    await tap('Estoy listo');
+    expect(find.text('¡Coincidieron!'), findsNothing);
+    await tap('Preparar una cena');
+    await tap('Confirmar predicción');
+    expect(find.text('¡Coincidieron!'), findsOneWidget);
+    await tap('Cambiar roles');
+    await tester.tap(find.byTooltip('Volver'));
+    await tester.pumpAndSettle();
+    expect(find.text('¿Abandonar la partida?'), findsOneWidget);
+    await tap('Seguir jugando');
+    for (var i = 0; i < 5; i++) {
+      await tap('Omitir pregunta');
+    }
+    expect(find.text('Sin resultado competitivo'), findsOneWidget);
+    expect(find.text('0 rondas jugadas · 5 omitidas'), findsOneWidget);
+    await tap('Jugar de nuevo');
+    expect(find.text('Ronda 1 de 5'), findsOneWidget);
+  });
+
   testWidgets('the primary actions remain reachable with large text', (
     tester,
   ) async {
@@ -114,7 +162,7 @@ void main() {
     await tester.ensureVisible(find.text('Jugar ahora'));
     await tester.tap(find.text('Jugar ahora'));
     await tester.pumpAndSettle();
-    expect(find.text('Todas'), findsOneWidget);
+    expect(find.text('Comenzar'), findsOneWidget);
     expect(tester.takeException(), isNull);
   });
 }

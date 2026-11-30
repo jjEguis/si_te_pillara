@@ -5,6 +5,10 @@ import 'package:go_router/go_router.dart';
 import '../../features/catalog/domain/catalog.dart';
 import '../../features/catalog/presentation/categories_page.dart';
 import '../../features/home/presentation/home_page.dart';
+import '../../features/game/domain/local_game.dart';
+import '../../features/game/presentation/game_results_page.dart';
+import '../../features/game/presentation/game_setup_page.dart';
+import '../../features/game/presentation/local_game_page.dart';
 import '../../shared/widgets/design_widgets.dart';
 import '../../shared/widgets/floating_tab_bar.dart';
 
@@ -25,7 +29,7 @@ GoRouter buildRouter(CatalogRepository catalog) => GoRouter(
           pageBuilder: (context, state) => NoTransitionPage(
             key: state.pageKey,
             child: HomePage(
-              onPlay: () => context.goNamed('categories'),
+              onPlay: () => context.goNamed('game-setup'),
               onLink: () => _showFeatureStatus(context, PillaraTab.couple),
             ),
           ),
@@ -38,13 +42,85 @@ GoRouter buildRouter(CatalogRepository catalog) => GoRouter(
             child: CategoriesPage(
               repository: catalog,
               onBack: () => context.goNamed('home'),
+              onPlay: (category) => context.goNamed(
+                'game-setup',
+                queryParameters: {'category': category.name},
+              ),
             ),
           ),
         ),
       ],
     ),
+    GoRoute(
+      path: '/game/setup',
+      name: 'game-setup',
+      builder: (context, state) {
+        final category = state.uri.queryParameters['category'];
+        return GameSetupPage(
+          repository: catalog,
+          categoryId: category,
+          onBack: () =>
+              context.goNamed(category == null ? 'home' : 'categories'),
+          onStart: (game) => context.goNamed('game-local', extra: game),
+        );
+      },
+    ),
+    GoRoute(
+      path: '/game/local',
+      name: 'game-local',
+      redirect: (context, state) =>
+          state.extra is LocalGame ? null : '/game/setup',
+      onExit: (context, state) => _confirmExit(context, state.extra),
+      builder: (context, state) {
+        final game = state.extra as LocalGame;
+        return LocalGamePage(
+          game: game,
+          onExit: () => context.goNamed('home'),
+          onFinish: () => context.goNamed('game-results', extra: game),
+        );
+      },
+    ),
+    GoRoute(
+      path: '/game/results',
+      name: 'game-results',
+      redirect: (context, state) => switch (state.extra) {
+        LocalGame(stage: TurnStage.completed) => null,
+        _ => '/game/setup',
+      },
+      builder: (context, state) {
+        final game = state.extra as LocalGame;
+        return GameResultsPage(
+          game: game,
+          onExit: () => context.goNamed('home'),
+          onRematch: () => context.goNamed('game-local', extra: game.rematch()),
+        );
+      },
+    ),
   ],
 );
+
+Future<bool> _confirmExit(BuildContext context, Object? extra) async {
+  if (extra is! LocalGame || !extra.active) return true;
+  final confirmed = await showDialog<bool>(
+    context: context,
+    builder: (dialogContext) => AlertDialog(
+      title: const Text('¿Abandonar la partida?'),
+      content: const Text('Se perderá el progreso de esta partida.'),
+      actions: [
+        TextButton(
+          onPressed: () => Navigator.pop(dialogContext, false),
+          child: const Text('Seguir jugando'),
+        ),
+        TextButton(
+          onPressed: () => Navigator.pop(dialogContext, true),
+          child: const Text('Abandonar'),
+        ),
+      ],
+    ),
+  );
+  if (confirmed == true) extra.abandon();
+  return confirmed == true;
+}
 
 class _AppShell extends StatelessWidget {
   const _AppShell({required this.active, required this.child});

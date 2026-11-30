@@ -109,7 +109,7 @@ class PillButton extends StatelessWidget {
   });
 
   final String label;
-  final VoidCallback onPressed;
+  final VoidCallback? onPressed;
   final IconData? icon;
   final bool primary;
 
@@ -121,12 +121,14 @@ class PillButton extends StatelessWidget {
     return DecoratedBox(
       decoration: BoxDecoration(
         borderRadius: radius,
-        gradient: primary ? PillaraTokens.action : null,
-        color: primary ? null : const Color(0x7731242e),
+        gradient: primary && onPressed != null ? PillaraTokens.action : null,
+        color: primary && onPressed != null ? null : const Color(0x7731242e),
         border: Border.all(
-          color: primary ? const Color(0x80ffc0d2) : const Color(0xff68505e),
+          color: primary && onPressed != null
+              ? const Color(0x80ffc0d2)
+              : const Color(0xff68505e),
         ),
-        boxShadow: primary
+        boxShadow: primary && onPressed != null
             ? const [
                 BoxShadow(
                   color: Color(0x46dc6e9b),
@@ -142,6 +144,7 @@ class PillButton extends StatelessWidget {
           foregroundColor: primary
               ? const Color(0xff22101a)
               : PillaraTokens.ink,
+          disabledForegroundColor: PillaraTokens.muted,
           minimumSize: Size(double.infinity, primary ? 58 : 48),
           visualDensity: VisualDensity.standard,
           padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 9),
