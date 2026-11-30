@@ -1,0 +1,45 @@
+name: Backend Go
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  backend:
+    runs-on: ubuntu-latest
+    env:
+      TEST_DATABASE_URL: postgres://pillara:pillara_ci@127.0.0.1:5432/pillara?sslmode=disable
+    services:
+      postgres:
+        image: postgres:17-alpine
+        env:
+          POSTGRES_USER: pillara
+          POSTGRES_PASSWORD: pillara_ci
+          POSTGRES_DB: pillara
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U pillara -d pillara"
+          --health-interval 2s
+          --health-timeout 3s
+          --health-retries 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v6
+        with:
+          go-version-file: backend/go.mod
+          cache-dependency-path: backend/go.sum
+      - run: |
+          docker run --rm --user "$(id -u):$(id -g)" -v "$PWD/backend:/src" -w /src sqlc/sqlc:1.30.0 generate
+          git diff --exit-code -- backend/internal/platform/database/dbgen
+      - run: go test -race ./...
+        working-directory: backend
+      - run: go vet ./...
+        working-directory: backend
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: npx --yes @redocly/cli@2.86.0 lint --extends spec contracts/openapi.yaml
