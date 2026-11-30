@@ -11,4 +11,4 @@ Stack: Flutter/Dart, Go/Chi, PostgreSQL. Monorepo, monolito modular, REST y WebS
 - [Plan de implementación](docs/05-plan.md)
 - [Instrucciones para Codex](AGENTS.md)
 
-Las imágenes en `references/` son referencias visuales, no recursos de producción ni logos definitivos. El juego local está en [mobile/](mobile/README.md). La [API Go](backend/README.md) tiene instrucciones para ejecutarla con PostgreSQL en Docker.
+Las imágenes en `references/` son referencias visuales, no recursos de producción ni logos definitivos. El juego local y en línea está en [mobile/](mobile/README.md). La [API Go](backend/README.md) tiene instrucciones para ejecutarla con PostgreSQL en Docker.

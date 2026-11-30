@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../../app/theme/pillara_theme.dart';
 import '../../../shared/widgets/design_widgets.dart';
 import '../../catalog/domain/catalog.dart';
+import '../../online/data/online.dart';
 import '../domain/local_game.dart';
 import 'game_frame.dart';
 
@@ -11,6 +12,10 @@ class GameSetupPage extends StatefulWidget {
     required this.repository,
     required this.onBack,
     required this.onStart,
+    required this.online,
+    required this.onRemote,
+    required this.onPair,
+    this.startOnline = false,
     this.categoryId,
     super.key,
   });
@@ -19,6 +24,10 @@ class GameSetupPage extends StatefulWidget {
   final VoidCallback onBack;
   final ValueChanged<LocalGame> onStart;
   final String? categoryId;
+  final OnlineRepository online;
+  final ValueChanged<OnlineGame> onRemote;
+  final VoidCallback onPair;
+  final bool startOnline;
 
   @override
   State<GameSetupPage> createState() => _GameSetupPageState();
@@ -28,7 +37,8 @@ class _GameSetupPageState extends State<GameSetupPage> {
   late Future<List<GameCategory>> _catalog = widget.repository.loadCategories();
   final _first = TextEditingController();
   final _second = TextEditingController();
-  var _online = false;
+  late var _online = widget.startOnline;
+  final _createKeys = <String, String>{};
   var _starting = false;
   var _mode = GameMode.competitive;
   var _kind = QuestionKind.mixed;
@@ -44,6 +54,35 @@ class _GameSetupPageState extends State<GameSetupPage> {
   }
 
   Future<void> _start(CategoryId category) async {
+    if (_online) {
+      setState(() {
+        _starting = true;
+        _error = null;
+      });
+      final config = '${category.name}/${_mode.name}/${_kind.name}/$_count';
+      final key = _createKeys.putIfAbsent(config, commandKey);
+      try {
+        final game = await widget.online.create(
+          category,
+          _mode,
+          _kind,
+          _count,
+          key,
+        );
+        if (mounted) widget.onRemote(game);
+      } catch (e) {
+        if (mounted) {
+          setState(
+            () => _error = e is OnlineError
+                ? e.message
+                : 'No pudimos crear la partida en línea.',
+          );
+        }
+      } finally {
+        if (mounted) setState(() => _starting = false);
+      }
+      return;
+    }
     final first = _first.text.trim().isEmpty ? 'Jugador 1' : _first.text.trim();
     final second = _second.text.trim().isEmpty
         ? 'Jugador 2'
@@ -125,7 +164,7 @@ class _GameSetupPageState extends State<GameSetupPage> {
               label: _starting ? 'Cargando preguntas…' : 'Comenzar',
               icon: Icons.arrow_forward_rounded,
               primary: true,
-              onPressed: _online || _starting || selected == null
+              onPressed: _starting || selected == null
                   ? null
                   : () => _start(selected.id),
             ),
@@ -156,10 +195,11 @@ class _GameSetupPageState extends State<GameSetupPage> {
             ),
             const SizedBox(height: 20),
             if (_online)
-              const Text(
-                'Podrán jugar en línea cuando esté disponible la vinculación de pareja.',
-              )
-            else if (snapshot.hasError)
+              TextButton(
+                onPressed: _starting ? null : widget.onPair,
+                child: const Text('Gestionar cuenta y pareja'),
+              ),
+            if (snapshot.hasError)
               TextButton(
                 onPressed: () => setState(
                   () => _catalog = widget.repository.loadCategories(),
@@ -261,30 +301,32 @@ class _GameSetupPageState extends State<GameSetupPage> {
                         _error = null;
                       }),
                     ),
-                    const SizedBox(height: 22),
-                    Text(
-                      '¿Quiénes juegan?',
-                      style: Theme.of(context).textTheme.titleMedium,
-                    ),
-                    const SizedBox(height: 9),
-                    TextField(
-                      controller: _first,
-                      maxLength: 24,
-                      decoration: gameField(
-                        'Nombre del jugador 1',
-                        hint: 'Jugador 1',
-                      ).copyWith(counterText: ''),
-                      textInputAction: TextInputAction.next,
-                    ),
-                    const SizedBox(height: 10),
-                    TextField(
-                      controller: _second,
-                      maxLength: 24,
-                      decoration: gameField(
-                        'Nombre del jugador 2',
-                        hint: 'Jugador 2',
-                      ).copyWith(counterText: ''),
-                    ),
+                    if (!_online) ...[
+                      const SizedBox(height: 22),
+                      Text(
+                        '¿Quiénes juegan?',
+                        style: Theme.of(context).textTheme.titleMedium,
+                      ),
+                      const SizedBox(height: 9),
+                      TextField(
+                        controller: _first,
+                        maxLength: 24,
+                        decoration: gameField(
+                          'Nombre del jugador 1',
+                          hint: 'Jugador 1',
+                        ).copyWith(counterText: ''),
+                        textInputAction: TextInputAction.next,
+                      ),
+                      const SizedBox(height: 10),
+                      TextField(
+                        controller: _second,
+                        maxLength: 24,
+                        decoration: gameField(
+                          'Nombre del jugador 2',
+                          hint: 'Jugador 2',
+                        ).copyWith(counterText: ''),
+                      ),
+                    ],
                   ],
                 ),
               ),

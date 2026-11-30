@@ -11,6 +11,11 @@ import '../../features/game/presentation/game_setup_page.dart';
 import '../../features/game/presentation/local_game_page.dart';
 import '../../features/game/presentation/local_statistics_page.dart';
 import '../../features/home/presentation/home_page.dart';
+import '../../features/online/data/online.dart';
+import '../../features/online/presentation/account_page.dart';
+import '../../features/online/presentation/online_game_page.dart';
+import '../../features/online/presentation/online_history_page.dart';
+import '../../features/online/presentation/online_pair_page.dart';
 import '../../shared/widgets/design_widgets.dart';
 import '../../shared/widgets/floating_tab_bar.dart';
 
@@ -18,6 +23,7 @@ typedef _FinishedGame = ({LocalGame game, Future<bool> saved});
 
 GoRouter buildRouter(CatalogRepository catalog) {
   const history = LocalGameHistory();
+  final online = OnlineRepository();
   return GoRouter(
     initialLocation: '/home',
     routes: [
@@ -26,6 +32,7 @@ GoRouter buildRouter(CatalogRepository catalog) {
           active: switch (state.uri.path) {
             '/home' => PillaraTab.home,
             '/ranking' => PillaraTab.statistics,
+            '/couple' => PillaraTab.couple,
             _ => PillaraTab.categories,
           },
           child: child,
@@ -38,7 +45,7 @@ GoRouter buildRouter(CatalogRepository catalog) {
               key: state.pageKey,
               child: HomePage(
                 onPlay: () => context.goNamed('game-setup'),
-                onLink: () => _showLinkStatus(context),
+                onLink: () => context.goNamed('couple'),
               ),
             ),
           ),
@@ -68,7 +75,60 @@ GoRouter buildRouter(CatalogRepository catalog) {
               ),
             ),
           ),
+          GoRoute(
+            path: '/couple',
+            name: 'couple',
+            pageBuilder: (context, state) => NoTransitionPage(
+              key: state.pageKey,
+              child: OnlinePairPage(
+                repository: online,
+                onLogin: () => context.go('/auth/login'),
+                onRegister: () => context.go('/auth/register'),
+                onGame: (id) =>
+                    context.goNamed('game-remote', pathParameters: {'id': id}),
+                onPlay: () => context.goNamed(
+                  'game-setup',
+                  queryParameters: {'online': '1'},
+                ),
+                onHistory: () => context.go('/statistics/remote'),
+              ),
+            ),
+          ),
         ],
+      ),
+      GoRoute(
+        path: '/auth/:action',
+        redirect: (context, state) =>
+            ['login', 'register'].contains(state.pathParameters['action'])
+            ? null
+            : '/couple',
+        builder: (context, state) => AccountPage(
+          repository: online,
+          register: state.pathParameters['action'] == 'register',
+          onBack: () => context.goNamed('couple'),
+          onSuccess: () => context.goNamed('couple'),
+        ),
+      ),
+      GoRoute(
+        path: '/statistics/remote',
+        builder: (context, state) => OnlineHistoryPage(
+          repository: online,
+          onBack: () => context.goNamed('couple'),
+          onGame: (id) =>
+              context.goNamed('game-remote', pathParameters: {'id': id}),
+        ),
+      ),
+      GoRoute(
+        path: '/game/remote/:id',
+        name: 'game-remote',
+        builder: (context, state) => OnlineGamePage(
+          key: ValueKey(state.pathParameters['id']),
+          repository: online,
+          id: state.pathParameters['id']!,
+          onBack: () => context.goNamed('couple'),
+          onRematch: (id) =>
+              context.goNamed('game-remote', pathParameters: {'id': id}),
+        ),
       ),
       GoRoute(
         path: '/game/setup',
@@ -78,8 +138,16 @@ GoRouter buildRouter(CatalogRepository catalog) {
           return GameSetupPage(
             repository: catalog,
             categoryId: category,
-            onBack: () =>
-                context.goNamed(category == null ? 'home' : 'categories'),
+            online: online,
+            startOnline: state.uri.queryParameters['online'] == '1',
+            onPair: () => context.goNamed('couple'),
+            onRemote: (game) =>
+                context.goNamed('game-remote', pathParameters: {'id': game.id}),
+            onBack: () => context.goNamed(
+              state.uri.queryParameters['online'] == '1'
+                  ? 'couple'
+                  : (category == null ? 'home' : 'categories'),
+            ),
             onStart: (game) => context.goNamed('game-local', extra: game),
           );
         },
@@ -179,7 +247,7 @@ class _AppShell extends StatelessWidget {
                       case PillaraTab.statistics:
                         context.goNamed('statistics');
                       case PillaraTab.couple:
-                        _showLinkStatus(context);
+                        context.goNamed('couple');
                     }
                   },
                 ),
@@ -190,17 +258,4 @@ class _AppShell extends StatelessWidget {
       ),
     ),
   );
-}
-
-void _showLinkStatus(BuildContext context) {
-  const message =
-      'Podrás vincular a tu pareja cuando esté disponible el modo en línea.';
-  ScaffoldMessenger.of(context)
-    ..hideCurrentSnackBar()
-    ..showSnackBar(
-      const SnackBar(
-        behavior: SnackBarBehavior.floating,
-        content: Text(message),
-      ),
-    );
 }
