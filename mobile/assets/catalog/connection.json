@@ -1,0 +1,28 @@
+{
+  "questions": [
+    {
+      "id": "connection-open-01",
+      "type": "open",
+      "prompt": "¿Qué te hace sentir escuchado en una conversación?"
+    },
+    {
+      "id": "connection-multiple-01",
+      "type": "multiple",
+      "prompt": "¿Qué gesto valoras más en un día difícil?",
+      "options": [
+        {
+          "id": "1",
+          "label": "Un mensaje"
+        },
+        {
+          "id": "2",
+          "label": "Un abrazo"
+        },
+        {
+          "id": "3",
+          "label": "Tiempo juntos"
+        }
+      ]
+    }
+  ]
+}

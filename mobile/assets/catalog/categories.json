@@ -1,0 +1,52 @@
+{
+  "categories": [
+    {
+      "id": "history",
+      "title": "Nuestra historia",
+      "description": "Recuerdos y experiencias.",
+      "filters": [
+        "popular"
+      ]
+    },
+    {
+      "id": "knowledge",
+      "title": "¿Cuánto me conoces?",
+      "description": "Gustos, hábitos y personalidad.",
+      "filters": [
+        "popular"
+      ]
+    },
+    {
+      "id": "trick",
+      "title": "Preguntas trampa",
+      "description": "Preguntas inesperadas.",
+      "filters": [
+        "popular"
+      ]
+    },
+    {
+      "id": "future",
+      "title": "Nuestro futuro",
+      "description": "Sueños, planes y metas.",
+      "filters": [
+        "recent"
+      ]
+    },
+    {
+      "id": "unfiltered",
+      "title": "Sin filtros",
+      "description": "Intimidad y confianza.",
+      "filters": [
+        "recent"
+      ]
+    },
+    {
+      "id": "connection",
+      "title": "Conexión profunda",
+      "description": "Conversaciones que los acercan.",
+      "filters": [
+        "recent"
+      ]
+    }
+  ]
+}

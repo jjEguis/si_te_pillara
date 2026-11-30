@@ -1,0 +1,28 @@
+{
+  "questions": [
+    {
+      "id": "trick-open-01",
+      "type": "open",
+      "prompt": "¿Qué objeto inesperado llevarías a una isla?"
+    },
+    {
+      "id": "trick-multiple-01",
+      "type": "multiple",
+      "prompt": "Si tuvieras que elegir, ¿qué talento querrías dominar?",
+      "options": [
+        {
+          "id": "1",
+          "label": "Cocinar"
+        },
+        {
+          "id": "2",
+          "label": "Tocar un instrumento"
+        },
+        {
+          "id": "3",
+          "label": "Aprender idiomas"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,134 @@
+import 'dart:ui' show Size;
+
+import 'package:flutter/services.dart' show FontLoader, rootBundle;
+import 'package:flutter_test/flutter_test.dart';
+import 'package:si_te_pillara/features/catalog/data/asset_catalog_repository.dart';
+import 'package:si_te_pillara/features/catalog/domain/catalog.dart';
+import 'package:si_te_pillara/main.dart';
+import 'package:si_te_pillara/shared/widgets/floating_tab_bar.dart';
+
+void main() {
+  TestWidgetsFlutterBinding.ensureInitialized();
+  late CatalogRepository widgetRepository;
+
+  setUpAll(() async {
+    final source = AssetCatalogRepository();
+    final categories = await source.loadCategories();
+    widgetRepository = _LoadedCatalog(categories, {
+      for (final category in categories)
+        category.id: await source.loadQuestions(category.id),
+    });
+
+    for (final (family, file) in [
+      ('Playfair Display', 'PlayfairDisplay.ttf'),
+      ('Manrope', 'Manrope.ttf'),
+    ]) {
+      await (FontLoader(
+        family,
+      )..addFont(rootBundle.load('assets/fonts/$file'))).load();
+    }
+  });
+
+  test(
+    'all six categories load independent open and multiple-choice data',
+    () async {
+      final repository = AssetCatalogRepository();
+      final categories = await repository.loadCategories();
+      expect(categories.map((category) => category.id), CategoryId.values);
+      final questionIds = <String>{};
+
+      for (final category in categories) {
+        final questions = await repository.loadQuestions(category.id);
+        expect(questions.whereType<OpenQuestion>(), isNotEmpty);
+        final multipleChoice = questions.whereType<MultipleChoiceQuestion>();
+        expect(multipleChoice, isNotEmpty);
+        for (final question in questions) {
+          expect(question.prompt.trim(), isNotEmpty);
+          expect(questionIds.add(question.id), isTrue);
+        }
+        for (final question in multipleChoice) {
+          expect(question.options.length, greaterThan(1));
+          expect(
+            question.options.map((option) => option.id).toSet(),
+            hasLength(question.options.length),
+          );
+          expect(
+            question.options.every((option) => option.label.trim().isNotEmpty),
+            isTrue,
+          );
+        }
+      }
+    },
+  );
+
+  for (final size in [const Size(360, 800), const Size(390, 844)]) {
+    testWidgets('home, categories and navigation render at $size', (
+      tester,
+    ) async {
+      await tester.binding.setSurfaceSize(size);
+      addTearDown(() => tester.binding.setSurfaceSize(null));
+      await tester.pumpWidget(PillaraApp(repository: widgetRepository));
+      await tester.pumpAndSettle();
+
+      expect(find.text('Jugar ahora'), findsOneWidget);
+      expect(find.text('Vincular pareja'), findsOneWidget);
+      expect(
+        tester.widget<FloatingTabBar>(find.byType(FloatingTabBar)).active,
+        PillaraTab.home,
+      );
+      await tester.tap(find.text('Jugar ahora'));
+      await tester.pumpAndSettle();
+
+      expect(find.text('Nuestra historia'), findsOneWidget);
+      expect(
+        tester.widget<FloatingTabBar>(find.byType(FloatingTabBar)).active,
+        PillaraTab.categories,
+      );
+      await tester.tap(find.text('Nuevas'));
+      await tester.pumpAndSettle();
+      expect(find.text('Nuestra historia'), findsNothing);
+      expect(find.text('Conexión profunda'), findsOneWidget);
+
+      await tester.tap(find.text('Conexión profunda'));
+      await tester.pumpAndSettle();
+      expect(find.text('Abierta'), findsOneWidget);
+      expect(find.text('Selección múltiple'), findsOneWidget);
+      await tester.tap(find.text('Cerrar'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Inicio'));
+      await tester.pumpAndSettle();
+      expect(find.text('Jugar ahora'), findsOneWidget);
+      expect(tester.takeException(), isNull);
+    });
+  }
+
+  testWidgets('the primary actions remain reachable with large text', (
+    tester,
+  ) async {
+    await tester.binding.setSurfaceSize(const Size(360, 800));
+    addTearDown(() => tester.binding.setSurfaceSize(null));
+    tester.platformDispatcher.textScaleFactorTestValue = 2;
+    addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
+    await tester.pumpWidget(PillaraApp(repository: widgetRepository));
+    await tester.pumpAndSettle();
+    await tester.ensureVisible(find.text('Jugar ahora'));
+    await tester.tap(find.text('Jugar ahora'));
+    await tester.pumpAndSettle();
+    expect(find.text('Todas'), findsOneWidget);
+    expect(tester.takeException(), isNull);
+  });
+}
+
+class _LoadedCatalog implements CatalogRepository {
+  const _LoadedCatalog(this.categories, this.questions);
+
+  final List<GameCategory> categories;
+  final Map<CategoryId, List<CatalogQuestion>> questions;
+
+  @override
+  Future<List<GameCategory>> loadCategories() async => categories;
+
+  @override
+  Future<List<CatalogQuestion>> loadQuestions(CategoryId category) async =>
+      questions[category]!;
+}

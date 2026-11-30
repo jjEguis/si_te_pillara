@@ -1,1 +1,14 @@
-# si_te_pillara
+# Si te pillara
+Juego móvil para parejas: responder, adivinar y competir por quién conoce mejor al otro.
+
+Stack: Flutter/Dart, Go/Chi, PostgreSQL. Monorepo, monolito modular, REST y WebSocket. Sin Redis inicialmente.
+
+## Documentación
+- [Arquitectura](docs/01-arquitectura.md)
+- [Especificación funcional](docs/02-producto.md)
+- [Backend y contratos](docs/03-backend.md)
+- [Frontend y diseño](docs/04-frontend.md)
+- [Plan de implementación](docs/05-plan.md)
+- [Instrucciones para Codex](AGENTS.md)
+
+Las imágenes en `references/` son referencias visuales, no recursos de producción ni logos definitivos. El prototipo Flutter de F0/F1 está en [mobile/](mobile/README.md).

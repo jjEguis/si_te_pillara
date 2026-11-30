@@ -1,0 +1,28 @@
+{
+  "questions": [
+    {
+      "id": "unfiltered-open-01",
+      "type": "open",
+      "prompt": "¿Qué conversación te gustaría tener con más calma?"
+    },
+    {
+      "id": "unfiltered-multiple-01",
+      "type": "multiple",
+      "prompt": "¿Qué te ayuda a hablar de algo difícil?",
+      "options": [
+        {
+          "id": "1",
+          "label": "Tiempo para pensar"
+        },
+        {
+          "id": "2",
+          "label": "Un paseo"
+        },
+        {
+          "id": "3",
+          "label": "Un lugar tranquilo"
+        }
+      ]
+    }
+  ]
+}
