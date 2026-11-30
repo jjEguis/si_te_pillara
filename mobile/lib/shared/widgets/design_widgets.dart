@@ -104,6 +104,7 @@ class PillButton extends StatelessWidget {
     required this.label,
     required this.onPressed,
     this.icon,
+    this.leadingLabel,
     this.primary = false,
     super.key,
   });
@@ -111,6 +112,7 @@ class PillButton extends StatelessWidget {
   final String label;
   final VoidCallback? onPressed;
   final IconData? icon;
+  final String? leadingLabel;
   final bool primary;
 
   @override
@@ -156,13 +158,39 @@ class PillButton extends StatelessWidget {
           ),
         ),
         child: Row(
-          mainAxisAlignment: MainAxisAlignment.center,
+          mainAxisAlignment: leadingLabel == null
+              ? MainAxisAlignment.center
+              : MainAxisAlignment.start,
           children: [
+            if (leadingLabel case final String label) ...[
+              ExcludeSemantics(
+                child: DecoratedBox(
+                  decoration: BoxDecoration(
+                    shape: BoxShape.circle,
+                    color: primary
+                        ? const Color(0x2522101a)
+                        : PillaraTokens.elevated,
+                  ),
+                  child: Padding(
+                    padding: const EdgeInsets.all(8),
+                    child: Text(label),
+                  ),
+                ),
+              ),
+              const SizedBox(width: 14),
+            ],
             if (!primary && icon != null) ...[
               Icon(icon, size: 21),
               const SizedBox(width: 8),
             ],
-            Flexible(child: Text(label, textAlign: TextAlign.center)),
+            Flexible(
+              child: Text(
+                label,
+                textAlign: leadingLabel == null
+                    ? TextAlign.center
+                    : TextAlign.start,
+              ),
+            ),
             if (primary && icon != null) ...[
               const SizedBox(width: 12),
               Icon(icon, size: 20),

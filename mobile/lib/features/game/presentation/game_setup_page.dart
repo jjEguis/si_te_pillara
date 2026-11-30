@@ -140,6 +140,7 @@ class _GameSetupPageState extends State<GameSetupPage> {
             ),
             const SizedBox(height: 10),
             SegmentedButton<bool>(
+              style: gameSegmentStyle,
               segments: const [
                 ButtonSegment(value: false, label: Text('En este teléfono')),
                 ButtonSegment(value: true, label: Text('En línea')),
@@ -248,6 +249,7 @@ class _GameSetupPageState extends State<GameSetupPage> {
                     ),
                     const SizedBox(height: 6),
                     SegmentedButton<int>(
+                      style: gameSegmentStyle,
                       segments: [
                         for (final count in roundCounts)
                           ButtonSegment(value: count, label: Text('$count')),

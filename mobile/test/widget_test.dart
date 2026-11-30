@@ -2,6 +2,7 @@ import 'dart:ui' show Size;
 
 import 'package:flutter/services.dart' show FontLoader, rootBundle;
 import 'package:flutter_test/flutter_test.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 import 'package:si_te_pillara/features/catalog/data/asset_catalog_repository.dart';
 import 'package:si_te_pillara/features/catalog/domain/catalog.dart';
 import 'package:si_te_pillara/main.dart';
@@ -10,6 +11,8 @@ import 'package:si_te_pillara/shared/widgets/floating_tab_bar.dart';
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
   late CatalogRepository widgetRepository;
+
+  setUp(() => SharedPreferences.setMockInitialValues({}));
 
   setUpAll(() async {
     final source = AssetCatalogRepository();
@@ -148,6 +151,13 @@ void main() {
     expect(find.text('0 rondas jugadas · 5 omitidas'), findsOneWidget);
     await tap('Jugar de nuevo');
     expect(find.text('Ronda 1 de 5'), findsOneWidget);
+    await tester.tap(find.byTooltip('Volver'));
+    await tester.pumpAndSettle();
+    await tap('Abandonar');
+    await tap('Estadísticas');
+    expect(find.text('1 partida'), findsOneWidget);
+    await tap('Historial');
+    expect(find.text('Partida competitiva'), findsOneWidget);
   });
 
   testWidgets('the primary actions remain reachable with large text', (

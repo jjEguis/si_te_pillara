@@ -34,6 +34,7 @@ class _LocalGamePageState extends State<LocalGamePage> {
   }
 
   void _change(VoidCallback action) {
+    if (!game.active) return;
     setState(action);
     if (game.stage == TurnStage.completed) widget.onFinish();
   }
@@ -127,13 +128,16 @@ class _LocalGamePageState extends State<LocalGamePage> {
         ),
         const SizedBox(height: 24),
         if (question case MultipleChoiceQuestion(:final options))
-          for (final option in options)
+          for (final (index, option) in options.indexed)
             Padding(
               padding: const EdgeInsets.only(bottom: 10),
               child: Semantics(
                 selected: _choice == option.id,
                 child: PillButton(
                   label: option.label,
+                  leadingLabel: index < 26
+                      ? String.fromCharCode(65 + index)
+                      : '${index + 1}',
                   primary: _choice == option.id,
                   onPressed: () => setState(() => _choice = option.id),
                 ),
@@ -148,10 +152,14 @@ class _LocalGamePageState extends State<LocalGamePage> {
             autocorrect: false,
             enableSuggestions: false,
             keyboardType: TextInputType.multiline,
-            decoration: gameField(
-              answering ? 'Tu respuesta' : 'Tu predicción',
-              hint: 'Escribe aquí…',
-            ),
+            decoration:
+                gameField(
+                  answering ? 'Tu respuesta' : 'Tu predicción',
+                  hint: 'Escribe aquí…',
+                ).copyWith(
+                  alignLabelWithHint: true,
+                  floatingLabelBehavior: FloatingLabelBehavior.always,
+                ),
             onChanged: (_) => setState(() {}),
           ),
       ],

@@ -90,7 +90,9 @@ class GameResultsPage extends StatelessWidget {
                               const Icon(
                                 Icons.workspace_premium_outlined,
                                 color: PillaraTokens.peach,
-                              ),
+                              )
+                            else if (winner != null)
+                              const SizedBox(height: 24),
                             Text(
                               game.name(player),
                               textAlign: TextAlign.center,
@@ -101,7 +103,7 @@ class GameResultsPage extends StatelessWidget {
                               style: Theme.of(context).textTheme.titleLarge,
                             ),
                             Text(
-                              'de ${game.opportunities} aciertos posibles',
+                              'de ${game.opportunities} ${game.opportunities == 1 ? 'acierto posible' : 'aciertos posibles'}',
                               textAlign: TextAlign.center,
                             ),
                           ],
@@ -114,7 +116,7 @@ class GameResultsPage extends StatelessWidget {
           ],
           const SizedBox(height: 20),
           Text(
-            '${game.opportunities} rondas jugadas · ${game.skipped} omitidas',
+            '${game.opportunities} ${game.opportunities == 1 ? 'ronda jugada' : 'rondas jugadas'} · ${game.skipped} ${game.skipped == 1 ? 'omitida' : 'omitidas'}',
             textAlign: TextAlign.center,
             style: const TextStyle(color: PillaraTokens.muted),
           ),

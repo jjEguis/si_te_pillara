@@ -64,13 +64,25 @@ class GameFrame extends StatelessWidget {
                     if (progress case final double value)
                       Padding(
                         padding: const EdgeInsets.only(top: 10),
-                        child: LinearProgressIndicator(
-                          value: value,
-                          borderRadius: BorderRadius.circular(12),
-                          minHeight: 10,
-                          color: PillaraTokens.pink,
-                          backgroundColor: PillaraTokens.elevated,
-                          semanticsLabel: 'Progreso de la partida',
+                        child: Semantics(
+                          label: 'Progreso de la partida',
+                          value: '${(value * 100).round()} %',
+                          child: ClipRRect(
+                            borderRadius: BorderRadius.circular(12),
+                            child: ColoredBox(
+                              color: PillaraTokens.elevated,
+                              child: FractionallySizedBox(
+                                widthFactor: value,
+                                alignment: AlignmentDirectional.centerStart,
+                                child: const DecoratedBox(
+                                  decoration: BoxDecoration(
+                                    gradient: PillaraTokens.action,
+                                  ),
+                                  child: SizedBox(height: 10),
+                                ),
+                              ),
+                            ),
+                          ),
                         ),
                       ),
                     Expanded(
@@ -95,14 +107,37 @@ class GameFrame extends StatelessWidget {
   );
 }
 
-InputDecoration gameField(String label, {String? hint}) => InputDecoration(
-  labelText: label,
-  hintText: hint,
-  hintStyle: const TextStyle(color: PillaraTokens.muted),
-  filled: true,
-  fillColor: PillaraTokens.surface,
-  border: OutlineInputBorder(
+InputDecoration gameField(String label, {String? hint}) {
+  final outline = OutlineInputBorder(
     borderRadius: BorderRadius.circular(16),
-    borderSide: const BorderSide(color: PillaraTokens.border),
+    borderSide: const BorderSide(color: Color(0xff68505e)),
+  );
+  return InputDecoration(
+    labelText: label,
+    hintText: hint,
+    hintStyle: const TextStyle(color: PillaraTokens.muted),
+    filled: true,
+    fillColor: PillaraTokens.surface,
+    border: outline,
+    enabledBorder: outline,
+    focusedBorder: outline.copyWith(
+      borderSide: const BorderSide(color: PillaraTokens.pink),
+    ),
+  );
+}
+
+final gameSegmentStyle = ButtonStyle(
+  visualDensity: VisualDensity.standard,
+  minimumSize: const WidgetStatePropertyAll(Size(48, 48)),
+  side: const WidgetStatePropertyAll(BorderSide(color: Color(0xff68505e))),
+  backgroundColor: WidgetStateProperty.resolveWith(
+    (states) => states.contains(WidgetState.selected)
+        ? PillaraTokens.pink
+        : PillaraTokens.surface,
+  ),
+  foregroundColor: WidgetStateProperty.resolveWith(
+    (states) => states.contains(WidgetState.selected)
+        ? PillaraTokens.background
+        : PillaraTokens.ink,
   ),
 );
