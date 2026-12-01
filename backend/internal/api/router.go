@@ -15,16 +15,22 @@ import (
 	"github.com/jjEguis/si_te_pillara/backend/internal/games"
 	"github.com/jjEguis/si_te_pillara/backend/internal/platform/database/dbgen"
 	"github.com/jjEguis/si_te_pillara/backend/internal/platform/httpapi"
+	"github.com/jjEguis/si_te_pillara/backend/internal/platform/metrics"
 	"github.com/jjEguis/si_te_pillara/backend/internal/realtime"
 	"github.com/jjEguis/si_te_pillara/backend/internal/users"
 )
 
 func New(db *sql.DB) http.Handler {
+	return NewObserved(db, &metrics.Recorder{})
+}
+
+func NewObserved(db *sql.DB, recorder *metrics.Recorder) http.Handler {
 	q := dbgen.New(db)
 	accounts := auth.New(db, q)
 	profiles := users.Handler{Queries: q}
 	origin := httpapi.Origins(os.Getenv("WEB_ORIGIN"))
 	hub := realtime.New(db, accounts.Authenticate, accounts.Valid, origin)
+	hub.Metrics = recorder
 	accounts.OnRevoke = hub.Revoke
 	remote := games.Service{DB: db, Publish: hub.Publish}
 	pairs := couples.Handler{DB: db, Queries: q, EndGames: games.EndCouple,
@@ -33,6 +39,7 @@ func New(db *sql.DB) http.Handler {
 
 	router := chi.NewRouter()
 	router.Use(httpapi.RequestID)
+	router.Use(recorder.REST)
 	router.Use(httpapi.CORS(origin))
 	router.Use(func(next http.Handler) http.Handler {
 		return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {

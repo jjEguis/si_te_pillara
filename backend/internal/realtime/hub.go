@@ -13,6 +13,7 @@ import (
 	"github.com/gorilla/websocket"
 	"github.com/jjEguis/si_te_pillara/backend/internal/games"
 	"github.com/jjEguis/si_te_pillara/backend/internal/platform/httpapi"
+	"github.com/jjEguis/si_te_pillara/backend/internal/platform/metrics"
 	"github.com/jjEguis/si_te_pillara/backend/internal/platform/tokens"
 )
 
@@ -32,6 +33,7 @@ type client struct {
 func (c *client) close() { c.once.Do(func() { close(c.done) }) }
 
 type Hub struct {
+	Metrics       *metrics.Recorder
 	DB            *sql.DB
 	Authenticate  func(context.Context, string) (httpapi.Identity, error)
 	Valid         func(context.Context, httpapi.Identity) bool
@@ -130,6 +132,10 @@ func (h *Hub) Connect(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	defer socket.Close()
+	if h.Metrics != nil {
+		h.Metrics.Open.Add(1)
+		defer h.Metrics.Open.Add(-1)
+	}
 	socket.SetReadLimit(512)
 	_ = socket.SetReadDeadline(time.Now().Add(35 * time.Second))
 	socket.SetPongHandler(func(string) error { return socket.SetReadDeadline(time.Now().Add(35 * time.Second)) })
@@ -185,6 +191,9 @@ WHERE m.couple_id=$1 AND m.user_id=$2 AND m.active AND c.status='active')`, even
 			if err := socket.WriteJSON(payload); err != nil {
 				return
 			}
+			if h.Metrics != nil {
+				h.Metrics.Sent.Add(1)
+			}
 		}
 	}
 }
@@ -200,6 +209,9 @@ func (h *Hub) Publish(event games.Event, users []uuid.UUID) {
 			select {
 			case c.events <- event:
 			default:
+				if h.Metrics != nil {
+					h.Metrics.Overloads.Add(1)
+				}
 				c.close()
 			}
 			break

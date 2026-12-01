@@ -10,7 +10,7 @@ Dos usuarios vinculados pueden jugar en un teléfono o en dos dispositivos. El m
 - Disponibilidad: reconexión recupera el estado confirmado; reiniciar el proceso no pierde partidas persistidas.
 - Modificabilidad: límites por funcionalidad, contratos explícitos y pruebas.
 - Experiencia: interfaz fluida, Android/iOS, accesibilidad, estados de carga y error.
-- Objetivos iniciales propuestos, no medidos: p95 REST <300 ms y propagación de eventos <500 ms bajo 50 parejas concurrentes en entorno de prueba documentado; excluir latencia de internet móvil. Medir antes de afirmar capacidad.
+- Objetivos iniciales: p95 REST <300 ms y propagación de eventos <500 ms bajo 50 parejas concurrentes en entorno de prueba documentado; excluir latencia de internet móvil. La [prueba local de F5](06-release.md#carga-y-transporte) documenta los resultados y el entorno.
 
 ## ADR-001: monolito modular
 Alternativas: monolito por capas globales (simple, límites de negocio débiles), microservicios (despliegues independientes pero coordinación distribuida), serverless (operación gestionada, conexiones persistentes más complejas). Se elige monolito modular por tamaño del equipo, transacciones locales y operación sencilla. Revisar si hay necesidad demostrada de escalado independiente, equipos separados o aislamiento de fallos. No introducir broker, Kubernetes, Redis ni gateway separado sin evidencia.
