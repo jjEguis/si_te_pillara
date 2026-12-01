@@ -89,7 +89,7 @@ se cambia al compilar con `--dart-define=API_BASE_URL=...`. Configura
 `WEB_ORIGIN` si cambia el origen de la web. La prueba de PostgreSQL usa
 un esquema aislado y requiere `TEST_DATABASE_URL`.
 
-Se verificaron las 11 pruebas de Flutter, el análisis, la compilación web,
+Se verificaron las 12 pruebas de Flutter, el análisis, la compilación web,
 las pruebas de Go con `-race` contra PostgreSQL y el contrato OpenAPI.
 Dos perfiles de Brave completaron una partida, consultaron el historial
 y crearon una revancha. [Capturas de F4](review/f4/README.md)

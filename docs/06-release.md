@@ -72,8 +72,9 @@ personalizado de PostgreSQL. [pg_dump](https://www.postgresql.org/docs/17/app-pg
 ## Validación móvil y publicación
 
 El flujo de CI nativo comprueba almacenamiento seguro y el acceso con
-etiquetas accesibles al juego local en Android e iOS. La revisión manual
-en hardware debe cubrir TalkBack, VoiceOver, texto ampliado, teclado,
+etiquetas accesibles al juego local en Android e iOS. En Brave se abrió
+Nueva partida desde Inicio con Tab y Enter. La revisión manual en
+hardware debe cubrir TalkBack, VoiceOver, texto ampliado, teclado,
 pérdida de red y reconexión.
 
 La publicación queda condicionada a estas decisiones del propietario.
