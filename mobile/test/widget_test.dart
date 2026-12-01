@@ -160,6 +160,17 @@ void main() {
     expect(find.text('Partida competitiva'), findsOneWidget);
   });
 
+  testWidgets('home actions have accessible labels', (tester) async {
+    final semantics = tester.ensureSemantics();
+    try {
+      await tester.pumpWidget(PillaraApp(repository: widgetRepository));
+      await tester.pumpAndSettle();
+      await expectLater(tester, meetsGuideline(labeledTapTargetGuideline));
+    } finally {
+      semantics.dispose();
+    }
+  });
+
   testWidgets('the primary actions remain reachable with large text', (
     tester,
   ) async {
