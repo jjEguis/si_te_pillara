@@ -1,16 +1,16 @@
 # Traspaso de Si te pillara
 
-El proyecto es un juego para parejas. F0 a F3 ya están en `main`.
-F4 agrega juego remoto y está en `feat/f4-juego-remoto`, con los commits
-`8265050` del servidor y `dfb664e` de Flutter. La continuación prevista
-es revisar F4 y, cuando el propietario confirme su merge, comenzar F5.
-Comprueba la situación en GitHub al retomar el trabajo.
+El proyecto es un juego para parejas. F0 a F4 están en `main`.
+La preparación de F5 está en `feat/f5-preparacion-release`.
+Comprueba el estado del PR al retomar el trabajo. La
+[verificación de publicación](06-release.md) enlaza los resultados
+de carga, el simulacro de restauración y las decisiones pendientes.
 
 ## Antes de editar
 
 1. Ubica el clon `si_te_pillara/`, comprueba `git status --short --branch`
-   y ejecuta `git fetch origin main`. Si F4 ya se integró, parte de
-   `origin/main`. Si sigue abierto, aplica sus correcciones en la rama de F4.
+   y ejecuta `git fetch origin main`. Si F5 ya se integró, parte de
+   `origin/main`. Si sigue abierto, aplica sus correcciones en la rama de F5.
 2. Lee [AGENTS.md](../AGENTS.md), el [plan](05-plan.md), el
    [producto](02-producto.md), el [contrato REST](../contracts/openapi.yaml)
    y el [contrato WebSocket](../contracts/realtime.md).
@@ -94,17 +94,12 @@ las pruebas de Go con `-race` contra PostgreSQL y el contrato OpenAPI.
 Dos perfiles de Brave completaron una partida, consultaron el historial
 y crearon una revancha. [Capturas de F4](review/f4/README.md)
 
-## Prioridades para F5
+## Pendientes para publicar
 
-- Verifica Android e iOS en dispositivos o emuladores. Este entorno solo
-  verificó Flutter web. Incluye almacenamiento seguro, red, reconexión,
-  teclado y lector de pantalla.
-- Instrumenta latencia y errores. Reproduce las pruebas de carga del
-  plan con 50 parejas simultáneas y publica los resultados medidos con
-  su configuración de entorno.
-- Define con el propietario la política de privacidad, borrado de cuenta
-  y retención. Implementa los cambios tras la decisión y verifica
-  respaldos, restauración, HTTPS, WSS y orígenes permitidos.
-- Confirma con el propietario el catálogo definitivo, la marca y las
-  licencias, el destino de hosting y el canal de distribución antes
-  de preparar la publicación. Los contenidos siguen siendo provisionales.
+- Revisa las comprobaciones nativas del PR. Completa la revisión en
+  dispositivos reales de almacenamiento seguro, red y accesibilidad.
+- La carga local de 50 parejas y la restauración de QA ya están
+  documentadas. Repite las verificaciones con el hosting definitivo.
+- Obtén del propietario la política de privacidad, borrado y retención,
+  el catálogo definitivo, las licencias y marca, y el destino de
+  distribución. Continúa la preparación según esas decisiones.

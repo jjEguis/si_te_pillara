@@ -5,6 +5,7 @@ import (
 	"errors"
 	"fmt"
 	"log/slog"
+	"net"
 	"net/http"
 	"os"
 	"os/signal"
@@ -15,6 +16,8 @@ import (
 	"github.com/jackc/pgx/v5/stdlib"
 	"github.com/jjEguis/si_te_pillara/backend/internal/api"
 	"github.com/jjEguis/si_te_pillara/backend/internal/platform/database"
+	"github.com/jjEguis/si_te_pillara/backend/internal/platform/httpapi"
+	"github.com/jjEguis/si_te_pillara/backend/internal/platform/metrics"
 )
 
 func main() {
@@ -48,8 +51,28 @@ func run(ctx context.Context) error {
 	if address == "" {
 		address = "127.0.0.1:8080"
 	}
+	proxyIP, err := httpapi.ProxyIP(os.Getenv("TRUSTED_PROXY_CIDRS"))
+	if err != nil {
+		return err
+	}
+	recorder := &metrics.Recorder{}
+	if metricsAddr := os.Getenv("METRICS_ADDR"); metricsAddr != "" {
+		listener, err := net.Listen("tcp", metricsAddr)
+		if err != nil {
+			return err
+		}
+		mux := http.NewServeMux()
+		mux.Handle("GET /metrics", recorder)
+		admin := &http.Server{Handler: mux, ReadHeaderTimeout: 3 * time.Second, WriteTimeout: 5 * time.Second}
+		defer admin.Close()
+		go func() {
+			if err := admin.Serve(listener); !errors.Is(err, http.ErrServerClosed) {
+				slog.Error("metrics stopped", "error", err)
+			}
+		}()
+	}
 	server := &http.Server{
-		Addr: address, Handler: api.New(db),
+		Addr: address, Handler: proxyIP(api.NewObserved(db, recorder)),
 		ReadHeaderTimeout: 3 * time.Second, ReadTimeout: 10 * time.Second,
 		WriteTimeout: 10 * time.Second, IdleTimeout: 60 * time.Second, MaxHeaderBytes: 16 << 10,
 	}
