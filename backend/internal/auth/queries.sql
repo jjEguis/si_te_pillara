@@ -4,6 +4,15 @@ INSERT INTO credentials (user_id, password_hash) VALUES ($1, $2);
 -- name: GetPasswordHash :one
 SELECT password_hash FROM credentials WHERE user_id = $1;
 
+-- name: LockGoogleSubject :exec
+SELECT pg_advisory_xact_lock(hashtextextended(sqlc.arg(subject)::text, 0));
+
+-- name: FindGoogleAccount :one
+SELECT user_id FROM google_accounts WHERE subject = $1;
+
+-- name: CreateGoogleAccount :exec
+INSERT INTO google_accounts (subject, user_id) VALUES ($1, $2);
+
 -- name: CreateSession :one
 INSERT INTO sessions (user_id, access_hash, refresh_hash, access_expires_at, expires_at)
 VALUES ($1, $2, $3, statement_timestamp() + interval '15 minutes', statement_timestamp() + interval '30 days')

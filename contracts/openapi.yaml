@@ -108,6 +108,42 @@ paths:
           $ref: '#/components/responses/Error'
         default:
           $ref: '#/components/responses/Error'
+  /v1/auth/google:
+    post:
+      tags:
+      - Cuentas
+      operationId: loginWithGoogle
+      summary: Crea una cuenta con Google o inicia una sesión existente
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              required: [idToken]
+              properties:
+                idToken:
+                  type: string
+                  minLength: 1
+                  description: Credencial de identidad emitida por Google para el cliente OAuth de la app.
+      responses:
+        '200':
+          description: Sesión emitida.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Session'
+        '401':
+          $ref: '#/components/responses/Error'
+        '409':
+          $ref: '#/components/responses/Error'
+        '429':
+          $ref: '#/components/responses/Error'
+        '503':
+          $ref: '#/components/responses/Error'
+        default:
+          $ref: '#/components/responses/Error'
   /v1/auth/refresh:
     post:
       tags:

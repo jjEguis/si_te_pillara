@@ -145,6 +145,15 @@ class OnlineRepository {
         ),
       );
 
+  Future<void> googleAccount(String idToken) async => _save(
+    await _request(
+      'POST',
+      '/v1/auth/google',
+      auth: false,
+      data: {'idToken': idToken},
+    ),
+  );
+
   Future<void> logout() async {
     try {
       await _send('POST', '/v1/auth/logout');

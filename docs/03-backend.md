@@ -42,6 +42,7 @@ Restricciones FK, CHECK de estados, puntos no negativos, roles distintos, perten
 |---|---|
 | POST /v1/auth/register | Crear cuenta |
 | POST /v1/auth/login | Emitir sesión |
+| POST /v1/auth/google | [Crear cuenta o emitir sesión con Google](07-auth-google.md) |
 | POST /v1/auth/refresh | Rotar refresh |
 | POST /v1/auth/logout | Revocar sesión |
 | GET/PATCH /v1/me | Perfil |
