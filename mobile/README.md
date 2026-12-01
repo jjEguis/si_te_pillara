@@ -42,6 +42,9 @@ muestra los resultados de la pareja vinculada.
 La [revisión de F4](../docs/review/f4/README.md) reúne las capturas
 del juego en línea y la comprobación con dos clientes.
 
+El [acceso con Google](../docs/07-auth-google.md) requiere configurar
+el cliente OAuth y las opciones de compilación de cada plataforma.
+
 ## Catálogo provisional
 
 `assets/catalog/categories.json` contiene las categorías y los filtros.

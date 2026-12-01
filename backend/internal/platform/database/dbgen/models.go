@@ -74,6 +74,11 @@ type GamePlayer struct {
 	UserID uuid.UUID
 }
 
+type GoogleAccount struct {
+	Subject string
+	UserID  uuid.UUID
+}
+
 type Invitation struct {
 	ID        uuid.UUID
 	CoupleID  uuid.UUID

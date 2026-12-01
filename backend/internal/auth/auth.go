@@ -129,10 +129,14 @@ func (h *Handler) Login(w http.ResponseWriter, r *http.Request) {
 	ctx := r.Context()
 	profile, err := users.ByEmail(ctx, h.queries, email)
 	record := h.dummy
+	hasPassword := false
 	switch {
 	case err == nil:
-		record, err = h.queries.GetPasswordHash(ctx, profile.ID)
-		if err != nil {
+		hash, err := h.queries.GetPasswordHash(ctx, profile.ID)
+		if err == nil {
+			record = hash
+			hasPassword = true
+		} else if !errors.Is(err, sql.ErrNoRows) {
 			httpapi.Internal(w, r, err)
 			return
 		}
@@ -145,7 +149,7 @@ func (h *Handler) Login(w http.ResponseWriter, r *http.Request) {
 	}
 	matches := verifyPassword(input.Password, record)
 	<-h.work
-	if !matches || profile.ID == uuid.Nil {
+	if !matches || !hasPassword {
 		httpapi.Unauthorized(w, r)
 		return
 	}

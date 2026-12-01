@@ -1,7 +1,7 @@
 # Traspaso de Si te pillara
 
-El proyecto es un juego para parejas. F0 a F4 están en `main`.
-La preparación de F5 está en `feat/f5-preparacion-release`.
+El proyecto es un juego para parejas. F0 a F5 están en `main`.
+La rama `feat/acceso-google` añade el [acceso con Google](07-auth-google.md).
 Comprueba el estado del PR al retomar el trabajo. La
 [verificación de publicación](06-release.md) enlaza los resultados
 de carga, el simulacro de restauración y las decisiones pendientes.
@@ -9,8 +9,8 @@ de carga, el simulacro de restauración y las decisiones pendientes.
 ## Antes de editar
 
 1. Ubica el clon `si_te_pillara/`, comprueba `git status --short --branch`
-   y ejecuta `git fetch origin main`. Si F5 ya se integró, parte de
-   `origin/main`. Si sigue abierto, aplica sus correcciones en la rama de F5.
+   y ejecuta `git fetch origin main`. Parte de `origin/main` para el
+   siguiente cambio o continúa en la rama del PR pendiente.
 2. Lee [AGENTS.md](../AGENTS.md), el [plan](05-plan.md), el
    [producto](02-producto.md), el [contrato REST](../contracts/openapi.yaml)
    y el [contrato WebSocket](../contracts/realtime.md).

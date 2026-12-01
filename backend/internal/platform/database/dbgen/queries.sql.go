@@ -83,6 +83,20 @@ func (q *Queries) CreateCredentials(ctx context.Context, arg CreateCredentialsPa
 	return err
 }
 
+const createGoogleAccount = `-- name: CreateGoogleAccount :exec
+INSERT INTO google_accounts (subject, user_id) VALUES ($1, $2)
+`
+
+type CreateGoogleAccountParams struct {
+	Subject string
+	UserID  uuid.UUID
+}
+
+func (q *Queries) CreateGoogleAccount(ctx context.Context, arg CreateGoogleAccountParams) error {
+	_, err := q.db.ExecContext(ctx, createGoogleAccount, arg.Subject, arg.UserID)
+	return err
+}
+
 const createSession = `-- name: CreateSession :one
 INSERT INTO sessions (user_id, access_hash, refresh_hash, access_expires_at, expires_at)
 VALUES ($1, $2, $3, statement_timestamp() + interval '15 minutes', statement_timestamp() + interval '30 days')
@@ -172,6 +186,17 @@ func (q *Queries) FindActiveCouple(ctx context.Context, userID uuid.UUID) (FindA
 	var i FindActiveCoupleRow
 	err := row.Scan(&i.ID, &i.CreatedAt, &i.PartnerID)
 	return i, err
+}
+
+const findGoogleAccount = `-- name: FindGoogleAccount :one
+SELECT user_id FROM google_accounts WHERE subject = $1
+`
+
+func (q *Queries) FindGoogleAccount(ctx context.Context, subject string) (uuid.UUID, error) {
+	row := q.db.QueryRowContext(ctx, findGoogleAccount, subject)
+	var user_id uuid.UUID
+	err := row.Scan(&user_id)
+	return user_id, err
 }
 
 const findSession = `-- name: FindSession :one
@@ -306,6 +331,15 @@ func (q *Queries) ListCategories(ctx context.Context) ([]ListCategoriesRow, erro
 		return nil, err
 	}
 	return items, nil
+}
+
+const lockGoogleSubject = `-- name: LockGoogleSubject :exec
+SELECT pg_advisory_xact_lock(hashtextextended($1::text, 0))
+`
+
+func (q *Queries) LockGoogleSubject(ctx context.Context, subject string) error {
+	_, err := q.db.ExecContext(ctx, lockGoogleSubject, subject)
+	return err
 }
 
 const lockUser = `-- name: LockUser :one

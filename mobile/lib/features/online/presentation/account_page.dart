@@ -1,8 +1,19 @@
+import 'dart:async';
+
+import 'package:flutter/foundation.dart';
+import 'package:google_sign_in/google_sign_in.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../shared/widgets/design_widgets.dart';
 import '../../game/presentation/game_frame.dart';
 import '../data/online.dart';
+import 'google_button.dart'
+    if (dart.library.js_interop) 'google_button_web.dart';
+
+const _googleClient = String.fromEnvironment('GOOGLE_CLIENT_ID');
+const _googleIOSClient = String.fromEnvironment('GOOGLE_IOS_CLIENT_ID');
+final _google = GoogleSignIn.instance;
+Future<void>? _googleInitialization;
 
 class AccountPage extends StatefulWidget {
   const AccountPage({
@@ -25,37 +36,99 @@ class _AccountPageState extends State<AccountPage> {
   final _password = TextEditingController();
   final _name = TextEditingController();
   bool _busy = false;
+  bool _googleReady = false;
+  StreamSubscription<GoogleSignInAuthenticationEvent>? _googleEvents;
   String? _error;
 
   @override
+  void initState() {
+    super.initState();
+    final enabled =
+        _googleClient.isNotEmpty &&
+        (kIsWeb ||
+            defaultTargetPlatform == TargetPlatform.android ||
+            (defaultTargetPlatform == TargetPlatform.iOS &&
+                _googleIOSClient.isNotEmpty));
+    if (enabled) unawaited(_prepareGoogle());
+  }
+
+  Future<void> _prepareGoogle() async {
+    try {
+      await (_googleInitialization ??= _google.initialize(
+        clientId: kIsWeb
+            ? _googleClient
+            : defaultTargetPlatform == TargetPlatform.iOS
+            ? _googleIOSClient
+            : null,
+        serverClientId: kIsWeb ? null : _googleClient,
+      )).timeout(const Duration(seconds: 10));
+      if (!mounted) return;
+      if (kIsWeb) {
+        _googleEvents = _google.authenticationEvents.listen((event) {
+          if (event case GoogleSignInAuthenticationEventSignIn(:final user)) {
+            unawaited(_submit(() => _finishGoogle(user)));
+          }
+        }, onError: _showError);
+      }
+      setState(() => _googleReady = true);
+    } catch (_) {
+      _showError(
+        const OnlineError(
+          'GOOGLE_DISABLED',
+          'El acceso con Google no está disponible.',
+        ),
+      );
+    }
+  }
+
+  @override
   void dispose() {
+    unawaited(_googleEvents?.cancel());
     _email.dispose();
     _password.dispose();
     _name.dispose();
     super.dispose();
   }
 
-  Future<void> _submit() async {
+  void _showError(Object error) {
+    if (!mounted ||
+        (error is GoogleSignInException &&
+            error.code == GoogleSignInExceptionCode.canceled)) {
+      return;
+    }
+    setState(
+      () => _error = switch (error) {
+        OnlineError() => error.message,
+        GoogleSignInException() =>
+          'No pudimos conectar con Google. Inténtalo de nuevo.',
+        _ => 'No pudimos guardar la sesión en este dispositivo.',
+      },
+    );
+  }
+
+  Future<void> _finishGoogle(GoogleSignInAccount user) async {
+    final token = user.authentication.idToken;
+    if (token == null || token.isEmpty) {
+      throw const OnlineError(
+        'INVALID_GOOGLE_CREDENTIAL',
+        'No pudimos verificar tu cuenta de Google. Inténtalo de nuevo.',
+      );
+    }
+    await widget.repository.googleAccount(token);
+  }
+
+  Future<void> _submit(Future<void> Function() signIn) async {
+    if (!mounted || _busy) return;
     FocusScope.of(context).unfocus();
     setState(() {
       _busy = true;
       _error = null;
     });
     try {
-      await widget.repository.account(
-        _email.text.trim(),
-        _password.text,
-        name: widget.register ? _name.text.trim() : null,
-      );
+      await signIn();
       if (mounted) widget.onSuccess();
     } catch (e) {
-      if (mounted) {
-        setState(
-          () => _error = e is OnlineError
-              ? e.message
-              : 'No pudimos guardar la sesión en este dispositivo.',
-        );
-      }
+      _showError(e);
     } finally {
       if (mounted) setState(() => _busy = false);
     }
@@ -70,7 +143,15 @@ class _AccountPageState extends State<AccountPage> {
       footer: PillButton(
         label: title,
         primary: true,
-        onPressed: _busy ? null : _submit,
+        onPressed: _busy
+            ? null
+            : () => _submit(
+                () => widget.repository.account(
+                  _email.text.trim(),
+                  _password.text,
+                  name: widget.register ? _name.text.trim() : null,
+                ),
+              ),
       ),
       child: AutofillGroup(
         child: Column(
@@ -112,6 +193,16 @@ class _AccountPageState extends State<AccountPage> {
                     : null,
               ),
             ),
+            if (_googleReady) ...[
+              const SizedBox(height: 24),
+              googleButton(
+                _busy
+                    ? null
+                    : () => _submit(
+                        () async => _finishGoogle(await _google.authenticate()),
+                      ),
+              ),
+            ],
             if (_error case final String error) ...[
               const SizedBox(height: 16),
               Semantics(
