@@ -1,0 +1,20 @@
+services:
+  - type: web
+    name: si-te-pillara-beta-api
+    runtime: docker
+    rootDir: backend
+    region: virginia
+    plan: free
+    autoDeployTrigger: "off"
+    healthCheckPath: /readyz
+    envVars:
+      - key: HTTP_ADDR
+        value: "0.0.0.0:10000"
+      - key: PGSSLMODE
+        value: verify-full
+      - key: PGSSLROOTCERT
+        value: /etc/ssl/pillara/supabase-prod-ca-2021.crt
+      - key: WEB_ORIGIN
+        value: https://si-te-pillara.invalid
+      - key: DATABASE_URL
+        sync: false
