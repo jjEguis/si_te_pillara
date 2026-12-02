@@ -4,6 +4,7 @@ import '../../../app/theme/pillara_theme.dart';
 import '../../../shared/widgets/design_widgets.dart';
 import '../domain/local_game.dart';
 import 'game_frame.dart';
+import 'game_scoreboard.dart';
 
 class GameResultsPage extends StatefulWidget {
   const GameResultsPage({
@@ -53,73 +54,15 @@ class _GameResultsPageState extends State<GameResultsPage> {
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           const SizedBox(height: 36),
-          Icon(
-            winner == null
-                ? Icons.favorite_border_rounded
-                : Icons.emoji_events_outlined,
-            size: 72,
-            color: PillaraTokens.pink,
+          GameScoreboard(
+            players: [
+              (name: game.first, score: first),
+              (name: game.second, score: second),
+            ],
+            competitive: competitive,
+            opportunities: game.opportunities,
+            winner: winner,
           ),
-          const SizedBox(height: 18),
-          Text(
-            '¡Partida terminada!',
-            textAlign: TextAlign.center,
-            style: Theme.of(context).textTheme.displaySmall
-                ?.copyWith(fontSize: 36),
-          ),
-          const SizedBox(height: 10),
-          Text(
-            switch (winner) {
-              0 || 1 => '${game.name(winner!)} ganó la partida',
-              _ when !competitive => 'Partida casual',
-              _ when game.opportunities == 0 => 'Sin resultado competitivo',
-              _ => 'Empate',
-            },
-            textAlign: TextAlign.center,
-            style: Theme.of(context).textTheme.titleMedium,
-          ),
-          if (competitive) ...[
-            const SizedBox(height: 24),
-            GlassCard(
-              radius: 20,
-              child: Padding(
-                padding: const EdgeInsets.symmetric(
-                  vertical: 20,
-                  horizontal: 10,
-                ),
-                child: Row(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    for (var player = 0; player < 2; player++)
-                      Expanded(
-                        child: Column(
-                          children: [
-                            if (winner == player)
-                              const Icon(
-                                Icons.workspace_premium_outlined,
-                                color: PillaraTokens.peach,
-                              )
-                            else if (winner != null)
-                              const SizedBox(height: 24),
-                            Text(
-                              game.name(player),
-                              textAlign: TextAlign.center,
-                            ),
-                            const SizedBox(height: 7),
-                            Text(
-                              '${game.score(player)} de ${game.opportunities}',
-                              textAlign: TextAlign.center,
-                              style: Theme.of(context).textTheme.titleLarge,
-                            ),
-                            const Text('aciertos'),
-                          ],
-                        ),
-                      ),
-                  ],
-                ),
-              ),
-            ),
-          ],
           const SizedBox(height: 20),
           Text(
             '${game.opportunities} ${game.opportunities == 1 ? 'ronda jugada' : 'rondas jugadas'} · ${game.skipped} ${game.skipped == 1 ? 'omitida' : 'omitidas'}',

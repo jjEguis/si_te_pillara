@@ -6,6 +6,7 @@ import '../../../app/theme/pillara_theme.dart';
 import '../../../shared/widgets/design_widgets.dart';
 import '../../game/domain/local_game.dart';
 import '../../game/presentation/game_frame.dart';
+import '../../game/presentation/game_scoreboard.dart';
 import '../data/online.dart';
 import '../data/online_feed.dart';
 import 'online_pair_page.dart';
@@ -563,85 +564,77 @@ class _OnlineGamePageState extends State<OnlineGamePage> {
   );
 
   Widget _results(OnlineGame game) {
+    if (game.status == 'CANCELLED') {
+      return Text(
+        'Partida abandonada',
+        textAlign: TextAlign.center,
+        style: Theme.of(context).textTheme.displaySmall,
+      );
+    }
     final players = game.players;
-    final noRounds = game.played == 0;
-    final outcome = !game.competitive
-        ? 'Partida casual'
-        : noRounds
-        ? 'Sin resultado competitivo'
+    final played = game.played ?? game.count;
+    final winner = !game.competitive || played == 0 || game.tied
+        ? -1
         : game.winnerId != null
-        ? '${_name(game, game.winnerId!)} ganó la partida'
-        : game.tied || players[0].score == players[1].score
-        ? 'Empate'
-        : '${(players[0].score > players[1].score ? players[0] : players[1]).name} ganó la partida';
+        ? players.indexWhere((player) => player.id == game.winnerId)
+        : players.length != 2 || players[0].score == players[1].score
+        ? -1
+        : (players[0].score > players[1].score ? 0 : 1);
     return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        Text(
-          game.status == 'CANCELLED'
-              ? 'Partida abandonada'
-              : '¡Partida terminada!',
-          textAlign: TextAlign.center,
-          style: Theme.of(context).textTheme.displaySmall
-              ?.copyWith(fontSize: 35),
-        ),
-        if (game.status == 'COMPLETED') ...[
-          const SizedBox(height: 16),
-          Text(outcome, textAlign: TextAlign.center),
-          const SizedBox(height: 14),
-          if (game.competitive)
-            for (final p in players)
-              ListTile(
-                title: Text(p.name),
-                trailing: Text(
-                  game.phased
-                      ? '${p.score} de ${game.played ?? game.count}'
-                      : '${p.score}',
-                ),
-              ),
-          if (!game.phased || (game.skipped ?? 0) > 0)
-            Text(
-              '${game.played} jugadas · ${game.skipped} omitidas',
-              style: const TextStyle(color: PillaraTokens.muted),
-            ),
-          if (game.details.isNotEmpty) ...[
-            const SizedBox(height: 16),
-            ExpansionTile(
-              title: const Text('Ver detalle de respuestas'),
-              subtitle: const Text('Disponible durante 24 horas'),
-              children: [
-                for (final detail in game.details)
-                  Padding(
-                    padding: const EdgeInsets.only(bottom: 16),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.stretch,
-                      children: [
-                        Text(
-                          detail.prompt,
-                          style: Theme.of(context).textTheme.titleMedium,
-                        ),
-                        const SizedBox(height: 8),
-                        _response(
-                          'Respuesta de ${_name(game, detail.subjectId)}',
-                          detail.answer,
-                        ),
-                        const SizedBox(height: 6),
-                        _response(
-                          'Predicción de ${_name(game, detail.predictorId)}',
-                          detail.prediction,
-                        ),
-                        const SizedBox(height: 6),
-                        Text(
-                          detail.accepted
-                              ? 'Acierto · +1 punto'
-                              : 'No coincidió',
-                          style: const TextStyle(color: PillaraTokens.muted),
-                        ),
-                      ],
-                    ),
-                  ),
-              ],
-            ),
+        GameScoreboard(
+          players: [
+            for (final player in players)
+              (name: player.name, score: player.score),
           ],
+          competitive: game.competitive,
+          opportunities: played,
+          winner: winner < 0 ? null : winner,
+        ),
+        const SizedBox(height: 14),
+        if (!game.phased || (game.skipped ?? 0) > 0)
+          Text(
+            '$played jugadas · ${game.skipped ?? 0} omitidas',
+            textAlign: TextAlign.center,
+            style: const TextStyle(color: PillaraTokens.muted),
+          ),
+        if (game.details.isNotEmpty) ...[
+          const SizedBox(height: 16),
+          ExpansionTile(
+            title: const Text('Ver detalle de respuestas'),
+            subtitle: const Text('Disponible durante 24 horas'),
+            children: [
+              for (final detail in game.details)
+                Padding(
+                  padding: const EdgeInsets.only(bottom: 16),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      Text(
+                        detail.prompt,
+                        style: Theme.of(context).textTheme.titleMedium,
+                      ),
+                      const SizedBox(height: 8),
+                      _response(
+                        'Respuesta de ${_name(game, detail.subjectId)}',
+                        detail.answer,
+                      ),
+                      const SizedBox(height: 6),
+                      _response(
+                        'Predicción de ${_name(game, detail.predictorId)}',
+                        detail.prediction,
+                      ),
+                      const SizedBox(height: 6),
+                      Text(
+                        detail.accepted ? 'Acierto · +1 punto' : 'No coincidió',
+                        style: const TextStyle(color: PillaraTokens.muted),
+                      ),
+                    ],
+                  ),
+                ),
+            ],
+          ),
         ],
       ],
     );
