@@ -42,3 +42,12 @@ y la atribución de IP del proxy para el límite de intentos. Mantén
 `METRICS_ADDR` sin configurar en el servicio público.
 El [acceso con Google](07-auth-google.md) se activa cuando el dominio
 del frontend esté autorizado en Google.
+
+## Actualización a partidas por bloques
+
+Actualiza Render y Cloudflare en la misma ventana de despliegue. La
+API actualizada crea partidas por bloques y la compilación nueva las
+puede leer. Después de publicar, recarga las pestañas que estaban abiertas.
+Si `INVITE_CODE_KEY` aún no existe en el servicio actual de Render,
+genera un valor estable con `openssl rand -hex 32` y guárdalo en Render.
+Para activar Google, usa el mismo cliente OAuth web en ambos despliegues.

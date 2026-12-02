@@ -1,25 +1,29 @@
 # Especificación funcional
+
 ## MVP
-Inicio, exploración, modo competitivo local y remoto, perfil, vinculación, historial y resultados. Sin chat, pagos, ranking global ni preguntas generadas por IA. Modo casual sin puntos incluido en MVP; pregunta diaria queda para fase posterior. Aplicación gratuita inicialmente. Registro solo para online y guardar progreso en cuenta.
 
-Categorías: Nuestra historia, ¿Cuánto me conoces?, Preguntas trampa, Nuestro futuro, Sin filtros, Conexión profunda. Ambos modos admiten preguntas abiertas y de selección múltiple. En competitivo abierto, el titular valida el acierto después de revelar ambas respuestas (propuesta pendiente de confirmación); sin IA. Sin filtros es opcional, con posibilidad de omitir sin penalización. No presentar el resultado como medida psicológica del amor.
+Inicio, exploración, juego competitivo local y remoto, perfil, vinculación, historial y resultados. Sin chat, pagos, ranking global ni preguntas generadas por IA. La app es gratuita inicialmente. La pregunta diaria queda para una fase posterior. El registro se usa para jugar en línea y retomar el progreso.
 
-## Reglas propuestas
-Partida de 5, 10 o 15 preguntas (15 provisional), cada pregunta tiene dos turnos (uno por jugador como titular). En cada turno titular responde sobre sí mismo y pareja predice su opción. Ambos pueden enviar en cualquier orden en remoto. Cada acierto suma 1 al predictor, fallo: 0. En preguntas abiertas se propone validación del titular. En casual no hay puntos ni ganador. Empate válido. Sin bonus de velocidad. Si se omite un turno, se omite también el turno espejo de esa pregunta para mantener oportunidades iguales; si ya hubo puntos en el espejo, se revierten en la misma transacción. Mostrar omisiones claramente. No revelar respuesta antes de ambas confirmaciones. Resultado con aciertos, oportunidades válidas y puntos. Si no hay oportunidades válidas, mostrar sin resultado competitivo.
+Las categorías son Nuestra historia, ¿Cuánto me conoces?, Preguntas trampa, Nuestro futuro, Sin filtros y Conexión profunda. Hay preguntas abiertas y de selección múltiple. El resultado no es una medida psicológica de la relación. En línea se puede elegir una categoría o dejar que la ruleta elija una para toda la partida. La ruleta prioriza las categorías disponibles que aún no salieron para la pareja y después las que llevan más tiempo sin salir.
+
+## Partidas nuevas
+
+Todas las partidas tienen 10 rondas con las mismas preguntas para ambas personas. Cada persona confirma sus respuestas sobre sí misma a su ritmo. Cuando ambas terminan, cada una adivina las respuestas de su pareja, también a su ritmo. La app conserva cada confirmación. En línea se puede volver desde la tarjeta de **Pareja**, que indica qué hacer o quién sigue jugando.
+
+Al terminar las predicciones se revelan las respuestas. La selección múltiple se corrige al comparar opciones. En las preguntas abiertas, quien dio la respuesta original decide si la predicción fue equivalente. Cada acierto suma un punto a quien adivinó. Gana quien tiene más puntos y los totales iguales producen un empate. Se muestra primero el marcador y se puede abrir el detalle o iniciar una revancha.
+
+En la fase de respuestas se puede omitir una pregunta para ambos jugadores. En local también se puede omitir durante las predicciones. El marcador refleja las oportunidades válidas y las omisiones. Si se omiten todas, el resumen indica que no hay un resultado competitivo. Abandonar cierra la partida y no cuenta como una derrota. Las partidas creadas antes del cambio conservan sus reglas y duración originales.
 
 ## Flujos
-- Local: nombres temporales, categoría, cantidad, respuesta secreta, pantalla neutra de entrega, predicción, revelación, cambio de roles, resultados. No enviar respuestas al servidor. Historial local opcional sin contenido íntimo.
-- Remoto: registro/login, vincular por código de un solo uso, crear partida, aceptar invitación, responder, esperar, revelar, confirmar continuación, resultados. Si alguien sale, conservar partida y permitir reanudar o abandonar. Abandono no cuenta como derrota.
-- Pareja: un vínculo activo por usuario; desvincular requiere confirmación y revoca acceso a partidas activas. Historial compartido deja de ser accesible tras desvinculación (política inicial propuesta). Eliminación de cuenta y retención requieren definición antes de publicar.
 
-## Estados
-WAITING -> ACTIVE -> COMPLETED; WAITING/ACTIVE -> CANCELLED. Turno OPEN -> REVEALED -> ADVANCED (en competitivo abierto, validación antes de avanzar); SKIPPED alternativa a REVEALED. Ambos confirman avance en remoto; reintentos no duplican avance. Solo participantes pueden actuar. El servidor determina roles, pregunta, turno y puntos. Cliente no decide ganador remoto.
+- **Local.** Nombres temporales y pantalla neutra al entregar el celular entre bloques. Las respuestas se guardan en memoria durante la partida y el detalle queda disponible hasta salir del resultado. El historial local solo guarda el resumen.
+- **Remoto.** Registro o acceso, vinculación por código de seis caracteres y de un solo uso, invitación a partida y progreso independiente. La persona que recibe la invitación debe aceptarla. El detalle de resultados está disponible para los dos participantes durante 24 horas. El historial guarda resúmenes.
+- **Pareja.** Un vínculo activo por usuario. Desvincular requiere confirmación, cancela las partidas activas y revoca el acceso al historial compartido. La eliminación de cuenta y la retención general quedan pendientes de definición antes de la publicación final.
 
-## Criterios de aceptación
-- Dos personas obtienen igual número de oportunidades válidas.
-- Respuesta ajena nunca aparece en payload previo a revelación.
-- Reintentar envío no duplica puntos; reconectar recupera estado.
-- No se puede aceptar invitación propia, vencida o usada.
-- Categoría sin preguntas suficientes informa y no inicia partida.
-- No se muestran pantallas vacías, errores técnicos crudos ni botones sin acción.
-- El usuario puede abandonar o saltar contenido incómodo.
+## Estados y criterios de aceptación
+
+- El ciclo remoto sigue `WAITING → ACTIVE → COMPLETED`. Al abandonar, pasa de `WAITING` o `ACTIVE` a `CANCELLED`.
+- En el flujo nuevo las fases son `ANSWER → PREDICT → REVIEW → RESULTS`. En una partida de selección múltiple, la corrección automática lleva directamente al resultado.
+- Cualquiera puede terminar su bloque antes que su pareja. Confirmar una respuesta, reconectar o reintentar no adelanta a la otra persona ni duplica puntos.
+- El servidor determina los participantes, la fase y el marcador. Las respuestas ajenas quedan ocultas hasta que ambas personas terminan de adivinar.
+- Los códigos propios, vencidos o usados se rechazan. Las categorías sin suficientes preguntas se excluyen de la ruleta.
