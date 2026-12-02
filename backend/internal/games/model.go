@@ -7,19 +7,25 @@ import (
 )
 
 const (
-	waiting   = "WAITING"
-	active    = "ACTIVE"
-	completed = "COMPLETED"
-	cancelled = "CANCELLED"
-	open      = "OPEN"
-	revealed  = "REVEALED"
+	waiting       = "WAITING"
+	active        = "ACTIVE"
+	completed     = "COMPLETED"
+	cancelled     = "CANCELLED"
+	open          = "OPEN"
+	revealed      = "REVEALED"
+	answerPhase   = "ANSWER"
+	predictPhase  = "PREDICT"
+	reviewPhase   = "REVIEW"
+	resultsPhase  = "RESULTS"
+	newGameRounds = 10
 )
 
 type CreateInput struct {
-	CategoryID    uuid.UUID `json:"categoryId"`
-	QuestionCount int       `json:"questionCount"`
-	Mode          string    `json:"mode"`
-	QuestionType  string    `json:"questionType"`
+	CategoryID        uuid.UUID `json:"categoryId"`
+	CategorySelection string    `json:"categorySelection,omitempty"`
+	QuestionCount     int       `json:"questionCount"`
+	Mode              string    `json:"mode"`
+	QuestionType      string    `json:"questionType"`
 }
 
 type Command struct {
@@ -37,17 +43,26 @@ type Player struct {
 }
 
 type Summary struct {
-	GameID        uuid.UUID  `json:"gameId"`
-	CategoryID    uuid.UUID  `json:"categoryId"`
-	CategoryTitle string     `json:"categoryTitle"`
-	CreatedBy     uuid.UUID  `json:"createdBy"`
-	Mode          string     `json:"mode"`
-	QuestionType  string     `json:"questionType"`
-	QuestionCount int        `json:"questionCount"`
-	Status        string     `json:"status"`
-	Version       int64      `json:"version"`
-	CreatedAt     time.Time  `json:"createdAt"`
-	CompletedAt   *time.Time `json:"completedAt,omitempty"`
+	GameID            uuid.UUID  `json:"gameId"`
+	CategoryID        uuid.UUID  `json:"categoryId"`
+	CategoryTitle     string     `json:"categoryTitle"`
+	CreatedBy         uuid.UUID  `json:"createdBy"`
+	Mode              string     `json:"mode"`
+	QuestionType      string     `json:"questionType"`
+	QuestionCount     int        `json:"questionCount"`
+	Status            string     `json:"status"`
+	Version           int64      `json:"version"`
+	CreatedAt         time.Time  `json:"createdAt"`
+	CompletedAt       *time.Time `json:"completedAt,omitempty"`
+	Phase             string     `json:"phase,omitempty"`
+	CategorySelection string     `json:"categorySelection,omitempty"`
+	*PhaseProgress
+}
+
+type PhaseProgress struct {
+	OwnProgress     int `json:"ownProgress"`
+	PartnerProgress int `json:"partnerProgress"`
+	PhaseTotal      int `json:"phaseTotal"`
 }
 
 type Option struct {
@@ -77,10 +92,21 @@ type Reveal struct {
 
 type Snapshot struct {
 	Summary
-	Players       []Player `json:"players"`
-	Turn          *Turn    `json:"turn,omitempty"`
-	PlayedRounds  int      `json:"playedRounds"`
-	SkippedRounds int      `json:"skippedRounds"`
+	Players       []Player       `json:"players"`
+	Turn          *Turn          `json:"turn,omitempty"`
+	PlayedRounds  int            `json:"playedRounds"`
+	SkippedRounds int            `json:"skippedRounds"`
+	Details       []ResultDetail `json:"details,omitempty"`
+	WinnerID      *uuid.UUID     `json:"winnerId,omitempty"`
+	Tied          bool           `json:"tied,omitempty"`
+}
+
+type ResultDetail struct {
+	Ordinal     int       `json:"ordinal"`
+	Prompt      string    `json:"prompt"`
+	SubjectID   uuid.UUID `json:"subjectId"`
+	PredictorID uuid.UUID `json:"predictorId"`
+	Reveal
 }
 
 type Event struct {

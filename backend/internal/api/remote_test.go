@@ -86,6 +86,13 @@ func TestRemoteGameWithPostgreSQL(t *testing.T) {
 	if waiting.Status != "WAITING" || waiting.Turn != nil {
 		t.Fatal("waiting game exposed a turn")
 	}
+	// Reconstruct the shape of a five-round invitation made before the phase migration.
+	if _, err := db.ExecContext(t.Context(), `DELETE FROM turns WHERE game_id=$1 AND ordinal>=10`, waiting.GameID); err != nil {
+		t.Fatal(err)
+	}
+	if _, err := db.ExecContext(t.Context(), `UPDATE games SET phase=NULL,category_selection=NULL,question_count=5 WHERE id=$1`, waiting.GameID); err != nil {
+		t.Fatal(err)
+	}
 	status(t, makeGame(a, "creation-key"), 201)
 	_ = ws.SetReadDeadline(time.Now().Add(3 * time.Second))
 	var event map[string]any

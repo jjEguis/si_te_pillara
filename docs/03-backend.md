@@ -18,8 +18,27 @@ el snapshot vigente sin volver a aplicar el comando. Una clave usada
 para otra solicitud devuelve conflicto. El historial entrega resúmenes
 y excluye las respuestas, que se borran cuando la partida termina o
 se abandona. Desvincular cancela las partidas pendientes en la misma
-transacción. El [contrato de avisos](../contracts/realtime.md) cubre
+transacción. Este recorrido sigue disponible para partidas anteriores.
+El [contrato de avisos](../contracts/realtime.md) cubre
 la conexión de Flutter y la recuperación de avisos perdidos.
+
+## Beta por bloques
+
+Las partidas nuevas son competitivas y tienen 10 preguntas. El `snapshot`
+expone `phase`, `ownProgress`, `partnerProgress` y `phaseTotal`. Durante
+`ANSWER` cada persona confirma sus propias respuestas y durante `PREDICT`
+confirma sus predicciones. La siguiente fase se desbloquea cuando ambos
+terminan. La fase `REVIEW` solo presenta al titular la siguiente predicción
+abierta para validar. Si no quedan preguntas abiertas, se publican los
+resultados directamente. En `RESULTS`, el detalle de respuestas está
+disponible para los participantes durante 24 horas. Go borra las respuestas
+caducadas al arrancar y cada hora, y elimina las de la pareja al desvincularla.
+El historial sigue usando resúmenes sin respuestas.
+
+La ruleta se solicita con `{ "categorySelection": "roulette" }`. Go elige
+entre las categorías activas con preguntas suficientes y prioriza las que
+tengan el sorteo más antiguo o todavía no hayan salido. Las partidas de
+selección manual no alteran esa rotación.
 
 ## Modelo relacional inicial
 - users(id, email UNIQUE normalizado, display_name, created_at); credentials(user_id, password_hash) pertenece a auth

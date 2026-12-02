@@ -22,6 +22,10 @@ func apply(ctx context.Context, tx *sql.Tx, g *gameRow, viewer uuid.UUID, c Comm
 			return false, closed
 		}
 		g.Status = active
+		if g.Phase != "" {
+			_, err := tx.ExecContext(ctx, `UPDATE turns SET status='OPEN' WHERE game_id=$1`, g.GameID)
+			return true, err
+		}
 		return true, openCurrent(ctx, tx, g)
 	case "cancel":
 		if g.Status == cancelled {
@@ -35,6 +39,9 @@ func apply(ctx context.Context, tx *sql.Tx, g *gameRow, viewer uuid.UUID, c Comm
 	}
 	if g.Status != active {
 		return false, closed
+	}
+	if g.Phase != "" {
+		return applyPhaseCommand(ctx, tx, g, viewer, c)
 	}
 	t, err := getTurn(ctx, tx, g.GameID, g.current)
 	if err != nil {
@@ -74,7 +81,7 @@ func equal[T comparable](a, b *T) bool {
 	return *a == *b
 }
 
-func submit(ctx context.Context, tx *sql.Tx, g gameRow, t turnRow, viewer uuid.UUID, c Command) (bool, error) {
+func recordAnswer(ctx context.Context, tx *sql.Tx, t turnRow, viewer uuid.UUID, c Command) (bool, error) {
 	var option *uuid.UUID
 	var text *string
 	switch t.kind {
@@ -115,10 +122,18 @@ func submit(ctx context.Context, tx *sql.Tx, g gameRow, t turnRow, viewer uuid.U
 		return false, closed
 	}
 	_, err = tx.ExecContext(ctx, `INSERT INTO answers(turn_id,user_id,option_id,answer_text) VALUES($1,$2,$3,$4)`, t.id, viewer, option, text)
+	return err == nil, err
+}
+
+func submit(ctx context.Context, tx *sql.Tx, g gameRow, t turnRow, viewer uuid.UUID, c Command) (bool, error) {
+	changed, err := recordAnswer(ctx, tx, t, viewer, c)
+	if err != nil || !changed {
+		return changed, err
+	}
+	answers, err := getAnswers(ctx, tx, t.id)
 	if err != nil {
 		return false, err
 	}
-	answers[viewer] = savedAnswer{option: option, text: text}
 	subject, a := answers[t.subject]
 	predictor, b := answers[t.predictor]
 	if !a || !b {

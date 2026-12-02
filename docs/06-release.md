@@ -20,6 +20,13 @@ errores, versiones faltantes, duplicadas ni cierres por saturación.
 El resultado corresponde a una ráfaga local. Quedan por medir la carga
 sostenida, la latencia móvil y el entorno definitivo.
 
+El 2 de diciembre de 2026 se repitió el escenario local con el flujo
+por bloques. Las 50 parejas respondieron y adivinaron 10 preguntas de
+selección múltiple cada una. En dos ejecuciones con `-race`, cada una
+con 100 conexiones, se midieron 2300 solicitudes REST (213–222 ms p95)
+y 4000 avisos WSS (392–404 ms p95). Se recibieron todos los avisos y
+las 50 partidas de cada ejecución terminaron empatadas.
+
 Ejecuta desde `backend/` con PostgreSQL local:
 
 ```sh

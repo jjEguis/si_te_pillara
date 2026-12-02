@@ -73,6 +73,13 @@ ORDER BY g.created_at DESC,g.id DESC LIMIT $6`, couple, viewer, status, cutoff, 
 		return Page{}, err
 	}
 	rows.Close()
+	for i := range page.Games {
+		game := &page.Games[i]
+		game.PhaseProgress, err = phaseProgress(ctx, tx, gameRow{Summary: *game}, viewer)
+		if err != nil {
+			return Page{}, err
+		}
+	}
 	return page, tx.Commit()
 }
 
