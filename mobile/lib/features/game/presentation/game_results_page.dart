@@ -5,7 +5,7 @@ import '../../../shared/widgets/design_widgets.dart';
 import '../domain/local_game.dart';
 import 'game_frame.dart';
 
-class GameResultsPage extends StatelessWidget {
+class GameResultsPage extends StatefulWidget {
   const GameResultsPage({
     required this.game,
     required this.onExit,
@@ -19,7 +19,15 @@ class GameResultsPage extends StatelessWidget {
   final Future<bool>? saved;
 
   @override
+  State<GameResultsPage> createState() => _GameResultsPageState();
+}
+
+class _GameResultsPageState extends State<GameResultsPage> {
+  bool _showDetails = false;
+
+  @override
   Widget build(BuildContext context) {
+    final game = widget.game;
     final competitive = game.mode == GameMode.competitive;
     final first = game.score(0);
     final second = game.score(1);
@@ -28,17 +36,17 @@ class GameResultsPage extends StatelessWidget {
         : (first > second ? 0 : 1);
     return GameFrame(
       title: 'Resultados',
-      onBack: onExit,
+      onBack: widget.onExit,
       footer: Column(
         children: [
           PillButton(
-            label: 'Jugar de nuevo',
+            label: 'Revancha',
             icon: Icons.arrow_forward_rounded,
             primary: true,
-            onPressed: onRematch,
+            onPressed: widget.onRematch,
           ),
           const SizedBox(height: 10),
-          PillButton(label: 'Volver a Inicio', onPressed: onExit),
+          PillButton(label: 'Volver a Inicio', onPressed: widget.onExit),
         ],
       ),
       child: Column(
@@ -120,9 +128,22 @@ class GameResultsPage extends StatelessWidget {
             textAlign: TextAlign.center,
             style: const TextStyle(color: PillaraTokens.muted),
           ),
-          if (saved != null)
+          if (game.opportunities > 0) ...[
+            const SizedBox(height: 20),
+            Semantics(
+              expanded: _showDetails,
+              child: PillButton(
+                label: _showDetails ? 'Ocultar detalle' : 'Ver detalle',
+                onPressed: () => setState(() => _showDetails = !_showDetails),
+              ),
+            ),
+            if (_showDetails)
+              for (final result in game.results)
+                _roundDetails(context, game, result),
+          ],
+          if (widget.saved != null)
             FutureBuilder<bool>(
-              future: saved,
+              future: widget.saved,
               builder: (context, snapshot) => snapshot.data == false
                   ? const Padding(
                       padding: EdgeInsets.only(top: 12),
@@ -137,4 +158,49 @@ class GameResultsPage extends StatelessWidget {
       ),
     );
   }
+
+  Widget _roundDetails(
+    BuildContext context,
+    LocalGame game,
+    LocalRoundResult result,
+  ) => Padding(
+    padding: const EdgeInsets.only(top: 16),
+    child: GlassCard(
+      radius: 16,
+      child: Padding(
+        padding: const EdgeInsets.all(16),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Semantics(
+              header: true,
+              child: Text(
+                '${result.round}. ${result.prompt}',
+                style: Theme.of(context).textTheme.titleMedium,
+              ),
+            ),
+            for (final (player, turn) in [result.first, result.second].indexed)
+              Padding(
+                padding: const EdgeInsets.only(top: 12),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text('Respuesta de ${game.name(player)}: ${turn.answer}'),
+                    Text(
+                      'Predicción de ${game.name(1 - player)}: ${turn.guess}',
+                      style: const TextStyle(color: PillaraTokens.muted),
+                    ),
+                    if (turn.correct case final bool correct)
+                      Text(
+                        correct ? 'Acierto · +1 punto' : 'No coincidió',
+                        style: const TextStyle(color: PillaraTokens.pink),
+                      ),
+                  ],
+                ),
+              ),
+          ],
+        ),
+      ),
+    ),
+  );
 }

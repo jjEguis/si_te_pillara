@@ -47,11 +47,21 @@ class _LocalGamePageState extends State<LocalGamePage> {
 
   @override
   Widget build(BuildContext context) {
+    final count = '${game.round} de ${game.total}';
+    final stage = game.stage;
     return GameFrame(
-      title: 'Ronda ${game.round.clamp(1, game.total)} de ${game.total}',
+      title: switch (stage) {
+        TurnStage.answer => 'Responde $count',
+        TurnStage.guess => 'Adivina $count',
+        TurnStage.handoff => 'Cambio de jugador',
+        TurnStage.reveal => 'Revisen las respuestas',
+        TurnStage.completed || TurnStage.abandoned => 'Partida',
+      },
       onBack: widget.onExit,
-      progress: game.round.clamp(1, game.total) / game.total,
-      footer: switch (game.stage) {
+      progress: stage == TurnStage.answer || stage == TurnStage.guess
+          ? game.round / game.total
+          : null,
+      footer: switch (stage) {
         TurnStage.answer || TurnStage.guess => _answerActions(),
         TurnStage.handoff => PillButton(
           label: 'Estoy listo',
@@ -61,7 +71,7 @@ class _LocalGamePageState extends State<LocalGamePage> {
         TurnStage.reveal => _revealActions(game.reveal!),
         TurnStage.completed || TurnStage.abandoned => null,
       },
-      child: switch (game.stage) {
+      child: switch (stage) {
         TurnStage.answer || TurnStage.guess => _question(game.question!),
         TurnStage.handoff => _handoff(),
         TurnStage.reveal => _reveal(game.reveal!),
@@ -103,12 +113,6 @@ class _LocalGamePageState extends State<LocalGamePage> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        if (game.mode == GameMode.competitive)
-          Text(
-            '${game.first} ${game.score(0)}  ·  ${game.score(1)} ${game.second}',
-            textAlign: TextAlign.center,
-            style: const TextStyle(color: PillaraTokens.muted),
-          ),
         const SizedBox(height: 24),
         Semantics(
           header: true,
@@ -177,25 +181,28 @@ class _LocalGamePageState extends State<LocalGamePage> {
         ),
         const SizedBox(height: 20),
         Text(
-          'Pásale el teléfono a ${game.predictor}',
+          'Pásale el teléfono a ${game.player}',
           textAlign: TextAlign.center,
           style: Theme.of(context).textTheme.titleLarge,
         ),
         const SizedBox(height: 12),
-        const Text(
-          'Pulsa Estoy listo cuando tengas el teléfono.',
+        Text(
+          switch (game.nextStage) {
+            TurnStage.answer => 'Te toca responder sobre ti.',
+            TurnStage.guess => 'Te toca adivinar qué respondió tu pareja.',
+            _ => 'Te toca revisar lo que adivinó tu pareja.',
+          },
           textAlign: TextAlign.center,
-          style: TextStyle(color: PillaraTokens.muted),
+          style: const TextStyle(color: PillaraTokens.muted),
         ),
       ],
     ),
   );
 
-  Widget _reveal(({String answer, String guess, bool? correct}) result) {
+  Widget _reveal(LocalReveal result) {
     final title = switch (result.correct) {
       true => '¡Coincidieron!',
       false => 'Esta vez no coincidieron',
-      null when game.mode == GameMode.casual => 'Así respondieron',
       null => '¿Coincidieron?',
     };
     return Column(
@@ -207,6 +214,12 @@ class _LocalGamePageState extends State<LocalGamePage> {
           textAlign: TextAlign.center,
           style: Theme.of(context).textTheme.displaySmall
               ?.copyWith(fontSize: 35),
+        ),
+        const SizedBox(height: 12),
+        Text(
+          game.question!.prompt,
+          textAlign: TextAlign.center,
+          style: const TextStyle(color: PillaraTokens.muted),
         ),
         const SizedBox(height: 28),
         Row(
@@ -235,7 +248,7 @@ class _LocalGamePageState extends State<LocalGamePage> {
                 : '0 puntos en este turno',
             textAlign: TextAlign.center,
           ),
-        ] else if (game.mode == GameMode.competitive)
+        ] else
           Text(
             '${game.subject}, confirma si la predicción cuenta como acierto.',
             textAlign: TextAlign.center,
@@ -245,8 +258,8 @@ class _LocalGamePageState extends State<LocalGamePage> {
     );
   }
 
-  Widget _revealActions(({String answer, String guess, bool? correct}) result) {
-    if (result.correct == null && game.mode == GameMode.competitive) {
+  Widget _revealActions(LocalReveal result) {
+    if (result.correct == null) {
       return Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
@@ -264,7 +277,7 @@ class _LocalGamePageState extends State<LocalGamePage> {
       );
     }
     return PillButton(
-      label: game.subject == game.first ? 'Cambiar roles' : 'Continuar',
+      label: 'Continuar',
       primary: true,
       icon: Icons.arrow_forward_rounded,
       onPressed: () => _change(game.advance),

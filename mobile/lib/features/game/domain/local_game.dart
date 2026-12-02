@@ -13,7 +13,7 @@ enum QuestionKind {
 
 enum TurnStage { answer, handoff, guess, reveal, completed, abandoned }
 
-const roundCounts = [5, 10, 15];
+const roundCount = 10;
 const answerLimit = 120;
 
 List<CatalogQuestion> selectQuestions(
@@ -40,14 +40,64 @@ List<CatalogQuestion> selectQuestions(
   };
 }
 
+typedef LocalReveal = ({String answer, String guess, bool? correct});
+
+typedef LocalRoundResult = ({
+  String prompt,
+  int round,
+  LocalReveal first,
+  LocalReveal second,
+});
+
+enum _Block {
+  answerFirst(TurnStage.answer, 0),
+  answerSecond(TurnStage.answer, 1),
+  predictFirst(TurnStage.guess, 0),
+  predictSecond(TurnStage.guess, 1),
+  reviewFirst(TurnStage.reveal, 0),
+  reviewSecond(TurnStage.reveal, 1);
+
+  const _Block(this.stage, this.player);
+  final TurnStage stage;
+  final int player;
+}
+
+class _LocalRound {
+  _LocalRound(this.question);
+
+  final CatalogQuestion question;
+  final answers = List<String?>.filled(2, null);
+  final guesses = List<String?>.filled(2, null);
+  final correct = List<bool?>.filled(2, null);
+  bool omitted = false;
+
+  LocalReveal reveal(int subject) => (
+    answer: _label(answers[subject]!),
+    guess: _label(guesses[subject]!),
+    correct: correct[subject],
+  );
+
+  String _label(String value) => switch (question) {
+    MultipleChoiceQuestion(:final options) =>
+      options.firstWhere((option) => option.id == value).label,
+    OpenQuestion() => value,
+  };
+
+  void clear() {
+    answers.fillRange(0, 2, null);
+    guesses.fillRange(0, 2, null);
+    correct.fillRange(0, 2, null);
+  }
+}
+
 class LocalGame {
   LocalGame({
     required this.first,
     required this.second,
     required this.mode,
     required List<CatalogQuestion> questions,
-  }) : _questions = List.unmodifiable(questions) {
-    if (_questions.isEmpty) {
+  }) : _rounds = questions.map(_LocalRound.new).toList() {
+    if (_rounds.isEmpty) {
       throw ArgumentError('La partida requiere preguntas.');
     }
   }
@@ -55,49 +105,55 @@ class LocalGame {
   final String first;
   final String second;
   final GameMode mode;
-  final List<CatalogQuestion> _questions;
-  final _score = [0, 0];
-  int _index = 0;
-  int _subject = 0;
-  int _skipped = 0;
-  bool _firstScored = false;
-  String? _answer;
-  String? _guess;
-  bool? _correct;
-  TurnStage _stage = TurnStage.answer;
+  final List<_LocalRound> _rounds;
+  var _index = 0;
+  var _block = _Block.answerFirst;
+  var _stage = TurnStage.answer;
 
   TurnStage get stage => _stage;
+  TurnStage get nextStage => _block.stage;
   int get round => _index + 1;
-  int get total => _questions.length;
-  int get skipped => _skipped;
-  int get opportunities =>
-      _stage == TurnStage.completed ? total - skipped : _index - skipped;
+  int get total => _rounds.length;
+  int get skipped => _rounds.where((item) => item.omitted).length;
+  int get opportunities => total - skipped;
   bool get active =>
       _stage != TurnStage.completed && _stage != TurnStage.abandoned;
 
   String name(int player) => player == 0 ? first : second;
-  int score(int player) => _score[player];
+  int score(int player) => _stage == TurnStage.completed
+      ? _rounds
+            .where((item) => !item.omitted && item.correct[1 - player] == true)
+            .length
+      : 0;
+  String get player => name(_block.player);
+  int get _subject =>
+      _block.stage == TurnStage.guess ? 1 - _block.player : _block.player;
   String get subject => name(_subject);
   String get predictor => name(1 - _subject);
-  CatalogQuestion get _question => _questions[_index];
+  _LocalRound get _current => _rounds[_index];
   CatalogQuestion? get question =>
-      active && _stage != TurnStage.handoff ? _question : null;
+      active && _stage != TurnStage.handoff ? _current.question : null;
 
-  ({String answer, String guess, bool? correct})? get reveal =>
-      _stage == TurnStage.reveal
-      ? (answer: _label(_answer!), guess: _label(_guess!), correct: _correct)
-      : null;
+  LocalReveal? get reveal =>
+      _stage == TurnStage.reveal ? _current.reveal(_subject) : null;
 
-  String _label(String value) => switch (_question) {
-    MultipleChoiceQuestion(:final options) =>
-      options.firstWhere((option) => option.id == value).label,
-    OpenQuestion() => value,
-  };
+  List<LocalRoundResult> get results => _stage == TurnStage.completed
+      ? [
+          for (final (index, item) in _rounds.indexed)
+            if (!item.omitted)
+              (
+                prompt: item.question.prompt,
+                round: index + 1,
+                first: item.reveal(0),
+                second: item.reveal(1),
+              ),
+        ]
+      : [];
 
   bool submit(String input) {
     if (_stage != TurnStage.answer && _stage != TurnStage.guess) return false;
     final value = input.trim();
-    final valid = switch (_question) {
+    final valid = switch (_current.question) {
       MultipleChoiceQuestion(:final options) => options.any(
         (option) => option.id == value,
       ),
@@ -105,71 +161,67 @@ class LocalGame {
     };
     if (!valid) return false;
     if (_stage == TurnStage.answer) {
-      _answer = value;
-      _stage = TurnStage.handoff;
+      _current.answers[_subject] = value;
     } else {
-      _guess = value;
-      if (mode == GameMode.competitive && _question is MultipleChoiceQuestion) {
-        _correct = _answer == value;
+      _current.guesses[_subject] = value;
+      if (mode == GameMode.competitive &&
+          _current.question is MultipleChoiceQuestion) {
+        _current.correct[_subject] = _current.answers[_subject] == value;
       }
-      _stage = TurnStage.reveal;
     }
+    _nextQuestion();
     return true;
   }
 
   void acceptHandoff() {
-    if (_stage == TurnStage.handoff) _stage = TurnStage.guess;
+    if (_stage == TurnStage.handoff) _stage = _block.stage;
   }
 
   void judge(bool correct) {
-    if (_stage == TurnStage.reveal &&
-        mode == GameMode.competitive &&
-        _question is OpenQuestion &&
-        _correct == null) {
-      _correct = correct;
+    if (_stage == TurnStage.reveal && _current.correct[_subject] == null) {
+      _current.correct[_subject] = correct;
     }
   }
 
   void advance() {
-    if (_stage != TurnStage.reveal ||
-        (mode == GameMode.competitive && _correct == null)) {
-      return;
-    }
-    if (_correct == true) _score[1 - _subject]++;
-    if (_subject == 0) {
-      _firstScored = _correct == true;
-      _subject = 1;
-      _clearTurn();
-    } else {
-      _nextRound();
+    if (_stage == TurnStage.reveal && _current.correct[_subject] != null) {
+      _nextQuestion();
     }
   }
 
   void skip() {
     if (_stage != TurnStage.answer && _stage != TurnStage.guess) return;
-    if (_firstScored) _score[1]--;
-    _skipped++;
-    _nextRound();
+    _current.omitted = true;
+    _current.clear();
+    _nextQuestion();
   }
 
-  void _nextRound() {
-    _index++;
-    _subject = 0;
-    _firstScored = false;
-    _clearTurn();
-    if (_index == total) _stage = TurnStage.completed;
-  }
-
-  void _clearTurn() {
-    _answer = null;
-    _guess = null;
-    _correct = null;
-    _stage = TurnStage.answer;
+  void _nextQuestion() {
+    final previousBlock = _block;
+    var start = _index + 1;
+    for (final block in _Block.values.skip(previousBlock.index)) {
+      _block = block;
+      final review = block.stage == TurnStage.reveal;
+      if (review && mode == GameMode.casual) break;
+      final next = _rounds.indexWhere(
+        (item) => !item.omitted && (!review || item.question is OpenQuestion),
+        start,
+      );
+      if (next >= 0) {
+        _index = next;
+        _stage = block == previousBlock ? block.stage : TurnStage.handoff;
+        return;
+      }
+      start = 0;
+    }
+    _stage = TurnStage.completed;
   }
 
   void abandon() {
     if (!active) return;
-    _clearTurn();
+    for (final item in _rounds) {
+      item.clear();
+    }
     _stage = TurnStage.abandoned;
   }
 
@@ -177,6 +229,6 @@ class LocalGame {
     first: first,
     second: second,
     mode: mode,
-    questions: _questions,
+    questions: _rounds.map((item) => item.question).toList(),
   );
 }

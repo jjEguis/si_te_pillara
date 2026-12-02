@@ -17,11 +17,14 @@ void main() {
       questions: [const OpenQuestion(id: 'test', prompt: 'Una pregunta')],
     );
     expect(await history.remember(game), isFalse);
-    for (var i = 0; i < 2; i++) {
-      game.submit('Respuesta privada');
+    for (final value in [
+      'Respuesta privada',
+      'Otra respuesta privada',
+      'Predicción privada',
+      'Otra predicción privada',
+    ]) {
+      expect(game.submit(value), isTrue);
       game.acceptHandoff();
-      game.submit('Predicción privada');
-      game.advance();
     }
     expect(
       await history.remember(game, finishedAt: DateTime.utc(2026, 1, 1)),
