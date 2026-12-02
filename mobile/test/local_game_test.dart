@@ -55,6 +55,7 @@ void main() {
           actor,
         );
         expect(game.reveal, isNull);
+        expect(game.results, isEmpty);
         expect(game.submit(block == 3 ? 'purple' : 'pink'), isTrue);
       }
 
@@ -69,6 +70,9 @@ void main() {
     expect(game.stage, TurnStage.completed);
     expect(game.opportunities, 10);
     expect([game.score(0), game.score(1)], [10, 0]);
+    expect(game.results, hasLength(10));
+    expect(game.results.first.first.guess, 'Morado');
+    expect(game.results.first.second.guess, 'Rosa');
   });
 
   test('an omitted question removes both players’ opportunities', () {

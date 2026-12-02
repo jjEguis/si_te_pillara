@@ -107,13 +107,11 @@ class _GameResultsPageState extends State<GameResultsPage> {
                             ),
                             const SizedBox(height: 7),
                             Text(
-                              '${game.score(player)}',
+                              '${game.score(player)} de ${game.opportunities}',
+                              textAlign: TextAlign.center,
                               style: Theme.of(context).textTheme.titleLarge,
                             ),
-                            Text(
-                              'de ${game.opportunities} ${game.opportunities == 1 ? 'acierto posible' : 'aciertos posibles'}',
-                              textAlign: TextAlign.center,
-                            ),
+                            const Text('aciertos'),
                           ],
                         ),
                       ),
