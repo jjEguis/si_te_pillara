@@ -15,7 +15,9 @@
    [Conexiones de Supabase](https://supabase.com/docs/guides/database/connecting-to-postgres)
 3. Abre el [Blueprint de Render](https://render.com/deploy?repo=https://github.com/jjEguis/si_te_pillara),
    autoriza el repositorio en Render y pega el URI únicamente en
-   `DATABASE_URL`. El Blueprint crea un servicio Free en Virginia y
+   `DATABASE_URL`. Genera el valor de `INVITE_CODE_KEY` con
+   `openssl rand -hex 32`, guárdalo en Render y reutilízalo en los
+   despliegues posteriores. El Blueprint crea un servicio Free en Virginia y
    deja los despliegues siguientes en modo manual.
    [Blueprints de Render](https://render.com/docs/blueprints)
 4. Cuando Render termine el despliegue, comprueba `/readyz` y

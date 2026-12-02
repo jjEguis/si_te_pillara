@@ -3,6 +3,7 @@ package api_test
 import (
 	"bytes"
 	"context"
+	"crypto/hmac"
 	"crypto/sha256"
 	"database/sql"
 	"encoding/json"
@@ -20,10 +21,12 @@ import (
 	"github.com/jjEguis/si_te_pillara/backend/internal/api"
 	"github.com/jjEguis/si_te_pillara/backend/internal/catalog"
 	"github.com/jjEguis/si_te_pillara/backend/internal/platform/database"
+	"github.com/jjEguis/si_te_pillara/backend/internal/platform/tokens"
 	"github.com/jjEguis/si_te_pillara/backend/internal/users"
 )
 
 const password = "contraseña ficticia para pruebas"
+const testInviteCodeKey = "test-fixture-only-invitation-key-12345"
 
 type session struct {
 	AccessToken      string
@@ -34,6 +37,7 @@ type session struct {
 
 func testDatabase(t *testing.T) *sql.DB {
 	t.Helper()
+	t.Setenv("INVITE_CODE_KEY", testInviteCodeKey)
 	dsn := os.Getenv("TEST_DATABASE_URL")
 	if dsn == "" {
 		t.Skip("set TEST_DATABASE_URL to run PostgreSQL integration tests")
@@ -123,7 +127,9 @@ func invite(t *testing.T, handler http.Handler, access string) string {
 		Code      string
 		ExpiresAt time.Time
 	}](t, response)
-	if len(result.Code) != 22 || !result.ExpiresAt.After(time.Now()) {
+	if len(result.Code) != 6 || strings.IndexFunc(result.Code, func(r rune) bool {
+		return !strings.ContainsRune("ABCDEFGHJKLMNPQRSTUVWXYZ23456789", r)
+	}) >= 0 || !result.ExpiresAt.After(time.Now()) {
 		t.Fatal("invalid invitation")
 	}
 	return result.Code
@@ -233,7 +239,9 @@ FROM sessions s JOIN credentials c USING (user_id) WHERE s.user_id = $1`, profil
 		}
 		status(t, request(handler, "POST", "/v1/couples/invitations", "", nil), 401)
 		expired := invite(t, handler, owner)
-		digest := sha256.Sum256([]byte(expired))
+		mac := hmac.New(sha256.New, []byte(testInviteCodeKey))
+		mac.Write([]byte(expired))
+		digest := mac.Sum(nil)
 		if _, err := db.ExecContext(t.Context(), "UPDATE invitations SET expires_at = now() - interval '1 second' WHERE code_hash = $1", digest[:]); err != nil {
 			t.Fatal(err)
 		}
@@ -244,7 +252,7 @@ FROM sessions s JOIN credentials c USING (user_id) WHERE s.user_id = $1`, profil
 		status(t, join("", code), 401)
 		status(t, join(owner, code), 403)
 		responses := concurrent(
-			func() *httptest.ResponseRecorder { return join(first, code) },
+			func() *httptest.ResponseRecorder { return join(first, "  "+strings.ToLower(code)+"  ") },
 			func() *httptest.ResponseRecorder { return join(second, code) },
 		)
 		slices.SortFunc(responses[:], func(a, b *httptest.ResponseRecorder) int { return a.Code - b.Code })
@@ -275,6 +283,54 @@ FROM sessions s JOIN credentials c USING (user_id) WHERE s.user_id = $1`, profil
 		status(t, request(handler, "GET", "/v1/couples/me", winner, nil), 404)
 		status(t, join(outsider, code), 404)
 		status(t, join(outsider, invite(t, handler, owner)), 200)
+	})
+	t.Run("redeem a legacy invitation unchanged", func(t *testing.T) {
+		owner := register(t, handler, "legacy-owner@example.test").AccessToken
+		peer := register(t, handler, "legacy-peer@example.test").AccessToken
+		profile := request(handler, "GET", "/v1/me", owner, nil)
+		status(t, profile, 200)
+		ownerID := read[struct{ ID uuid.UUID }](t, profile).ID
+		code, digest := tokens.New(16)
+		_, err := db.ExecContext(t.Context(), `WITH pending AS (
+			INSERT INTO couples (status) VALUES ('pending') RETURNING id
+		) INSERT INTO invitations (couple_id, created_by, code_hash, expires_at)
+		SELECT id, $1, $2, now() + interval '1 minute' FROM pending`, ownerID, digest)
+		if err != nil {
+			t.Fatal(err)
+		}
+		status(t, request(handler, "POST", "/v1/couples/join", peer, map[string]string{"code": code}), 200)
+	})
+
+	t.Run("retry an invitation code collision", func(t *testing.T) {
+		first := register(t, handler, "collision-first@example.test").AccessToken
+		second := register(t, handler, "collision-second@example.test").AccessToken
+		peer := register(t, handler, "collision-peer@example.test").AccessToken
+		previous := invite(t, handler, first)
+		_, err := db.ExecContext(t.Context(), `
+			CREATE SEQUENCE invitation_insert_attempt;
+			CREATE FUNCTION collide_once() RETURNS trigger LANGUAGE plpgsql AS $$
+			BEGIN
+				IF nextval('invitation_insert_attempt') = 1 THEN
+					SELECT code_hash INTO NEW.code_hash FROM invitations LIMIT 1;
+				END IF;
+				RETURN NEW;
+			END;
+			$$;
+			CREATE TRIGGER collide_once BEFORE INSERT ON invitations
+			FOR EACH ROW EXECUTE FUNCTION collide_once();
+		`)
+		if err != nil {
+			t.Fatal(err)
+		}
+		code := invite(t, handler, second)
+		if code == previous {
+			t.Fatal("collision retry must issue a distinct code")
+		}
+		var attempts int
+		if err := db.QueryRowContext(t.Context(), "SELECT last_value FROM invitation_insert_attempt").Scan(&attempts); err != nil || attempts != 2 {
+			t.Fatalf("expected one collision followed by a retry, got %d attempts: %v", attempts, err)
+		}
+		status(t, request(handler, "POST", "/v1/couples/join", peer, map[string]string{"code": code}), 200)
 	})
 }
 

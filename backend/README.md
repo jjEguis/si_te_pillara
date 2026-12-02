@@ -20,7 +20,12 @@ El [contrato de avisos](../contracts/realtime.md) describe la conexión WebSocke
 El registro y el inicio de sesión devuelven tokens opacos de acceso y
 renovación. Envía el de acceso en `Authorization: Bearer <token>`. La
 renovación sustituye ambos tokens y la sesión conserva su vencimiento
-original. Con `POST /v1/couples/invitations` se crea un código de 15 minutos.
+original. Con `POST /v1/couples/invitations` se crea un código de seis
+caracteres, de un solo uso, que vence en 15 minutos. La API necesita
+`INVITE_CODE_KEY` para emitirlos. Docker Compose usa un valor de desarrollo.
+En otros entornos, genera una clave independiente con `openssl rand -hex 32`
+y consérvala entre despliegues. Si cambia, los códigos cortos previos dejan
+de funcionar.
 La otra cuenta lo canjea con `POST /v1/couples/join`. Emitir otro código
 reemplaza al anterior y desvincular termina el vínculo para ambas cuentas.
 
