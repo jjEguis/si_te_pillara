@@ -15,6 +15,8 @@ const _googleIOSClient = String.fromEnvironment('GOOGLE_IOS_CLIENT_ID');
 final _google = GoogleSignIn.instance;
 Future<void>? _googleInitialization;
 
+enum _GoogleStatus { unavailable, loading, ready, timedOut, failed }
+
 class AccountPage extends StatefulWidget {
   const AccountPage({
     required this.repository,
@@ -36,23 +38,29 @@ class _AccountPageState extends State<AccountPage> {
   final _password = TextEditingController();
   final _name = TextEditingController();
   bool _busy = false;
-  bool _googleReady = false;
+  var _googleStatus = _GoogleStatus.unavailable;
   StreamSubscription<GoogleSignInAuthenticationEvent>? _googleEvents;
   String? _error;
+
+  bool get _supportsGoogle =>
+      kIsWeb ||
+      defaultTargetPlatform == TargetPlatform.android ||
+      defaultTargetPlatform == TargetPlatform.iOS;
+
+  bool get _hasGoogleClient =>
+      _googleClient.isNotEmpty &&
+      (kIsWeb ||
+          defaultTargetPlatform != TargetPlatform.iOS ||
+          _googleIOSClient.isNotEmpty);
 
   @override
   void initState() {
     super.initState();
-    final enabled =
-        _googleClient.isNotEmpty &&
-        (kIsWeb ||
-            defaultTargetPlatform == TargetPlatform.android ||
-            (defaultTargetPlatform == TargetPlatform.iOS &&
-                _googleIOSClient.isNotEmpty));
-    if (enabled) unawaited(_prepareGoogle());
+    if (_supportsGoogle && _hasGoogleClient) unawaited(_prepareGoogle());
   }
 
   Future<void> _prepareGoogle() async {
+    setState(() => _googleStatus = _GoogleStatus.loading);
     try {
       await (_googleInitialization ??= _google.initialize(
         clientId: kIsWeb
@@ -70,14 +78,11 @@ class _AccountPageState extends State<AccountPage> {
           }
         }, onError: _showError);
       }
-      setState(() => _googleReady = true);
+      setState(() => _googleStatus = _GoogleStatus.ready);
+    } on TimeoutException {
+      if (mounted) setState(() => _googleStatus = _GoogleStatus.timedOut);
     } catch (_) {
-      _showError(
-        const OnlineError(
-          'GOOGLE_DISABLED',
-          'El acceso con Google no está disponible.',
-        ),
-      );
+      if (mounted) setState(() => _googleStatus = _GoogleStatus.failed);
     }
   }
 
@@ -157,6 +162,43 @@ class _AccountPageState extends State<AccountPage> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
+            if (_supportsGoogle) ...[
+              if (_googleStatus == _GoogleStatus.ready)
+                googleButton(
+                  _busy
+                      ? null
+                      : () => _submit(
+                          () async =>
+                              _finishGoogle(await _google.authenticate()),
+                        ),
+                )
+              else
+                Semantics(
+                  liveRegion: true,
+                  child: Text(
+                    switch (_googleStatus) {
+                      _GoogleStatus.loading => 'Conectando con Google…',
+                      _GoogleStatus.timedOut =>
+                        'Google está tardando en conectarse.',
+                      _GoogleStatus.failed => 'No pudimos cargar Google. Vuelve a abrir la app para intentarlo.',
+                      _ => 'El acceso con Google todavía no está disponible.',
+                    },
+                    textAlign: TextAlign.center,
+                    style: Theme.of(context).textTheme.bodyMedium,
+                  ),
+                ),
+              if (_googleStatus == _GoogleStatus.timedOut)
+                TextButton(
+                  onPressed: _busy ? null : _prepareGoogle,
+                  child: const Text('Reintentar conexión con Google'),
+                ),
+              const SizedBox(height: 24),
+              Text(
+                'O continúa con tu correo',
+                style: Theme.of(context).textTheme.titleSmall,
+              ),
+              const SizedBox(height: 12),
+            ],
             if (widget.register) ...[
               TextField(
                 controller: _name,
@@ -193,16 +235,6 @@ class _AccountPageState extends State<AccountPage> {
                     : null,
               ),
             ),
-            if (_googleReady) ...[
-              const SizedBox(height: 24),
-              googleButton(
-                _busy
-                    ? null
-                    : () => _submit(
-                        () async => _finishGoogle(await _google.authenticate()),
-                      ),
-              ),
-            ],
             if (_error case final String error) ...[
               const SizedBox(height: 16),
               Semantics(

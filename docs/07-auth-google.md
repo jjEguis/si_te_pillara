@@ -1,6 +1,7 @@
 # Registro e inicio de sesión con Google
 
-**Continuar con Google** aparece en ambas pantallas de cuenta al
+En **Pareja**, entra por **Crear cuenta** o **Iniciar sesión**.
+**Continuar con Google** aparece arriba del formulario por correo al
 configurar el cliente de la plataforma. En la primera visita crea
 la cuenta y en las siguientes recupera el mismo perfil. Go verifica
 la firma, el emisor, la audiencia, la expiración y el correo verificado.
@@ -15,8 +16,9 @@ requiere iniciar sesión con su método original.
    prueba cuando corresponda y crea un cliente **Aplicación web**.
 2. Agrega el origen del frontend en **Orígenes autorizados de JavaScript**.
    Para desarrollo, registra `http://localhost` y
-   `http://localhost:8085`. Para la beta usa el origen HTTPS exacto,
-   sin ruta. El botón recibe el resultado mediante el SDK en el
+   `http://localhost:8085`. Para la beta registra
+   `https://si-te-pillara-beta.si-te-pillara.workers.dev`.
+   El botón recibe el resultado mediante el SDK en el
    navegador. [Configuración web de Google](https://developers.google.com/identity/gsi/web/guides/get-google-api-clientid)
 3. Configura `GOOGLE_CLIENT_ID` en Go con ese ID y `WEB_ORIGIN`
    con el mismo origen del frontend. Compose lee estas variables
