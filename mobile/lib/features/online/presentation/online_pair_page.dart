@@ -29,13 +29,14 @@ class OnlinePairPage extends StatefulWidget {
 
 class _OnlinePairPageState extends State<OnlinePairPage> {
   final _code = TextEditingController();
-  String? _name, _invite, _error;
+  String? _name, _viewer, _invite, _error;
   bool _paired = false,
       _busy = false,
       _loading = true,
       _refreshing = false,
       _again = false;
   List<OnlineGame> _games = [];
+  OnlineGame? _recentResult;
   OnlineFeed? _feed;
   late final _life = AppLifecycleListener(onResume: () => unawaited(_load()));
 
@@ -58,11 +59,26 @@ class _OnlinePairPageState extends State<OnlinePairPage> {
       final games = paired
           ? (await widget.repository.list()).games
           : <OnlineGame>[];
+      OnlineGame? recentResult;
+      if (paired && games.isEmpty) {
+        final latest = (await widget.repository.list(
+          history: true,
+          limit: 1,
+        )).games.firstOrNull;
+        final completedAt = latest?.completedAt;
+        if (completedAt != null &&
+            DateTime.now().difference(completedAt) <
+                const Duration(hours: 24)) {
+          recentResult = latest;
+        }
+      }
       if (!mounted) return;
       setState(() {
         _name = profile.name;
+        _viewer = profile.id;
         _paired = paired;
         _games = games;
+        _recentResult = recentResult;
         if (paired) _invite = null;
         _error = null;
       });
@@ -72,9 +88,11 @@ class _OnlinePairPageState extends State<OnlinePairPage> {
       setState(() {
         if (e is OnlineError && e.code == 'UNAUTHORIZED') {
           _name = null;
+          _viewer = null;
           _paired = false;
           _invite = null;
           _games = [];
+          _recentResult = null;
           _error = null;
           _feed?.dispose();
           _feed = null;
@@ -125,6 +143,16 @@ class _OnlinePairPageState extends State<OnlinePairPage> {
   @override
   Widget build(BuildContext context) {
     final type = Theme.of(context).textTheme;
+    final suggested =
+        _games
+            .where(
+              (game) => game.status == 'WAITING'
+                  ? game.createdBy != _viewer
+                  : !game.phased || !game.ownFinished,
+            )
+            .firstOrNull ??
+        _games.firstOrNull ??
+        _recentResult;
     return ListView(
       padding: const EdgeInsets.fromLTRB(24, 60, 24, 20),
       children: [
@@ -156,7 +184,7 @@ class _OnlinePairPageState extends State<OnlinePairPage> {
           )
         else if (_name == null) ...[
           const Text(
-            'Inicia sesión para vincular a tu pareja y jugar desde dos dispositivos.',
+            'Crea tu cuenta o inicia sesión para vincular a tu pareja y jugar desde dos dispositivos.',
           ),
           const SizedBox(height: 18),
           PillButton(
@@ -174,29 +202,56 @@ class _OnlinePairPageState extends State<OnlinePairPage> {
               'Tu pareja está vinculada.',
               style: TextStyle(color: PillaraTokens.muted),
             ),
+            if (suggested != null) ...[
+              const SizedBox(height: 18),
+              GlassCard(
+                radius: 16,
+                child: Padding(
+                  padding: const EdgeInsets.all(16),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      Text(suggested.title, style: type.titleMedium),
+                      const SizedBox(height: 5),
+                      Text(
+                        suggested.nextStep(_viewer),
+                        style: const TextStyle(color: PillaraTokens.muted),
+                      ),
+                      const SizedBox(height: 12),
+                      PillButton(
+                        label: switch (suggested.status) {
+                          'WAITING' => 'Ver invitación',
+                          'COMPLETED' => 'Ver resultado',
+                          _ => 'Retomar partida',
+                        },
+                        primary: true,
+                        icon: Icons.arrow_forward_rounded,
+                        onPressed: () => widget.onGame(suggested.id),
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+            ],
             const SizedBox(height: 18),
             PillButton(
               label: 'Nueva partida en línea',
-              primary: true,
+              primary: suggested == null,
               onPressed: widget.onPlay,
             ),
             const SizedBox(height: 18),
-            Text('Partidas en línea', style: type.titleMedium),
-            if (_games.isEmpty)
-              const ListTile(
-                title: Text('Por ahora no hay partidas pendientes.'),
-              ),
-            for (final game in _games)
-              ListTile(
-                title: Text(game.title),
-                subtitle: Text(
-                  game.status == 'WAITING'
-                      ? 'Invitación pendiente'
-                      : 'En curso',
+            if (_games.length > 1) ...[
+              Text('Otras partidas en línea', style: type.titleMedium),
+              for (final game in _games.where(
+                (game) => game.id != suggested?.id,
+              ))
+                ListTile(
+                  title: Text(game.title),
+                  subtitle: Text(game.nextStep(_viewer)),
+                  trailing: const Icon(Icons.chevron_right_rounded),
+                  onTap: () => widget.onGame(game.id),
                 ),
-                trailing: const Icon(Icons.chevron_right_rounded),
-                onTap: () => widget.onGame(game.id),
-              ),
+            ],
             TextButton(
               onPressed: widget.onHistory,
               child: const Text('Historial y estadísticas'),
@@ -256,7 +311,8 @@ class _OnlinePairPageState extends State<OnlinePairPage> {
               controller: _code,
               autocorrect: false,
               enableSuggestions: false,
-              decoration: gameField('Código de tu pareja'),
+              textCapitalization: TextCapitalization.characters,
+              decoration: gameField('Código de tu pareja', hint: 'K7M4XP'),
             ),
             const SizedBox(height: 10),
             PillButton(

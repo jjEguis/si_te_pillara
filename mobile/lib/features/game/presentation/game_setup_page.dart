@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'package:material_ui/material_ui.dart';
 
 import '../../../app/theme/pillara_theme.dart';
@@ -16,6 +18,8 @@ class GameSetupPage extends StatefulWidget {
     required this.onRemote,
     required this.onPair,
     this.startOnline = false,
+    this.startRoulette = false,
+    this.initialKind,
     this.categoryId,
     super.key,
   });
@@ -23,11 +27,11 @@ class GameSetupPage extends StatefulWidget {
   final CatalogRepository repository;
   final VoidCallback onBack;
   final ValueChanged<LocalGame> onStart;
-  final String? categoryId;
+  final String? categoryId, initialKind;
   final OnlineRepository online;
   final ValueChanged<OnlineGame> onRemote;
   final VoidCallback onPair;
-  final bool startOnline;
+  final bool startOnline, startRoulette;
 
   @override
   State<GameSetupPage> createState() => _GameSetupPageState();
@@ -40,9 +44,35 @@ class _GameSetupPageState extends State<GameSetupPage> {
   late var _online = widget.startOnline;
   final _createKeys = <String, String>{};
   var _starting = false;
-  var _mode = GameMode.competitive;
-  var _kind = QuestionKind.mixed;
-  var _count = 10;
+  late var _roulette = widget.startRoulette;
+  final _wheelKey = GlobalKey<_CategoryWheelState>();
+  String? _landed;
+
+  Future<List<GameCategory>> _categories() async {
+    if (!_online) return _catalog;
+    final remote = await widget.online.categories(_kind);
+    return [
+      for (final category in remote)
+        GameCategory(
+          id: category.id,
+          title: category.title,
+          description: '',
+          filters: const {},
+        ),
+    ];
+  }
+
+  Future<List<GameCategory>>? _shownCatalog;
+
+  void _refreshCatalog() {
+    _shownCatalog = _categories();
+  }
+
+  late var _kind =
+      QuestionKind.values
+          .where((kind) => kind.name == widget.initialKind)
+          .firstOrNull ??
+      QuestionKind.mixed;
   CategoryId? _category;
   String? _error;
 
@@ -53,22 +83,38 @@ class _GameSetupPageState extends State<GameSetupPage> {
     super.dispose();
   }
 
-  Future<void> _start(CategoryId category) async {
+  Future<void> _start(
+    GameCategory selected,
+    List<GameCategory> categories,
+  ) async {
+    final category = selected.id;
     if (_online) {
       setState(() {
         _starting = true;
         _error = null;
+        _landed = null;
       });
-      final config = '${category.name}/${_mode.name}/${_kind.name}/$_count';
+      final roulette = _roulette;
+      final config = '${roulette ? 'roulette' : category.name}/${_kind.name}';
       final key = _createKeys.putIfAbsent(config, commandKey);
       try {
         final game = await widget.online.create(
-          category,
-          _mode,
+          roulette ? null : category,
           _kind,
-          _count,
           key,
         );
+        if (!mounted) return;
+        if (roulette) {
+          final target = categories.indexWhere(
+            (item) => item.title == game.title,
+          );
+          if (target >= 0) await _wheelKey.currentState?.spinTo(target);
+          if (!mounted) return;
+          setState(() => _landed = game.title);
+          if (!MediaQuery.disableAnimationsOf(context)) {
+            await Future<void>.delayed(const Duration(milliseconds: 450));
+          }
+        }
         if (mounted) widget.onRemote(game);
       } catch (e) {
         if (mounted) {
@@ -100,10 +146,10 @@ class _GameSetupPageState extends State<GameSetupPage> {
     try {
       final catalog = await widget.repository.loadQuestions(category);
       if (!mounted) return;
-      final questions = selectQuestions(catalog, _kind, _count);
-      if (questions.length != _count) {
+      final questions = selectQuestions(catalog, _kind, roundCount);
+      if (questions.length != roundCount) {
         setState(
-          () => _error = 'Esta categoría no tiene suficientes preguntas. Cambia el tipo o la cantidad.',
+          () => _error = 'Esta categoría no tiene suficientes preguntas. Cambia el tipo de pregunta.',
         );
         return;
       }
@@ -111,7 +157,7 @@ class _GameSetupPageState extends State<GameSetupPage> {
         LocalGame(
           first: first,
           second: second,
-          mode: _mode,
+          mode: GameMode.competitive,
           questions: questions,
         ),
       );
@@ -128,9 +174,11 @@ class _GameSetupPageState extends State<GameSetupPage> {
 
   @override
   Widget build(BuildContext context) => FutureBuilder<List<GameCategory>>(
-    future: _catalog,
+    future: _shownCatalog ??= _categories(),
     builder: (context, snapshot) {
-      final categories = snapshot.data ?? [];
+      final categories = snapshot.connectionState == ConnectionState.done
+          ? snapshot.data ?? <GameCategory>[]
+          : <GameCategory>[];
       final selected =
           categories
               .where(
@@ -161,12 +209,14 @@ class _GameSetupPageState extends State<GameSetupPage> {
                 ),
               ),
             PillButton(
-              label: _starting ? 'Cargando preguntas…' : 'Comenzar',
+              label: _starting
+                  ? (_online && _roulette ? 'Girando…' : 'Cargando preguntas…')
+                  : (_online && _roulette ? 'Girar ruleta' : 'Comenzar'),
               icon: Icons.arrow_forward_rounded,
               primary: true,
               onPressed: _starting || selected == null
                   ? null
-                  : () => _start(selected.id),
+                  : () => _start(selected, categories),
             ),
           ],
         ),
@@ -191,6 +241,7 @@ class _GameSetupPageState extends State<GameSetupPage> {
                   : (choice) => setState(() {
                       _online = choice.single;
                       _error = null;
+                      _refreshCatalog();
                     }),
             ),
             const SizedBox(height: 20),
@@ -199,107 +250,111 @@ class _GameSetupPageState extends State<GameSetupPage> {
                 onPressed: _starting ? null : widget.onPair,
                 child: const Text('Gestionar cuenta y pareja'),
               ),
+            DropdownButtonFormField<QuestionKind>(
+              initialValue: _kind,
+              isExpanded: true,
+              decoration: gameField('Tipo de preguntas'),
+              items: [
+                for (final kind in QuestionKind.values)
+                  DropdownMenuItem(value: kind, child: Text(kind.label)),
+              ],
+              onChanged: _starting
+                  ? null
+                  : (kind) => setState(() {
+                      _kind = kind!;
+                      _error = null;
+                      if (_online) _refreshCatalog();
+                    }),
+            ),
+            const SizedBox(height: 16),
             if (snapshot.hasError)
               TextButton(
-                onPressed: () => setState(
-                  () => _catalog = widget.repository.loadCategories(),
-                ),
+                onPressed: () => setState(() {
+                  if (!_online) _catalog = widget.repository.loadCategories();
+                  _refreshCatalog();
+                }),
                 child: const Text(
                   'No pudimos cargar las categorías. Reintentar',
                 ),
               )
-            else if (!snapshot.hasData)
+            else if (snapshot.connectionState != ConnectionState.done)
               const Center(
                 child: CircularProgressIndicator(
                   semanticsLabel: 'Cargando categorías',
                 ),
               )
             else if (categories.isEmpty)
-              const Text('Todavía no hay categorías disponibles.')
+              const Text(
+                'No hay categorías con suficientes preguntas de este tipo.',
+              )
             else
               AbsorbPointer(
                 absorbing: _starting,
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
-                    Text(
-                      'Modo de juego',
-                      style: Theme.of(context).textTheme.titleMedium,
-                    ),
-                    const SizedBox(height: 8),
-                    Row(
-                      children: [
-                        Expanded(
-                          child: _modeChoice(
-                            GameMode.competitive,
-                            Icons.emoji_events_outlined,
-                            'Competitivo',
-                            'Por puntos',
+                    if (_online) ...[
+                      SegmentedButton<bool>(
+                        style: gameSegmentStyle,
+                        showSelectedIcon: false,
+                        segments: const [
+                          ButtonSegment(
+                            value: false,
+                            label: Text('Elegir categoría'),
                           ),
+                          ButtonSegment(value: true, label: Text('Ruleta')),
+                        ],
+                        selected: {_roulette},
+                        onSelectionChanged: _starting
+                            ? null
+                            : (choice) => setState(() {
+                                _roulette = choice.single;
+                                _error = null;
+                                _landed = null;
+                              }),
+                      ),
+                      const SizedBox(height: 16),
+                    ],
+                    if (_online && _roulette) ...[
+                      _CategoryWheel(key: _wheelKey, categories: categories),
+                      const SizedBox(height: 10),
+                      if (_landed case final String title)
+                        Semantics(
+                          liveRegion: true,
+                          child: Text(title, textAlign: TextAlign.center),
+                        )
+                      else
+                        Text(
+                          categories
+                              .map((category) => category.title)
+                              .join(' · '),
+                          textAlign: TextAlign.center,
+                          style: const TextStyle(color: PillaraTokens.muted),
                         ),
-                        const SizedBox(width: 10),
-                        Expanded(
-                          child: _modeChoice(
-                            GameMode.casual,
-                            Icons.sports_esports_outlined,
-                            'Casual',
-                            'Para conversar',
-                          ),
-                        ),
-                      ],
-                    ),
-                    const SizedBox(height: 20),
-                    DropdownButtonFormField<QuestionKind>(
-                      initialValue: _kind,
-                      isExpanded: true,
-                      decoration: gameField('Tipo de preguntas'),
-                      items: [
-                        for (final kind in QuestionKind.values)
-                          DropdownMenuItem(
-                            value: kind,
-                            child: Text(kind.label),
-                          ),
-                      ],
-                      onChanged: (kind) => setState(() {
-                        _kind = kind!;
-                        _error = null;
-                      }),
-                    ),
-                    const SizedBox(height: 16),
-                    DropdownButtonFormField<CategoryId>(
-                      initialValue: selected!.id,
-                      isExpanded: true,
-                      decoration: gameField('Categoría'),
-                      items: [
-                        for (final category in categories)
-                          DropdownMenuItem(
-                            value: category.id,
-                            child: Text(category.title),
-                          ),
-                      ],
-                      onChanged: (category) => setState(() {
-                        _category = category;
-                        _error = null;
-                      }),
-                    ),
+                    ] else
+                      DropdownButtonFormField<CategoryId>(
+                        key: ValueKey((selected!.id, _online)),
+                        initialValue: selected.id,
+                        isExpanded: true,
+                        decoration: gameField('Categoría'),
+                        items: [
+                          for (final category in categories)
+                            DropdownMenuItem(
+                              value: category.id,
+                              child: Text(category.title),
+                            ),
+                        ],
+                        onChanged: _starting
+                            ? null
+                            : (category) => setState(() {
+                                _category = category;
+                                _error = null;
+                              }),
+                      ),
                     const SizedBox(height: 18),
-                    Text(
-                      'Cantidad de rondas',
-                      style: Theme.of(context).textTheme.titleMedium,
-                    ),
-                    const SizedBox(height: 6),
-                    SegmentedButton<int>(
-                      style: gameSegmentStyle,
-                      segments: [
-                        for (final count in roundCounts)
-                          ButtonSegment(value: count, label: Text('$count')),
-                      ],
-                      selected: {_count},
-                      showSelectedIcon: false,
-                      onSelectionChanged: (values) => setState(() {
-                        _count = values.single;
-                        _error = null;
-                      }),
+                    const Text(
+                      '10 rondas · Responde y luego adivina',
+                      style: TextStyle(color: PillaraTokens.muted),
                     ),
                     if (!_online) ...[
                       const SizedBox(height: 22),
@@ -335,40 +390,146 @@ class _GameSetupPageState extends State<GameSetupPage> {
       );
     },
   );
+}
 
-  Widget _modeChoice(
-    GameMode mode,
-    IconData icon,
-    String title,
-    String subtitle,
-  ) => Semantics(
-    selected: _mode == mode,
-    child: GlassCard(
-      radius: 16,
-      gradient: _mode == mode
-          ? const LinearGradient(
-              colors: [PillaraTokens.elevated, Color(0xff522d42)],
-            )
-          : null,
-      child: TextButton(
-        onPressed: () => setState(() => _mode = mode),
-        style: TextButton.styleFrom(
-          padding: const EdgeInsets.symmetric(vertical: 12, horizontal: 4),
-        ),
-        child: Column(
+class _CategoryWheel extends StatefulWidget {
+  const _CategoryWheel({required super.key, required this.categories});
+
+  final List<GameCategory> categories;
+
+  @override
+  State<_CategoryWheel> createState() => _CategoryWheelState();
+}
+
+class _CategoryWheelState extends State<_CategoryWheel>
+    with SingleTickerProviderStateMixin {
+  late final _controller = AnimationController(
+    vsync: this,
+    duration: const Duration(milliseconds: 1250),
+  );
+  double _from = 0, _to = 0;
+
+  Future<void> spinTo(int index) async {
+    _from = _rotation;
+    final landing = -index * 2 * math.pi / widget.categories.length;
+    final distance = (landing - _from) % (2 * math.pi);
+    _to = _from + 6 * math.pi + distance;
+    if (MediaQuery.disableAnimationsOf(context)) {
+      _controller.value = 1;
+      return;
+    }
+    try {
+      await _controller.forward(from: 0).orCancel;
+    } on TickerCanceled {
+      return;
+    }
+  }
+
+  double get _rotation =>
+      _from + (_to - _from) * Curves.easeOutCubic.transform(_controller.value);
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) => ExcludeSemantics(
+    child: Center(
+      child: SizedBox.square(
+        dimension: 200,
+        child: Stack(
+          alignment: Alignment.topCenter,
           children: [
-            Icon(icon, size: 25),
-            const SizedBox(height: 5),
-            Text(title, textAlign: TextAlign.center),
-            Text(
-              subtitle,
-              textAlign: TextAlign.center,
-              style: Theme.of(context).textTheme.bodyMedium
-                  ?.copyWith(color: PillaraTokens.muted),
+            Positioned.fill(
+              top: 8,
+              child: AnimatedBuilder(
+                animation: _controller,
+                builder: (context, child) =>
+                    Transform.rotate(angle: _rotation, child: child),
+                child: CustomPaint(painter: _WheelPainter(widget.categories)),
+              ),
+            ),
+            const Icon(
+              Icons.arrow_drop_down_rounded,
+              color: PillaraTokens.ink,
+              size: 35,
             ),
           ],
         ),
       ),
     ),
   );
+}
+
+class _WheelPainter extends CustomPainter {
+  _WheelPainter(this.categories);
+
+  final List<GameCategory> categories;
+
+  static const _colors = [
+    Color(0xff573044),
+    Color(0xff4a365e),
+    Color(0xff673e39),
+    Color(0xff4b2b45),
+    Color(0xff653849),
+    Color(0xff3b3157),
+  ];
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final center = size.center(Offset.zero);
+    final radius = size.shortestSide / 2 - 2;
+    final disk = Rect.fromCircle(center: center, radius: radius);
+    final angle = 2 * math.pi / categories.length;
+    for (final (index, category) in categories.indexed) {
+      final middle = -math.pi / 2 + index * angle;
+      canvas.drawArc(
+        disk,
+        middle - angle / 2,
+        angle,
+        true,
+        Paint()..color = _colors[category.id.index],
+      );
+      canvas.drawArc(
+        disk,
+        middle - angle / 2,
+        angle,
+        true,
+        Paint()
+          ..color = PillaraTokens.border
+          ..style = PaintingStyle.stroke,
+      );
+      final text = TextPainter(
+        text: TextSpan(
+          text: switch (category.id) {
+            CategoryId.history => 'Historia',
+            CategoryId.knowledge => 'Conocerse',
+            CategoryId.trick => 'Trampa',
+            CategoryId.future => 'Futuro',
+            CategoryId.unfiltered => 'Sin filtros',
+            CategoryId.connection => 'Conexión',
+          },
+          style: const TextStyle(
+            color: PillaraTokens.ink,
+            fontFamily: 'Manrope',
+            fontSize: 10,
+            fontWeight: FontWeight.w600,
+          ),
+        ),
+        textDirection: TextDirection.ltr,
+      )..layout();
+      final position =
+          center + Offset(math.cos(middle), math.sin(middle)) * (radius * .65);
+      text.paint(canvas, position - Offset(text.width / 2, text.height / 2));
+      text.dispose();
+    }
+    canvas.drawCircle(center, 11, Paint()..color = PillaraTokens.pink);
+    canvas.drawCircle(center, 5, Paint()..color = PillaraTokens.elevated);
+  }
+
+  @override
+  bool shouldRepaint(_WheelPainter oldDelegate) =>
+      oldDelegate.categories != categories;
 }

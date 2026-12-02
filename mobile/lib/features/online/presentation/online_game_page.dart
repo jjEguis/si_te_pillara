@@ -16,12 +16,13 @@ class OnlineGamePage extends StatefulWidget {
     required this.id,
     required this.onBack,
     required this.onRematch,
+    required this.onRoulette,
     super.key,
   });
   final OnlineRepository repository;
   final String id;
   final VoidCallback onBack;
-  final ValueChanged<String> onRematch;
+  final ValueChanged<String> onRematch, onRoulette;
 
   @override
   State<OnlineGamePage> createState() => _OnlineGamePageState();
@@ -95,11 +96,15 @@ class _OnlineGamePageState extends State<OnlineGamePage> {
   void _apply(OnlineGame game, {required bool clearError}) {
     if (game.version < (_game?.version ?? 0)) return;
     setState(() {
-      if (_game?.turn?.id != game.turn?.id || game.turn?.ownAnswered == true) {
+      if (_game?.phase != game.phase ||
+          _game?.turn?.id != game.turn?.id ||
+          game.turn?.ownAnswered == true) {
         _text.clear();
         _choice = null;
       }
-      if (_game?.turn?.id != game.turn?.id) _keys.clear();
+      if (_game?.phase != game.phase || _game?.turn?.id != game.turn?.id) {
+        _keys.clear();
+      }
       _game = game;
       if (clearError) _error = null;
     });
@@ -194,15 +199,34 @@ class _OnlineGamePageState extends State<OnlineGamePage> {
     final turn = game?.turn;
     final round = turn == null ? null : turn.ordinal ~/ 2 + 1;
     final waiting = game?.status == 'WAITING';
+    final phase = game?.phase;
+    final phaseTitle = switch (phase) {
+      'ANSWER' => 'Responde',
+      'PREDICT' => 'Adivina',
+      'REVIEW' => 'Revisa',
+      _ => 'Partida en línea',
+    };
     final finished = game?.status == 'COMPLETED' || game?.status == 'CANCELLED';
     return GameFrame(
       title: finished
           ? 'Resultados'
-          : (round == null
-                ? 'Partida en línea'
-                : 'Ronda $round de ${game!.count}'),
+          : waiting
+          ? 'Partida en línea'
+          : phase != null
+          ? (turn == null
+                ? phaseTitle
+                : '$phaseTitle ${game!.ownProgress + 1} de ${game.phaseTotal}')
+          : round == null
+          ? 'Partida en línea'
+          : 'Ronda $round de ${game!.count}',
       onBack: widget.onBack,
-      progress: round == null ? null : round / game!.count,
+      progress: finished || waiting
+          ? null
+          : phase != null && game!.phaseTotal > 0
+          ? (game.ownProgress / game.phaseTotal).clamp(0.0, 1.0)
+          : round == null
+          ? null
+          : round / game!.count,
       footer: game == null ? null : _actions(game),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -257,7 +281,9 @@ class _OnlineGamePageState extends State<OnlineGamePage> {
                 textAlign: TextAlign.center,
               ),
             ] else if (turn != null)
-              _round(game, turn),
+              _round(game, turn)
+            else if (game.phased)
+              _phaseWait(game),
           ],
         ],
       ),
@@ -271,10 +297,17 @@ class _OnlineGamePageState extends State<OnlineGamePage> {
         children: [
           if (game.status == 'COMPLETED') ...[
             PillButton(
-              label: 'Jugar de nuevo',
+              label: 'Revancha',
               icon: Icons.arrow_forward_rounded,
               primary: true,
               onPressed: _busy ? null : () => _rematch(game),
+            ),
+            const SizedBox(height: 10),
+            PillButton(
+              label: 'Revancha con ruleta',
+              onPressed: _busy
+                  ? null
+                  : () => widget.onRoulette(game.questionType),
             ),
             const SizedBox(height: 10),
           ],
@@ -295,6 +328,7 @@ class _OnlineGamePageState extends State<OnlineGamePage> {
         reveal.accepted == null &&
         turn!.subject;
     final ack =
+        !game.phased &&
         reveal != null &&
         (!game.competitive || reveal.accepted != null) &&
         !turn!.acknowledged;
@@ -325,10 +359,11 @@ class _OnlineGamePageState extends State<OnlineGamePage> {
                     );
                   },
           ),
-          TextButton(
-            onPressed: _busy ? null : () => _command('skip', turn: turn.id),
-            child: const Text('Omitir pregunta'),
-          ),
+          if (!game.phased || game.phase == 'ANSWER')
+            TextButton(
+              onPressed: _busy ? null : () => _command('skip', turn: turn.id),
+              child: const Text('Omitir pregunta'),
+            ),
         ],
         if (judge) ...[
           PillButton(
@@ -379,13 +414,43 @@ class _OnlineGamePageState extends State<OnlineGamePage> {
     );
   }
 
+  Widget _phaseWait(OnlineGame game) => Semantics(
+    liveRegion: true,
+    child: Column(
+      children: [
+        const Icon(
+          Icons.hourglass_empty_rounded,
+          size: 40,
+          color: PillaraTokens.pink,
+        ),
+        const SizedBox(height: 18),
+        Text(
+          game.nextStep(_viewer),
+          textAlign: TextAlign.center,
+          style: Theme.of(context).textTheme.titleLarge,
+        ),
+        const SizedBox(height: 10),
+        Text(
+          'Tu pareja lleva ${game.partnerProgress} de ${game.phaseTotal}.',
+          textAlign: TextAlign.center,
+        ),
+        const SizedBox(height: 10),
+        const Text(
+          'Puedes volver a Pareja y retomar esta partida más tarde.',
+          textAlign: TextAlign.center,
+          style: TextStyle(color: PillaraTokens.muted),
+        ),
+      ],
+    ),
+  );
+
   Widget _round(OnlineGame game, OnlineTurn turn) {
     final type = Theme.of(context).textTheme;
     final reveal = turn.reveal;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        if (game.competitive)
+        if (game.competitive && !game.phased)
           Text(
             game.players.map((p) => '${p.name} ${p.score}').join('   ·   '),
             textAlign: TextAlign.center,
@@ -435,10 +500,12 @@ class _OnlineGamePageState extends State<OnlineGamePage> {
           Text(
             turn.subject
                 ? 'Responde por ti.'
-                : '¿Qué crees que responderá tu pareja?',
+                : (game.phased
+                      ? '¿Qué respondió tu pareja?'
+                      : '¿Qué crees que responderá tu pareja?'),
             textAlign: TextAlign.center,
           ),
-          if (turn.partnerAnswered)
+          if (!game.phased && turn.partnerAnswered)
             const Text(
               'Tu pareja ya respondió.',
               textAlign: TextAlign.center,
@@ -502,7 +569,9 @@ class _OnlineGamePageState extends State<OnlineGamePage> {
         ? 'Partida casual'
         : noRounds
         ? 'Sin resultado competitivo'
-        : players[0].score == players[1].score
+        : game.winnerId != null
+        ? '${_name(game, game.winnerId!)} ganó la partida'
+        : game.tied || players[0].score == players[1].score
         ? 'Empate'
         : '${(players[0].score > players[1].score ? players[0] : players[1]).name} ganó la partida';
     return Column(
@@ -521,13 +590,64 @@ class _OnlineGamePageState extends State<OnlineGamePage> {
           const SizedBox(height: 14),
           if (game.competitive)
             for (final p in players)
-              ListTile(title: Text(p.name), trailing: Text('${p.score}')),
-          Text(
-            '${game.played} jugadas · ${game.skipped} omitidas',
-            style: const TextStyle(color: PillaraTokens.muted),
-          ),
+              ListTile(
+                title: Text(p.name),
+                trailing: Text(
+                  game.phased
+                      ? '${p.score} de ${game.played ?? game.count}'
+                      : '${p.score}',
+                ),
+              ),
+          if (!game.phased || (game.skipped ?? 0) > 0)
+            Text(
+              '${game.played} jugadas · ${game.skipped} omitidas',
+              style: const TextStyle(color: PillaraTokens.muted),
+            ),
+          if (game.details.isNotEmpty) ...[
+            const SizedBox(height: 16),
+            ExpansionTile(
+              title: const Text('Ver detalle de respuestas'),
+              subtitle: const Text('Disponible durante 24 horas'),
+              children: [
+                for (final detail in game.details)
+                  Padding(
+                    padding: const EdgeInsets.only(bottom: 16),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: [
+                        Text(
+                          detail.prompt,
+                          style: Theme.of(context).textTheme.titleMedium,
+                        ),
+                        const SizedBox(height: 8),
+                        _response(
+                          'Respuesta de ${_name(game, detail.subjectId)}',
+                          detail.answer,
+                        ),
+                        const SizedBox(height: 6),
+                        _response(
+                          'Predicción de ${_name(game, detail.predictorId)}',
+                          detail.prediction,
+                        ),
+                        const SizedBox(height: 6),
+                        Text(
+                          detail.accepted
+                              ? 'Acierto · +1 punto'
+                              : 'No coincidió',
+                          style: const TextStyle(color: PillaraTokens.muted),
+                        ),
+                      ],
+                    ),
+                  ),
+              ],
+            ),
+          ],
         ],
       ],
     );
   }
+
+  String _name(OnlineGame game, String id) =>
+      game.players.where((player) => player.id == id).firstOrNull?.name ??
+      'Jugador';
 }
