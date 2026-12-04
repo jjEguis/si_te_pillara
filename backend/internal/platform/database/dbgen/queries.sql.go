@@ -366,6 +366,7 @@ func (q *Queries) NewCouple(ctx context.Context) (uuid.UUID, error) {
 const newInvitation = `-- name: NewInvitation :one
 INSERT INTO invitations (couple_id, created_by, code_hash, expires_at)
 VALUES ($1, $2, $3, statement_timestamp() + interval '15 minutes')
+ON CONFLICT (code_hash) DO NOTHING
 RETURNING expires_at
 `
 

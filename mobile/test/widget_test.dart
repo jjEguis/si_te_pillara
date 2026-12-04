@@ -110,7 +110,7 @@ void main() {
     });
   }
 
-  testWidgets('local match protects handoff, supports skip and completes', (
+  testWidgets('local blocks protect handoff and lead to details and rematch', (
     tester,
   ) async {
     await tester.binding.setSurfaceSize(const Size(390, 844));
@@ -127,30 +127,45 @@ void main() {
 
     await tap('Jugar ahora');
     expect(find.text('Nueva partida'), findsOneWidget);
-    await tap('5');
+    await tap('Mixto');
+    await tap('Selección múltiple');
     await tap('Comenzar');
-    expect(find.text('Ronda 1 de 5'), findsOneWidget);
+    expect(find.text('Responde 1 de 10'), findsOneWidget);
     await tap('Preparar una cena');
     await tap('Enviar respuesta');
-    expect(find.text('Pásale el teléfono a Jugador 2'), findsOneWidget);
-    expect(find.text('Preparar una cena'), findsNothing);
-    await tap('Estoy listo');
-    expect(find.text('¡Coincidieron!'), findsNothing);
-    await tap('Preparar una cena');
-    await tap('Confirmar predicción');
-    expect(find.text('¡Coincidieron!'), findsOneWidget);
-    await tap('Cambiar roles');
+    expect(find.text('Responde 2 de 10'), findsOneWidget);
+    expect(find.text('Pásale el teléfono a Jugador 2'), findsNothing);
+
     await tester.tap(find.byTooltip('Volver'));
     await tester.pumpAndSettle();
     expect(find.text('¿Abandonar la partida?'), findsOneWidget);
     await tap('Seguir jugando');
-    for (var i = 0; i < 5; i++) {
+
+    for (var i = 0; i < 9; i++) {
       await tap('Omitir pregunta');
     }
-    expect(find.text('Sin resultado competitivo'), findsOneWidget);
-    expect(find.text('0 rondas jugadas · 5 omitidas'), findsOneWidget);
-    await tap('Jugar de nuevo');
-    expect(find.text('Ronda 1 de 5'), findsOneWidget);
+    expect(find.text('Pásale el teléfono a Jugador 2'), findsOneWidget);
+    expect(find.text('Preparar una cena'), findsNothing);
+    await tap('Estoy listo');
+    expect(find.text('Responde 1 de 10'), findsOneWidget);
+    await tap('Preparar una cena');
+    await tap('Enviar respuesta');
+
+    for (var player = 0; player < 2; player++) {
+      expect(find.text('Preparar una cena'), findsNothing);
+      await tap('Estoy listo');
+      expect(find.text('Adivina 1 de 10'), findsOneWidget);
+      await tap('Preparar una cena');
+      await tap('Confirmar predicción');
+    }
+
+    expect(find.text('Empate'), findsOneWidget);
+    expect(find.text('1 ronda jugada · 9 omitidas'), findsOneWidget);
+    expect(find.text('Preparar una cena'), findsNothing);
+    await tap('Ver detalle');
+    expect(find.textContaining('Preparar una cena'), findsWidgets);
+    await tap('Revancha');
+    expect(find.text('Responde 1 de 10'), findsOneWidget);
     await tester.tap(find.byTooltip('Volver'));
     await tester.pumpAndSettle();
     await tap('Abandonar');

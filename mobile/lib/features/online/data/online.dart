@@ -187,17 +187,41 @@ class OnlineRepository {
     await _send('DELETE', '/v1/couples/me');
   }
 
-  Future<OnlineGame> create(
-    CategoryId category,
-    GameMode mode,
+  Future<List<({CategoryId id, String title})>> categories(
     QuestionKind kind,
-    int count,
-    String key,
   ) async {
     final catalog = await _request('GET', '/v1/categories', auth: false);
-    final categories = (catalog['categories'] as List)
-        .cast<Map<String, dynamic>>();
-    final id = categories
+    return [
+      for (final entry
+          in (catalog['categories'] as List).cast<Map<String, dynamic>>())
+        if (CategoryId.values
+                .where((id) => id.name == entry['slug'])
+                .firstOrNull
+            case final CategoryId id)
+          if (switch (kind) {
+            QuestionKind.open => (entry['openCount'] as int) >= roundCount,
+            QuestionKind.multiple =>
+              (entry['multipleCount'] as int) >= roundCount,
+            QuestionKind.mixed =>
+              (entry['openCount'] as int) > 0 &&
+                  (entry['multipleCount'] as int) > 0 &&
+                  (entry['openCount'] as int) +
+                          (entry['multipleCount'] as int) >=
+                      roundCount,
+          })
+            (id: id, title: entry['title'] as String),
+    ];
+  }
+
+  Future<OnlineGame> create(
+    CategoryId? category,
+    QuestionKind kind,
+    String key,
+  ) async {
+    if (category == null) return _create(null, kind.name, key);
+    final catalog = await _request('GET', '/v1/categories', auth: false);
+    final id = (catalog['categories'] as List)
+        .cast<Map<String, dynamic>>()
         .where((entry) => entry['slug'] == category.name)
         .firstOrNull?['id'];
     if (id == null) {
@@ -206,31 +230,29 @@ class OnlineRepository {
         'Esta categoría no está disponible en línea.',
       );
     }
-    return _create(id as String, mode.name, kind.name, count, key);
+    return _create(id as String, kind.name, key);
   }
 
   Future<OnlineGame> rematch(OnlineGame game, String key) =>
-      _create(game.categoryId, game.mode, game.questionType, game.count, key);
+      _create(game.categoryId, game.questionType, key);
 
-  Future<OnlineGame> _create(
-    String id,
-    String mode,
-    String kind,
-    int count,
-    String key,
-  ) async => OnlineGame(
-    await _send(
-      'POST',
-      '/v1/games',
-      key: key,
-      data: {
-        'categoryId': id,
-        'mode': mode,
-        'questionType': kind,
-        'questionCount': count,
-      },
-    ),
-  );
+  Future<OnlineGame> _create(String? id, String kind, String key) async =>
+      OnlineGame(
+        await _send(
+          'POST',
+          '/v1/games',
+          key: key,
+          data: {
+            if (id == null)
+              'categorySelection': 'roulette'
+            else
+              'categoryId': id,
+            'mode': 'competitive',
+            'questionType': kind,
+            'questionCount': roundCount,
+          },
+        ),
+      );
 
   Future<OnlineGame> get(String id) async =>
       OnlineGame(await _send('GET', '/v1/games/$id'));
@@ -252,11 +274,13 @@ class OnlineRepository {
   Future<({List<OnlineGame> games, String? next})> list({
     bool history = false,
     String? cursor,
+    int? limit,
   }) async {
     final params = Uri(
       queryParameters: {
         'status': history ? 'completed' : 'live',
         'cursor': ?cursor,
+        if (limit != null) 'limit': '$limit',
       },
     );
     final data = await _send('GET', '/v1/games?${params.query}');
@@ -313,6 +337,17 @@ class OnlineGame {
       competitive = json['mode'] == 'competitive',
       count = json['questionCount'] as int,
       version = json['version'] as int,
+      phase = json['phase'] as String?,
+      completedAt = DateTime.tryParse(json['completedAt'] as String? ?? ''),
+      winnerId = json['winnerId'] as String?,
+      tied = json['tied'] == true,
+      ownProgress = json['ownProgress'] as int? ?? 0,
+      partnerProgress = json['partnerProgress'] as int? ?? 0,
+      phaseTotal = json['phaseTotal'] as int? ?? (json['questionCount'] as int),
+      details = ((json['details'] ?? []) as List)
+          .cast<Map<String, dynamic>>()
+          .map(OnlineResultDetail.new)
+          .toList(),
       turn = switch (json['turn']) {
         final Map<String, dynamic> current => OnlineTurn(current),
         _ => null,
@@ -322,16 +357,68 @@ class OnlineGame {
       players = ((json['players'] ?? []) as List)
           .cast<Map<String, dynamic>>()
           .map(
-            (p) => (name: p['displayName'] as String, score: p['score'] as int),
+            (p) => (
+              id: p['userId'] as String,
+              name: p['displayName'] as String,
+              score: p['score'] as int,
+            ),
           )
           .toList();
 
   final String id, title, createdBy, status, categoryId, mode, questionType;
   final bool competitive;
-  final int count, version;
+  final int count, version, ownProgress, partnerProgress, phaseTotal;
+  final String? phase, winnerId;
+  final DateTime? completedAt;
+  final bool tied;
+  final List<OnlineResultDetail> details;
+  bool get phased => phase != null;
+  bool get ownFinished => ownProgress >= phaseTotal;
+
+  String nextStep(String? viewer) {
+    if (status == 'COMPLETED') return 'Ya puedes ver el resultado';
+    if (status == 'WAITING') {
+      return createdBy == viewer
+          ? 'Esperando que tu pareja acepte'
+          : 'Acepta la invitación';
+    }
+    final remaining = phaseTotal - ownProgress;
+    final missing = remaining == 1
+        ? 'Te queda 1 pregunta'
+        : 'Te quedan $remaining preguntas';
+    return switch (phase) {
+      'ANSWER' =>
+        ownFinished ? 'Tu pareja sigue respondiendo' : '$missing por responder',
+      'PREDICT' =>
+        ownFinished
+            ? 'Tu pareja sigue adivinando'
+            : ownProgress == 0
+            ? 'Ya puedes adivinar'
+            : '$missing por adivinar',
+      'REVIEW' =>
+        ownFinished ? 'Tu pareja sigue revisando' : '$missing por revisar',
+      _ => 'En curso',
+    };
+  }
+
   final int? played, skipped;
   final OnlineTurn? turn;
-  final List<({String name, int score})> players;
+  final List<({String id, String name, int score})> players;
+}
+
+class OnlineResultDetail {
+  OnlineResultDetail(Map<String, dynamic> json)
+    : ordinal = json['ordinal'] as int,
+      prompt = json['prompt'] as String,
+      subjectId = json['subjectId'] as String,
+      predictorId = json['predictorId'] as String,
+      answer = json['answer'] as String,
+      prediction = json['prediction'] as String,
+      accepted = json['accepted'] as bool;
+
+  final int ordinal;
+  final String prompt, subjectId, predictorId, answer, prediction;
+  final bool accepted;
 }
 
 class OnlineTurn {
@@ -343,7 +430,7 @@ class OnlineTurn {
       subject = json['role'] == 'subject',
       ownAnswered = json['ownAnswered'] as bool,
       partnerAnswered = json['partnerAnswered'] as bool,
-      acknowledged = json['ownAcknowledged'] as bool,
+      acknowledged = json['ownAcknowledged'] as bool? ?? false,
       reveal = switch (json['reveal']) {
         {
           'answer': final String answer,
@@ -356,7 +443,7 @@ class OnlineTurn {
           ),
         _ => null,
       },
-      options = (json['options'] as List)
+      options = ((json['options'] ?? []) as List)
           .cast<Map<String, dynamic>>()
           .map((o) => (id: o['id'] as String, label: o['label'] as String))
           .toList();

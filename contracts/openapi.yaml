@@ -244,7 +244,7 @@ paths:
       tags:
       - Parejas
       operationId: createInvitation
-      summary: Crea un código temporal y reemplaza tu invitación pendiente
+      summary: Crea un código de seis caracteres y reemplaza tu invitación pendiente
       security:
       - bearerAuth: []
       responses:
@@ -259,6 +259,8 @@ paths:
         '409':
           $ref: '#/components/responses/Error'
         '429':
+          $ref: '#/components/responses/Error'
+        '503':
           $ref: '#/components/responses/Error'
         default:
           $ref: '#/components/responses/Error'
@@ -359,6 +361,7 @@ paths:
       tags:
       - Partidas
       summary: Invita a tu pareja a una partida
+      description: Las partidas nuevas tienen 10 rondas competitivas. La ruleta resuelve la categoría en el servidor.
       security:
       - bearerAuth: []
       parameters:
@@ -565,6 +568,7 @@ paths:
       tags:
       - Partidas
       summary: Confirma una respuesta o predicción
+      description: En el flujo por bloques se confirma la pregunta actual del participante sin esperar a su pareja.
       security:
       - bearerAuth: []
       parameters:
@@ -669,6 +673,7 @@ paths:
       tags:
       - Partidas
       summary: Confirma el avance
+      description: Solo para partidas antiguas que todavía usan turnos alternados.
       security:
       - bearerAuth: []
       parameters:
@@ -715,6 +720,7 @@ paths:
       tags:
       - Partidas
       summary: Omite la pregunta y su turno espejo
+      description: En partidas por bloques se permite durante la fase ANSWER.
       security:
       - bearerAuth: []
       parameters:
@@ -978,7 +984,8 @@ components:
       properties:
         code:
           type: string
-          pattern: ^[A-Za-z0-9_-]{22}$
+          pattern: ^[A-HJ-NP-Z2-9]{6}$
+          example: K7M4XP
         expiresAt:
           type: string
           format: date-time
@@ -990,7 +997,8 @@ components:
       properties:
         code:
           type: string
-          pattern: ^[A-Za-z0-9_-]{22}$
+          description: Acepta minúsculas y espacios en los extremos. Los códigos antiguos conservan sus mayúsculas y minúsculas.
+          pattern: '^\s*(?:[A-HJ-NP-Za-hj-np-z2-9]{6}|[A-Za-z0-9_-]{22})\s*$'
     Couple:
       type: object
       additionalProperties: false
@@ -1051,14 +1059,22 @@ components:
         categoryId:
           type: string
           format: uuid
+        categorySelection:
+          type: string
+          enum: [manual, roulette]
+          default: manual
         questionCount:
           type: integer
+          deprecated: true
+          description: Parámetro para clientes anteriores. Las partidas nuevas siempre tienen 10 rondas.
           enum:
           - 5
           - 10
           - 15
         mode:
           type: string
+          deprecated: true
+          description: Parámetro para clientes anteriores. Las partidas nuevas son competitivas.
           enum:
           - competitive
           - casual
@@ -1070,9 +1086,17 @@ components:
           - open
           - mixed
           default: mixed
-      required:
-      - categoryId
-      - questionCount
+      oneOf:
+      - required: [categoryId]
+        properties:
+          categorySelection:
+            const: manual
+      - required: [categorySelection]
+        properties:
+          categorySelection:
+            const: roulette
+        not:
+          required: [categoryId]
     GameSummary:
       type: object
       additionalProperties: false
@@ -1121,6 +1145,17 @@ components:
         completedAt:
           type: string
           format: date-time
+        phase:
+          $ref: '#/components/schemas/GamePhase'
+        categorySelection:
+          type: string
+          enum: [manual, roulette]
+        ownProgress:
+          $ref: '#/components/schemas/GameProgressCount'
+        partnerProgress:
+          $ref: '#/components/schemas/GameProgressCount'
+        phaseTotal:
+          $ref: '#/components/schemas/GameProgressCount'
       required:
       - gameId
       - categoryId
@@ -1180,6 +1215,28 @@ components:
         completedAt:
           type: string
           format: date-time
+        phase:
+          $ref: '#/components/schemas/GamePhase'
+        categorySelection:
+          type: string
+          enum: [manual, roulette]
+        ownProgress:
+          $ref: '#/components/schemas/GameProgressCount'
+        partnerProgress:
+          $ref: '#/components/schemas/GameProgressCount'
+        phaseTotal:
+          $ref: '#/components/schemas/GameProgressCount'
+        details:
+          type: array
+          description: Detalle opcional de las partidas por bloques completadas durante las últimas 24 horas.
+          items:
+            $ref: '#/components/schemas/GameResultDetail'
+        winnerId:
+          type: string
+          format: uuid
+        tied:
+          type: boolean
+          const: true
         players:
           type: array
           items:
@@ -1206,6 +1263,36 @@ components:
       - players
       - playedRounds
       - skippedRounds
+    GamePhase:
+      type: string
+      description: Solo aparece en partidas por bloques.
+      enum: [ANSWER, PREDICT, REVIEW, RESULTS]
+    GameProgressCount:
+      type: integer
+      minimum: 0
+      maximum: 10
+    GameResultDetail:
+      type: object
+      additionalProperties: false
+      properties:
+        ordinal:
+          type: integer
+          minimum: 0
+        prompt:
+          type: string
+        subjectId:
+          type: string
+          format: uuid
+        predictorId:
+          type: string
+          format: uuid
+        answer:
+          type: string
+        prediction:
+          type: string
+        accepted:
+          type: boolean
+      required: [ordinal, prompt, subjectId, predictorId, answer, prediction, accepted]
     GamePlayer:
       type: object
       additionalProperties: false

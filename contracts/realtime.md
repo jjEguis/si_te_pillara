@@ -22,6 +22,13 @@ la consulta periódica para recuperar avisos perdidos. Los avisos no
 contienen respuestas. El snapshot es la fuente de verdad y filtra la
 revelación según el estado de la ronda.
 
+En partidas por bloques, un aviso puede indicar que se desbloqueó la fase
+siguiente. Volver a consultar el snapshot aunque el jugador ya haya
+entregado todas sus respuestas o predicciones. El progreso de la pareja
+se puede mostrar sin exponer lo que contestó.
+Go verifica la sesión y la pareja activa para cada grupo de avisos
+pendientes antes de enviarlos por la conexión.
+
 En local se permiten los orígenes de la vista web en el puerto 8085.
 Compose acepta `WEB_ORIGIN` como lista de orígenes exactos separados
 por comas. En despliegue, usa HTTPS y WSS con tu origen configurado.

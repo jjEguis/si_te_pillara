@@ -149,13 +149,20 @@ type pairMeasurements struct {
 
 func measurePair(ctx context.Context, client *http.Client, base string, pair releasePair) pairMeasurements {
 	var output pairMeasurements
-	starts := make(map[int64]time.Time, 40)
+	wantUpdates := pair.game.QuestionCount * 4
+	starts := make(map[int64]time.Time, wantUpdates)
 	url := base + "/v1/games/" + pair.game.GameID.String()
-	game := pair.game
-	callBoth := func(method, path string, data any) error {
-		results := make(chan releaseResponse, 2)
-		for _, token := range pair.tokens {
-			go func() { results <- releaseCall(ctx, client, method, path, token, data) }()
+	var views [2]games.Snapshot
+	type playerResponse struct {
+		index int
+		releaseResponse
+	}
+	callBoth := func(method string, paths [2]string, bodies [2]any) error {
+		results := make(chan playerResponse, 2)
+		for i, token := range pair.tokens {
+			go func() {
+				results <- playerResponse{i, releaseCall(ctx, client, method, paths[i], token, bodies[i])}
+			}()
 		}
 		var failure error
 		for range 2 {
@@ -168,32 +175,39 @@ func measurePair(ctx context.Context, client *http.Client, base string, pair rel
 			if method == http.MethodPost {
 				starts[result.snapshot.Version] = result.started
 			}
-			if result.snapshot.Version > game.Version {
-				game = result.snapshot
-			}
+			views[result.index] = result.snapshot
 		}
 		return failure
 	}
-	for range pair.game.QuestionCount * 2 {
-		if game.Turn == nil || len(game.Turn.Options) == 0 {
-			output.err = fmt.Errorf("missing current turn or options")
-			return output
-		}
-		path := url + "/turns/" + game.Turn.ID.String()
-		if err := callBoth(http.MethodPost, path+"/answers", map[string]uuid.UUID{"optionId": game.Turn.Options[0].ID}); err != nil {
+	refresh := func() error { return callBoth(http.MethodGet, [2]string{url, url}, [2]any{}) }
+	for _, phase := range []string{"ANSWER", "PREDICT"} {
+		if err := refresh(); err != nil {
 			output.err = err
 			return output
 		}
-		if err := callBoth(http.MethodGet, url, nil); err != nil {
-			output.err = err
-			return output
-		}
-		if err := callBoth(http.MethodPost, path+"/ack", nil); err != nil {
-			output.err = err
-			return output
+		for range pair.game.QuestionCount {
+			var paths [2]string
+			var bodies [2]any
+			for i, view := range views {
+				if view.Phase != phase || view.Turn == nil || len(view.Turn.Options) == 0 {
+					output.err = fmt.Errorf("missing current turn or options for %s", phase)
+					return output
+				}
+				paths[i] = url + "/turns/" + view.Turn.ID.String() + "/answers"
+				bodies[i] = map[string]uuid.UUID{"optionId": view.Turn.Options[0].ID}
+			}
+			if err := callBoth(http.MethodPost, paths, bodies); err != nil {
+				output.err = err
+				return output
+			}
 		}
 	}
-	if game.Status != "COMPLETED" || game.PlayedRounds != pair.game.QuestionCount || len(starts) != 40 {
+	if err := refresh(); err != nil {
+		output.err = err
+		return output
+	}
+	game := views[0]
+	if game.Status != "COMPLETED" || game.PlayedRounds != pair.game.QuestionCount || !game.Tied || game.WinnerID != nil || len(starts) != wantUpdates {
 		output.err = fmt.Errorf("incomplete match or unexpected version count: %s/%d", game.Status, len(starts))
 		return output
 	}
@@ -269,7 +283,7 @@ func TestReleaseLoad(t *testing.T) {
 			t.Fatal(err)
 		}
 		res := releaseCall(ctx, srv.Client(), http.MethodPost, srv.URL+"/v1/games", pair.tokens[0], games.CreateInput{
-			CategoryID: category, QuestionCount: 5, Mode: "competitive", QuestionType: "multiple",
+			CategoryID: category, QuestionType: "multiple",
 		})
 		if res.err != nil {
 			t.Fatal(res.err)
@@ -310,7 +324,7 @@ func TestReleaseLoad(t *testing.T) {
 	if t.Failed() {
 		return
 	}
-	if len(rest) != count*60 || len(events) != count*80 || recorder.Overloads.Load() != 0 {
+	if len(rest) != count*46 || len(events) != count*80 || recorder.Overloads.Load() != 0 {
 		t.Fatalf("unexpected traffic counts: %d REST, %d WebSocket", len(rest), len(events))
 	}
 	rest95, events95 := percentile(rest, 95), percentile(events, 95)

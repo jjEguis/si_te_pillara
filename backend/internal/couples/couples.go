@@ -6,23 +6,20 @@ import (
 	"database/sql"
 	"errors"
 	"net/http"
-	"strings"
 	"time"
 
 	"github.com/google/uuid"
 	"github.com/jjEguis/si_te_pillara/backend/internal/platform/database/dbgen"
 	"github.com/jjEguis/si_te_pillara/backend/internal/platform/httpapi"
-	"github.com/jjEguis/si_te_pillara/backend/internal/platform/tokens"
 	"github.com/jjEguis/si_te_pillara/backend/internal/users"
 )
 
-const codeBytes = 16
-
 type Handler struct {
-	OnChange func([]uuid.UUID)
-	EndGames func(context.Context, *sql.Tx, uuid.UUID) error
-	DB       *sql.DB
-	Queries  *dbgen.Queries
+	OnChange      func([]uuid.UUID)
+	EndGames      func(context.Context, *sql.Tx, uuid.UUID) error
+	DB            *sql.DB
+	Queries       *dbgen.Queries
+	InviteCodeKey []byte
 }
 
 type link struct {
@@ -53,6 +50,10 @@ func checkUnlinked(w http.ResponseWriter, r *http.Request, q *dbgen.Queries, id 
 }
 
 func (h Handler) Invite(w http.ResponseWriter, r *http.Request) {
+	if len(h.InviteCodeKey) < minInviteKeyLength {
+		httpapi.Error(w, r, http.StatusServiceUnavailable, "INVITATIONS_UNAVAILABLE", "Por ahora no se pueden generar invitaciones.")
+		return
+	}
 	ctx := r.Context()
 	member := httpapi.User(r).UserID
 	tx, err := h.DB.BeginTx(ctx, nil)
@@ -78,19 +79,27 @@ func (h Handler) Invite(w http.ResponseWriter, r *http.Request) {
 		httpapi.Internal(w, r, err)
 		return
 	}
-	code, hash := tokens.New(codeBytes)
-	expires, err := q.NewInvitation(ctx, dbgen.NewInvitationParams{CoupleID: id, CreatedBy: member, CodeHash: hash})
-	if err == nil {
-		err = tx.Commit()
-	}
-	if err != nil {
-		httpapi.Internal(w, r, err)
+	for range 8 {
+		code := newInvitationCode()
+		hash := invitationHash(code, h.InviteCodeKey)
+		expires, err := q.NewInvitation(ctx, dbgen.NewInvitationParams{CoupleID: id, CreatedBy: member, CodeHash: hash})
+		if errors.Is(err, sql.ErrNoRows) {
+			continue
+		}
+		if err == nil {
+			err = tx.Commit()
+		}
+		if err != nil {
+			httpapi.Internal(w, r, err)
+			return
+		}
+		httpapi.JSON(w, http.StatusCreated, struct {
+			Code      string    `json:"code"`
+			ExpiresAt time.Time `json:"expiresAt"`
+		}{Code: code, ExpiresAt: expires.UTC()})
 		return
 	}
-	httpapi.JSON(w, http.StatusCreated, struct {
-		Code      string    `json:"code"`
-		ExpiresAt time.Time `json:"expiresAt"`
-	}{Code: code, ExpiresAt: expires.UTC()})
+	httpapi.Error(w, r, http.StatusServiceUnavailable, "INVITATIONS_UNAVAILABLE", "No pudimos generar un código. Inténtalo de nuevo.")
 }
 
 func (h Handler) Join(w http.ResponseWriter, r *http.Request) {
@@ -100,7 +109,7 @@ func (h Handler) Join(w http.ResponseWriter, r *http.Request) {
 	if !httpapi.ReadJSON(w, r, &input) {
 		return
 	}
-	hash := tokens.Hash(strings.TrimSpace(input.Code), codeBytes)
+	hash := invitationHash(input.Code, h.InviteCodeKey)
 	if hash == nil {
 		invalidInvitation(w, r)
 		return

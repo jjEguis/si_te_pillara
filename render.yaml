@@ -18,3 +18,5 @@ services:
         value: https://si-te-pillara.invalid
       - key: DATABASE_URL
         sync: false
+      - key: INVITE_CODE_KEY
+        sync: false

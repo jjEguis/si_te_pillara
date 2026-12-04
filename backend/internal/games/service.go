@@ -78,7 +78,9 @@ func (s Service) Create(ctx context.Context, viewer uuid.UUID, in CreateInput, k
 	if in.QuestionType == "" {
 		in.QuestionType = "mixed"
 	}
-	if in.CategoryID == uuid.Nil || (in.QuestionCount != 5 && in.QuestionCount != 10 && in.QuestionCount != 15) ||
+	roulette := in.CategorySelection == "roulette"
+	if (in.CategoryID == uuid.Nil) != roulette || (in.CategorySelection != "" && in.CategorySelection != "manual" && !roulette) ||
+		(in.QuestionCount != 0 && in.QuestionCount != 5 && in.QuestionCount != 10 && in.QuestionCount != 15) ||
 		(in.Mode != "competitive" && in.Mode != "casual") ||
 		(in.QuestionType != "mixed" && in.QuestionType != "open" && in.QuestionType != "multiple") {
 		return Snapshot{}, &problem{400, "INVALID_GAME", "Revisa la categoría, el modo y la cantidad de preguntas."}
@@ -107,6 +109,16 @@ func (s Service) Create(ctx context.Context, viewer uuid.UUID, in CreateInput, k
 		}
 		return finish(ctx, tx, g, viewer)
 	}
+	in.QuestionCount = newGameRounds
+	in.Mode = "competitive"
+	if roulette {
+		in.CategoryID, err = rouletteCategory(ctx, tx, couple, in.QuestionType)
+		if err != nil {
+			return Snapshot{}, err
+		}
+	} else {
+		in.CategorySelection = "manual"
+	}
 	questions, err := pickQuestions(ctx, tx, in)
 	if err != nil {
 		return Snapshot{}, err
@@ -117,8 +129,8 @@ func (s Service) Create(ctx context.Context, viewer uuid.UUID, in CreateInput, k
 		return Snapshot{}, err
 	}
 	var id uuid.UUID
-	err = tx.QueryRowContext(ctx, `INSERT INTO games(couple_id,category_id,created_by,mode,question_type,question_count)
-VALUES($1,$2,$3,$4,$5,$6) RETURNING id`, couple, in.CategoryID, viewer, in.Mode, in.QuestionType, in.QuestionCount).Scan(&id)
+	err = tx.QueryRowContext(ctx, `INSERT INTO games(couple_id,category_id,created_by,mode,question_type,question_count,phase,category_selection)
+VALUES($1,$2,$3,$4,$5,$6,$7,$8) RETURNING id`, couple, in.CategoryID, viewer, in.Mode, in.QuestionType, in.QuestionCount, answerPhase, in.CategorySelection).Scan(&id)
 	if err != nil {
 		return Snapshot{}, err
 	}
@@ -143,6 +155,26 @@ VALUES($1,$2,$3,$4,$5),($1,$2,$3+1,$5,$4)`, id, q, i*2, viewer, partner); err !=
 		s.notify("game.invited", g, result.Players)
 	}
 	return result, err
+}
+
+func rouletteCategory(ctx context.Context, tx *sql.Tx, couple uuid.UUID, kind string) (uuid.UUID, error) {
+	// Keep two concurrent spins for the same couple from choosing the same unused category.
+	if _, err := tx.ExecContext(ctx, `SELECT pg_advisory_xact_lock(hashtextextended($1,0))`, "roulette:"+couple.String()); err != nil {
+		return uuid.Nil, err
+	}
+	var category uuid.UUID
+	err := tx.QueryRowContext(ctx, `SELECT c.id FROM categories c
+JOIN questions q ON q.category_id=c.id AND q.active AND ($2='mixed' OR q.type=$2)
+WHERE c.active
+GROUP BY c.id HAVING count(*)>=$3 AND ($2<>'mixed' OR count(DISTINCT q.type)>1)
+ORDER BY (SELECT max(g.created_at) FROM games g
+    WHERE g.couple_id=$1 AND g.category_id=c.id AND g.category_selection='roulette' AND g.status<>'CANCELLED') NULLS FIRST,
+    random()
+LIMIT 1`, couple, kind, newGameRounds).Scan(&category)
+	if errors.Is(err, sql.ErrNoRows) {
+		return category, &problem{409, "INSUFFICIENT_QUESTIONS", "No hay categorías con suficientes preguntas para esta configuración."}
+	}
+	return category, err
 }
 
 func pickQuestions(ctx context.Context, tx *sql.Tx, in CreateInput) ([]uuid.UUID, error) {
@@ -234,9 +266,9 @@ func (s Service) Change(ctx context.Context, viewer, id uuid.UUID, command Comma
 		return Snapshot{}, err
 	}
 	if changed {
-		err = tx.QueryRowContext(ctx, `UPDATE games SET status=$2,current_turn=$3,version=version+1,
+		err = tx.QueryRowContext(ctx, `UPDATE games SET status=$2,current_turn=$3,version=version+1,phase=NULLIF($4,''),
 completed_at=CASE WHEN $2='COMPLETED' THEN statement_timestamp() ELSE NULL END
-WHERE id=$1 RETURNING version,completed_at`, id, g.Status, g.current).Scan(&g.Version, &g.CompletedAt)
+WHERE id=$1 RETURNING version,completed_at`, id, g.Status, g.current, g.Phase).Scan(&g.Version, &g.CompletedAt)
 		if err != nil {
 			return Snapshot{}, err
 		}
@@ -244,7 +276,7 @@ WHERE id=$1 RETURNING version,completed_at`, id, g.Status, g.current).Scan(&g.Ve
 			utc := g.CompletedAt.UTC()
 			g.CompletedAt = &utc
 		}
-		if g.Status == completed || g.Status == cancelled {
+		if g.Status == cancelled || (g.Status == completed && g.Phase == "") {
 			if _, err = tx.ExecContext(ctx, `DELETE FROM answers a USING turns t WHERE a.turn_id=t.id AND t.game_id=$1`, id); err != nil {
 				return Snapshot{}, err
 			}

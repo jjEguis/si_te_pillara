@@ -2,6 +2,7 @@ package main
 
 import (
 	"context"
+	"database/sql"
 	"errors"
 	"fmt"
 	"log/slog"
@@ -15,6 +16,7 @@ import (
 	"github.com/jackc/pgx/v5"
 	"github.com/jackc/pgx/v5/stdlib"
 	"github.com/jjEguis/si_te_pillara/backend/internal/api"
+	"github.com/jjEguis/si_te_pillara/backend/internal/games"
 	"github.com/jjEguis/si_te_pillara/backend/internal/platform/database"
 	"github.com/jjEguis/si_te_pillara/backend/internal/platform/httpapi"
 	"github.com/jjEguis/si_te_pillara/backend/internal/platform/metrics"
@@ -55,6 +57,9 @@ func run(ctx context.Context) error {
 	if err != nil {
 		return err
 	}
+	maintenance, stopMaintenance := context.WithCancel(ctx)
+	defer stopMaintenance()
+	go purgeExpiredResults(maintenance, db)
 	recorder := &metrics.Recorder{}
 	if metricsAddr := os.Getenv("METRICS_ADDR"); metricsAddr != "" {
 		listener, err := net.Listen("tcp", metricsAddr)
@@ -91,5 +96,23 @@ func run(ctx context.Context) error {
 		shutdown, cancel := context.WithTimeout(context.Background(), 10*time.Second)
 		defer cancel()
 		return server.Shutdown(shutdown)
+	}
+}
+
+func purgeExpiredResults(ctx context.Context, db *sql.DB) {
+	ticker := time.NewTicker(time.Hour)
+	defer ticker.Stop()
+	for {
+		batch, cancel := context.WithTimeout(ctx, 10*time.Second)
+		err := games.PurgeExpiredResults(batch, db)
+		cancel()
+		if err != nil && ctx.Err() == nil {
+			slog.Warn("expired game results cleanup failed", "errorType", fmt.Sprintf("%T", err))
+		}
+		select {
+		case <-ctx.Done():
+			return
+		case <-ticker.C:
+		}
 	}
 }

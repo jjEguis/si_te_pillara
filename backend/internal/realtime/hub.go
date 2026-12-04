@@ -105,7 +105,8 @@ func (h *Hub) Connect(w http.ResponseWriter, r *http.Request) {
 		httpapi.Internal(w, r, err)
 		return
 	}
-	c := &client{user: user, events: make(chan games.Event, 16), done: make(chan struct{})}
+	// A complete block-mode game can publish up to 60 answers and reviews in a burst.
+	c := &client{user: user, events: make(chan games.Event, 64), done: make(chan struct{})}
 	h.mu.Lock()
 	if len(h.clients) >= 512 {
 		h.mu.Unlock()
@@ -168,34 +169,60 @@ func (h *Hub) write(parent context.Context, socket *websocket.Conn, c *client) {
 				return
 			}
 		case event := <-c.events:
-			ctx, cancel := context.WithTimeout(parent, 2*time.Second)
-			valid := h.Valid(ctx, c.user)
-			allowed := valid
-			if allowed && event.CoupleID != uuid.Nil {
-				err := h.DB.QueryRowContext(ctx, `SELECT EXISTS(SELECT 1 FROM couple_members m JOIN couples c ON c.id=m.couple_id
-WHERE m.couple_id=$1 AND m.user_id=$2 AND m.active AND c.status='active')`, event.CoupleID, c.user.UserID).Scan(&allowed)
-				allowed = err == nil && allowed
-			}
-			cancel()
-			if !valid {
+			if !h.writeEvents(parent, socket, c, event) {
 				return
-			}
-			if !allowed {
-				continue
-			}
-			_ = socket.SetWriteDeadline(time.Now().Add(3 * time.Second))
-			var payload any = event
-			if event.Type == "couple.changed" {
-				payload = map[string]string{"type": event.Type}
-			}
-			if err := socket.WriteJSON(payload); err != nil {
-				return
-			}
-			if h.Metrics != nil {
-				h.Metrics.Sent.Add(1)
 			}
 		}
 	}
+}
+
+func (h *Hub) writeEvents(parent context.Context, socket *websocket.Conn, c *client, first games.Event) bool {
+	// Fast confirmations can queue before the database check completes. Check the
+	// session and single active membership once for each batch already queued.
+	var batch [16]games.Event
+	batch[0] = first
+	n := 1
+collect:
+	for n < len(batch) {
+		select {
+		case batch[n] = <-c.events:
+			n++
+		default:
+			break collect
+		}
+	}
+	ctx, cancel := context.WithTimeout(parent, 2*time.Second)
+	defer cancel()
+	if !h.Valid(ctx, c.user) {
+		return false
+	}
+	var couple uuid.UUID
+	if err := h.DB.QueryRowContext(ctx, `SELECT m.couple_id FROM couple_members m JOIN couples c ON c.id=m.couple_id
+WHERE m.user_id=$1 AND m.active AND c.status='active'`, c.user.UserID).Scan(&couple); err != nil {
+		couple = uuid.Nil
+	}
+	for _, event := range batch[:n] {
+		select {
+		case <-c.done:
+			return false
+		default:
+		}
+		if event.CoupleID != uuid.Nil && event.CoupleID != couple {
+			continue
+		}
+		var payload any = event
+		if event.Type == "couple.changed" {
+			payload = map[string]string{"type": event.Type}
+		}
+		_ = socket.SetWriteDeadline(time.Now().Add(3 * time.Second))
+		if err := socket.WriteJSON(payload); err != nil {
+			return false
+		}
+		if h.Metrics != nil {
+			h.Metrics.Sent.Add(1)
+		}
+	}
+	return true
 }
 
 func (h *Hub) Publish(event games.Event, users []uuid.UUID) {

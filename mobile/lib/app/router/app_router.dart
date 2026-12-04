@@ -128,6 +128,10 @@ GoRouter buildRouter(CatalogRepository catalog) {
           onBack: () => context.goNamed('couple'),
           onRematch: (id) =>
               context.goNamed('game-remote', pathParameters: {'id': id}),
+          onRoulette: (kind) => context.goNamed(
+            'game-setup',
+            queryParameters: {'online': '1', 'roulette': '1', 'kind': kind},
+          ),
         ),
       ),
       GoRoute(
@@ -140,6 +144,8 @@ GoRouter buildRouter(CatalogRepository catalog) {
             categoryId: category,
             online: online,
             startOnline: state.uri.queryParameters['online'] == '1',
+            startRoulette: state.uri.queryParameters['roulette'] == '1',
+            initialKind: state.uri.queryParameters['kind'],
             onPair: () => context.goNamed('couple'),
             onRemote: (game) =>
                 context.goNamed('game-remote', pathParameters: {'id': game.id}),

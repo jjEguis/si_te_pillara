@@ -2,6 +2,7 @@ package games
 
 import (
 	"context"
+	"database/sql"
 	"encoding/base64"
 	"strings"
 	"time"
@@ -39,7 +40,7 @@ func (s Service) List(ctx context.Context, viewer uuid.UUID, status, cursor stri
 	if limit < 1 || limit > 50 {
 		return Page{}, &problem{400, "INVALID_LIMIT", "El límite debe estar entre 1 y 50."}
 	}
-	tx, err := s.DB.BeginTx(ctx, nil)
+	tx, err := s.DB.BeginTx(ctx, &sql.TxOptions{Isolation: sql.LevelRepeatableRead})
 	if err != nil {
 		return Page{}, err
 	}
@@ -73,6 +74,13 @@ ORDER BY g.created_at DESC,g.id DESC LIMIT $6`, couple, viewer, status, cutoff, 
 		return Page{}, err
 	}
 	rows.Close()
+	for i := range page.Games {
+		game := &page.Games[i]
+		game.PhaseProgress, err = phaseProgress(ctx, tx, gameRow{Summary: *game}, viewer)
+		if err != nil {
+			return Page{}, err
+		}
+	}
 	return page, tx.Commit()
 }
 

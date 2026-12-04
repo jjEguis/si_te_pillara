@@ -33,7 +33,7 @@ func NewObserved(db *sql.DB, recorder *metrics.Recorder) http.Handler {
 	hub.Metrics = recorder
 	accounts.OnRevoke = hub.Revoke
 	remote := games.Service{DB: db, Publish: hub.Publish}
-	pairs := couples.Handler{DB: db, Queries: q, EndGames: games.EndCouple,
+	pairs := couples.Handler{DB: db, Queries: q, EndGames: games.EndCouple, InviteCodeKey: []byte(os.Getenv("INVITE_CODE_KEY")),
 		OnChange: func(users []uuid.UUID) { hub.Publish(games.Event{Type: "couple.changed"}, users) }}
 	categories := catalog.Handler{Queries: q}
 

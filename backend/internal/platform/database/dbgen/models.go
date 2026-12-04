@@ -47,18 +47,20 @@ type Credential struct {
 }
 
 type Game struct {
-	ID            uuid.UUID
-	CoupleID      uuid.UUID
-	CategoryID    uuid.UUID
-	CreatedBy     uuid.UUID
-	Mode          string
-	QuestionType  string
-	QuestionCount int32
-	Status        string
-	Version       int64
-	CurrentTurn   int32
-	CreatedAt     time.Time
-	CompletedAt   sql.NullTime
+	ID                uuid.UUID
+	CoupleID          uuid.UUID
+	CategoryID        uuid.UUID
+	CreatedBy         uuid.UUID
+	Mode              string
+	QuestionType      string
+	QuestionCount     int32
+	Status            string
+	Version           int64
+	CurrentTurn       int32
+	CreatedAt         time.Time
+	CompletedAt       sql.NullTime
+	Phase             sql.NullString
+	CategorySelection sql.NullString
 }
 
 type GameCommand struct {

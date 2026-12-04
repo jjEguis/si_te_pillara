@@ -43,13 +43,15 @@ WHERE c.status='active' AND m.active AND m.user_id=$1`
 }
 
 const selectGame = `SELECT g.id, g.category_id, c.title, g.created_by, g.mode, g.question_type,
-g.question_count, g.status, g.version, g.created_at, g.completed_at, g.couple_id, g.current_turn
+g.question_count, g.status, g.version, g.created_at, g.completed_at, g.couple_id, g.current_turn,
+COALESCE(g.phase,''), COALESCE(g.category_selection,'')
 FROM games g JOIN categories c ON c.id=g.category_id`
 
 func scanGame(row interface{ Scan(...any) error }) (gameRow, error) {
 	var g gameRow
 	err := row.Scan(&g.GameID, &g.CategoryID, &g.CategoryTitle, &g.CreatedBy, &g.Mode, &g.QuestionType,
-		&g.QuestionCount, &g.Status, &g.Version, &g.CreatedAt, &g.CompletedAt, &g.coupleID, &g.current)
+		&g.QuestionCount, &g.Status, &g.Version, &g.CreatedAt, &g.CompletedAt, &g.coupleID, &g.current,
+		&g.Phase, &g.CategorySelection)
 	g.CreatedAt = g.CreatedAt.UTC()
 	if g.CompletedAt != nil {
 		utc := g.CompletedAt.UTC()
@@ -71,21 +73,26 @@ func findGame(ctx context.Context, tx *sql.Tx, game, couple, viewer uuid.UUID, w
 	return g, err
 }
 
-func getTurn(ctx context.Context, tx *sql.Tx, game uuid.UUID, ordinal int) (turnRow, error) {
+const selectTurn = `SELECT t.id,t.question_id,t.subject_id,t.predictor_id,t.ordinal,t.status,
+q.type,q.prompt,t.accepted FROM turns t JOIN questions q ON q.id=t.question_id`
+
+func scanTurn(row *sql.Row) (turnRow, error) {
 	var t turnRow
-	err := tx.QueryRowContext(ctx, `SELECT t.id,t.question_id,t.subject_id,t.predictor_id,t.ordinal,t.status,
-q.type,q.prompt,t.accepted FROM turns t JOIN questions q ON q.id=t.question_id
-WHERE t.game_id=$1 AND t.ordinal=$2`, game, ordinal).Scan(
+	err := row.Scan(
 		&t.id, &t.question, &t.subject, &t.predictor, &t.ordinal, &t.status, &t.kind, &t.prompt, &t.accepted)
 	return t, err
 }
 
+func getTurn(ctx context.Context, tx *sql.Tx, game uuid.UUID, ordinal int) (turnRow, error) {
+	return scanTurn(tx.QueryRowContext(ctx, selectTurn+` WHERE t.game_id=$1 AND t.ordinal=$2`, game, ordinal))
+}
+
 func getPlayers(ctx context.Context, tx *sql.Tx, g gameRow) ([]Player, error) {
-	rows, err := tx.QueryContext(ctx, `SELECT p.user_id,u.display_name,COALESCE((
+	rows, err := tx.QueryContext(ctx, `SELECT p.user_id,u.display_name,CASE WHEN $3 THEN COALESCE((
 SELECT sum(e.delta) FROM score_events e JOIN turns t ON t.id=e.turn_id
-	WHERE t.game_id=p.game_id AND e.user_id=p.user_id),0)
+	WHERE t.game_id=p.game_id AND e.user_id=p.user_id),0) ELSE 0 END
 FROM game_players p JOIN users u ON u.id=p.user_id WHERE p.game_id=$1
-ORDER BY (p.user_id=$2) DESC`, g.GameID, g.CreatedBy)
+ORDER BY (p.user_id=$2) DESC`, g.GameID, g.CreatedBy, g.Phase == "" || g.Status == completed)
 	if err != nil {
 		return nil, err
 	}
@@ -153,7 +160,13 @@ func snapshot(ctx context.Context, tx *sql.Tx, g gameRow, viewer uuid.UUID) (Sna
 	err = tx.QueryRowContext(ctx, `SELECT count(*) FILTER (WHERE status='ADVANCED')/2,
 count(*) FILTER (WHERE status='SKIPPED')/2 FROM turns WHERE game_id=$1`, g.GameID).
 		Scan(&result.PlayedRounds, &result.SkippedRounds)
-	if err != nil || g.Status != active {
+	if err != nil {
+		return result, err
+	}
+	if g.Phase != "" {
+		return phaseSnapshot(ctx, tx, g, viewer, result)
+	}
+	if g.Status != active {
 		return result, err
 	}
 	t, err := getTurn(ctx, tx, g.GameID, g.current)
