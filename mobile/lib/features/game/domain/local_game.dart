@@ -96,6 +96,8 @@ class LocalGame {
     required this.second,
     required this.mode,
     required List<CatalogQuestion> questions,
+    this.categoryTitle,
+    this.questionKind,
   }) : _rounds = questions.map(_LocalRound.new).toList() {
     if (_rounds.isEmpty) {
       throw ArgumentError('La partida requiere preguntas.');
@@ -105,6 +107,8 @@ class LocalGame {
   final String first;
   final String second;
   final GameMode mode;
+  final String? categoryTitle;
+  final QuestionKind? questionKind;
   final List<_LocalRound> _rounds;
   var _index = 0;
   var _block = _Block.answerFirst;
@@ -230,5 +234,7 @@ class LocalGame {
     second: second,
     mode: mode,
     questions: _rounds.map((item) => item.question).toList(),
+    categoryTitle: categoryTitle,
+    questionKind: questionKind,
   );
 }

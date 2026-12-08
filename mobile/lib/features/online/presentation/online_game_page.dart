@@ -572,6 +572,9 @@ class _OnlineGamePageState extends State<OnlineGamePage> {
       );
     }
     final players = game.players;
+    final kind = QuestionKind.values
+        .where((kind) => kind.name == game.questionType)
+        .firstOrNull;
     final played = game.played ?? game.count;
     final winner = !game.competitive || played == 0 || game.tied
         ? -1
@@ -593,6 +596,12 @@ class _OnlineGamePageState extends State<OnlineGamePage> {
           winner: winner < 0 ? null : winner,
         ),
         const SizedBox(height: 14),
+        Text('Categoría · ${game.title}', textAlign: TextAlign.center),
+        if (kind != null)
+          Text(
+            'Tipo de preguntas · ${kind.label}',
+            textAlign: TextAlign.center,
+          ),
         if (!game.phased || (game.skipped ?? 0) > 0)
           Text(
             '$played jugadas · ${game.skipped ?? 0} omitidas',

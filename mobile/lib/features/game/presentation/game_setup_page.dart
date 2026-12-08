@@ -159,6 +159,8 @@ class _GameSetupPageState extends State<GameSetupPage> {
           second: second,
           mode: GameMode.competitive,
           questions: questions,
+          categoryTitle: selected.title,
+          questionKind: _kind,
         ),
       );
     } catch (_) {

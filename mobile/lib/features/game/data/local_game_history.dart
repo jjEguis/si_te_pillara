@@ -12,6 +12,10 @@ class MatchSummary {
     required this.secondScore,
     required this.rounds,
     required this.skipped,
+    this.firstName,
+    this.secondName,
+    this.categoryTitle,
+    this.questionKind,
   });
 
   final DateTime finishedAt;
@@ -20,6 +24,10 @@ class MatchSummary {
   final int secondScore;
   final int rounds;
   final int skipped;
+  final String? firstName;
+  final String? secondName;
+  final String? categoryTitle;
+  final QuestionKind? questionKind;
 
   static MatchSummary? fromJson(String value) {
     try {
@@ -49,6 +57,21 @@ class MatchSummary {
             secondScore: second,
             rounds: rounds,
             skipped: skipped,
+            firstName: switch (data['firstName']) {
+              final String name when name.trim().isNotEmpty => name,
+              _ => null,
+            },
+            secondName: switch (data['secondName']) {
+              final String name when name.trim().isNotEmpty => name,
+              _ => null,
+            },
+            categoryTitle: switch (data['categoryTitle']) {
+              final String title when title.trim().isNotEmpty => title,
+              _ => null,
+            },
+            questionKind: QuestionKind.values
+                .where((kind) => kind.name == data['questionKind'])
+                .firstOrNull,
           );
         }
       }
@@ -65,6 +88,10 @@ class MatchSummary {
     'secondScore': secondScore,
     'rounds': rounds,
     'skipped': skipped,
+    if (firstName != null) 'firstName': firstName,
+    if (secondName != null) 'secondName': secondName,
+    if (categoryTitle != null) 'categoryTitle': categoryTitle,
+    if (questionKind case final kind?) 'questionKind': kind.name,
   });
 }
 
@@ -90,6 +117,10 @@ class LocalGameHistory {
       secondScore: game.score(1),
       rounds: game.opportunities,
       skipped: game.skipped,
+      firstName: game.name(0),
+      secondName: game.name(1),
+      categoryTitle: game.categoryTitle,
+      questionKind: game.questionKind,
     );
     try {
       final preferences = await SharedPreferences.getInstance();

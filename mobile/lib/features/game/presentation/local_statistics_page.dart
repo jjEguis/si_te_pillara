@@ -104,23 +104,26 @@ class _LocalStatisticsPageState extends State<LocalStatisticsPage> {
                       padding: const EdgeInsets.only(bottom: 10),
                       child: GlassCard(
                         radius: 16,
-                        child: ListTile(
+                        child: ExpansionTile(
+                          shape: const Border(),
+                          collapsedShape: const Border(),
+                          expandedCrossAxisAlignment:
+                              CrossAxisAlignment.stretch,
+                          childrenPadding: const EdgeInsets.fromLTRB(
+                            16,
+                            0,
+                            16,
+                            12,
+                          ),
                           title: Text(
                             match.mode == GameMode.casual
                                 ? 'Partida casual'
                                 : 'Partida competitiva',
                           ),
                           subtitle: Text(
-                            '${format.formatMediumDate(match.finishedAt.toLocal())} · ${match.rounds} jugadas · ${match.skipped} omitidas',
+                            format.formatMediumDate(match.finishedAt.toLocal()),
                           ),
-                          trailing:
-                              match.mode == GameMode.competitive &&
-                                  match.rounds > 0
-                              ? Text(
-                                  '${match.firstScore} – ${match.secondScore}',
-                                  style: text.titleMedium,
-                                )
-                              : null,
+                          children: [_HistoryDetails(match: match)],
                         ),
                       ),
                     ),
@@ -161,6 +164,83 @@ class _LocalStatisticsPageState extends State<LocalStatisticsPage> {
             );
           },
         ),
+      ],
+    );
+  }
+}
+
+class _HistoryDetails extends StatelessWidget {
+  const _HistoryDetails({required this.match});
+
+  final MatchSummary match;
+
+  @override
+  Widget build(BuildContext context) {
+    final text = Theme.of(context).textTheme;
+    final labelStyle = text.bodyMedium?.copyWith(fontWeight: FontWeight.w700);
+    final valueStyle = text.bodyMedium?.copyWith(
+      color: PillaraTokens.muted,
+      fontWeight: FontWeight.w400,
+    );
+    final hasScore = match.mode == GameMode.competitive && match.rounds > 0;
+    final players = [
+      (name: match.firstName ?? 'Jugador 1', score: match.firstScore),
+      (name: match.secondName ?? 'Jugador 2', score: match.secondScore),
+    ];
+    final details = [
+      if (match.categoryTitle case final category?) ('Categoría', category),
+      if (match.questionKind case final kind?)
+        ('Tipo de preguntas', kind.label),
+      ('Rondas jugadas', '${match.rounds}'),
+      ('Rondas omitidas', '${match.skipped}'),
+    ];
+
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        const Divider(height: 24, color: PillaraTokens.border),
+        Semantics(
+          header: true,
+          child: Text('Jugadores', style: text.titleMedium),
+        ),
+        if (match.firstName == null && match.secondName == null)
+          Text('Esta partida no tiene nombres guardados.', style: valueStyle),
+        for (final player in players)
+          Padding(
+            padding: const EdgeInsets.only(top: 8),
+            child: Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Expanded(child: Text(player.name, style: text.bodyMedium)),
+                if (hasScore) ...[
+                  const SizedBox(width: 16),
+                  Text(
+                    '${player.score}',
+                    semanticsLabel: 'Puntaje ${player.score}',
+                    style: valueStyle,
+                  ),
+                ],
+              ],
+            ),
+          ),
+        const Divider(height: 28, color: PillaraTokens.border),
+        Semantics(
+          header: true,
+          child: Text('Partida', style: text.titleMedium),
+        ),
+        for (final (label, value) in details)
+          Padding(
+            padding: const EdgeInsets.only(top: 8),
+            child: Text.rich(
+              TextSpan(
+                style: valueStyle,
+                children: [
+                  TextSpan(text: '$label\n', style: labelStyle),
+                  TextSpan(text: value),
+                ],
+              ),
+            ),
+          ),
       ],
     );
   }
