@@ -13,7 +13,7 @@ Fondo #121015, superficie #3A2A3B, rosa #E9A9C7, violeta #9575CD, melocotón #F5
 | Pantalla | Debe verse | No debe ocurrir |
 |---|---|---|
 | Inicio | Imagen cinematográfica existente, wordmark editorial, degradado oscuro, CTA dominante, nav flotante | Duplicar accesos local/online o añadir texto del mockup sin autorización |
-| Categorías | Tarjetas con profundidad, iconos coherentes, filtro deslizante, selección rosa localizada | Cambiar lista por cuadrícula sin aprobación, renombrar categorías |
+| Categorías | Cuadrícula de dos columnas aprobada, con cambio a una columna cuando el ancho o el tamaño del texto lo requieren. Tarjetas con profundidad, iconos coherentes, filtro deslizante y selección rosa localizada | Recortar nombres o descripciones, renombrar categorías |
 | Configuración | Selectores consistentes, controles agrupados y superficies discretas | Ocultar opciones o cambiar valores iniciales |
 | Preguntas | Pregunta editorial dominante, progreso fino, cuatro opciones cuando corresponda, selección con borde y check | Texto sobre fondo ruidoso, iconos arbitrarios para cada respuesta, salto de layout |
 | Revelación | Dos tarjetas comparables, nombre real, luz rosa en acierto, violeta neutro en fallo, +1 únicamente si aplica | Revelar información privada antes de tiempo, rojo agresivo, inventar puntos |

@@ -18,7 +18,7 @@ La rama `feat/romantic-liquid-glass` parte de `92709d3`, el último commit de `m
 
 `frontend-design`, `ui-ux` y `ui-ux-pro-max` no aparecieron como skills instaladas. Impeccable cubrió sus objetivos de composición, accesibilidad y revisión.
 
-## Evidencia visual
+## Evidencia visual de la primera versión
 
 Brave headless sobre Linux, Chromium, DPR 1, fuentes locales de la app y la misma configuración de render en ambos builds. Las capturas fijas usan la preferencia de movimiento reducido para que el punto de comparación sea estable.
 
@@ -34,7 +34,22 @@ Brave headless sobre Linux, Chromium, DPR 1, fuentes locales de la app y la mism
 - Foco de teclado sobre Nuevas. [F1](f1/categorias-foco-390x844.png)
 - Movimiento con la preferencia estándar. [Clip de 6 s](f1/movimiento-390x844.mp4)
 
-## Verificación
+## Revisión de Categorías · cuadrícula adaptable
+
+Se aprobó cambiar Categorías a dos columnas. Las tarjetas sitúan el icono y el acceso a la vista previa arriba y alinean los títulos entre columnas. El ancho y la escala de texto determinan cuándo cada tarjeta ocupa una fila completa. El catálogo mantiene los seis nombres, iconos y descripciones.
+
+| Viewport lógico | Captura |
+| --- | --- |
+| 320 × 800 | [Una columna](cuadricula/categorias-320x800.png) |
+| 360 × 800 | [Dos columnas](cuadricula/categorias-360x800.png) |
+| 390 × 844 | [Dos columnas](cuadricula/categorias-390x844.png) |
+| 1024 × 853 | [Escritorio](cuadricula/categorias-1024x853.png) |
+
+[Filtro Nuevas](cuadricula/categorias-seleccion-390x844.png) · [Vista previa](cuadricula/categorias-vista-previa-390x844.png) · [Foco de teclado](cuadricula/categorias-foco-390x844.png)
+
+Las 27 pruebas de Flutter cubren la cuadrícula a 360, 390 y 1024 px, la lista a 320 px y la lista al 200 % en móvil, además de los filtros y la apertura de la vista previa. En Brave, Tab llega a Nuevas y Enter aplica el filtro. En el muestreo de los fondos compuestos junto al texto de las tarjetas de 390 × 844, el contraste mínimo fue 11,06:1 para títulos y 7,79:1 para descripciones. La revisión de estas capturas corresponde a F1.
+
+## Verificación de la primera versión
 
 | Estado | Hallazgo o evidencia |
 | --- | --- |

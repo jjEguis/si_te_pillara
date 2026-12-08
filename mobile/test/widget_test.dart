@@ -19,6 +19,7 @@ import 'package:si_te_pillara/app/theme/pillara_theme.dart';
 import 'package:si_te_pillara/features/catalog/data/asset_catalog_repository.dart';
 import 'package:si_te_pillara/features/catalog/domain/catalog.dart';
 import 'package:si_te_pillara/features/catalog/presentation/categories_page.dart';
+import 'package:si_te_pillara/features/catalog/presentation/category_card.dart';
 import 'package:si_te_pillara/features/game/presentation/game_scoreboard.dart';
 import 'package:si_te_pillara/main.dart';
 import 'package:si_te_pillara/shared/widgets/design_widgets.dart';
@@ -81,7 +82,12 @@ void main() {
     },
   );
 
-  for (final size in [const Size(360, 800), const Size(390, 844)]) {
+  for (final size in [
+    const Size(320, 800),
+    const Size(360, 800),
+    const Size(390, 844),
+    const Size(1024, 853),
+  ]) {
     testWidgets('home, categories and navigation render at $size', (
       tester,
     ) async {
@@ -120,6 +126,16 @@ void main() {
       expect(tester.widget<Icon>(categoryIcon).shadows!.single.blurRadius, 12);
 
       expect(find.text('Nuestra historia'), findsOneWidget);
+      final cards = find.byType(CategoryCard);
+      final first = tester.getTopLeft(cards.at(0));
+      final second = tester.getTopLeft(cards.at(1));
+      if (size.width == 320) {
+        expect(second.dx, first.dx);
+        expect(second.dy, greaterThan(first.dy));
+      } else {
+        expect(second.dx, greaterThan(first.dx));
+        expect(second.dy, first.dy);
+      }
       expect(
         tester.widget<FloatingTabBar>(find.byType(FloatingTabBar)).active,
         PillaraTab.categories,
@@ -398,6 +414,12 @@ void main() {
       ),
     );
     await tester.pumpAndSettle();
+    final cards = find.byType(CategoryCard);
+    final first = tester.getTopLeft(cards.at(0));
+    final second = tester.getTopLeft(cards.at(1));
+    expect(second.dx, first.dx);
+    expect(second.dy, greaterThan(first.dy));
+
     await tester.tap(find.text('Nuevas'));
     await tester.pumpAndSettle();
     final category = find.text('Conexión profunda');

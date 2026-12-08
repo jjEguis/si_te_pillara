@@ -115,18 +115,60 @@ class _CategoriesPageState extends State<CategoriesPage> {
                     'Todavía no hay categorías para este filtro.',
                   );
                 }
-                return Column(
-                  children: [
-                    for (final category in categories)
-                      Padding(
-                        key: ValueKey(category.id),
-                        padding: const EdgeInsets.only(bottom: 11),
-                        child: CategoryCard(
-                          category: category,
-                          onTap: () => _showPreview(context, category),
-                        ),
-                      ),
-                  ],
+                return LayoutBuilder(
+                  builder: (context, constraints) {
+                    const gap = 12.0;
+                    const minTileWidth = 148.0;
+                    final labelScale =
+                        MediaQuery.textScalerOf(context).scale(16) / 16;
+                    final useTiles =
+                        constraints.maxWidth >=
+                        2 * minTileWidth * labelScale + gap;
+
+                    Widget card(GameCategory category) => CategoryCard(
+                      key: ValueKey(category.id),
+                      category: category,
+                      tile: useTiles,
+                      onTap: () => _showPreview(context, category),
+                    );
+
+                    return Column(
+                      children: [
+                        if (useTiles)
+                          for (
+                            var index = 0;
+                            index < categories.length;
+                            index += 2
+                          )
+                            Padding(
+                              key: ValueKey(categories[index].id),
+                              padding: const EdgeInsets.only(bottom: gap),
+                              child: IntrinsicHeight(
+                                child: Row(
+                                  crossAxisAlignment:
+                                      CrossAxisAlignment.stretch,
+                                  children: [
+                                    Expanded(child: card(categories[index])),
+                                    const SizedBox(width: gap),
+                                    Expanded(
+                                      child: index + 1 < categories.length
+                                          ? card(categories[index + 1])
+                                          : const SizedBox.shrink(),
+                                    ),
+                                  ],
+                                ),
+                              ),
+                            )
+                        else
+                          for (final category in categories)
+                            Padding(
+                              key: ValueKey(category.id),
+                              padding: const EdgeInsets.only(bottom: gap),
+                              child: card(category),
+                            ),
+                      ],
+                    );
+                  },
                 );
               },
             ),

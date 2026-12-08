@@ -24,7 +24,7 @@ Micro 150–220 ms; selección 200–260 ms; navegación 300–400 ms; cambio de
 | Pantalla | Implementación | Criterio |
 |---|---|---|
 | Inicio | Aurora de dos o tres luces lentas (ciclo 12–20 s), imagen existente con gradiente oscuro, CTA con escala .97 al pulsar y halo sutil | Un único CTA principal; no cambiar navegación ni agregar accesos del mockup sin aprobación |
-| Categorías | Conservar lista y filtros actuales; glass selectivo y animación existente de 260 ms; transición compartida hacia configuración cuando ruta lo permita | No duplicar modales, preservar categorías reales y scroll |
+| Categorías | Cuadrícula aprobada de dos columnas con alternativa de una columna para anchos estrechos y texto ampliado. Conservar filtros, glass selectivo y animación de 260 ms. Transición compartida hacia configuración cuando la ruta lo permita | Preservar nombres, descripciones y scroll. Abrir una sola vista previa por interacción |
 | Configuración | Mantener SlidingSegments de 240 ms, animar aparición de controles condicionales 200 ms | No reiniciar selecciones ni cambiar reglas; evitar salto de layout |
 | Preguntas | AnimatedSwitcher con key de pregunta/fase, fade + desplazamiento 12–20 dp; opciones escalonadas 35–50 ms (máximo 150 ms total), selección con borde/check y escala breve; progreso interpolado 300 ms | Respuesta y foco estables; sin animación por rebuild; no enviar doble respuesta |
 | Entrega privada local | Transición corta y pantalla opaca con nombre del siguiente jugador; candado opcional al confirmar | Nunca mostrar respuesta previa ni capturas transitorias de datos privados |
