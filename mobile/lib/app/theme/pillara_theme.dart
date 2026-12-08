@@ -17,6 +17,19 @@ class PillaraTokens extends ThemeExtension<PillaraTokens> {
     colors: [Color(0xffd878a7), Color(0xfff19cb6), Color(0xffffb19b)],
   );
 
+  static const questionMotion = Duration(milliseconds: 360);
+  static const progressMotion = Duration(milliseconds: 300);
+  static const optionGlass = LinearGradient(
+    begin: Alignment.topLeft,
+    end: Alignment.bottomRight,
+    colors: [Color(0xe8413142), Color(0xd8241a28), Color(0xe23a2739)],
+  );
+  static const selectionGlass = LinearGradient(
+    begin: Alignment.topLeft,
+    end: Alignment.bottomRight,
+    colors: [Color(0xff704351), Color(0xff48263e), Color(0xff75475b)],
+  );
+
   static const microMotion = Duration(milliseconds: 180);
   static const segmentMotion = Duration(milliseconds: 240);
   static const cardMotion = Duration(milliseconds: 260);

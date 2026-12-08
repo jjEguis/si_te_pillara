@@ -218,16 +218,25 @@ void main() {
     await tap('Comenzar');
     expect(find.text('Responde 1 de 10'), findsOneWidget);
     await tap('Preparar una cena');
-    await tap('Enviar respuesta');
+    final send = find.text('Enviar respuesta');
+    await tester.tap(send);
+    await tester.tap(send);
+    await tester.pumpAndSettle();
     expect(find.text('Responde 2 de 10'), findsOneWidget);
     expect(find.text('Pásale el teléfono a Luis'), findsNothing);
+
+    final skip = find.text('Omitir pregunta');
+    await tester.tap(skip);
+    await tester.tap(skip);
+    await tester.pumpAndSettle();
+    expect(find.text('Responde 3 de 10'), findsOneWidget);
 
     await tester.tap(find.byTooltip('Volver'));
     await tester.pumpAndSettle();
     expect(find.text('¿Abandonar la partida?'), findsOneWidget);
     await tap('Seguir jugando');
 
-    for (var i = 0; i < 9; i++) {
+    for (var i = 0; i < 8; i++) {
       await tap('Omitir pregunta');
     }
     expect(find.text('Pásale el teléfono a Luis'), findsOneWidget);

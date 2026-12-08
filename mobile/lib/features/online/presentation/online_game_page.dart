@@ -6,6 +6,7 @@ import '../../../app/theme/pillara_theme.dart';
 import '../../../shared/widgets/design_widgets.dart';
 import '../../game/domain/local_game.dart';
 import '../../game/presentation/game_frame.dart';
+import '../../game/presentation/game_question.dart';
 import '../../game/presentation/game_scoreboard.dart';
 import '../data/online.dart';
 import '../data/online_feed.dart';
@@ -228,6 +229,8 @@ class _OnlineGamePageState extends State<OnlineGamePage> {
           : round == null
           ? null
           : round / game!.count,
+      steps: phase == null ? game?.count : game?.phaseTotal,
+      progressGroup: phase,
       footer: game == null ? null : _actions(game),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -282,7 +285,12 @@ class _OnlineGamePageState extends State<OnlineGamePage> {
                 textAlign: TextAlign.center,
               ),
             ] else if (turn != null)
-              _round(game, turn)
+              turn.reveal == null && !turn.ownAnswered
+                  ? QuestionEntrance(
+                      identity: (phase, turn.id),
+                      child: _round(game, turn),
+                    )
+                  : _round(game, turn)
             else if (game.phased)
               _phaseWait(game),
           ],
@@ -458,7 +466,7 @@ class _OnlineGamePageState extends State<OnlineGamePage> {
             style: const TextStyle(color: PillaraTokens.muted),
           ),
         const SizedBox(height: 22),
-        Text(turn.prompt, textAlign: TextAlign.center, style: type.titleLarge),
+        QuestionPrompt(turn.prompt),
         const SizedBox(height: 14),
         if (reveal != null) ...[
           Text(
@@ -528,21 +536,13 @@ class _OnlineGamePageState extends State<OnlineGamePage> {
               onChanged: (_) => setState(() {}),
             )
           else
-            for (final (index, option) in turn.options.indexed)
-              Padding(
-                padding: const EdgeInsets.only(bottom: 10),
-                child: Semantics(
-                  selected: _choice == option.id,
-                  child: PillButton(
-                    label: option.label,
-                    leadingLabel: String.fromCharCode(65 + index),
-                    primary: _choice == option.id,
-                    onPressed: _busy
-                        ? null
-                        : () => setState(() => _choice = option.id),
-                  ),
-                ),
-              ),
+            QuestionOptions(
+              options: turn.options,
+              selected: _choice,
+              onSelect: _busy
+                  ? null
+                  : (choice) => setState(() => _choice = choice),
+            ),
         ],
       ],
     );

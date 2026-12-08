@@ -352,32 +352,56 @@ class _GameSetupPageState extends State<GameSetupPage> {
                       '10 rondas · Responde y luego adivina',
                       style: TextStyle(color: PillaraTokens.muted),
                     ),
-                    if (!_online) ...[
-                      const SizedBox(height: 22),
-                      Text(
-                        '¿Quiénes juegan?',
-                        style: Theme.of(context).textTheme.titleMedium,
-                      ),
-                      const SizedBox(height: 9),
-                      TextField(
-                        controller: _first,
-                        maxLength: 24,
-                        decoration: gameField(
-                          'Nombre del jugador 1',
-                          hint: 'Jugador 1',
-                        ).copyWith(counterText: ''),
-                        textInputAction: TextInputAction.next,
-                      ),
-                      const SizedBox(height: 10),
-                      TextField(
-                        controller: _second,
-                        maxLength: 24,
-                        decoration: gameField(
-                          'Nombre del jugador 2',
-                          hint: 'Jugador 2',
-                        ).copyWith(counterText: ''),
-                      ),
-                    ],
+                    AnimatedSize(
+                      duration: MediaQuery.disableAnimationsOf(context)
+                          ? Duration.zero
+                          : const Duration(milliseconds: 200),
+                      curve: Curves.easeOutCubic,
+                      alignment: Alignment.topCenter,
+                      child: _online
+                          ? const SizedBox.shrink()
+                          : Padding(
+                              padding: const EdgeInsets.only(top: 18),
+                              child: GlassCard(
+                                radius: PillaraTokens.of(context).cardRadius,
+                                elevated: true,
+                                child: Padding(
+                                  padding: const EdgeInsets.all(14),
+                                  child: Column(
+                                    crossAxisAlignment:
+                                        CrossAxisAlignment.stretch,
+                                    children: [
+                                      Text(
+                                        '¿Quiénes juegan?',
+                                        style: Theme.of(context)
+                                            .textTheme
+                                            .titleMedium,
+                                      ),
+                                      const SizedBox(height: 9),
+                                      TextField(
+                                        controller: _first,
+                                        maxLength: 24,
+                                        decoration: gameField(
+                                          'Nombre del jugador 1',
+                                          hint: 'Jugador 1',
+                                        ).copyWith(counterText: ''),
+                                        textInputAction: TextInputAction.next,
+                                      ),
+                                      const SizedBox(height: 10),
+                                      TextField(
+                                        controller: _second,
+                                        maxLength: 24,
+                                        decoration: gameField(
+                                          'Nombre del jugador 2',
+                                          hint: 'Jugador 2',
+                                        ).copyWith(counterText: ''),
+                                      ),
+                                    ],
+                                  ),
+                                ),
+                              ),
+                            ),
+                    ),
                   ],
                 ),
               ),
