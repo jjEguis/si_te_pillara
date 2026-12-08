@@ -1,5 +1,7 @@
 # Relevo · Si te pillara
 
+El encargo posterior quedó documentado en la [revisión de fidelidad visual](revision-visual/README.md). Este archivo conserva el estado de la entrega previa.
+
 ## Punto de partida
 
 - Worktree de trabajo `/run/media/juane/Datos/si te pillara/si-te-pillara-romantic-liquid-glass`.

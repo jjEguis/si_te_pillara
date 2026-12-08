@@ -1,5 +1,7 @@
 # Prompt de arranque para Codex
 
+Para implementar la revisión con las referencias nuevas, usa el [encargo actualizado](revision-visual/README.md). El prompt que sigue corresponde a la primera implementación.
+
 Implementa la evolución visual Romantic Liquid Glass de Si te pillara en el repositorio Flutter/Go existente. El propietario aprobó references/approved-concept.png como dirección artística oficial. Lee íntegramente SPEC.md, VISUAL-CONTRACT.md, IMPLEMENTATION-PLAN.md, QA-CHECKLIST.md y ambas imágenes, además de AGENTS.md del repositorio. Si no puedes inspeccionar las imágenes, informa y detente antes de diseñar.
 
 Verifica git status, HEAD, PR #10 y cambios posteriores. Descubre y lee las skills reales frontend-design, ui/ux, ponytail (ponytali), superpowers y modern-web-design (o equivalentes instalados); reporta cuáles existen y aplica sus instrucciones compatibles con Flutter. No inventes skills ni instales dependencias automáticamente. Conserva arquitectura, lógica, categorías, navegación, privacidad y backend. No uses la imagen como UI estática ni copies contenido ficticio.
