@@ -177,8 +177,11 @@ class _HistoryDetails extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final text = Theme.of(context).textTheme;
-    final labelStyle = text.bodyMedium?.copyWith(color: PillaraTokens.muted);
-    final valueStyle = text.bodyMedium?.copyWith(fontWeight: FontWeight.w700);
+    final labelStyle = text.bodyMedium?.copyWith(fontWeight: FontWeight.w700);
+    final valueStyle = text.bodyMedium?.copyWith(
+      color: PillaraTokens.muted,
+      fontWeight: FontWeight.w400,
+    );
     final hasScore = match.mode == GameMode.competitive && match.rounds > 0;
     final players = [
       (name: match.firstName ?? 'Jugador 1', score: match.firstScore),
@@ -201,7 +204,7 @@ class _HistoryDetails extends StatelessWidget {
           child: Text('Jugadores', style: text.titleMedium),
         ),
         if (match.firstName == null && match.secondName == null)
-          Text('Esta partida no tiene nombres guardados.', style: labelStyle),
+          Text('Esta partida no tiene nombres guardados.', style: valueStyle),
         for (final player in players)
           Padding(
             padding: const EdgeInsets.only(top: 8),
@@ -230,10 +233,10 @@ class _HistoryDetails extends StatelessWidget {
             padding: const EdgeInsets.only(top: 8),
             child: Text.rich(
               TextSpan(
-                style: labelStyle,
+                style: valueStyle,
                 children: [
-                  TextSpan(text: '$label\n'),
-                  TextSpan(text: value, style: valueStyle),
+                  TextSpan(text: '$label\n', style: labelStyle),
+                  TextSpan(text: value),
                 ],
               ),
             ),
