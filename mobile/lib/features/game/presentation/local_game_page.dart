@@ -149,6 +149,7 @@ class _LocalGamePageState extends State<LocalGamePage> {
         else
           TextField(
             controller: _text,
+            autofillHints: null,
             minLines: 4,
             maxLines: 7,
             maxLength: answerLimit,

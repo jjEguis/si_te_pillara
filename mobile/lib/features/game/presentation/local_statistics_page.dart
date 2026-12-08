@@ -219,9 +219,15 @@ class _HitRate extends StatelessWidget {
               ),
             ),
             Center(
-              child: Text(
-                '${(value * 100).round()} %',
-                style: Theme.of(context).textTheme.titleMedium,
+              child: Padding(
+                padding: const EdgeInsets.all(9),
+                child: FittedBox(
+                  fit: BoxFit.scaleDown,
+                  child: Text(
+                    '${(value * 100).round()} %',
+                    style: Theme.of(context).textTheme.titleMedium,
+                  ),
+                ),
               ),
             ),
           ],

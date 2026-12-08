@@ -2,6 +2,8 @@
 
 La rama `feat/romantic-liquid-glass` parte de `92709d3`, el último commit de `main` obtenido de GitHub el 8 de diciembre de 2026 y merge del PR #10. Se trabajó en un worktree separado de `beta-render`.
 
+[Entrega de juego, revelación, resultados y QA de F2–F4](juego/README.md)
+
 ## Auditoría
 
 - `mobile/lib/app/router/app_router.dart` monta Inicio, Categorías, Estadísticas y Pareja en el mismo shell. El flujo de Categorías abre una vista previa y desde allí lleva a la configuración con la categoría elegida.

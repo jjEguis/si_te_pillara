@@ -21,6 +21,8 @@ import 'package:si_te_pillara/features/catalog/data/asset_catalog_repository.dar
 import 'package:si_te_pillara/features/catalog/domain/catalog.dart';
 import 'package:si_te_pillara/features/catalog/presentation/categories_page.dart';
 import 'package:si_te_pillara/features/catalog/presentation/category_card.dart';
+import 'package:si_te_pillara/features/game/domain/local_game.dart';
+import 'package:si_te_pillara/features/game/presentation/local_game_page.dart';
 import 'package:si_te_pillara/features/game/presentation/game_scoreboard.dart';
 import 'package:si_te_pillara/main.dart';
 import 'package:si_te_pillara/shared/widgets/design_widgets.dart';
@@ -336,6 +338,66 @@ void main() {
     expect(hearts, findsNWidgets(4));
     await tester.pumpAndSettle();
     expect(hearts, findsNothing);
+  });
+
+  testWidgets('long open answers stay private and are legible at 200%', (
+    tester,
+  ) async {
+    await tester.binding.setSurfaceSize(const Size(360, 800));
+    addTearDown(() => tester.binding.setSurfaceSize(null));
+    tester.platformDispatcher.textScaleFactorTestValue = 2;
+    addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
+
+    final game = LocalGame(
+      first: 'Ana',
+      second: 'Luis',
+      mode: GameMode.competitive,
+      questions: const [
+        OpenQuestion(id: 'open', prompt: '¿Cómo sería nuestra tarde perfecta?'),
+      ],
+    );
+    final privateAnswer = List.filled(8, 'Pasear juntos. ').join().trim();
+    await tester.pumpWidget(
+      MaterialApp(
+        theme: pillaraTheme(),
+        builder: (context, child) => MediaQuery(
+          data: MediaQuery.of(context).copyWith(disableAnimations: true),
+          child: child!,
+        ),
+        home: LocalGamePage(game: game, onExit: () {}, onFinish: () {}),
+      ),
+    );
+
+    Future<void> tap(String label) async {
+      final target = find.text(label);
+      await tester.ensureVisible(target);
+      await tester.pump();
+      await tester.tap(target);
+      await tester.pumpAndSettle();
+    }
+
+    for (final (input, action) in [
+      (privateAnswer, 'Enviar respuesta'),
+      ('Tomar un café', 'Enviar respuesta'),
+      ('Tomar un café', 'Confirmar predicción'),
+      (privateAnswer, 'Confirmar predicción'),
+    ]) {
+      final field = find.byType(TextField);
+      expect(tester.widget<TextField>(field).autofillHints, isNull);
+      await tester.ensureVisible(field);
+      await tester.pump();
+      await tester.enterText(field, input);
+      await tester.pump();
+      await tap(action);
+      expect(find.byType(TextField), findsNothing);
+      expect(find.text(privateAnswer), findsNothing);
+      await tap('Estoy listo');
+    }
+
+    expect(find.text(privateAnswer), findsWidgets);
+    expect(find.text('Respuesta de Ana'), findsOneWidget);
+    expect(find.text('Predicción de Luis'), findsOneWidget);
+    expect(tester.takeException(), isNull);
   });
 
   testWidgets(

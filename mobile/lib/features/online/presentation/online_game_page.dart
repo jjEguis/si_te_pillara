@@ -510,6 +510,7 @@ class _OnlineGamePageState extends State<OnlineGamePage> {
           if (turn.open)
             TextField(
               controller: _text,
+              autofillHints: null,
               maxLength: answerLimit,
               minLines: 4,
               maxLines: 7,
