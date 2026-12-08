@@ -104,23 +104,48 @@ class _LocalStatisticsPageState extends State<LocalStatisticsPage> {
                       padding: const EdgeInsets.only(bottom: 10),
                       child: GlassCard(
                         radius: 16,
-                        child: ListTile(
+                        child: ExpansionTile(
+                          shape: const Border(),
+                          collapsedShape: const Border(),
+                          expandedCrossAxisAlignment: CrossAxisAlignment.start,
+                          childrenPadding: const EdgeInsets.fromLTRB(
+                            16,
+                            0,
+                            16,
+                            12,
+                          ),
                           title: Text(
                             match.mode == GameMode.casual
                                 ? 'Partida casual'
                                 : 'Partida competitiva',
                           ),
-                          subtitle: Text(
-                            '${format.formatMediumDate(match.finishedAt.toLocal())} · ${match.rounds} jugadas · ${match.skipped} omitidas',
-                          ),
-                          trailing:
-                              match.mode == GameMode.competitive &&
-                                  match.rounds > 0
-                              ? Text(
+                          subtitle: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Text(
+                                '${format.formatMediumDate(match.finishedAt.toLocal())} · ${match.rounds} jugadas · ${match.skipped} omitidas',
+                              ),
+                              if (match.mode == GameMode.competitive &&
+                                  match.rounds > 0)
+                                Text(
                                   '${match.firstScore} – ${match.secondScore}',
                                   style: text.titleMedium,
-                                )
-                              : null,
+                                ),
+                            ],
+                          ),
+                          children: [
+                            if (match.firstName case final name?) Text(name),
+                            if (match.secondName case final name?) Text(name),
+                            if (match.firstName == null &&
+                                match.secondName == null)
+                              const Text(
+                                'Esta partida no tiene nombres guardados.',
+                              ),
+                            if (match.categoryTitle case final category?)
+                              Text('Categoría · $category'),
+                            if (match.questionKind case final kind?)
+                              Text('Tipo de preguntas · ${kind.label}'),
+                          ],
                         ),
                       ),
                     ),

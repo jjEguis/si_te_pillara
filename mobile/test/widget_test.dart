@@ -2,6 +2,7 @@ import 'dart:ui' show Size;
 
 import 'package:flutter/services.dart' show FontLoader, rootBundle;
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart' show TextField;
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:si_te_pillara/features/catalog/data/asset_catalog_repository.dart';
 import 'package:si_te_pillara/features/catalog/domain/catalog.dart';
@@ -129,12 +130,17 @@ void main() {
     expect(find.text('Nueva partida'), findsOneWidget);
     await tap('Mixto');
     await tap('Selección múltiple');
+    final names = find.byType(TextField);
+    await tester.ensureVisible(names.first);
+    await tester.enterText(names.first, 'Ana');
+    await tester.ensureVisible(names.last);
+    await tester.enterText(names.last, 'Luis');
     await tap('Comenzar');
     expect(find.text('Responde 1 de 10'), findsOneWidget);
     await tap('Preparar una cena');
     await tap('Enviar respuesta');
     expect(find.text('Responde 2 de 10'), findsOneWidget);
-    expect(find.text('Pásale el teléfono a Jugador 2'), findsNothing);
+    expect(find.text('Pásale el teléfono a Luis'), findsNothing);
 
     await tester.tap(find.byTooltip('Volver'));
     await tester.pumpAndSettle();
@@ -144,7 +150,7 @@ void main() {
     for (var i = 0; i < 9; i++) {
       await tap('Omitir pregunta');
     }
-    expect(find.text('Pásale el teléfono a Jugador 2'), findsOneWidget);
+    expect(find.text('Pásale el teléfono a Luis'), findsOneWidget);
     expect(find.text('Preparar una cena'), findsNothing);
     await tap('Estoy listo');
     expect(find.text('Responde 1 de 10'), findsOneWidget);
@@ -173,6 +179,12 @@ void main() {
     expect(find.text('1 partida'), findsOneWidget);
     await tap('Historial');
     expect(find.text('Partida competitiva'), findsOneWidget);
+    expect(find.text('Ana'), findsNothing);
+    await tap('Partida competitiva');
+    expect(find.text('Ana'), findsOneWidget);
+    expect(find.text('Luis'), findsOneWidget);
+    expect(find.text('Categoría · Nuestra historia'), findsOneWidget);
+    expect(find.text('Tipo de preguntas · Selección múltiple'), findsOneWidget);
   });
 
   testWidgets('home actions have accessible labels', (tester) async {
