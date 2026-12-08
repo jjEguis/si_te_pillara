@@ -8,6 +8,7 @@ import 'package:material_ui/material_ui.dart'
         AnimatedScale,
         FractionallySizedBox,
         Icon,
+        Image,
         Icons,
         MaterialApp,
         Scaffold,
@@ -96,6 +97,17 @@ void main() {
       await tester.pumpWidget(PillaraApp(repository: widgetRepository));
       await tester.pump();
 
+      final photo = tester.getRect(find.byType(Image));
+      final title = tester.getRect(find.text('¿Cuánto nos conocemos?'));
+      final play = tester.getRect(
+        find.ancestor(
+          of: find.text('Jugar ahora'),
+          matching: find.byType(PillButton),
+        ),
+      );
+      expect(title.center.dy, lessThan(photo.center.dy));
+      expect(play.center.dy, greaterThan(photo.center.dy));
+      expect(play.center.dx, closeTo(photo.center.dx, 1));
       expect(find.text('Jugar ahora'), findsOneWidget);
       expect(find.text('Vincular pareja'), findsOneWidget);
       expect(

@@ -32,8 +32,13 @@ class PillaraTokens extends ThemeExtension<PillaraTokens> {
   static const heroAction = LinearGradient(
     begin: Alignment.topLeft,
     end: Alignment.bottomRight,
-    colors: [Color(0xffffd1e1), pink, Color(0xffec95b4), peach],
-    stops: [0, .19, .57, 1],
+    colors: [
+      Color(0xffffdbe8),
+      Color(0xffe598b9),
+      Color(0xffd880ae),
+      Color(0xffffb49d),
+    ],
+    stops: [0, .23, .58, 1],
   );
 
   final double pageInset = 24;

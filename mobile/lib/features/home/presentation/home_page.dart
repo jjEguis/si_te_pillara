@@ -1,5 +1,6 @@
 import 'dart:math' as math;
 
+import 'package:flutter/rendering.dart' show RenderAbstractViewport, RenderBox;
 import 'package:material_ui/material_ui.dart';
 
 import '../../../app/theme/pillara_theme.dart';
@@ -17,104 +18,118 @@ class HomePage extends StatelessWidget {
     final type = Theme.of(context).textTheme;
     return Center(
       child: ConstrainedBox(
-        constraints: const BoxConstraints(maxWidth: 620),
+        constraints: const BoxConstraints(maxWidth: 560),
         child: LayoutBuilder(
-          builder: (context, constraints) {
-            final height = constraints.maxHeight;
-            final heroHeight = (constraints.maxWidth * 1.08).clamp(
-              315.0,
-              475.0,
+          builder: (context, viewport) {
+            final portraitSpace = (viewport.maxHeight * .40).clamp(
+              158.0,
+              310.0,
             );
-            final titleSize = (constraints.maxWidth * .111).clamp(32.0, 48.0);
-            final titleTop = (height * .55).clamp(286.0, 440.0);
             return SingleChildScrollView(
               child: ConstrainedBox(
-                constraints: BoxConstraints(minHeight: height),
-                child: IntrinsicHeight(
-                  child: Stack(
-                    children: [
-                      Positioned(
-                        top: 62,
-                        left: 0,
-                        right: 0,
-                        height: heroHeight,
-                        child: _HeroPhoto(
-                          softEdges: constraints.maxWidth > 520,
+                constraints: BoxConstraints(minHeight: viewport.maxHeight),
+                child: Column(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    Stack(
+                      children: [
+                        Positioned.fill(
+                          child: _HeroPhoto(
+                            softEdges: viewport.maxWidth >= 500,
+                          ),
                         ),
-                      ),
-                      Positioned(
-                        top: 48,
-                        left: 0,
-                        right: 0,
-                        height: heroHeight + 84,
-                        child: _HomeAurora(visibleBottom: heroHeight + 132),
-                      ),
-                      Padding(
-                        padding: EdgeInsets.fromLTRB(inset, 78, inset, 24),
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.stretch,
-                          children: [
-                            const Padding(
-                              padding: EdgeInsets.only(right: 48),
-                              child: BrandWordmark(),
-                            ),
-                            SizedBox(height: titleTop - 128),
-                            Semantics(
-                              header: true,
-                              child: Text(
-                                '¿Cuánto\nnos conocemos?',
-                                style: type.displaySmall!.copyWith(
-                                  fontSize: titleSize,
+                        const Positioned.fill(child: _HomeAurora()),
+                        Padding(
+                          padding: EdgeInsets.fromLTRB(inset, 28, inset, 18),
+                          child: Column(
+                            children: [
+                              Semantics(
+                                header: true,
+                                child: const BrandWordmark(
+                                  textAlign: TextAlign.center,
                                 ),
                               ),
-                            ),
-                            const SizedBox(height: 13),
-                            Text(
-                              'Responde, adivina y compite\ncon tu pareja.',
-                              style: type.bodyLarge!.copyWith(
-                                color: PillaraTokens.muted,
+                              const SizedBox(height: 14),
+                              ConstrainedBox(
+                                constraints: const BoxConstraints(
+                                  maxWidth: 290,
+                                ),
+                                child: Column(
+                                  children: [
+                                    Text(
+                                      '¿Cuánto nos conocemos?',
+                                      textAlign: TextAlign.center,
+                                      style: type.titleMedium!.copyWith(
+                                        fontSize: 21,
+                                        fontWeight: FontWeight.w600,
+                                      ),
+                                    ),
+                                    const SizedBox(height: 6),
+                                    Text(
+                                      'Responde, adivina y compite con tu pareja.',
+                                      textAlign: TextAlign.center,
+                                      style: type.bodyMedium!.copyWith(
+                                        color: PillaraTokens.muted,
+                                      ),
+                                    ),
+                                  ],
+                                ),
                               ),
-                            ),
-                            const SizedBox(height: 28),
-                            const Spacer(),
-                            PillButton(
-                              label: 'Jugar ahora',
-                              icon: Icons.arrow_forward_rounded,
-                              primary: true,
-                              reactive: true,
-                              onPressed: onPlay,
-                            ),
-                            const SizedBox(height: 10),
-                            PillButton(
-                              label: 'Vincular pareja',
-                              icon: Icons.link_rounded,
-                              onPressed: onLink,
-                            ),
-                          ],
+                              SizedBox(
+                                height: portraitSpace,
+                                child: const Align(
+                                  alignment: Alignment(0, -.48),
+                                  child: ExcludeSemantics(
+                                    child: Icon(
+                                      Icons.favorite_border_rounded,
+                                      size: 40,
+                                      color: Color(0xffffc4d5),
+                                      shadows: [
+                                        Shadow(
+                                          color: Color(0xffe17ca9),
+                                          blurRadius: 14,
+                                        ),
+                                        Shadow(
+                                          color: Color(0x99ff856e),
+                                          blurRadius: 25,
+                                        ),
+                                      ],
+                                    ),
+                                  ),
+                                ),
+                              ),
+                              ConstrainedBox(
+                                constraints: const BoxConstraints(
+                                  maxWidth: 300,
+                                ),
+                                child: PillButton(
+                                  label: 'Jugar ahora',
+                                  icon: Icons.play_arrow_rounded,
+                                  primary: true,
+                                  reactive: true,
+                                  onPressed: onPlay,
+                                ),
+                              ),
+                            ],
+                          ),
                         ),
-                      ),
-                      Positioned(
-                        top: 34,
-                        right: inset,
-                        child: GlassCard(
-                          radius: 24,
-                          elevated: true,
-                          child: SizedBox.square(
-                            dimension: 48,
-                            child: IconButton(
-                              tooltip: 'Vincular pareja',
-                              onPressed: onLink,
-                              icon: const Icon(
-                                Icons.favorite_border_rounded,
-                                size: 23,
-                              ),
-                              color: PillaraTokens.pink,
-                            ),
+                      ],
+                    ),
+                    Padding(
+                      padding: EdgeInsets.fromLTRB(inset, 4, inset, 14),
+                      child: Center(
+                        child: ConstrainedBox(
+                          constraints: const BoxConstraints(maxWidth: 224),
+                          child: PillButton(
+                            label: 'Vincular pareja',
+                            icon: Icons.link_rounded,
+                            onPressed: onLink,
                           ),
                         ),
                       ),
-                    ],
-                  ),
+                    ),
+                  ],
                 ),
               ),
             );
@@ -139,16 +154,17 @@ class _HeroPhoto extends StatelessWidget {
         end: Alignment.bottomCenter,
         colors: [
           Colors.transparent,
+          Color(0x45000000),
           Colors.black,
           Colors.black,
           Colors.transparent,
         ],
-        stops: [.02, .23, .54, .98],
+        stops: [0, .26, .47, .74, 1],
       ).createShader(bounds),
       child: Image.asset(
         'assets/images/couple-hero.webp',
         fit: BoxFit.cover,
-        alignment: const Alignment(0, -.24),
+        alignment: const Alignment(0, -.12),
         excludeFromSemantics: true,
       ),
     );
@@ -162,7 +178,7 @@ class _HeroPhoto extends StatelessWidget {
           Colors.black,
           Colors.transparent,
         ],
-        stops: [0, .18, .82, 1],
+        stops: [0, .19, .81, 1],
       ).createShader(bounds),
       child: photo,
     );
@@ -170,9 +186,7 @@ class _HeroPhoto extends StatelessWidget {
 }
 
 class _HomeAurora extends StatefulWidget {
-  const _HomeAurora({required this.visibleBottom});
-
-  final double visibleBottom;
+  const _HomeAurora();
 
   @override
   State<_HomeAurora> createState() => _HomeAuroraState();
@@ -210,21 +224,23 @@ class _HomeAuroraState extends State<_HomeAurora>
     _updateAnimation();
   }
 
-  @override
-  void didUpdateWidget(covariant _HomeAurora oldWidget) {
-    super.didUpdateWidget(oldWidget);
-    if (oldWidget.visibleBottom != widget.visibleBottom) _updateAnimation();
+  bool _isVisible() {
+    final position = _scroll;
+    if (position == null || !position.hasViewportDimension) return true;
+
+    final painter = context.findRenderObject();
+    if (painter is! RenderBox || !painter.hasSize) return true;
+    final viewport = RenderAbstractViewport.maybeOf(painter);
+    if (viewport == null) return true;
+
+    final top = painter.localToGlobal(Offset.zero, ancestor: viewport).dy;
+    return top < position.viewportDimension && top + painter.size.height > 0;
   }
 
   void _updateAnimation() {
-    final position = _scroll;
-    final onScreen =
-        position == null ||
-        !position.hasPixels ||
-        position.pixels < widget.visibleBottom;
     final lifecycle = WidgetsBinding.instance.lifecycleState;
     if (_motionEnabled &&
-        onScreen &&
+        _isVisible() &&
         (lifecycle == null || lifecycle == AppLifecycleState.resumed)) {
       if (!_cycle.isAnimating) _cycle.repeat();
     } else {

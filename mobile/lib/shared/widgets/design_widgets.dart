@@ -83,7 +83,9 @@ class GlassCard extends StatelessWidget {
 }
 
 class BrandWordmark extends StatelessWidget {
-  const BrandWordmark({super.key});
+  const BrandWordmark({this.textAlign, super.key});
+
+  final TextAlign? textAlign;
 
   @override
   Widget build(BuildContext context) => Text.rich(
@@ -96,6 +98,7 @@ class BrandWordmark extends StatelessWidget {
         ),
       ],
     ),
+    textAlign: textAlign,
     style: Theme.of(context).textTheme.displaySmall!.copyWith(
       fontSize: 44,
       letterSpacing: -1.7,
@@ -228,7 +231,7 @@ class _PillButtonState extends State<PillButton> {
               ),
               const SizedBox(width: 14),
             ],
-            if (!primary && icon != null) ...[
+            if ((!primary || reactive) && icon != null) ...[
               Icon(icon, size: 21),
               const SizedBox(width: 8),
             ],
@@ -240,7 +243,7 @@ class _PillButtonState extends State<PillButton> {
                     : TextAlign.start,
               ),
             ),
-            if (primary && icon != null) ...[
+            if (primary && !reactive && icon != null) ...[
               const SizedBox(width: 12),
               Icon(icon, size: 20),
             ],

@@ -34,6 +34,20 @@ Brave headless sobre Linux, Chromium, DPR 1, fuentes locales de la app y la mism
 - Foco de teclado sobre Nuevas. [F1](f1/categorias-foco-390x844.png)
 - Movimiento con la preferencia estándar. [Clip de 6 s](f1/movimiento-390x844.mp4)
 
+## Revisión de Inicio · composición del concepto aprobado
+
+La marca editorial y la pregunta quedan centradas arriba. La foto existente ocupa el centro y se funde con el fondo oscuro. El botón principal lleva el icono de reproducción y se superpone al tramo inferior. El corazón iluminado es decorativo. «Vincular pareja» queda como acceso secundario.
+
+| Viewport lógico | Primera versión | Revisión |
+| --- | --- | --- |
+| 360 × 800 | [Captura](f1/inicio-360x800.png) | [Captura](inicio/inicio-360x800.png) |
+| 390 × 844 | [Captura](f1/inicio-390x844.png) | [Captura](inicio/inicio-390x844.png) |
+| 1440 × 900 | [Captura](f1/inicio-1440x900.png) | [Captura](inicio/inicio-1440x900.png) |
+
+[Video de Inicio y sus transiciones](inicio/movimiento-390x844.mp4)
+
+Las 27 pruebas de Flutter cubren la posición del título y del botón a cuatro tamaños, el acceso con texto ampliado y el movimiento reducido. La revisión de Categorías está aprobada. Inicio queda pendiente de la revisión visual de esta composición antes de F2.
+
 ## Revisión de Categorías · cuadrícula adaptable
 
 Se aprobó cambiar Categorías a dos columnas. Las tarjetas sitúan el icono y el acceso a la vista previa arriba y alinean los títulos entre columnas. El ancho y la escala de texto determinan cuándo cada tarjeta ocupa una fila completa. El catálogo mantiene los seis nombres, iconos y descripciones.
