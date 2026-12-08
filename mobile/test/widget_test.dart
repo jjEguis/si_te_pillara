@@ -183,8 +183,18 @@ void main() {
     await tap('Partida competitiva');
     expect(find.text('Ana'), findsOneWidget);
     expect(find.text('Luis'), findsOneWidget);
-    expect(find.text('Categoría · Nuestra historia'), findsOneWidget);
-    expect(find.text('Tipo de preguntas · Selección múltiple'), findsOneWidget);
+    expect(find.text('Jugadores'), findsOneWidget);
+    expect(find.text('Partida'), findsOneWidget);
+    final scores = find.text('1');
+    expect(scores, findsNWidgets(2));
+    for (final (index, name) in ['Ana', 'Luis'].indexed) {
+      final namePosition = tester.getTopLeft(find.text(name));
+      final scorePosition = tester.getTopLeft(scores.at(index));
+      expect(scorePosition.dy, namePosition.dy);
+      expect(scorePosition.dx, greaterThan(namePosition.dx));
+    }
+    expect(find.text('Categoría\nNuestra historia'), findsOneWidget);
+    expect(find.text('Tipo de preguntas\nSelección múltiple'), findsOneWidget);
   });
 
   testWidgets('home actions have accessible labels', (tester) async {
