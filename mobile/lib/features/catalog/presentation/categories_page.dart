@@ -31,92 +31,108 @@ class _CategoriesPageState extends State<CategoriesPage> {
   @override
   Widget build(BuildContext context) {
     final inset = PillaraTokens.of(context).pageInset;
-    return ListView(
-      padding: EdgeInsets.fromLTRB(inset, 73, inset, 18),
-      children: [
-        Stack(
-          alignment: Alignment.center,
+    return Align(
+      alignment: Alignment.topCenter,
+      child: ConstrainedBox(
+        constraints: const BoxConstraints(maxWidth: 560),
+        child: ListView(
+          padding: EdgeInsets.fromLTRB(inset, 48, inset, 18),
           children: [
-            Align(
-              alignment: Alignment.centerLeft,
-              child: IconButton(
-                onPressed: widget.onBack,
-                icon: const Icon(Icons.arrow_back_rounded),
-                tooltip: 'Volver a Inicio',
-              ),
-            ),
-            Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 48),
-              child: Semantics(
-                header: true,
-                child: Text(
-                  'Categorías',
-                  textAlign: TextAlign.center,
-                  style: Theme.of(context).textTheme.titleLarge,
-                ),
-              ),
-            ),
-          ],
-        ),
-        const SizedBox(height: 13),
-        SlidingSegments<CategoryFilter>(
-          options: [
-            for (final filter in CategoryFilter.values)
-              (value: filter, label: filter.label),
-          ],
-          selected: _filter,
-          onSelect: (filter) => setState(() => _filter = filter),
-          gradient: PillaraTokens.action,
-        ),
-        const SizedBox(height: 29),
-        FutureBuilder<List<GameCategory>>(
-          future: _categories,
-          builder: (context, snapshot) {
-            if (snapshot.hasError) {
-              return Center(
-                child: TextButton(
-                  onPressed: () => setState(
-                    () => _categories = widget.repository.loadCategories(),
-                  ),
-                  child: const Text(
-                    'No pudimos cargar el catálogo. Reintentar',
-                  ),
-                ),
-              );
-            }
-            if (!snapshot.hasData) {
-              return const Center(
-                child: CircularProgressIndicator(
-                  semanticsLabel: 'Cargando categorías',
-                ),
-              );
-            }
-            final categories = snapshot.data!
-                .where(
-                  (category) =>
-                      _filter == CategoryFilter.all ||
-                      category.filters.contains(_filter),
-                )
-                .toList();
-            if (categories.isEmpty) {
-              return const Text('Todavía no hay categorías para este filtro.');
-            }
-            return Column(
+            Stack(
+              alignment: Alignment.center,
               children: [
-                for (final category in categories)
-                  Padding(
-                    key: ValueKey(category.id),
-                    padding: const EdgeInsets.only(bottom: 11),
-                    child: CategoryCard(
-                      category: category,
-                      onTap: () => _showPreview(context, category),
+                Align(
+                  alignment: Alignment.centerLeft,
+                  child: IconButton(
+                    onPressed: widget.onBack,
+                    icon: const Icon(Icons.arrow_back_rounded),
+                    tooltip: 'Volver a Inicio',
+                    style: IconButton.styleFrom(
+                      minimumSize: const Size.square(48),
+                      visualDensity: VisualDensity.standard,
                     ),
                   ),
+                ),
+                Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 48),
+                  child: Semantics(
+                    header: true,
+                    child: Text(
+                      'Categorías',
+                      textAlign: TextAlign.center,
+                      style: Theme.of(context).textTheme.displaySmall
+                          ?.copyWith(fontSize: 36),
+                    ),
+                  ),
+                ),
               ],
-            );
-          },
+            ),
+            const SizedBox(height: 13),
+            SlidingSegments<CategoryFilter>(
+              options: [
+                for (final filter in CategoryFilter.values)
+                  (value: filter, label: filter.label),
+              ],
+              selected: _filter,
+              onSelect: (filter) => setState(() => _filter = filter),
+              gradient: PillaraTokens.action,
+            ),
+            const SizedBox(height: 21),
+            FutureBuilder<List<GameCategory>>(
+              future: _categories,
+              builder: (context, snapshot) {
+                if (snapshot.hasError) {
+                  return Center(
+                    child: TextButton(
+                      onPressed: () {
+                        final categories = widget.repository.loadCategories();
+                        setState(() {
+                          _categories = categories;
+                        });
+                      },
+                      child: const Text(
+                        'No pudimos cargar el catálogo. Reintentar',
+                      ),
+                    ),
+                  );
+                }
+                if (!snapshot.hasData) {
+                  return const Center(
+                    child: CircularProgressIndicator(
+                      semanticsLabel: 'Cargando categorías',
+                    ),
+                  );
+                }
+                final categories = snapshot.data!
+                    .where(
+                      (category) =>
+                          _filter == CategoryFilter.all ||
+                          category.filters.contains(_filter),
+                    )
+                    .toList();
+                if (categories.isEmpty) {
+                  return const Text(
+                    'Todavía no hay categorías para este filtro.',
+                  );
+                }
+                return Column(
+                  children: [
+                    for (final category in categories)
+                      Padding(
+                        key: ValueKey(category.id),
+                        padding: const EdgeInsets.only(bottom: 11),
+                        child: CategoryCard(
+                          category: category,
+                          onTap: () => _showPreview(context, category),
+                        ),
+                      ),
+                  ],
+                );
+              },
+            ),
+          ],
         ),
-      ],
+      ),
     );
   }
 
@@ -131,6 +147,14 @@ class _CategoriesPageState extends State<CategoriesPage> {
         useSafeArea: true,
         showDragHandle: true,
         backgroundColor: PillaraTokens.surface,
+        sheetAnimationStyle: MediaQuery.disableAnimationsOf(context)
+            ? AnimationStyle.noAnimation
+            : const AnimationStyle(
+                duration: PillaraTokens.navigationMotion,
+                reverseDuration: PillaraTokens.navigationMotion,
+                curve: Curves.easeOutCubic,
+                reverseCurve: Curves.easeInCubic,
+              ),
         builder: (context) => _CategoryPreview(
           category: category,
           questions: questions,

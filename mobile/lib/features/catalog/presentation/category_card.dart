@@ -17,8 +17,19 @@ class _CategoryCardState extends State<CategoryCard>
     with SingleTickerProviderStateMixin {
   late final _selection = AnimationController(
     vsync: this,
-    duration: const Duration(milliseconds: 260),
+    duration: PillaraTokens.cardMotion,
   );
+
+  bool _focused = false;
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    if (MediaQuery.disableAnimationsOf(context) && _selection.isAnimating) {
+      _selection.stop(canceled: false);
+      _selection.value = 0;
+    }
+  }
 
   Future<void> _activate() async {
     if (_selection.isAnimating) return;
@@ -85,16 +96,17 @@ class _CategoryCardState extends State<CategoryCard>
     return ClipRRect(
       borderRadius: radius,
       child: CustomPaint(
-        painter: _CardGlow(low, high, radius, _selection),
+        painter: _CardGlow(low, high, radius, _selection, _focused),
         child: Material(
           type: MaterialType.transparency,
           child: InkWell(
             onTap: _activate,
             splashFactory: NoSplash.splashFactory,
             highlightColor: Colors.transparent,
-            focusColor: const Color(0x30ff92ba),
+            focusColor: Colors.transparent,
+            onFocusChange: (focused) => setState(() => _focused = focused),
             child: ConstrainedBox(
-              constraints: const BoxConstraints(minHeight: 90),
+              constraints: const BoxConstraints(minHeight: 84),
               child: Padding(
                 padding: const EdgeInsets.symmetric(
                   horizontal: 20,
@@ -114,14 +126,7 @@ class _CategoryCardState extends State<CategoryCard>
                           ),
                         );
                       },
-                      child: Icon(
-                        icon,
-                        color: light,
-                        size: 31,
-                        shadows: [
-                          Shadow(color: light.withAlpha(100), blurRadius: 13),
-                        ],
-                      ),
+                      child: Icon(icon, color: light, size: 31),
                     ),
                     const SizedBox(width: 18),
                     Expanded(
@@ -161,13 +166,14 @@ double _selectionPulse(double progress) =>
     Curves.easeOutCubic.transform(1 - (2 * progress - 1).abs());
 
 class _CardGlow extends CustomPainter {
-  _CardGlow(this.base, this.glow, this.radius, this.selection)
+  _CardGlow(this.base, this.glow, this.radius, this.selection, this.focused)
     : super(repaint: selection);
 
   final Color base;
   final Color glow;
   final BorderRadius radius;
   final Animation<double> selection;
+  final bool focused;
 
   @override
   void paint(Canvas canvas, Size size) {
@@ -175,15 +181,35 @@ class _CardGlow extends CustomPainter {
     final shape = radius.toRRect(bounds.deflate(.5));
     final pulse = _selectionPulse(selection.value);
     final lift = size.height * .34 * pulse;
-    canvas.drawRRect(shape, Paint()..color = base);
+    canvas.drawRRect(
+      shape,
+      Paint()
+        ..shader = LinearGradient(
+          begin: Alignment.topLeft,
+          end: Alignment.bottomRight,
+          colors: [
+            Color.lerp(
+              base,
+              PillaraTokens.elevated,
+              .44,
+            )!.withValues(alpha: .85),
+            base.withValues(alpha: .83),
+            PillaraTokens.elevated.withValues(alpha: .77),
+          ],
+        ).createShader(bounds),
+    );
     canvas.drawRRect(
       shape,
       Paint()
         ..shader = RadialGradient(
-          center: Alignment(.91, -1.32 - .68 * pulse),
-          radius: 1.20,
-          colors: [glow, glow.withAlpha(58), glow.withAlpha(0)],
-          stops: const [0, .52, 1],
+          center: Alignment(.80, -1.18 - .38 * pulse),
+          radius: 1.03,
+          colors: [
+            Color.lerp(glow, PillaraTokens.peach, .20)!.withAlpha(190),
+            glow.withAlpha(71),
+            glow.withAlpha(0),
+          ],
+          stops: const [0, .39, 1],
         ).createShader(bounds),
     );
     final crest = Path()
@@ -211,7 +237,7 @@ class _CardGlow extends CustomPainter {
           end: Alignment.bottomRight,
           colors: [
             glow.withAlpha(0),
-            glow.withAlpha((35 + 75 * pulse).round()),
+            glow.withAlpha((27 + 75 * pulse).round()),
           ],
         ).createShader(bounds),
     );
@@ -231,9 +257,23 @@ class _CardGlow extends CustomPainter {
     }
     canvas.restore();
     canvas.drawRRect(
-      shape,
+      radius.toRRect(bounds.deflate(focused ? 1 : .5)),
       Paint()
-        ..color = PillaraTokens.border
+        ..shader = LinearGradient(
+          begin: Alignment.topCenter,
+          end: Alignment.bottomCenter,
+          colors: [
+            focused
+                ? PillaraTokens.ink
+                : Color.lerp(
+                    PillaraTokens.glassEdge,
+                    PillaraTokens.pink,
+                    pulse,
+                  )!,
+            focused ? PillaraTokens.pink : PillaraTokens.border,
+          ],
+        ).createShader(bounds)
+        ..strokeWidth = focused ? 2 : 1
         ..style = PaintingStyle.stroke,
     );
   }
@@ -243,5 +283,6 @@ class _CardGlow extends CustomPainter {
       oldDelegate.base != base ||
       oldDelegate.glow != glow ||
       oldDelegate.radius != radius ||
-      oldDelegate.selection != selection;
+      oldDelegate.selection != selection ||
+      oldDelegate.focused != focused;
 }

@@ -17,10 +17,29 @@ class PillaraTokens extends ThemeExtension<PillaraTokens> {
     colors: [Color(0xffd878a7), Color(0xfff19cb6), Color(0xffffb19b)],
   );
 
+  static const microMotion = Duration(milliseconds: 180);
+  static const segmentMotion = Duration(milliseconds: 240);
+  static const cardMotion = Duration(milliseconds: 260);
+  static const navigationMotion = Duration(milliseconds: 340);
+  static const auroraCycle = Duration(seconds: 16);
+  static const glassEdge = Color(0x36ffffff);
+  static const glassElevated = LinearGradient(
+    begin: Alignment.topLeft,
+    end: Alignment.bottomRight,
+    colors: [Color(0xd9443044), Color(0xd7251b27), Color(0xda352337)],
+    stops: [0, .56, 1],
+  );
+  static const heroAction = LinearGradient(
+    begin: Alignment.topLeft,
+    end: Alignment.bottomRight,
+    colors: [Color(0xffffd1e1), pink, Color(0xffec95b4), peach],
+    stops: [0, .19, .57, 1],
+  );
+
   final double pageInset = 24;
-  final double cardRadius = 19;
+  final double cardRadius = 22;
   final double controlRadius = 28;
-  final double navigationRadius = 28;
+  final double navigationRadius = 32;
 
   static PillaraTokens of(BuildContext context) =>
       Theme.of(context).extension<PillaraTokens>()!;
