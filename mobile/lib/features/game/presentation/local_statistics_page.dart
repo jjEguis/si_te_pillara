@@ -2,9 +2,9 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../../app/theme/pillara_theme.dart';
 import '../../../shared/widgets/design_widgets.dart';
+import '../../../shared/widgets/sliding_segments.dart';
 import '../data/local_game_history.dart';
 import '../domain/local_game.dart';
-import 'game_frame.dart';
 
 class LocalStatisticsPage extends StatefulWidget {
   const LocalStatisticsPage({
@@ -43,16 +43,13 @@ class _LocalStatisticsPageState extends State<LocalStatisticsPage> {
           ),
         ),
         const SizedBox(height: 20),
-        SegmentedButton<bool>(
-          style: gameSegmentStyle,
-          segments: const [
-            ButtonSegment(value: false, label: Text('Resumen')),
-            ButtonSegment(value: true, label: Text('Historial')),
+        SlidingSegments<bool>(
+          options: const [
+            (value: false, label: 'Resumen'),
+            (value: true, label: 'Historial'),
           ],
-          selected: {_showHistory},
-          showSelectedIcon: false,
-          onSelectionChanged: (values) =>
-              setState(() => _showHistory = values.single),
+          selected: _showHistory,
+          onSelect: (showHistory) => setState(() => _showHistory = showHistory),
         ),
         const SizedBox(height: 22),
         FutureBuilder<List<MatchSummary>>(

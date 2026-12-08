@@ -3,14 +3,44 @@ import 'package:material_ui/material_ui.dart';
 import '../../../app/theme/pillara_theme.dart';
 import '../domain/catalog.dart';
 
-class CategoryCard extends StatelessWidget {
+class CategoryCard extends StatefulWidget {
   const CategoryCard({required this.category, required this.onTap, super.key});
 
   final GameCategory category;
   final VoidCallback onTap;
 
   @override
+  State<CategoryCard> createState() => _CategoryCardState();
+}
+
+class _CategoryCardState extends State<CategoryCard>
+    with SingleTickerProviderStateMixin {
+  late final _selection = AnimationController(
+    vsync: this,
+    duration: const Duration(milliseconds: 260),
+  );
+
+  Future<void> _activate() async {
+    if (_selection.isAnimating) return;
+    if (!MediaQuery.disableAnimationsOf(context)) {
+      try {
+        await _selection.forward(from: 0).orCancel;
+      } on TickerCanceled {
+        return;
+      }
+    }
+    if (mounted) widget.onTap();
+  }
+
+  @override
+  void dispose() {
+    _selection.dispose();
+    super.dispose();
+  }
+
+  @override
   Widget build(BuildContext context) {
+    final category = widget.category;
     final (icon, low, high, light) = switch (category.id) {
       CategoryId.history => (
         Icons.favorite_border_rounded,
@@ -55,11 +85,14 @@ class CategoryCard extends StatelessWidget {
     return ClipRRect(
       borderRadius: radius,
       child: CustomPaint(
-        painter: _CardGlow(low, high, radius),
+        painter: _CardGlow(low, high, radius, _selection),
         child: Material(
           type: MaterialType.transparency,
           child: InkWell(
-            onTap: onTap,
+            onTap: _activate,
+            splashFactory: NoSplash.splashFactory,
+            highlightColor: Colors.transparent,
+            focusColor: const Color(0x30ff92ba),
             child: ConstrainedBox(
               constraints: const BoxConstraints(minHeight: 90),
               child: Padding(
@@ -69,13 +102,26 @@ class CategoryCard extends StatelessWidget {
                 ),
                 child: Row(
                   children: [
-                    Icon(
-                      icon,
-                      color: light,
-                      size: 31,
-                      shadows: [
-                        Shadow(color: light.withAlpha(100), blurRadius: 13),
-                      ],
+                    AnimatedBuilder(
+                      animation: _selection,
+                      builder: (context, child) {
+                        final lift = _selectionPulse(_selection.value);
+                        return Transform.translate(
+                          offset: Offset(0, -5 * lift),
+                          child: Transform.scale(
+                            scale: 1 + .15 * lift,
+                            child: child,
+                          ),
+                        );
+                      },
+                      child: Icon(
+                        icon,
+                        color: light,
+                        size: 31,
+                        shadows: [
+                          Shadow(color: light.withAlpha(100), blurRadius: 13),
+                        ],
+                      ),
                     ),
                     const SizedBox(width: 18),
                     Expanded(
@@ -111,39 +157,49 @@ class CategoryCard extends StatelessWidget {
   }
 }
 
+double _selectionPulse(double progress) =>
+    Curves.easeOutCubic.transform(1 - (2 * progress - 1).abs());
+
 class _CardGlow extends CustomPainter {
-  const _CardGlow(this.base, this.glow, this.radius);
+  _CardGlow(this.base, this.glow, this.radius, this.selection)
+    : super(repaint: selection);
+
   final Color base;
   final Color glow;
   final BorderRadius radius;
+  final Animation<double> selection;
 
   @override
   void paint(Canvas canvas, Size size) {
     final bounds = Offset.zero & size;
     final shape = radius.toRRect(bounds.deflate(.5));
+    final pulse = _selectionPulse(selection.value);
+    final lift = size.height * .34 * pulse;
     canvas.drawRRect(shape, Paint()..color = base);
     canvas.drawRRect(
       shape,
       Paint()
         ..shader = RadialGradient(
-          center: const Alignment(.91, -1.32),
+          center: Alignment(.91, -1.32 - .68 * pulse),
           radius: 1.20,
           colors: [glow, glow.withAlpha(58), glow.withAlpha(0)],
           stops: const [0, .52, 1],
         ).createShader(bounds),
     );
-    final sweep = Path()
-      ..moveTo(size.width * .72, 0)
+    final crest = Path()
+      ..moveTo(size.width * .72, -lift)
       ..cubicTo(
         size.width * .7,
-        size.height * .54,
+        size.height * .54 - lift,
         size.width * .91,
-        size.height * .34,
+        size.height * .34 - lift,
         size.width * .87,
-        size.height,
-      )
+        size.height - lift,
+      );
+    final sweep = Path.from(crest)
+      ..lineTo(size.width * .87, size.height)
       ..lineTo(size.width, size.height)
-      ..lineTo(size.width, 0)
+      ..lineTo(size.width, -lift)
       ..close();
     canvas.save();
     canvas.clipRRect(shape);
@@ -153,9 +209,26 @@ class _CardGlow extends CustomPainter {
         ..shader = LinearGradient(
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
-          colors: [glow.withAlpha(0), glow.withAlpha(35)],
+          colors: [
+            glow.withAlpha(0),
+            glow.withAlpha((35 + 75 * pulse).round()),
+          ],
         ).createShader(bounds),
     );
+    if (pulse > 0) {
+      canvas.drawPath(
+        crest,
+        Paint()
+          ..color = Color.lerp(
+            glow,
+            Colors.white,
+            .35,
+          )!.withValues(alpha: .66 * pulse)
+          ..style = PaintingStyle.stroke
+          ..strokeWidth = 2
+          ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 4),
+      );
+    }
     canvas.restore();
     canvas.drawRRect(
       shape,
@@ -169,5 +242,6 @@ class _CardGlow extends CustomPainter {
   bool shouldRepaint(covariant _CardGlow oldDelegate) =>
       oldDelegate.base != base ||
       oldDelegate.glow != glow ||
-      oldDelegate.radius != radius;
+      oldDelegate.radius != radius ||
+      oldDelegate.selection != selection;
 }

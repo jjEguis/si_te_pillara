@@ -4,6 +4,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../../app/theme/pillara_theme.dart';
 import '../../../shared/widgets/design_widgets.dart';
+import '../../../shared/widgets/sliding_segments.dart';
 import '../../catalog/domain/catalog.dart';
 import '../../online/data/online.dart';
 import '../domain/local_game.dart';
@@ -230,18 +231,16 @@ class _GameSetupPageState extends State<GameSetupPage> {
               style: Theme.of(context).textTheme.titleMedium,
             ),
             const SizedBox(height: 10),
-            SegmentedButton<bool>(
-              style: gameSegmentStyle,
-              segments: const [
-                ButtonSegment(value: false, label: Text('En este teléfono')),
-                ButtonSegment(value: true, label: Text('En línea')),
+            SlidingSegments<bool>(
+              options: const [
+                (value: false, label: 'En este teléfono'),
+                (value: true, label: 'En línea'),
               ],
-              showSelectedIcon: false,
-              selected: {_online},
-              onSelectionChanged: _starting
+              selected: _online,
+              onSelect: _starting
                   ? null
-                  : (choice) => setState(() {
-                      _online = choice.single;
+                  : (online) => setState(() {
+                      _online = online;
                       _error = null;
                       _refreshCatalog();
                     }),
@@ -296,21 +295,16 @@ class _GameSetupPageState extends State<GameSetupPage> {
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
                     if (_online) ...[
-                      SegmentedButton<bool>(
-                        style: gameSegmentStyle,
-                        showSelectedIcon: false,
-                        segments: const [
-                          ButtonSegment(
-                            value: false,
-                            label: Text('Elegir categoría'),
-                          ),
-                          ButtonSegment(value: true, label: Text('Ruleta')),
+                      SlidingSegments<bool>(
+                        options: const [
+                          (value: false, label: 'Elegir categoría'),
+                          (value: true, label: 'Ruleta'),
                         ],
-                        selected: {_roulette},
-                        onSelectionChanged: _starting
+                        selected: _roulette,
+                        onSelect: _starting
                             ? null
-                            : (choice) => setState(() {
-                                _roulette = choice.single;
+                            : (roulette) => setState(() {
+                                _roulette = roulette;
                                 _error = null;
                                 _landed = null;
                               }),

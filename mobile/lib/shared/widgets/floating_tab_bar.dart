@@ -49,7 +49,7 @@ class FloatingTabBar extends StatelessWidget {
   }
 }
 
-class _TabButton extends StatelessWidget {
+class _TabButton extends StatefulWidget {
   const _TabButton({
     required this.tab,
     required this.selected,
@@ -61,14 +61,46 @@ class _TabButton extends StatelessWidget {
   final VoidCallback onTap;
 
   @override
+  State<_TabButton> createState() => _TabButtonState();
+}
+
+class _TabButtonState extends State<_TabButton>
+    with SingleTickerProviderStateMixin {
+  late final AnimationController _glow = AnimationController(
+    vsync: this,
+    duration: const Duration(milliseconds: 520),
+  );
+
+  @override
+  void didUpdateWidget(covariant _TabButton oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (oldWidget.selected && !widget.selected) _glow.reset();
+  }
+
+  @override
+  void dispose() {
+    _glow.dispose();
+    super.dispose();
+  }
+
+  @override
   Widget build(BuildContext context) {
+    final selected = widget.selected;
+    final reduceMotion = MediaQuery.disableAnimationsOf(context);
     final color = selected ? const Color(0xffffb7d0) : const Color(0xffccbac8);
     return Semantics(
       button: true,
       selected: selected,
       explicitChildNodes: true,
       child: InkWell(
-        onTap: onTap,
+        onTap: () {
+          if (!reduceMotion) _glow.reverse(from: 1);
+          widget.onTap();
+        },
+        splashFactory: NoSplash.splashFactory,
+        highlightColor: Colors.transparent,
+        hoverColor: const Color(0x14ff92ba),
+        focusColor: const Color(0x30ff92ba),
         borderRadius: BorderRadius.circular(28),
         child: ConstrainedBox(
           constraints: const BoxConstraints(minHeight: 58, minWidth: 48),
@@ -78,33 +110,66 @@ class _TabButton extends StatelessWidget {
               mainAxisSize: MainAxisSize.min,
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
-                DecoratedBox(
-                  decoration: BoxDecoration(
-                    gradient: selected
-                        ? const RadialGradient(
-                            colors: [Color(0xff754253), Color(0x00754253)],
-                          )
-                        : null,
-                  ),
-                  child: Padding(
-                    padding: const EdgeInsets.symmetric(
-                      horizontal: 10,
-                      vertical: 1,
-                    ),
-                    child: Icon(
-                      tab.icon,
-                      size: 24,
-                      color: color,
-                      shadows: selected
-                          ? const [
-                              Shadow(color: Color(0xffff92ba), blurRadius: 12),
-                            ]
-                          : null,
-                    ),
-                  ),
+                AnimatedBuilder(
+                  animation: _glow,
+                  builder: (context, _) {
+                    final pulse = reduceMotion
+                        ? 0.0
+                        : const Interval(
+                            0,
+                            0.82,
+                            curve: Curves.easeInOutCubic,
+                          ).transform(_glow.value);
+                    return DecoratedBox(
+                      decoration: BoxDecoration(
+                        gradient: selected || pulse > 0
+                            ? RadialGradient(
+                                colors: [
+                                  Color.lerp(
+                                    const Color(0xff754253),
+                                    const Color(0xffd15f93),
+                                    pulse,
+                                  )!,
+                                  const Color(0x00754253),
+                                ],
+                              )
+                            : null,
+                      ),
+                      child: Padding(
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: 10,
+                          vertical: 1,
+                        ),
+                        child: Icon(
+                          widget.tab.icon,
+                          size: 24,
+                          color: Color.lerp(
+                            color,
+                            const Color(0xffffd8e8),
+                            pulse,
+                          ),
+                          shadows: selected || pulse > 0
+                              ? [
+                                  Shadow(
+                                    color: const Color(0xffff92ba),
+                                    blurRadius: 12 + 12 * pulse,
+                                  ),
+                                  if (pulse > 0)
+                                    Shadow(
+                                      color: PillaraTokens.pink.withValues(
+                                        alpha: pulse,
+                                      ),
+                                      blurRadius: 5,
+                                    ),
+                                ]
+                              : null,
+                        ),
+                      ),
+                    );
+                  },
                 ),
                 Text(
-                  tab.label,
+                  widget.tab.label,
                   textAlign: TextAlign.center,
                   style: TextStyle(
                     fontFamily: 'Manrope',

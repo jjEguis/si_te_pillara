@@ -125,19 +125,3 @@ InputDecoration gameField(String label, {String? hint}) {
     ),
   );
 }
-
-final gameSegmentStyle = ButtonStyle(
-  visualDensity: VisualDensity.standard,
-  minimumSize: const WidgetStatePropertyAll(Size(48, 48)),
-  side: const WidgetStatePropertyAll(BorderSide(color: Color(0xff68505e))),
-  backgroundColor: WidgetStateProperty.resolveWith(
-    (states) => states.contains(WidgetState.selected)
-        ? PillaraTokens.pink
-        : PillaraTokens.surface,
-  ),
-  foregroundColor: WidgetStateProperty.resolveWith(
-    (states) => states.contains(WidgetState.selected)
-        ? PillaraTokens.background
-        : PillaraTokens.ink,
-  ),
-);
