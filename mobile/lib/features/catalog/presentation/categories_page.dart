@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../../app/theme/pillara_theme.dart';
 import '../../../shared/widgets/design_widgets.dart';
+import '../../../shared/widgets/sliding_segments.dart';
 import '../domain/catalog.dart';
 import 'category_card.dart';
 
@@ -25,6 +26,7 @@ class _CategoriesPageState extends State<CategoriesPage> {
   late Future<List<GameCategory>> _categories = widget.repository
       .loadCategories();
   CategoryFilter _filter = CategoryFilter.all;
+  bool _previewOpen = false;
 
   @override
   Widget build(BuildContext context) {
@@ -57,9 +59,14 @@ class _CategoriesPageState extends State<CategoriesPage> {
           ],
         ),
         const SizedBox(height: 13),
-        _CategoryFilters(
+        SlidingSegments<CategoryFilter>(
+          options: [
+            for (final filter in CategoryFilter.values)
+              (value: filter, label: filter.label),
+          ],
           selected: _filter,
           onSelect: (filter) => setState(() => _filter = filter),
+          gradient: PillaraTokens.action,
         ),
         const SizedBox(height: 29),
         FutureBuilder<List<GameCategory>>(
@@ -98,6 +105,7 @@ class _CategoriesPageState extends State<CategoriesPage> {
               children: [
                 for (final category in categories)
                   Padding(
+                    key: ValueKey(category.id),
                     padding: const EdgeInsets.only(bottom: 11),
                     child: CategoryCard(
                       category: category,
@@ -112,74 +120,30 @@ class _CategoriesPageState extends State<CategoriesPage> {
     );
   }
 
-  void _showPreview(BuildContext context, GameCategory category) {
-    final questions = widget.repository.loadQuestions(category.id);
-    showModalBottomSheet<void>(
-      context: context,
-      isScrollControlled: true,
-      useSafeArea: true,
-      showDragHandle: true,
-      backgroundColor: PillaraTokens.surface,
-      builder: (context) => _CategoryPreview(
-        category: category,
-        questions: questions,
-        onPlay: () {
-          Navigator.of(context).pop();
-          widget.onPlay(category.id);
-        },
-      ),
-    );
+  Future<void> _showPreview(BuildContext context, GameCategory category) async {
+    if (_previewOpen) return;
+    _previewOpen = true;
+    try {
+      final questions = widget.repository.loadQuestions(category.id);
+      await showModalBottomSheet<void>(
+        context: context,
+        isScrollControlled: true,
+        useSafeArea: true,
+        showDragHandle: true,
+        backgroundColor: PillaraTokens.surface,
+        builder: (context) => _CategoryPreview(
+          category: category,
+          questions: questions,
+          onPlay: () {
+            Navigator.of(context).pop();
+            widget.onPlay(category.id);
+          },
+        ),
+      );
+    } finally {
+      _previewOpen = false;
+    }
   }
-}
-
-class _CategoryFilters extends StatelessWidget {
-  const _CategoryFilters({required this.selected, required this.onSelect});
-
-  final CategoryFilter selected;
-  final ValueChanged<CategoryFilter> onSelect;
-
-  @override
-  Widget build(BuildContext context) => GlassCard(
-    radius: 28,
-    child: Row(
-      children: [
-        for (final filter in CategoryFilter.values)
-          Expanded(
-            child: Semantics(
-              selected: selected == filter,
-              child: DecoratedBox(
-                decoration: BoxDecoration(
-                  gradient: selected == filter ? PillaraTokens.action : null,
-                  borderRadius: BorderRadius.circular(28),
-                  border: Border.all(color: PillaraTokens.border),
-                ),
-                child: TextButton(
-                  onPressed: () => onSelect(filter),
-                  style: TextButton.styleFrom(
-                    minimumSize: const Size(48, 48),
-                    visualDensity: VisualDensity.standard,
-                    padding: const EdgeInsets.symmetric(
-                      horizontal: 4,
-                      vertical: 8,
-                    ),
-                    shape: const StadiumBorder(),
-                    foregroundColor: selected == filter
-                        ? const Color(0xff25101d)
-                        : PillaraTokens.ink,
-                    textStyle: const TextStyle(
-                      fontSize: 14,
-                      fontFamily: 'Manrope',
-                      fontWeight: FontWeight.w600,
-                    ),
-                  ),
-                  child: Text(filter.label, textAlign: TextAlign.center),
-                ),
-              ),
-            ),
-          ),
-      ],
-    ),
-  );
 }
 
 class _CategoryPreview extends StatelessWidget {

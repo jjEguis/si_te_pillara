@@ -2,12 +2,22 @@ import 'dart:ui' show Size;
 
 import 'package:flutter/services.dart' show FontLoader, rootBundle;
 import 'package:flutter_test/flutter_test.dart';
-import 'package:material_ui/material_ui.dart' show TextField;
+import 'package:material_ui/material_ui.dart'
+    show
+        FractionallySizedBox,
+        Icon,
+        Icons,
+        MaterialApp,
+        MediaQuery,
+        SizedBox,
+        TextField;
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:si_te_pillara/features/catalog/data/asset_catalog_repository.dart';
 import 'package:si_te_pillara/features/catalog/domain/catalog.dart';
+import 'package:si_te_pillara/features/game/presentation/game_scoreboard.dart';
 import 'package:si_te_pillara/main.dart';
 import 'package:si_te_pillara/shared/widgets/floating_tab_bar.dart';
+import 'package:si_te_pillara/shared/widgets/sliding_segments.dart';
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
@@ -86,19 +96,50 @@ void main() {
           matching: find.text('Categorías'),
         ),
       );
+      await tester.pump();
+      final categoryIcon = find.descendant(
+        of: find.byType(FloatingTabBar),
+        matching: find.byIcon(PillaraTab.categories.icon),
+      );
+      expect(
+        tester.widget<Icon>(categoryIcon).shadows!.first.blurRadius,
+        greaterThan(12),
+      );
+      await tester.pump(const Duration(milliseconds: 120));
+      expect(
+        tester.widget<Icon>(categoryIcon).shadows!.first.blurRadius,
+        greaterThan(20),
+      );
       await tester.pumpAndSettle();
+      expect(tester.widget<Icon>(categoryIcon).shadows!.single.blurRadius, 12);
 
       expect(find.text('Nuestra historia'), findsOneWidget);
       expect(
         tester.widget<FloatingTabBar>(find.byType(FloatingTabBar)).active,
         PillaraTab.categories,
       );
+      final indicator = find.descendant(
+        of: find.byType(SlidingSegments<CategoryFilter>),
+        matching: find.byType(FractionallySizedBox),
+      );
+      final start = tester.getTopLeft(indicator).dx;
       await tester.tap(find.text('Nuevas'));
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 80));
+      final middle = tester.getTopLeft(indicator).dx;
       await tester.pumpAndSettle();
+      expect(middle, greaterThan(start));
+      expect(tester.getTopLeft(indicator).dx, greaterThan(middle));
       expect(find.text('Nuestra historia'), findsNothing);
       expect(find.text('Conexión profunda'), findsOneWidget);
 
+      final symbol = find.byIcon(Icons.auto_awesome_outlined);
+      final restingHeight = tester.getCenter(symbol).dy;
       await tester.tap(find.text('Conexión profunda'));
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 110));
+      expect(tester.getCenter(symbol).dy, lessThan(restingHeight));
+      expect(find.text('Preguntas de ejemplo'), findsNothing);
       await tester.pumpAndSettle();
       expect(find.text('Abierta'), findsOneWidget);
       expect(find.text('Selección múltiple'), findsOneWidget);
@@ -195,6 +236,57 @@ void main() {
     }
     expect(find.text('Categoría\nNuestra historia'), findsOneWidget);
     expect(find.text('Tipo de preguntas\nSelección múltiple'), findsOneWidget);
+  });
+
+  testWidgets('results count up once and respect reduced motion', (
+    tester,
+  ) async {
+    Future<void> showScoreboard({
+      required bool reduceMotion,
+      bool tied = false,
+    }) => tester.pumpWidget(
+      MaterialApp(
+        builder: (context, child) => MediaQuery(
+          data: MediaQuery.of(context)
+              .copyWith(disableAnimations: reduceMotion),
+          child: child!,
+        ),
+        home: GameScoreboard(
+          players: [
+            (name: 'Ana', score: 8),
+            (name: 'Luis', score: tied ? 8 : 6),
+          ],
+          competitive: true,
+          opportunities: 10,
+          winner: tied ? null : 0,
+        ),
+      ),
+    );
+
+    await showScoreboard(reduceMotion: false);
+    expect(find.text('0 de 10'), findsNWidgets(2));
+    await tester.pump(const Duration(milliseconds: 320));
+    final hearts = find.byIcon(Icons.favorite_rounded);
+    expect(hearts, findsNothing);
+    expect(find.text('0 de 10'), findsNothing);
+    expect(find.text('8 de 10'), findsNothing);
+    await tester.pumpAndSettle();
+    expect(find.text('8 de 10'), findsOneWidget);
+    expect(find.text('6 de 10'), findsOneWidget);
+    await showScoreboard(reduceMotion: false);
+    expect(find.text('8 de 10'), findsOneWidget);
+
+    await tester.pumpWidget(const SizedBox.shrink());
+    await showScoreboard(reduceMotion: true);
+    expect(find.text('8 de 10'), findsOneWidget);
+    expect(find.text('6 de 10'), findsOneWidget);
+
+    await tester.pumpWidget(const SizedBox.shrink());
+    await showScoreboard(reduceMotion: false, tied: true);
+    await tester.pump(const Duration(milliseconds: 320));
+    expect(hearts, findsNWidgets(4));
+    await tester.pumpAndSettle();
+    expect(hearts, findsNothing);
   });
 
   testWidgets('home actions have accessible labels', (tester) async {
