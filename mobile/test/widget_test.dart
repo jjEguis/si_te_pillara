@@ -338,6 +338,27 @@ void main() {
     expect(hearts, findsNothing);
   });
 
+  testWidgets(
+    'historical results start at the final score without celebration',
+    (tester) async {
+      await tester.pumpWidget(
+        const MaterialApp(
+          home: GameScoreboard(
+            players: [(name: 'Ana', score: 8), (name: 'Luis', score: 8)],
+            competitive: true,
+            opportunities: 10,
+            winner: null,
+            animate: false,
+          ),
+        ),
+      );
+
+      expect(find.text('8 de 10'), findsNWidgets(2));
+      await tester.pump(const Duration(milliseconds: 350));
+      expect(find.byIcon(Icons.favorite_rounded), findsNothing);
+    },
+  );
+
   testWidgets('home actions have accessible labels', (tester) async {
     final semantics = tester.ensureSemantics();
     try {

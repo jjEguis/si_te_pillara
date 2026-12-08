@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../../../app/theme/pillara_theme.dart';
 import '../../../shared/widgets/design_widgets.dart';
 import '../../game/presentation/game_frame.dart';
 import '../data/online.dart';
@@ -72,8 +73,12 @@ class _OnlineHistoryPageState extends State<OnlineHistoryPage> {
           builder: (context, snapshot) {
             if (snapshot.hasError) {
               return TextButton(
-                onPressed: () =>
-                    setState(() => _stats = widget.repository.statistics()),
+                onPressed: () {
+                  final stats = widget.repository.statistics();
+                  setState(() {
+                    _stats = stats;
+                  });
+                },
                 child: const Text('Volver a consultar estadísticas'),
               );
             }
@@ -86,11 +91,23 @@ class _OnlineHistoryPageState extends State<OnlineHistoryPage> {
               );
             }
             return GlassCard(
-              radius: 16,
+              radius: PillaraTokens.of(context).cardRadius,
+              elevated: true,
               child: Padding(
                 padding: const EdgeInsets.all(16),
-                child: Text(
-                  '${stats.matches} partidas · ${stats.wins} victorias · ${stats.losses} derrotas · ${stats.ties} empates',
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      '${stats.matches} partidas',
+                      style: Theme.of(context).textTheme.displaySmall
+                          ?.copyWith(fontSize: 30),
+                    ),
+                    const SizedBox(height: 8),
+                    Text(
+                      '${stats.wins} victorias · ${stats.losses} derrotas · ${stats.ties} empates',
+                    ),
+                  ],
                 ),
               ),
             );
@@ -98,14 +115,26 @@ class _OnlineHistoryPageState extends State<OnlineHistoryPage> {
         ),
         const SizedBox(height: 18),
         Text('Historial', style: Theme.of(context).textTheme.titleMedium),
+        const SizedBox(height: 10),
         if (_games.isEmpty && !_loading && _error == null)
           const Text('Aún no hay partidas en línea terminadas.'),
         for (final entry in _games)
-          ListTile(
-            title: Text(entry.title),
-            subtitle: Text('${entry.count} rondas'),
-            trailing: const Icon(Icons.chevron_right_rounded),
-            onTap: () => widget.onGame(entry.id),
+          Padding(
+            key: ValueKey(entry.id),
+            padding: const EdgeInsets.only(bottom: 10),
+            child: GlassCard(
+              radius: PillaraTokens.of(context).cardRadius,
+              gradient: PillaraTokens.optionGlass,
+              child: Material(
+                type: MaterialType.transparency,
+                child: ListTile(
+                  title: Text(entry.title),
+                  subtitle: Text('${entry.count} rondas'),
+                  trailing: const Icon(Icons.chevron_right_rounded),
+                  onTap: () => widget.onGame(entry.id),
+                ),
+              ),
+            ),
           ),
         if (_error case final String error) Text(error),
         if (_loading)

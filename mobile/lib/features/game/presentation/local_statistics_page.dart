@@ -26,142 +26,207 @@ class _LocalStatisticsPageState extends State<LocalStatisticsPage> {
   @override
   Widget build(BuildContext context) {
     final text = Theme.of(context).textTheme;
-    return ListView(
-      padding: EdgeInsets.fromLTRB(
-        PillaraTokens.of(context).pageInset,
-        60,
-        PillaraTokens.of(context).pageInset,
-        16,
-      ),
-      children: [
-        Semantics(
-          header: true,
-          child: Text(
-            'Estadísticas',
-            textAlign: TextAlign.center,
-            style: text.titleLarge,
+    return Align(
+      alignment: Alignment.topCenter,
+      child: ConstrainedBox(
+        constraints: const BoxConstraints(maxWidth: 540),
+        child: ListView(
+          padding: EdgeInsets.fromLTRB(
+            PillaraTokens.of(context).pageInset,
+            60,
+            PillaraTokens.of(context).pageInset,
+            16,
           ),
-        ),
-        const SizedBox(height: 20),
-        SlidingSegments<bool>(
-          options: const [
-            (value: false, label: 'Resumen'),
-            (value: true, label: 'Historial'),
-          ],
-          selected: _showHistory,
-          onSelect: (showHistory) => setState(() => _showHistory = showHistory),
-        ),
-        const SizedBox(height: 22),
-        FutureBuilder<List<MatchSummary>>(
-          future: _history,
-          builder: (context, snapshot) {
-            if (snapshot.hasError) {
-              return TextButton(
-                onPressed: () =>
-                    setState(() => _history = widget.history.read()),
-                child: const Text('No pudimos abrir el historial. Reintentar'),
-              );
-            }
-            if (!snapshot.hasData) {
-              return const Center(
-                child: CircularProgressIndicator(
-                  semanticsLabel: 'Cargando historial',
-                ),
-              );
-            }
-            final matches = snapshot.data!;
-            if (matches.isEmpty) {
-              return Column(
-                children: [
-                  const Icon(
-                    Icons.sports_esports_outlined,
-                    size: 38,
-                    color: PillaraTokens.pink,
-                  ),
-                  const SizedBox(height: 12),
-                  const Text(
-                    'Aquí aparecerán las partidas que terminen en este dispositivo.',
-                    textAlign: TextAlign.center,
-                  ),
-                  const SizedBox(height: 20),
-                  PillButton(
-                    label: 'Jugar ahora',
-                    primary: true,
-                    onPressed: widget.onPlay,
-                  ),
-                ],
-              );
-            }
-            if (_showHistory) {
-              final format = MaterialLocalizations.of(context);
-              return Column(
-                children: [
-                  for (final match in matches)
-                    Padding(
-                      padding: const EdgeInsets.only(bottom: 10),
-                      child: GlassCard(
-                        radius: 16,
-                        child: ExpansionTile(
-                          shape: const Border(),
-                          collapsedShape: const Border(),
-                          expandedCrossAxisAlignment:
-                              CrossAxisAlignment.stretch,
-                          childrenPadding: const EdgeInsets.fromLTRB(
-                            16,
-                            0,
-                            16,
-                            12,
-                          ),
-                          title: Text(
-                            match.mode == GameMode.casual
-                                ? 'Partida casual'
-                                : 'Partida competitiva',
-                          ),
-                          subtitle: Text(
-                            format.formatMediumDate(match.finishedAt.toLocal()),
-                          ),
-                          children: [_HistoryDetails(match: match)],
-                        ),
-                      ),
-                    ),
-                ],
-              );
-            }
-            final competitive = matches.where(
-              (match) => match.mode == GameMode.competitive,
-            );
-            final opportunities = competitive.fold(
-              0,
-              (total, match) => total + match.rounds * 2,
-            );
-            final hits = competitive.fold(
-              0,
-              (total, match) => total + match.firstScore + match.secondScore,
-            );
-            return GlassCard(
-              radius: 20,
-              child: Padding(
-                padding: const EdgeInsets.all(20),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      '${matches.length} ${matches.length == 1 ? 'partida' : 'partidas'}',
-                      style: text.titleLarge,
-                    ),
-                    const SizedBox(height: 8),
-                    Text(
-                      opportunities == 0
-                          ? 'Las partidas competitivas con rondas jugadas mostrarán sus aciertos aquí.'
-                          : '${(100 * hits / opportunities).round()} % de aciertos en competitivo',
-                    ),
-                  ],
-                ),
+          children: [
+            Semantics(
+              header: true,
+              child: Text(
+                'Estadísticas',
+                textAlign: TextAlign.center,
+                style: text.displaySmall?.copyWith(fontSize: 35),
               ),
-            );
-          },
+            ),
+            const SizedBox(height: 20),
+            SlidingSegments<bool>(
+              options: const [
+                (value: false, label: 'Resumen'),
+                (value: true, label: 'Historial'),
+              ],
+              selected: _showHistory,
+              onSelect: (showHistory) =>
+                  setState(() => _showHistory = showHistory),
+            ),
+            const SizedBox(height: 22),
+            FutureBuilder<List<MatchSummary>>(
+              future: _history,
+              builder: (context, snapshot) {
+                if (snapshot.hasError) {
+                  return TextButton(
+                    onPressed: () {
+                      final history = widget.history.read();
+                      setState(() {
+                        _history = history;
+                      });
+                    },
+                    child: const Text(
+                      'No pudimos abrir el historial. Reintentar',
+                    ),
+                  );
+                }
+                if (!snapshot.hasData) {
+                  return const Center(
+                    child: CircularProgressIndicator(
+                      semanticsLabel: 'Cargando historial',
+                    ),
+                  );
+                }
+                final matches = snapshot.data!;
+                if (matches.isEmpty) {
+                  return Column(
+                    children: [
+                      const Icon(
+                        Icons.sports_esports_outlined,
+                        size: 38,
+                        color: PillaraTokens.pink,
+                      ),
+                      const SizedBox(height: 12),
+                      const Text(
+                        'Aquí aparecerán las partidas que terminen en este dispositivo.',
+                        textAlign: TextAlign.center,
+                      ),
+                      const SizedBox(height: 20),
+                      PillButton(
+                        label: 'Jugar ahora',
+                        primary: true,
+                        onPressed: widget.onPlay,
+                      ),
+                    ],
+                  );
+                }
+                if (_showHistory) {
+                  final format = MaterialLocalizations.of(context);
+                  return Column(
+                    children: [
+                      for (final match in matches)
+                        Padding(
+                          padding: const EdgeInsets.only(bottom: 10),
+                          child: GlassCard(
+                            radius: PillaraTokens.of(context).cardRadius,
+                            gradient: PillaraTokens.optionGlass,
+                            child: ExpansionTile(
+                              shape: const Border(),
+                              collapsedShape: const Border(),
+                              expandedCrossAxisAlignment:
+                                  CrossAxisAlignment.stretch,
+                              childrenPadding: const EdgeInsets.fromLTRB(
+                                16,
+                                0,
+                                16,
+                                12,
+                              ),
+                              title: Text(
+                                match.mode == GameMode.casual
+                                    ? 'Partida casual'
+                                    : 'Partida competitiva',
+                              ),
+                              subtitle: Text(
+                                format.formatMediumDate(
+                                  match.finishedAt.toLocal(),
+                                ),
+                              ),
+                              children: [_HistoryDetails(match: match)],
+                            ),
+                          ),
+                        ),
+                    ],
+                  );
+                }
+                final competitive = matches.where(
+                  (match) => match.mode == GameMode.competitive,
+                );
+                final opportunities = competitive.fold(
+                  0,
+                  (total, match) => total + match.rounds * 2,
+                );
+                final hits = competitive.fold(
+                  0,
+                  (total, match) =>
+                      total + match.firstScore + match.secondScore,
+                );
+                return GlassCard(
+                  radius: PillaraTokens.of(context).cardRadius,
+                  elevated: true,
+                  child: Padding(
+                    padding: const EdgeInsets.all(20),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          '${matches.length} ${matches.length == 1 ? 'partida' : 'partidas'}',
+                          style: text.titleLarge,
+                        ),
+                        const SizedBox(height: 16),
+                        if (opportunities == 0)
+                          const Text(
+                            'Las partidas competitivas con rondas jugadas mostrarán sus aciertos aquí.',
+                          )
+                        else ...[
+                          _HitRate(value: hits / opportunities),
+                          const SizedBox(height: 14),
+                          Text(
+                            '${(100 * hits / opportunities).round()} % de aciertos en competitivo',
+                          ),
+                        ],
+                      ],
+                    ),
+                  ),
+                );
+              },
+            ),
+          ],
         ),
-      ],
+      ),
+    );
+  }
+}
+
+class _HitRate extends StatelessWidget {
+  const _HitRate({required this.value});
+
+  final double value;
+
+  @override
+  Widget build(BuildContext context) {
+    final reduceMotion = MediaQuery.disableAnimationsOf(context);
+    return ExcludeSemantics(
+      child: SizedBox.square(
+        dimension: 70,
+        child: Stack(
+          fit: StackFit.expand,
+          children: [
+            TweenAnimationBuilder<double>(
+              tween: Tween(begin: reduceMotion ? value : 0, end: value),
+              duration: reduceMotion
+                  ? Duration.zero
+                  : PillaraTokens.revealMotion,
+              curve: Curves.easeOutCubic,
+              builder: (context, progress, _) => CircularProgressIndicator(
+                value: reduceMotion ? value : progress,
+                color: PillaraTokens.pink,
+                backgroundColor: PillaraTokens.elevated,
+                strokeWidth: 6,
+                strokeCap: StrokeCap.round,
+              ),
+            ),
+            Center(
+              child: Text(
+                '${(value * 100).round()} %',
+                style: Theme.of(context).textTheme.titleMedium,
+              ),
+            ),
+          ],
+        ),
+      ),
     );
   }
 }

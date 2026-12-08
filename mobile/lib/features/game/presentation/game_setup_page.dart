@@ -425,7 +425,7 @@ class _CategoryWheelState extends State<_CategoryWheel>
     with SingleTickerProviderStateMixin {
   late final _controller = AnimationController(
     vsync: this,
-    duration: const Duration(milliseconds: 1250),
+    duration: const Duration(milliseconds: 950),
   );
   double _from = 0, _to = 0;
 
@@ -433,7 +433,7 @@ class _CategoryWheelState extends State<_CategoryWheel>
     _from = _rotation;
     final landing = -index * 2 * math.pi / widget.categories.length;
     final distance = (landing - _from) % (2 * math.pi);
-    _to = _from + 6 * math.pi + distance;
+    _to = _from + 4 * math.pi + distance;
     if (MediaQuery.disableAnimationsOf(context)) {
       _controller.value = 1;
       return;
@@ -545,6 +545,23 @@ class _WheelPainter extends CustomPainter {
       text.paint(canvas, position - Offset(text.width / 2, text.height / 2));
       text.dispose();
     }
+    canvas.drawCircle(
+      center,
+      radius,
+      Paint()
+        ..shader = const RadialGradient(
+          colors: [Color(0x008d578e), Color(0x00eda6cc), Color(0x66eda6cc)],
+          stops: [.4, .78, 1],
+        ).createShader(disk),
+    );
+    canvas.drawCircle(
+      center,
+      radius - .5,
+      Paint()
+        ..color = PillaraTokens.glassEdge
+        ..strokeWidth = 1.5
+        ..style = PaintingStyle.stroke,
+    );
     canvas.drawCircle(center, 11, Paint()..color = PillaraTokens.pink);
     canvas.drawCircle(center, 5, Paint()..color = PillaraTokens.elevated);
   }

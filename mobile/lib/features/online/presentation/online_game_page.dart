@@ -7,6 +7,7 @@ import '../../../shared/widgets/design_widgets.dart';
 import '../../game/domain/local_game.dart';
 import '../../game/presentation/game_frame.dart';
 import '../../game/presentation/game_question.dart';
+import '../../game/presentation/game_reveal.dart';
 import '../../game/presentation/game_scoreboard.dart';
 import '../data/online.dart';
 import '../data/online_feed.dart';
@@ -33,6 +34,11 @@ class OnlineGamePage extends StatefulWidget {
 class _OnlineGamePageState extends State<OnlineGamePage> {
   final _text = TextEditingController();
   final _keys = <String, String>{};
+  final _seenReveals = <(String, bool?)>{};
+  (String, bool?)? _visibleReveal;
+  bool _animateReveal = false;
+  bool _resultSeen = false;
+  bool _animateResult = false;
   OnlineGame? _game;
   OnlineFeed? _feed;
   String? _viewer, _error, _choice;
@@ -79,6 +85,9 @@ class _OnlineGamePageState extends State<OnlineGamePage> {
         if (e is OnlineError &&
             {'GAME_NOT_FOUND', 'UNAUTHORIZED'}.contains(e.code)) {
           _game = null;
+          _visibleReveal = null;
+          _animateReveal = false;
+          _animateResult = false;
           _feed?.dispose();
           _feed = null;
           _text.clear();
@@ -106,6 +115,19 @@ class _OnlineGamePageState extends State<OnlineGamePage> {
       }
       if (_game?.phase != game.phase || _game?.turn?.id != game.turn?.id) {
         _keys.clear();
+      }
+      final turn = game.turn;
+      final revealKey = turn == null || turn.reveal == null
+          ? null
+          : (turn.id, turn.reveal!.accepted);
+      if (revealKey != _visibleReveal) {
+        _visibleReveal = revealKey;
+        _animateReveal =
+            revealKey != null && _seenReveals.add(revealKey) && _game != null;
+      }
+      if (game.status == 'COMPLETED' && !_resultSeen) {
+        _animateResult = _game?.status == 'ACTIVE';
+        _resultSeen = true;
       }
       _game = game;
       if (clearError) _error = null;
@@ -265,26 +287,14 @@ class _OnlineGamePageState extends State<OnlineGamePage> {
               ),
             if (finished)
               _results(game)
-            else if (waiting) ...[
-              const Icon(
-                Icons.hourglass_empty_rounded,
-                size: 45,
-                color: PillaraTokens.pink,
-              ),
-              const SizedBox(height: 20),
-              Text(
-                game.title,
-                textAlign: TextAlign.center,
-                style: Theme.of(context).textTheme.titleLarge,
-              ),
-              const SizedBox(height: 10),
-              Text(
-                game.createdBy == _viewer
+            else if (waiting)
+              GameWaitPanel(
+                title: game.title,
+                description: game.createdBy == _viewer
                     ? 'Esperando a que tu pareja acepte la invitación.'
                     : 'Tu pareja te invitó a jugar.',
-                textAlign: TextAlign.center,
-              ),
-            ] else if (turn != null)
+              )
+            else if (turn != null)
               turn.reveal == null && !turn.ownAnswered
                   ? QuestionEntrance(
                       identity: (phase, turn.id),
@@ -423,39 +433,47 @@ class _OnlineGamePageState extends State<OnlineGamePage> {
     );
   }
 
-  Widget _phaseWait(OnlineGame game) => Semantics(
-    liveRegion: true,
-    child: Column(
-      children: [
-        const Icon(
-          Icons.hourglass_empty_rounded,
-          size: 40,
-          color: PillaraTokens.pink,
-        ),
-        const SizedBox(height: 18),
-        Text(
-          game.nextStep(_viewer),
-          textAlign: TextAlign.center,
-          style: Theme.of(context).textTheme.titleLarge,
-        ),
-        const SizedBox(height: 10),
-        Text(
-          'Tu pareja lleva ${game.partnerProgress} de ${game.phaseTotal}.',
-          textAlign: TextAlign.center,
-        ),
-        const SizedBox(height: 10),
-        const Text(
-          'Puedes volver a Pareja y retomar esta partida más tarde.',
-          textAlign: TextAlign.center,
-          style: TextStyle(color: PillaraTokens.muted),
-        ),
-      ],
-    ),
+  Widget _phaseWait(OnlineGame game) => GameWaitPanel(
+    title: game.nextStep(_viewer),
+    description:
+        'Tu pareja lleva ${game.partnerProgress} de ${game.phaseTotal}.',
+    hint: 'Puedes volver a Pareja y retomar esta partida más tarde.',
   );
 
   Widget _round(OnlineGame game, OnlineTurn turn) {
-    final type = Theme.of(context).textTheme;
     final reveal = turn.reveal;
+    if (reveal != null) {
+      final subject = game.players
+          .where((player) => (player.id == _viewer) == turn.subject)
+          .firstOrNull;
+      final predictor = game.players
+          .where((player) => (player.id == _viewer) != turn.subject)
+          .firstOrNull;
+      return GameReveal(
+        key: ValueKey(turn.id),
+        prompt: turn.prompt,
+        prediction: (
+          label: predictor == null
+              ? 'Predicción'
+              : 'Predicción de ${predictor.name}',
+          value: reveal.prediction,
+        ),
+        answer: (
+          label: subject == null ? 'Respuesta' : 'Respuesta de ${subject.name}',
+          value: reveal.answer,
+        ),
+        correct: reveal.accepted,
+        points: game.competitive && reveal.accepted == true ? '+1 punto' : null,
+        message: turn.acknowledged
+            ? 'Esperando a que tu pareja confirme el avance.'
+            : game.competitive && reveal.accepted == null
+            ? (turn.subject
+                  ? 'Confirma si la predicción cuenta como acierto.'
+                  : 'Tu pareja decidirá si tu predicción cuenta como acierto.')
+            : null,
+        animate: _animateReveal,
+      );
+    }
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
@@ -468,39 +486,7 @@ class _OnlineGamePageState extends State<OnlineGamePage> {
         const SizedBox(height: 22),
         QuestionPrompt(turn.prompt),
         const SizedBox(height: 14),
-        if (reveal != null) ...[
-          Text(
-            switch (reveal.accepted) {
-              true => '¡Coincidieron! +1 punto',
-              false => 'Esta vez no coincidieron',
-              null => '¿Coincidieron?',
-            },
-            textAlign: TextAlign.center,
-            style: type.titleMedium,
-          ),
-          const SizedBox(height: 20),
-          Row(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Expanded(child: _response('Respuesta', reveal.answer)),
-              const SizedBox(width: 10),
-              Expanded(child: _response('Predicción', reveal.prediction)),
-            ],
-          ),
-          const SizedBox(height: 16),
-          if (turn.acknowledged)
-            const Text(
-              'Esperando a que tu pareja confirme el avance.',
-              textAlign: TextAlign.center,
-            )
-          else if (game.competitive && reveal.accepted == null)
-            Text(
-              turn.subject
-                  ? 'Confirma si la predicción cuenta como acierto.'
-                  : 'Tu pareja decidirá si tu predicción cuenta como acierto.',
-              textAlign: TextAlign.center,
-            ),
-        ] else if (turn.ownAnswered)
+        if (turn.ownAnswered)
           const Text(
             'Respuesta confirmada. Esperando a tu pareja.',
             textAlign: TextAlign.center,
@@ -548,21 +534,6 @@ class _OnlineGamePageState extends State<OnlineGamePage> {
     );
   }
 
-  Widget _response(String label, String value) => GlassCard(
-    radius: 16,
-    child: Padding(
-      padding: const EdgeInsets.all(14),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Text(label, style: const TextStyle(color: PillaraTokens.muted)),
-          const SizedBox(height: 8),
-          Text(value),
-        ],
-      ),
-    ),
-  );
-
   Widget _results(OnlineGame game) {
     if (game.status == 'CANCELLED') {
       return Text(
@@ -594,6 +565,7 @@ class _OnlineGamePageState extends State<OnlineGamePage> {
           competitive: game.competitive,
           opportunities: played,
           winner: winner < 0 ? null : winner,
+          animate: _animateResult,
         ),
         const SizedBox(height: 14),
         Text('Categoría · ${game.title}', textAlign: TextAlign.center),
@@ -625,14 +597,18 @@ class _OnlineGamePageState extends State<OnlineGamePage> {
                         style: Theme.of(context).textTheme.titleMedium,
                       ),
                       const SizedBox(height: 8),
-                      _response(
-                        'Respuesta de ${_name(game, detail.subjectId)}',
-                        detail.answer,
-                      ),
-                      const SizedBox(height: 6),
-                      _response(
-                        'Predicción de ${_name(game, detail.predictorId)}',
-                        detail.prediction,
+                      GameResponsePair(
+                        prediction: (
+                          label:
+                              'Predicción de ${_name(game, detail.predictorId)}',
+                          value: detail.prediction,
+                        ),
+                        answer: (
+                          label:
+                              'Respuesta de ${_name(game, detail.subjectId)}',
+                          value: detail.answer,
+                        ),
+                        correct: detail.accepted,
                       ),
                       const SizedBox(height: 6),
                       Text(

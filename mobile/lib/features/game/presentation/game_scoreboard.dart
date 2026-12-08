@@ -9,6 +9,7 @@ class GameScoreboard extends StatelessWidget {
     required this.competitive,
     required this.opportunities,
     required this.winner,
+    this.animate = true,
     super.key,
   });
 
@@ -16,15 +17,14 @@ class GameScoreboard extends StatelessWidget {
   final bool competitive;
   final int opportunities;
   final int? winner;
+  final bool animate;
 
   @override
   Widget build(BuildContext context) {
-    final reduceMotion = MediaQuery.disableAnimationsOf(context);
+    final reduceMotion = !animate || MediaQuery.disableAnimationsOf(context);
     return TweenAnimationBuilder<double>(
       tween: Tween(begin: reduceMotion ? 1 : 0, end: 1),
-      duration: reduceMotion
-          ? Duration.zero
-          : const Duration(milliseconds: 700),
+      duration: reduceMotion ? Duration.zero : PillaraTokens.celebrationMotion,
       builder: (context, progress, emblem) =>
           _result(context, reduceMotion ? 1 : progress, emblem!),
       child: Icon(
@@ -84,7 +84,20 @@ class GameScoreboard extends StatelessWidget {
                   ),
                 ),
               ),
-            Transform.scale(scale: .76 + .24 * entrance, child: emblem),
+            Transform.scale(
+              scale: .76 + .24 * entrance,
+              child: DecoratedBox(
+                decoration: BoxDecoration(
+                  shape: BoxShape.circle,
+                  gradient: PillaraTokens.glassElevated,
+                  border: Border.all(color: PillaraTokens.glassEdge),
+                ),
+                child: Padding(
+                  padding: const EdgeInsets.all(16),
+                  child: emblem,
+                ),
+              ),
+            ),
             if (tied && light > 0)
               IgnorePointer(
                 child: ExcludeSemantics(
@@ -134,7 +147,8 @@ class GameScoreboard extends StatelessWidget {
           Transform.translate(
             offset: Offset(0, 12 * (1 - card)),
             child: GlassCard(
-              radius: 20,
+              radius: 22,
+              elevated: true,
               child: Padding(
                 padding: const EdgeInsets.symmetric(
                   vertical: 20,
@@ -161,7 +175,10 @@ class GameScoreboard extends StatelessWidget {
                               semanticsLabel:
                                   '${player.score} de $opportunities',
                               textAlign: TextAlign.center,
-                              style: type.titleLarge,
+                              style: type.displaySmall?.copyWith(
+                                fontSize: 31,
+                                letterSpacing: -.4,
+                              ),
                             ),
                             const Text('aciertos'),
                           ],

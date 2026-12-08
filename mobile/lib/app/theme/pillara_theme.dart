@@ -17,6 +17,8 @@ class PillaraTokens extends ThemeExtension<PillaraTokens> {
     colors: [Color(0xffd878a7), Color(0xfff19cb6), Color(0xffffb19b)],
   );
 
+  static const revealMotion = Duration(milliseconds: 560);
+  static const celebrationMotion = Duration(milliseconds: 700);
   static const questionMotion = Duration(milliseconds: 360);
   static const progressMotion = Duration(milliseconds: 300);
   static const optionGlass = LinearGradient(

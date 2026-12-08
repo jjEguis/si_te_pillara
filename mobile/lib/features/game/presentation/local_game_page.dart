@@ -6,6 +6,7 @@ import '../../catalog/domain/catalog.dart';
 import '../domain/local_game.dart';
 import 'game_frame.dart';
 import 'game_question.dart';
+import 'game_reveal.dart';
 
 class LocalGamePage extends StatefulWidget {
   const LocalGamePage({
@@ -198,64 +199,19 @@ class _LocalGamePageState extends State<LocalGamePage> {
     ),
   );
 
-  Widget _reveal(LocalReveal result) {
-    final title = switch (result.correct) {
-      true => '¡Coincidieron!',
-      false => 'Esta vez no coincidieron',
-      null => '¿Coincidieron?',
-    };
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        const SizedBox(height: 24),
-        Text(
-          title,
-          textAlign: TextAlign.center,
-          style: Theme.of(context).textTheme.displaySmall
-              ?.copyWith(fontSize: 35),
-        ),
-        const SizedBox(height: 12),
-        Text(
-          game.question!.prompt,
-          textAlign: TextAlign.center,
-          style: const TextStyle(color: PillaraTokens.muted),
-        ),
-        const SizedBox(height: 28),
-        Row(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Expanded(
-              child: _response('Respuesta de ${game.subject}', result.answer),
-            ),
-            const SizedBox(width: 10),
-            Expanded(
-              child: _response('Predicción de ${game.predictor}', result.guess),
-            ),
-          ],
-        ),
-        const SizedBox(height: 28),
-        if (result.correct case final bool correct) ...[
-          Icon(
-            correct ? Icons.favorite_rounded : Icons.heart_broken_outlined,
-            size: 43,
-            color: PillaraTokens.pink,
-          ),
-          const SizedBox(height: 10),
-          Text(
-            correct
-                ? '+1 punto para ${game.predictor}'
-                : '0 puntos en este turno',
-            textAlign: TextAlign.center,
-          ),
-        ] else
-          Text(
-            '${game.subject}, confirma si la predicción cuenta como acierto.',
-            textAlign: TextAlign.center,
-            style: const TextStyle(color: PillaraTokens.muted),
-          ),
-      ],
-    );
-  }
+  Widget _reveal(LocalReveal result) => GameReveal(
+    key: ValueKey((game.round, game.player)),
+    prompt: game.question!.prompt,
+    prediction: (label: 'Predicción de ${game.predictor}', value: result.guess),
+    answer: (label: 'Respuesta de ${game.subject}', value: result.answer),
+    correct: result.correct,
+    points: result.correct == true ? '+1 punto para ${game.predictor}' : null,
+    message: switch (result.correct) {
+      true => null,
+      false => '0 puntos en este turno',
+      null => '${game.subject}, confirma si la predicción cuenta como acierto.',
+    },
+  );
 
   Widget _revealActions(LocalReveal result) {
     if (result.correct == null) {
@@ -282,19 +238,4 @@ class _LocalGamePageState extends State<LocalGamePage> {
       onPressed: () => _change(game.advance),
     );
   }
-
-  Widget _response(String title, String value) => GlassCard(
-    radius: 16,
-    child: Padding(
-      padding: const EdgeInsets.all(14),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Text(title, style: const TextStyle(color: PillaraTokens.muted)),
-          const SizedBox(height: 10),
-          Text(value),
-        ],
-      ),
-    ),
-  );
 }
