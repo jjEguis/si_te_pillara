@@ -506,8 +506,27 @@ class _CategoryWheelState extends State<_CategoryWheel>
             ),
             const Icon(
               Icons.arrow_drop_down_rounded,
-              color: PillaraTokens.ink,
-              size: 35,
+              color: PillaraTokens.peach,
+              size: 38,
+            ),
+            Center(
+              child: Container(
+                width: 36,
+                height: 36,
+                decoration: BoxDecoration(
+                  shape: BoxShape.circle,
+                  color: PillaraTokens.pink,
+                  border: Border.all(color: PillaraTokens.ink, width: 1.5),
+                  boxShadow: const [
+                    BoxShadow(color: Color(0x88e9a9c7), blurRadius: 14),
+                  ],
+                ),
+                child: const Icon(
+                  Icons.favorite_rounded,
+                  size: 19,
+                  color: PillaraTokens.background,
+                ),
+              ),
             ),
           ],
         ),
@@ -522,12 +541,12 @@ class _WheelPainter extends CustomPainter {
   final List<GameCategory> categories;
 
   static const _colors = [
-    Color(0xff573044),
-    Color(0xff4a365e),
-    Color(0xff673e39),
-    Color(0xff4b2b45),
-    Color(0xff653849),
-    Color(0xff3b3157),
+    Color(0xff8a4a63),
+    Color(0xff6b4a8f),
+    Color(0xffa05a3f),
+    Color(0xff4d4a8f),
+    Color(0xff8f4a6e),
+    Color(0xff5a3f7a),
   ];
 
   @override
@@ -595,8 +614,6 @@ class _WheelPainter extends CustomPainter {
         ..strokeWidth = 1.5
         ..style = PaintingStyle.stroke,
     );
-    canvas.drawCircle(center, 11, Paint()..color = PillaraTokens.pink);
-    canvas.drawCircle(center, 5, Paint()..color = PillaraTokens.elevated);
   }
 
   @override
