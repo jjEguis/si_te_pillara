@@ -2,12 +2,14 @@ import 'dart:async';
 
 import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:image_picker/image_picker.dart';
 
 import '../../../app/theme/pillara_theme.dart';
 import '../../../shared/widgets/design_widgets.dart';
 import '../../game/presentation/game_frame.dart';
 import '../data/online.dart';
 import '../data/online_feed.dart';
+import 'profile_avatar.dart';
 
 class OnlinePairPage extends StatefulWidget {
   const OnlinePairPage({
@@ -29,12 +31,13 @@ class OnlinePairPage extends StatefulWidget {
 
 class _OnlinePairPageState extends State<OnlinePairPage> {
   final _code = TextEditingController();
-  String? _name, _viewer, _invite, _error;
-  bool _paired = false,
-      _busy = false,
-      _loading = true,
-      _refreshing = false,
-      _again = false;
+  OnlineProfile? _profile;
+  PartnerProfile? _partner;
+  int _photoRevision = 0;
+  String? get _viewer => _profile?.id;
+  bool get _paired => _partner != null;
+  String? _invite, _error;
+  bool _busy = false, _loading = true, _refreshing = false, _again = false;
   List<OnlineGame> _games = [];
   OnlineGame? _recentResult;
   OnlineFeed? _feed;
@@ -55,7 +58,8 @@ class _OnlinePairPageState extends State<OnlinePairPage> {
     _refreshing = true;
     try {
       final profile = await widget.repository.profile();
-      final paired = await widget.repository.paired();
+      final partner = await widget.repository.partner();
+      final paired = partner != null;
       final games = paired
           ? (await widget.repository.list()).games
           : <OnlineGame>[];
@@ -74,9 +78,8 @@ class _OnlinePairPageState extends State<OnlinePairPage> {
       }
       if (!mounted) return;
       setState(() {
-        _name = profile.name;
-        _viewer = profile.id;
-        _paired = paired;
+        _profile = profile;
+        _partner = partner;
         _games = games;
         _recentResult = recentResult;
         if (paired) _invite = null;
@@ -87,9 +90,8 @@ class _OnlinePairPageState extends State<OnlinePairPage> {
       if (!mounted) return;
       setState(() {
         if (e is OnlineError && e.code == 'UNAUTHORIZED') {
-          _name = null;
-          _viewer = null;
-          _paired = false;
+          _profile = null;
+          _partner = null;
           _invite = null;
           _games = [];
           _recentResult = null;
@@ -132,6 +134,124 @@ class _OnlinePairPageState extends State<OnlinePairPage> {
     }
   }
 
+  Future<void> _chooseAvatar() => _do(() async {
+    final photo = await ImagePicker().pickImage(
+      source: ImageSource.gallery,
+      maxWidth: 1024,
+      maxHeight: 1024,
+      requestFullMetadata: false,
+    );
+    if (photo == null || !mounted) return;
+    if (await photo.length() > 5 * 1024 * 1024) {
+      throw const OnlineError(
+        'AVATAR_TOO_LARGE',
+        'Elige una foto que pese menos de 5 MB.',
+      );
+    }
+    final bytes = await photo.readAsBytes();
+    if (!mounted) return;
+    final confirmed = await showDialog<bool>(
+      context: context,
+      builder: (dialogContext) => AlertDialog(
+        title: const Text('Tu foto de perfil'),
+        content: Center(
+          widthFactor: 1,
+          heightFactor: 1,
+          child: SizedBox.square(
+            dimension: 148,
+            child: ClipOval(
+              child: Image.memory(
+                bytes,
+                fit: BoxFit.cover,
+                errorBuilder: (_, _, _) =>
+                    const Icon(Icons.person_outline_rounded),
+              ),
+            ),
+          ),
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(dialogContext, false),
+            child: const Text('Cancelar'),
+          ),
+          TextButton(
+            onPressed: () => Navigator.pop(dialogContext, true),
+            child: const Text('Guardar foto'),
+          ),
+        ],
+      ),
+    );
+    if (confirmed != true || !mounted) return;
+    await widget.repository.uploadAvatar(bytes, photo.name);
+    if (!mounted) return;
+    _photoRevision++;
+    await _load();
+  });
+
+  Widget _identity(OnlineProfile profile) {
+    Widget portrait(String id, String name, bool hasAvatar, {Key? key}) =>
+        Expanded(
+          child: Column(
+            children: [
+              ProfileAvatar(
+                key: key,
+                repository: widget.repository,
+                userId: id,
+                name: name,
+                hasAvatar: hasAvatar,
+              ),
+              const SizedBox(height: 10),
+              Text(
+                name,
+                textAlign: TextAlign.center,
+                maxLines: 2,
+                overflow: TextOverflow.ellipsis,
+              ),
+            ],
+          ),
+        );
+    return GlassCard(
+      radius: PillaraTokens.of(context).cardRadius,
+      elevated: true,
+      child: Padding(
+        padding: const EdgeInsets.symmetric(vertical: 22, horizontal: 16),
+        child: Column(
+          children: [
+            Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                portrait(
+                  profile.id,
+                  profile.name,
+                  profile.hasAvatar,
+                  key: ValueKey(_photoRevision),
+                ),
+                if (_partner case final partner?) ...[
+                  const Padding(
+                    padding: EdgeInsets.fromLTRB(10, 22, 10, 0),
+                    child: Icon(
+                      Icons.favorite_border_rounded,
+                      color: PillaraTokens.pink,
+                    ),
+                  ),
+                  portrait(partner.id, partner.name, partner.hasAvatar),
+                ],
+              ],
+            ),
+            const SizedBox(height: 10),
+            Text(
+              _paired
+                  ? 'Tu pareja está vinculada.'
+                  : 'Vincula a tu pareja para jugar en línea.',
+              textAlign: TextAlign.center,
+              style: const TextStyle(color: PillaraTokens.muted),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
   @override
   void dispose() {
     _feed?.dispose();
@@ -151,8 +271,7 @@ class _OnlinePairPageState extends State<OnlinePairPage> {
                   : !game.phased || !game.ownFinished,
             )
             .firstOrNull ??
-        _games.firstOrNull ??
-        _recentResult;
+        _games.firstOrNull;
     return Align(
       alignment: Alignment.topCenter,
       child: ConstrainedBox(
@@ -188,7 +307,7 @@ class _OnlinePairPageState extends State<OnlinePairPage> {
                   semanticsLabel: 'Cargando cuenta',
                 ),
               )
-            else if (_name == null) ...[
+            else if (_profile == null && _error == null) ...[
               GlassCard(
                 radius: PillaraTokens.of(context).cardRadius,
                 elevated: true,
@@ -218,14 +337,10 @@ class _OnlinePairPageState extends State<OnlinePairPage> {
               ),
               const SizedBox(height: 10),
               PillButton(label: 'Crear cuenta', onPressed: widget.onRegister),
-            ] else ...[
-              Text(_name!, style: type.titleLarge),
-              const SizedBox(height: 10),
+            ] else if (_profile case final profile?) ...[
+              _identity(profile),
+              const SizedBox(height: 12),
               if (_paired) ...[
-                const Text(
-                  'Tu pareja está vinculada.',
-                  style: TextStyle(color: PillaraTokens.muted),
-                ),
                 if (suggested != null) ...[
                   const SizedBox(height: 18),
                   GlassCard(
@@ -264,6 +379,11 @@ class _OnlinePairPageState extends State<OnlinePairPage> {
                   primary: suggested == null,
                   onPressed: widget.onPlay,
                 ),
+                if (_recentResult case final result?)
+                  TextButton(
+                    onPressed: () => widget.onGame(result.id),
+                    child: const Text('Ver último resultado'),
+                  ),
                 const SizedBox(height: 18),
                 if (_games.length > 1) ...[
                   Text('Otras partidas en línea', style: type.titleMedium),
@@ -354,6 +474,22 @@ class _OnlinePairPageState extends State<OnlinePairPage> {
                 ),
               ],
               const SizedBox(height: 12),
+              TextButton(
+                onPressed: _busy ? null : _chooseAvatar,
+                child: Text(profile.hasAvatar ? 'Cambiar foto' : 'Añadir foto'),
+              ),
+              if (profile.hasUploadedAvatar)
+                TextButton(
+                  onPressed: _busy
+                      ? null
+                      : () => _do(() async {
+                          await widget.repository.removeAvatar();
+                          if (!mounted) return;
+                          _photoRevision++;
+                          await _load();
+                        }),
+                  child: const Text('Quitar foto subida'),
+                ),
               TextButton(
                 onPressed: _busy
                     ? null
