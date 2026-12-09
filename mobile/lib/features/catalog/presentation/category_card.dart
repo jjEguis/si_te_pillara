@@ -102,23 +102,19 @@ class _CategoryCardState extends State<CategoryCard>
           child: Transform.scale(scale: 1 + .15 * lift, child: child),
         );
       },
-      child: Container(
-        width: 42,
-        height: 42,
-        alignment: Alignment.center,
-        decoration: BoxDecoration(
-          borderRadius: BorderRadius.circular(14),
-          border: Border.all(color: light.withValues(alpha: .32)),
-          gradient: LinearGradient(
-            begin: Alignment.topLeft,
-            end: Alignment.bottomRight,
-            colors: [
-              light.withValues(alpha: .22),
-              accent.withValues(alpha: .17),
+      child: SizedBox.square(
+        dimension: 42,
+        child: Center(
+          child: Icon(
+            icon,
+            color: light,
+            size: 28,
+            shadows: [
+              Shadow(color: accent, blurRadius: 16),
+              Shadow(color: light.withValues(alpha: .45), blurRadius: 4),
             ],
           ),
         ),
-        child: Icon(icon, color: light, size: 25),
       ),
     );
     final text = Column(
@@ -155,9 +151,9 @@ class _CategoryCardState extends State<CategoryCard>
             hoverColor: light.withValues(alpha: .08),
             onFocusChange: (focused) => setState(() => _focused = focused),
             child: ConstrainedBox(
-              constraints: BoxConstraints(minHeight: widget.tile ? 136 : 84),
+              constraints: BoxConstraints(minHeight: widget.tile ? 168 : 88),
               child: Padding(
-                padding: const EdgeInsets.all(14),
+                padding: const EdgeInsets.all(16),
                 child: widget.tile
                     ? Column(
                         crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -167,7 +163,7 @@ class _CategoryCardState extends State<CategoryCard>
                             children: [emblem, chevron],
                           ),
                           Padding(
-                            padding: const EdgeInsets.only(top: 14),
+                            padding: const EdgeInsets.only(top: 18),
                             child: text,
                           ),
                         ],

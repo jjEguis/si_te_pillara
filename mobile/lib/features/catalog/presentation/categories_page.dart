@@ -67,7 +67,14 @@ class _CategoriesPageState extends State<CategoriesPage> {
                 ),
               ],
             ),
-            const SizedBox(height: 13),
+            const SizedBox(height: 6),
+            Text(
+              'Elige un tema y descubre cuánto se conocen.',
+              textAlign: TextAlign.center,
+              style: Theme.of(context).textTheme.bodyMedium
+                  ?.copyWith(color: PillaraTokens.muted),
+            ),
+            const SizedBox(height: 20),
             SlidingSegments<CategoryFilter>(
               options: [
                 for (final filter in CategoryFilter.values)

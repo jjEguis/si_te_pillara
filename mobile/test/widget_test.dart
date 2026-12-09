@@ -1,7 +1,8 @@
 import 'dart:async';
 import 'dart:ui' show Size;
 
-import 'package:flutter/services.dart' show FontLoader, rootBundle;
+import 'package:flutter/services.dart'
+    show FontLoader, LogicalKeyboardKey, rootBundle;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart'
     show
@@ -101,6 +102,8 @@ void main() {
 
       final photo = tester.getRect(find.byType(Image));
       final title = tester.getRect(find.text('¿Cuánto nos conocemos?'));
+      final wordmark = tester.getRect(find.byType(BrandWordmark));
+      final heart = tester.getRect(find.byIcon(Icons.favorite_border_rounded));
       final play = tester.getRect(
         find.ancestor(
           of: find.text('Jugar ahora'),
@@ -108,6 +111,9 @@ void main() {
         ),
       );
       expect(title.center.dy, lessThan(photo.center.dy));
+      expect(wordmark.center.dy, lessThan(photo.center.dy));
+      expect(heart.center.dy, closeTo(wordmark.center.dy, 8));
+      expect(heart.center.dx, lessThan(wordmark.center.dx));
       expect(play.center.dy, greaterThan(photo.center.dy));
       expect(play.center.dx, closeTo(photo.center.dx, 1));
       expect(find.text('Jugar ahora'), findsOneWidget);
@@ -140,6 +146,10 @@ void main() {
       expect(tester.widget<Icon>(categoryIcon).shadows!.single.blurRadius, 12);
 
       expect(find.text('Nuestra historia'), findsOneWidget);
+      expect(
+        find.text('Elige un tema y descubre cuánto se conocen.'),
+        findsOneWidget,
+      );
       final cards = find.byType(CategoryCard);
       final first = tester.getTopLeft(cards.at(0));
       final second = tester.getTopLeft(cards.at(1));
@@ -149,6 +159,11 @@ void main() {
       } else {
         expect(second.dx, greaterThan(first.dx));
         expect(second.dy, first.dy);
+        expect(
+          tester.getSize(cards.at(0)).height,
+          closeTo(tester.getSize(cards.at(1)).height, .5),
+        );
+        expect(tester.getSize(cards.at(0)).height, greaterThan(150));
       }
       expect(
         tester.widget<FloatingTabBar>(find.byType(FloatingTabBar)).active,
@@ -545,8 +560,25 @@ void main() {
     addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
     await tester.pumpWidget(PillaraApp(repository: widgetRepository));
     await tester.pump();
+    expect(find.text('Vincular pareja'), findsOneWidget);
     await tester.ensureVisible(find.text('Jugar ahora'));
     await tester.tap(find.text('Jugar ahora'));
+    await tester.pumpAndSettle();
+    expect(find.text('Comenzar'), findsOneWidget);
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('home actions are reachable and activatable by keyboard', (
+    tester,
+  ) async {
+    await tester.binding.setSurfaceSize(const Size(390, 844));
+    addTearDown(() => tester.binding.setSurfaceSize(null));
+    await tester.pumpWidget(PillaraApp(repository: widgetRepository));
+    await tester.pump();
+
+    await tester.sendKeyEvent(LogicalKeyboardKey.tab);
+    await tester.pump();
+    await tester.sendKeyEvent(LogicalKeyboardKey.enter);
     await tester.pumpAndSettle();
     expect(find.text('Comenzar'), findsOneWidget);
     expect(tester.takeException(), isNull);

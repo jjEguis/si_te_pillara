@@ -41,31 +41,33 @@ class HomePage extends StatelessWidget {
                         ),
                         const Positioned.fill(child: _HomeAurora()),
                         Padding(
-                          padding: EdgeInsets.fromLTRB(inset, 28, inset, 18),
+                          padding: EdgeInsets.fromLTRB(inset, 24, inset, 18),
                           child: Column(
                             children: [
                               Semantics(
                                 header: true,
-                                child: const BrandWordmark(
-                                  textAlign: TextAlign.center,
-                                ),
+                                child: const _BrandLockup(),
                               ),
-                              const SizedBox(height: 14),
+                              const SizedBox(height: 22),
                               ConstrainedBox(
                                 constraints: const BoxConstraints(
-                                  maxWidth: 290,
+                                  maxWidth: 300,
                                 ),
                                 child: Column(
                                   children: [
                                     Text(
                                       '¿Cuánto nos conocemos?',
                                       textAlign: TextAlign.center,
-                                      style: type.titleMedium!.copyWith(
-                                        fontSize: 21,
-                                        fontWeight: FontWeight.w600,
+                                      style: TextStyle(
+                                        fontFamily: 'Playfair Display',
+                                        fontSize: 26,
+                                        fontWeight: FontWeight.w500,
+                                        height: 1.12,
+                                        letterSpacing: -.5,
+                                        color: PillaraTokens.ink,
                                       ),
                                     ),
-                                    const SizedBox(height: 6),
+                                    const SizedBox(height: 8),
                                     Text(
                                       'Responde, adivina y compite con tu pareja.',
                                       textAlign: TextAlign.center,
@@ -76,32 +78,10 @@ class HomePage extends StatelessWidget {
                                   ],
                                 ),
                               ),
-                              SizedBox(
-                                height: portraitSpace,
-                                child: const Align(
-                                  alignment: Alignment(0, -.48),
-                                  child: ExcludeSemantics(
-                                    child: Icon(
-                                      Icons.favorite_border_rounded,
-                                      size: 40,
-                                      color: Color(0xffffc4d5),
-                                      shadows: [
-                                        Shadow(
-                                          color: Color(0xffe17ca9),
-                                          blurRadius: 14,
-                                        ),
-                                        Shadow(
-                                          color: Color(0x99ff856e),
-                                          blurRadius: 25,
-                                        ),
-                                      ],
-                                    ),
-                                  ),
-                                ),
-                              ),
+                              SizedBox(height: portraitSpace),
                               ConstrainedBox(
                                 constraints: const BoxConstraints(
-                                  maxWidth: 300,
+                                  maxWidth: 320,
                                 ),
                                 child: PillButton(
                                   label: 'Jugar ahora',
@@ -138,6 +118,31 @@ class HomePage extends StatelessWidget {
       ),
     );
   }
+}
+
+class _BrandLockup extends StatelessWidget {
+  const _BrandLockup();
+
+  @override
+  Widget build(BuildContext context) => Row(
+    mainAxisAlignment: MainAxisAlignment.center,
+    crossAxisAlignment: CrossAxisAlignment.center,
+    children: [
+      ExcludeSemantics(
+        child: Icon(
+          Icons.favorite_border_rounded,
+          size: 42,
+          color: const Color(0xffffc4d5),
+          shadows: const [
+            Shadow(color: Color(0xffe17ca9), blurRadius: 14),
+            Shadow(color: Color(0x99ff856e), blurRadius: 24),
+          ],
+        ),
+      ),
+      const SizedBox(width: 10),
+      const Flexible(child: BrandWordmark(textAlign: TextAlign.center)),
+    ],
+  );
 }
 
 class _HeroPhoto extends StatelessWidget {
