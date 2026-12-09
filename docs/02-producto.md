@@ -4,7 +4,7 @@
 
 Inicio, exploración, juego competitivo local y remoto, perfil, vinculación, historial y resultados. Sin chat, pagos, ranking global ni preguntas generadas por IA. La app es gratuita inicialmente. La pregunta diaria queda para una fase posterior. El registro se usa para jugar en línea y retomar el progreso.
 
-Las categorías son Nuestra historia, ¿Cuánto me conoces?, Preguntas trampa, Nuestro futuro, Sin filtros y Conexión profunda. Las partidas nuevas usan preguntas de selección múltiple. Sin filtros está indicada para mayores de 18 años. El resultado no es una medida psicológica de la relación. En línea se puede elegir una categoría o dejar que la ruleta elija una para toda la partida. La ruleta prioriza las categorías disponibles que aún no salieron para la pareja y después las que llevan más tiempo sin salir.
+Las categorías son Nuestra historia, ¿Cuánto me conoces?, Preguntas trampa, Nuestro futuro, Sin filtros y Conexión profunda. Si te pillara está dirigida a personas mayores de 18 años. Las partidas nuevas usan preguntas de selección múltiple con cuatro opciones y un emoji acorde con cada respuesta. Sin filtros reúne preguntas y respuestas de tono sexual. El resultado no es una medida psicológica de la relación. En línea se puede elegir una categoría o dejar que la ruleta elija una para toda la partida. La ruleta prioriza las categorías disponibles que aún no salieron para la pareja y después las que llevan más tiempo sin salir.
 
 ## Partidas nuevas
 

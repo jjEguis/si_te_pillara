@@ -8,19 +8,19 @@
       "options": [
         {
           "id": "1",
-          "label": "Sí, sin dudarlo"
+          "label": "❤️ Lo haría para seguir contigo"
         },
         {
           "id": "2",
-          "label": "No, nunca"
+          "label": "🧭 Preferiría terminar antes que serte infiel"
         },
         {
           "id": "3",
-          "label": "Buscaría otra solución"
+          "label": "🛠️ Buscaría otra manera de seguir juntos"
         },
         {
           "id": "4",
-          "label": "Depende de la situación"
+          "label": "💬 Te contaría lo que pasa para decidirlo juntos"
         }
       ]
     },
@@ -32,19 +32,19 @@
       "options": [
         {
           "id": "1",
-          "label": "Sí, inmediatamente"
+          "label": "⚡ Reconocería tu voz de inmediato"
         },
         {
           "id": "2",
-          "label": "Sí, después de escuchar un poco"
+          "label": "👂 La reconocería después de escuchar un rato"
         },
         {
           "id": "3",
-          "label": "No estoy seguro/a"
+          "label": "🗣️ Te reconocería si te oigo decir algo muy tuyo"
         },
         {
           "id": "4",
-          "label": "Probablemente no"
+          "label": "🔊 Con tantas voces, confundiría la tuya"
         }
       ]
     },
@@ -56,19 +56,19 @@
       "options": [
         {
           "id": "1",
-          "label": "Por su belleza"
+          "label": "😍 Me atrajo tu belleza desde el principio"
         },
         {
           "id": "2",
-          "label": "Por cómo me hace sentir"
+          "label": "🫶 Porque te veo más linda cuando estamos juntos"
         },
         {
           "id": "3",
-          "label": "Por ambas cosas"
+          "label": "💞 Me atrajiste desde el principio y estar juntos me hace verte más linda"
         },
         {
           "id": "4",
-          "label": "Por algo más que la belleza"
+          "label": "🌟 Me enamoré de cómo eres, más allá de tu belleza"
         }
       ]
     },
@@ -80,19 +80,19 @@
       "options": [
         {
           "id": "1",
-          "label": "El dinero"
+          "label": "💰 Aceptaría el dinero por ese beso"
         },
         {
           "id": "2",
-          "label": "Besar a mi pareja"
+          "label": "💋 Besaría a mi pareja"
         },
         {
           "id": "3",
-          "label": "Buscar una tercera opción"
+          "label": "🤝 Aceptaría el trato si mi pareja también estuviera de acuerdo"
         },
         {
           "id": "4",
-          "label": "No sabría decidir"
+          "label": "🧩 Intentaría negociar el premio por un beso con mi pareja"
         }
       ]
     },
@@ -104,19 +104,19 @@
       "options": [
         {
           "id": "1",
-          "label": "Sí, para salvar a mi pareja"
+          "label": "🚑 Besaría a mi ex de inmediato para salvarte"
         },
         {
           "id": "2",
-          "label": "No podría hacerlo"
+          "label": "🧱 Me costaría tanto besar a mi ex que no podría hacerlo"
         },
         {
           "id": "3",
-          "label": "Buscaría otra forma de salvarla"
+          "label": "🛟 Buscaría otra forma de salvarte"
         },
         {
           "id": "4",
-          "label": "No sé cómo reaccionaría"
+          "label": "🔍 Primero confirmaría que ese beso te salvaría"
         }
       ]
     },
@@ -128,19 +128,19 @@
       "options": [
         {
           "id": "1",
-          "label": "Sí, sin pensarlo"
+          "label": "💸 La cambiaría por el millón de inmediato"
         },
         {
           "id": "2",
-          "label": "No, tiene demasiado valor sentimental"
+          "label": "🫶 La conservaría por lo que significa para mí"
         },
         {
           "id": "3",
-          "label": "Depende de qué objeto sea"
+          "label": "🔁 La vendería solo si puedo conseguir otra igual"
         },
         {
           "id": "4",
-          "label": "Intentaría negociar"
+          "label": "🤝 Intentaría negociar un precio más alto"
         }
       ]
     },
@@ -152,19 +152,19 @@
       "options": [
         {
           "id": "1",
-          "label": "Ser infiel"
+          "label": "💔 Ser infiel"
         },
         {
           "id": "2",
-          "label": "Nunca haber conocido a mi pareja"
+          "label": "⏳ Nunca haber conocido a mi pareja"
         },
         {
           "id": "3",
-          "label": "Buscar otra alternativa"
+          "label": "💬 Preguntaría si podemos cambiar nuestros acuerdos antes de actuar"
         },
         {
           "id": "4",
-          "label": "No podría elegir"
+          "label": "🚪 Preferiría terminar la relación antes de ser infiel"
         }
       ]
     },
@@ -176,19 +176,19 @@
       "options": [
         {
           "id": "1",
-          "label": "Sí, físicamente"
+          "label": "😍 Me parecería linda apenas la viera"
         },
         {
           "id": "2",
-          "label": "Solo si también tiene su personalidad"
+          "label": "😄 Solo si también tiene tu personalidad"
         },
         {
           "id": "3",
-          "label": "No necesariamente"
+          "label": "🧲 Vería el parecido, pero no sentiría atracción"
         },
         {
           "id": "4",
-          "label": "No sé"
+          "label": "🪞 Me impresionaría más el parecido que su belleza"
         }
       ]
     },
@@ -200,19 +200,19 @@
       "options": [
         {
           "id": "1",
-          "label": "Sí"
+          "label": "🔥 Me dejaría llevar por lo que siento por ti"
         },
         {
           "id": "2",
-          "label": "No"
+          "label": "🛑 Me mantendría fiel a la persona con quien estoy"
         },
         {
           "id": "3",
-          "label": "Dependería de la situación"
+          "label": "💬 Solo estaría contigo si mi pareja y yo acordamos abrir la relación"
         },
         {
           "id": "4",
-          "label": "Terminaría primero la otra relación"
+          "label": "🚪 Terminaría primero la otra relación"
         }
       ]
     },
@@ -224,19 +224,19 @@
       "options": [
         {
           "id": "1",
-          "label": "Seguiría enamorándome"
+          "label": "💘 Seguiría enamorándome"
         },
         {
           "id": "2",
-          "label": "Sentiría que ya no es la misma persona"
+          "label": "🪞 Sentiría que ya no eres tú"
         },
         {
           "id": "3",
-          "label": "Necesitaría tiempo"
+          "label": "🌱 Necesitaría tiempo para volver a conocerte"
         },
         {
           "id": "4",
-          "label": "Dependería de los cambios"
+          "label": "🫶 Solo si todavía reconozco lo que nos une"
         }
       ]
     },
@@ -248,19 +248,19 @@
       "options": [
         {
           "id": "1",
-          "label": "Sí"
+          "label": "❤️‍🩹 Te perdonaría y trataría de reconstruir la relación"
         },
         {
           "id": "2",
-          "label": "No"
+          "label": "🚪 No podría perdonarlo y terminaría la relación"
         },
         {
           "id": "3",
-          "label": "Necesitaría tiempo"
+          "label": "⏳ Me tomaría un tiempo aparte antes de decidir"
         },
         {
           "id": "4",
-          "label": "Dependería de las circunstancias"
+          "label": "🕊️ Te perdonaría y seguiría mi camino por mi cuenta"
         }
       ]
     },
@@ -272,19 +272,19 @@
       "options": [
         {
           "id": "1",
-          "label": "Sí"
+          "label": "🧠 Leería cada pensamiento, incluso los incómodos"
         },
         {
           "id": "2",
-          "label": "No"
+          "label": "🔒 Respetaría tu privacidad aunque tuviera curiosidad"
         },
         {
           "id": "3",
-          "label": "Solo con permiso"
+          "label": "🤝 Lo haría todo el día solo con tu permiso"
         },
         {
           "id": "4",
-          "label": "No estoy seguro/a"
+          "label": "💬 Te pediría que escogieras qué pensamientos compartir"
         }
       ]
     },
@@ -296,19 +296,19 @@
       "options": [
         {
           "id": "1",
-          "label": "Una vez por amor"
+          "label": "💘 Una vez por amor"
         },
         {
           "id": "2",
-          "label": "Muchas veces sin sentimientos"
+          "label": "🔁 Muchas veces sin sentimientos"
         },
         {
           "id": "3",
-          "label": "Ambas por igual"
+          "label": "⚖️ Las dos me dolerían igual"
         },
         {
           "id": "4",
-          "label": "Depende de las circunstancias"
+          "label": "🤥 Me dolería más que lo ocultaras que el motivo o las veces"
         }
       ]
     },
@@ -320,19 +320,19 @@
       "options": [
         {
           "id": "1",
-          "label": "De mi mamá"
+          "label": "👩 Estaría del lado de mi mamá"
         },
         {
           "id": "2",
-          "label": "De mi pareja"
+          "label": "❤️ Estaría del lado de mi pareja"
         },
         {
           "id": "3",
-          "label": "De ninguna parte"
+          "label": "🚪 Dejaría que lo resolvieran entre ellas"
         },
         {
           "id": "4",
-          "label": "Intentaría mediar"
+          "label": "🤝 Intentaría mediar"
         }
       ]
     },
@@ -344,19 +344,19 @@
       "options": [
         {
           "id": "1",
-          "label": "El pasado"
+          "label": "🕰️ El pasado, me costaría imaginarte con esa persona"
         },
         {
           "id": "2",
-          "label": "El presente"
+          "label": "👀 El presente, me incomodaría que siguiera tan cerca"
         },
         {
           "id": "3",
-          "label": "Ambos"
+          "label": "⚡ Ambos, el pasado y el contacto de ahora"
         },
         {
           "id": "4",
-          "label": "Ninguno si hay confianza"
+          "label": "🤝 Ninguno si hay confianza"
         }
       ]
     },
@@ -368,19 +368,19 @@
       "options": [
         {
           "id": "1",
-          "label": "Sí, la privacidad importa"
+          "label": "🔒 Cada quien tiene derecho a guardarse cosas personales"
         },
         {
           "id": "2",
-          "label": "No, todo debe hablarse"
+          "label": "🗣️ Prefiero que en pareja se hable de todo"
         },
         {
           "id": "3",
-          "label": "Solo asuntos personales"
+          "label": "🤫 Guardaría una confidencia que me hizo otra persona"
         },
         {
           "id": "4",
-          "label": "Depende de lo que se oculte"
+          "label": "🎁 Guardaría secretos solo para preparar una sorpresa"
         }
       ]
     },
@@ -392,19 +392,19 @@
       "options": [
         {
           "id": "1",
-          "label": "Sí"
+          "label": "🫶 Seguiría contigo por lo que ya hemos construido"
         },
         {
           "id": "2",
-          "label": "No"
+          "label": "🚪 Terminaría si ya no reconozco a la persona que amé"
         },
         {
           "id": "3",
-          "label": "Necesitaría conocerle de nuevo"
+          "label": "🌱 Querría volver a conocerte desde cero"
         },
         {
           "id": "4",
-          "label": "Dependería de la nueva personalidad"
+          "label": "🧭 Me quedaría si todavía compartimos los mismos valores"
         }
       ]
     },
@@ -416,19 +416,19 @@
       "options": [
         {
           "id": "1",
-          "label": "Sí"
+          "label": "💔 Puedo amar a alguien y aun así elegir alejarme"
         },
         {
           "id": "2",
-          "label": "No"
+          "label": "🫂 Para mí, si la relación me hace daño, se me acaba el amor"
         },
         {
           "id": "3",
-          "label": "Solo en algunas circunstancias"
+          "label": "🧠 Puedo quererte y saber que tenemos proyectos de vida distintos"
         },
         {
           "id": "4",
-          "label": "No estoy seguro/a"
+          "label": "🤝 Me quedaría si lo que nos hace daño se puede cambiar entre los dos"
         }
       ]
     },
@@ -440,19 +440,19 @@
       "options": [
         {
           "id": "1",
-          "label": "Para sentir seguridad"
+          "label": "🛟 Para sentir seguridad"
         },
         {
           "id": "2",
-          "label": "Para sentir cariño"
+          "label": "🫶 Para sentir cariño"
         },
         {
           "id": "3",
-          "label": "Porque las palabras importan"
+          "label": "💬 Porque me gusta oírlo en tus propias palabras"
         },
         {
           "id": "4",
-          "label": "No necesitaría recordatorios"
+          "label": "👀 Me basta con verlo en lo que haces"
         }
       ]
     },
@@ -464,19 +464,19 @@
       "options": [
         {
           "id": "1",
-          "label": "Sí"
+          "label": "✨ La buscaría aunque tuviera que terminar contigo"
         },
         {
           "id": "2",
-          "label": "No"
+          "label": "❤️ Elegiría quedarme en la relación que tenemos"
         },
         {
           "id": "3",
-          "label": "Solo por curiosidad sin dejar la relación"
+          "label": "👀 La conocería por curiosidad, pero seguiría contigo"
         },
         {
           "id": "4",
-          "label": "No estoy seguro/a"
+          "label": "🚪 Solo la buscaría si los dos ya quisiéramos terminar"
         }
       ]
     },
@@ -488,19 +488,19 @@
       "options": [
         {
           "id": "1",
-          "label": "Sí"
+          "label": "🕊️ Volvería atrás para ahorrarme ese dolor"
         },
         {
           "id": "2",
-          "label": "No"
+          "label": "❤️ Volvería a conocerte y viviría lo mismo"
         },
         {
           "id": "3",
-          "label": "Lo consideraría"
+          "label": "🌱 Me quedaría con todo lo que aprendí al amar"
         },
         {
           "id": "4",
-          "label": "No sabría decidir"
+          "label": "🛠️ Volvería para hacer las cosas distinto y aun así conocerte"
         }
       ]
     },
@@ -512,19 +512,19 @@
       "options": [
         {
           "id": "1",
-          "label": "Amor intenso con celos"
+          "label": "🔥 Amor intenso con celos"
         },
         {
           "id": "2",
-          "label": "Amor tranquilo"
+          "label": "🌿 Amor tranquilo"
         },
         {
           "id": "3",
-          "label": "Un equilibrio entre intensidad y tranquilidad"
+          "label": "⚖️ Un equilibrio entre intensidad y tranquilidad"
         },
         {
           "id": "4",
-          "label": "Ninguna de esas opciones"
+          "label": "🦋 Cariño con libertad, aunque exista el riesgo de perderte"
         }
       ]
     },
@@ -536,19 +536,19 @@
       "options": [
         {
           "id": "1",
-          "label": "Porque realmente lo pienso"
+          "label": "😍 Porque realmente lo pienso"
         },
         {
           "id": "2",
-          "label": "Porque amo a mi pareja"
+          "label": "💞 Porque amo a mi pareja"
         },
         {
           "id": "3",
-          "label": "Por ambas razones"
+          "label": "🫶 Por ambas razones"
         },
         {
           "id": "4",
-          "label": "Es una expresión de cariño"
+          "label": "💬 Es mi forma de coquetear, como cuando te digo un piropo"
         }
       ]
     },
@@ -560,19 +560,19 @@
       "options": [
         {
           "id": "1",
-          "label": "Sí"
+          "label": "🫶 Dejaría lo que hiciera falta por ti"
         },
         {
           "id": "2",
-          "label": "No, hay otros compromisos"
+          "label": "📅 Cumpliría mis compromisos y reservaría tiempo para ti"
         },
         {
           "id": "3",
-          "label": "Depende de lo que deba dejar"
+          "label": "🚑 Solo dejaría todo si me necesitas en una emergencia"
         },
         {
           "id": "4",
-          "label": "Buscaría un equilibrio"
+          "label": "🤝 Acordaríamos qué cosas puedo aplazar sin descuidar el resto"
         }
       ]
     },
@@ -584,19 +584,19 @@
       "options": [
         {
           "id": "1",
-          "label": "Hablaría con mi pareja"
+          "label": "💬 Le contaría a mi pareja cómo me hace sentir"
         },
         {
           "id": "2",
-          "label": "Intentaría fortalecer nuestra conexión"
+          "label": "🕯️ Buscaría más ratos a solas para contarnos nuestras cosas"
         },
         {
           "id": "3",
-          "label": "Lo aceptaría sin problema"
+          "label": "🌿 Lo aceptaría, cada persona me conoce de una manera distinta"
         },
         {
           "id": "4",
-          "label": "Me tomaría tiempo para reflexionar"
+          "label": "🔍 Revisaría qué cosas cuento por fuera y me guardo en pareja"
         }
       ]
     },
@@ -608,19 +608,19 @@
       "options": [
         {
           "id": "1",
-          "label": "Una prueba de amor"
+          "label": "🫶 Una prueba de amor si nace de cuidar lo nuestro"
         },
         {
           "id": "2",
-          "label": "Una falta de confianza"
+          "label": "🔒 Una falta de confianza en que puedo poner mis propios límites"
         },
         {
           "id": "3",
-          "label": "Depende del contexto"
+          "label": "👀 Una reacción comprensible si entre esa persona y yo hubo coqueteo"
         },
         {
           "id": "4",
-          "label": "Una oportunidad para hablar de límites"
+          "label": "💬 Una oportunidad para acordar límites que sirvan a los dos"
         }
       ]
     },
@@ -632,19 +632,19 @@
       "options": [
         {
           "id": "1",
-          "label": "Con pequeños detalles"
+          "label": "🎁 Con pequeños detalles, como traerte tu antojo favorito"
         },
         {
           "id": "2",
-          "label": "Con tiempo de calidad"
+          "label": "🕰️ Haciéndote espacio en mi día"
         },
         {
           "id": "3",
-          "label": "Con apoyo en momentos difíciles"
+          "label": "🫂 Acompañándote en momentos difíciles"
         },
         {
           "id": "4",
-          "label": "Con muestras de cariño"
+          "label": "🤗 Con abrazos y besos"
         }
       ]
     },
@@ -656,19 +656,19 @@
       "options": [
         {
           "id": "1",
-          "label": "Tener razón"
+          "label": "🧭 Tener razón, aunque toque decir algo incómodo"
         },
         {
           "id": "2",
-          "label": "Hacer feliz a mi pareja"
+          "label": "🫶 Hacer feliz a mi pareja, aunque me toque ceder"
         },
         {
           "id": "3",
-          "label": "Buscar un acuerdo"
+          "label": "🤝 Buscar un acuerdo"
         },
         {
           "id": "4",
-          "label": "Depende del asunto"
+          "label": "🎈 Quitarle peso a la discusión si es por algo pequeño"
         }
       ]
     },
@@ -680,19 +680,19 @@
       "options": [
         {
           "id": "1",
-          "label": "Sí"
+          "label": "💬 Volvería a hablar de lo que pasó si todavía me duele"
         },
         {
           "id": "2",
-          "label": "No"
+          "label": "🕊️ Si perdoné, para mí el reclamo queda cerrado"
         },
         {
           "id": "3",
-          "label": "Solo si sigue afectando la relación"
+          "label": "🔁 Lo volvería a reclamar si la conducta se repite"
         },
         {
           "id": "4",
-          "label": "Depende de cómo se hable"
+          "label": "🛠️ Lo mencionaría para pedir un cambio concreto"
         }
       ]
     },
@@ -704,19 +704,19 @@
       "options": [
         {
           "id": "1",
-          "label": "Sí"
+          "label": "🔒 Para mí es posible guardar toda la intimidad romántica para mi pareja"
         },
         {
           "id": "2",
-          "label": "No"
+          "label": "💭 Los sentimientos pueden aparecer aunque no los busque"
         },
         {
           "id": "3",
-          "label": "Depende de cómo se defina la fidelidad"
+          "label": "🫶 Puedo sentir una conexión con alguien más y decidir no alimentarla"
         },
         {
           "id": "4",
-          "label": "No estoy seguro/a"
+          "label": "🤝 Lo que cuenta es respetar los acuerdos que hagamos"
         }
       ]
     },
@@ -728,19 +728,19 @@
       "options": [
         {
           "id": "1",
-          "label": "Perder el amor de mi vida"
+          "label": "💔 Perder el amor de mi vida"
         },
         {
           "id": "2",
-          "label": "Descubrir que nunca fui su gran amor"
+          "label": "🪞 Descubrir que nunca fui su gran amor"
         },
         {
           "id": "3",
-          "label": "Ambas por igual"
+          "label": "⚖️ Las dos me dolerían igual"
         },
         {
           "id": "4",
-          "label": "No sabría elegir"
+          "label": "🌫️ Lo peor sería que se fuera sin poder despedirnos"
         }
       ]
     },
@@ -752,19 +752,19 @@
       "options": [
         {
           "id": "1",
-          "label": "Sí, respetando su autonomía"
+          "label": "🕊️ Respetaría su libertad aunque yo pudiera salir lastimado/a"
         },
         {
           "id": "2",
-          "label": "No aceptaría ese acuerdo"
+          "label": "🚪 Terminaría si lo que pide supera mis límites"
         },
         {
           "id": "3",
-          "label": "Hablaría para establecer límites"
+          "label": "🤝 Hablaría para acordar límites que nos cuiden a ambos"
         },
         {
           "id": "4",
-          "label": "Dependería de la situación"
+          "label": "🗓️ Probaría el acuerdo por un tiempo y revisaríamos cómo nos sentimos"
         }
       ]
     }

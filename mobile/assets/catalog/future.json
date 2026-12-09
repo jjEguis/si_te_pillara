@@ -8,19 +8,19 @@
       "options": [
         {
           "id": "1",
-          "label": "Ciudad"
+          "label": "🏙️ Ciudad"
         },
         {
           "id": "2",
-          "label": "Campo"
+          "label": "🌾 Campo"
         },
         {
           "id": "3",
-          "label": "Playa"
+          "label": "🏖️ Playa"
         },
         {
           "id": "4",
-          "label": "Montaña"
+          "label": "⛰️ Montaña"
         }
       ]
     },
@@ -32,19 +32,19 @@
       "options": [
         {
           "id": "1",
-          "label": "Apartamento moderno"
+          "label": "🏢 Apartamento moderno"
         },
         {
           "id": "2",
-          "label": "Casa con jardín"
+          "label": "🌷 Casa con jardín"
         },
         {
           "id": "3",
-          "label": "Casa campestre"
+          "label": "🌳 Casa campestre"
         },
         {
           "id": "4",
-          "label": "Casa frente al mar"
+          "label": "🌊 Casa frente al mar"
         }
       ]
     },
@@ -56,19 +56,19 @@
       "options": [
         {
           "id": "1",
-          "label": "Lo antes posible"
+          "label": "📦 Lo antes posible"
         },
         {
           "id": "2",
-          "label": "En 1 o 2 años"
+          "label": "📅 En 1 o 2 años"
         },
         {
           "id": "3",
-          "label": "En 3 a 5 años"
+          "label": "🗓️ En 3 a 5 años"
         },
         {
           "id": "4",
-          "label": "Cuando sea el momento adecuado"
+          "label": "🔑 Me gusta que cada quien tenga su hogar"
         }
       ]
     },
@@ -80,19 +80,19 @@
       "options": [
         {
           "id": "1",
-          "label": "Minimalista"
+          "label": "🪴 Minimalista"
         },
         {
           "id": "2",
-          "label": "Moderno"
+          "label": "💡 Moderno"
         },
         {
           "id": "3",
-          "label": "Rústico"
+          "label": "🪵 Rústico"
         },
         {
           "id": "4",
-          "label": "Clásico"
+          "label": "🕰️ Clásico"
         }
       ]
     },
@@ -104,19 +104,19 @@
       "options": [
         {
           "id": "1",
-          "label": "Cocina amplia"
+          "label": "🍳 Cocina amplia"
         },
         {
           "id": "2",
-          "label": "Habitación grande"
+          "label": "🛏️ Habitación grande"
         },
         {
           "id": "3",
-          "label": "Jardín"
+          "label": "🌻 Jardín"
         },
         {
           "id": "4",
-          "label": "Sala de entretenimiento"
+          "label": "🎮 Sala de entretenimiento"
         }
       ]
     },
@@ -128,19 +128,19 @@
       "options": [
         {
           "id": "1",
-          "label": "Comprar"
+          "label": "🔑 Comprar"
         },
         {
           "id": "2",
-          "label": "Arrendar"
+          "label": "📝 Arrendar"
         },
         {
           "id": "3",
-          "label": "Construir"
+          "label": "🧱 Construir"
         },
         {
           "id": "4",
-          "label": "Vivir temporalmente con familiares"
+          "label": "👪 Vivir un tiempo con mi familia"
         }
       ]
     },
@@ -152,19 +152,19 @@
       "options": [
         {
           "id": "1",
-          "label": "Perro"
+          "label": "🐶 Un perro"
         },
         {
           "id": "2",
-          "label": "Gato"
+          "label": "🐱 Un gato"
         },
         {
           "id": "3",
-          "label": "Varias mascotas"
+          "label": "🐾 Varias mascotas"
         },
         {
           "id": "4",
-          "label": "Ninguna"
+          "label": "🧳 Una casa sin mascotas para viajar con libertad"
         }
       ]
     },
@@ -176,19 +176,19 @@
       "options": [
         {
           "id": "1",
-          "label": "Por igual"
+          "label": "⚖️ Mitad y mitad"
         },
         {
           "id": "2",
-          "label": "Según habilidades"
+          "label": "🧰 Según lo que cada quien haga mejor"
         },
         {
           "id": "3",
-          "label": "Según disponibilidad"
+          "label": "⏳ Según el tiempo libre de cada quien"
         },
         {
           "id": "4",
-          "label": "Por turnos"
+          "label": "🔄 Por turnos"
         }
       ]
     },
@@ -200,19 +200,19 @@
       "options": [
         {
           "id": "1",
-          "label": "Pequeño"
+          "label": "🛋️ Pequeño, con un cuarto separado"
         },
         {
           "id": "2",
-          "label": "Mediano"
+          "label": "🏠 Mediano, con espacio para recibir visitas"
         },
         {
           "id": "3",
-          "label": "Grande"
+          "label": "🏡 Grande, con varios cuartos"
         },
         {
           "id": "4",
-          "label": "No importa el tamaño"
+          "label": "🛏️ Un apartaestudio de un solo ambiente"
         }
       ]
     },
@@ -224,19 +224,19 @@
       "options": [
         {
           "id": "1",
-          "label": "Piscina"
+          "label": "🏊 Piscina"
         },
         {
           "id": "2",
-          "label": "Gimnasio"
+          "label": "🏋️ Gimnasio"
         },
         {
           "id": "3",
-          "label": "Sala de cine"
+          "label": "🎬 Sala de cine"
         },
         {
           "id": "4",
-          "label": "Terraza"
+          "label": "🌇 Terraza"
         }
       ]
     },
@@ -248,19 +248,19 @@
       "options": [
         {
           "id": "1",
-          "label": "Es uno de mis sueños"
+          "label": "💍 Casarme es uno de mis sueños"
         },
         {
           "id": "2",
-          "label": "Sí, me gustaría"
+          "label": "🏡 Me gustaría después de un tiempo de convivencia"
         },
         {
           "id": "3",
-          "label": "Todavía no lo sé"
+          "label": "📋 Haría el matrimonio civil para formalizar la unión"
         },
         {
           "id": "4",
-          "label": "No lo considero necesario"
+          "label": "🤝 Me veo compartiendo la vida en pareja sin casarme"
         }
       ]
     },
@@ -272,19 +272,19 @@
       "options": [
         {
           "id": "1",
-          "label": "En privado"
+          "label": "🕯️ En una cena a solas en casa"
         },
         {
           "id": "2",
-          "label": "Durante un viaje"
+          "label": "✈️ Durante un viaje"
         },
         {
           "id": "3",
-          "label": "Frente a seres queridos"
+          "label": "🥂 Frente a nuestros seres queridos"
         },
         {
           "id": "4",
-          "label": "Espontánea"
+          "label": "⚡ De sorpresa en un día cualquiera"
         }
       ]
     },
@@ -296,19 +296,19 @@
       "options": [
         {
           "id": "1",
-          "label": "Grande y elegante"
+          "label": "🥂 Una fiesta grande y elegante"
         },
         {
           "id": "2",
-          "label": "Pequeña e íntima"
+          "label": "🫂 Una reunión pequeña con la gente más cercana"
         },
         {
           "id": "3",
-          "label": "Al aire libre"
+          "label": "🌿 Una ceremonia al aire libre con picnic"
         },
         {
           "id": "4",
-          "label": "Una ceremonia sencilla"
+          "label": "📝 Una ceremonia civil sin fiesta"
         }
       ]
     },
@@ -320,19 +320,19 @@
       "options": [
         {
           "id": "1",
-          "label": "Playa"
+          "label": "🏖️ Playa"
         },
         {
           "id": "2",
-          "label": "Jardín"
+          "label": "🌷 Jardín"
         },
         {
           "id": "3",
-          "label": "Salón de eventos"
+          "label": "🪩 Salón de eventos"
         },
         {
           "id": "4",
-          "label": "Finca"
+          "label": "🌳 Finca"
         }
       ]
     },
@@ -344,19 +344,19 @@
       "options": [
         {
           "id": "1",
-          "label": "Antes de los 25"
+          "label": "🎂 Antes de los 25"
         },
         {
           "id": "2",
-          "label": "Entre 25 y 30"
+          "label": "📅 Entre los 25 y los 30"
         },
         {
           "id": "3",
-          "label": "Después de los 30"
+          "label": "🗓️ A partir de los 31"
         },
         {
           "id": "4",
-          "label": "No tengo una edad definida"
+          "label": "🤝 Me imagino en pareja sin casarme"
         }
       ]
     },
@@ -368,19 +368,19 @@
       "options": [
         {
           "id": "1",
-          "label": "Isla tropical"
+          "label": "🏝️ Isla tropical"
         },
         {
           "id": "2",
-          "label": "Europa"
+          "label": "🚆 Un recorrido por Europa"
         },
         {
           "id": "3",
-          "label": "Cabaña romántica"
+          "label": "🪵 Cabaña romántica"
         },
         {
           "id": "4",
-          "label": "Destino de aventura"
+          "label": "🥾 Una ruta de senderismo en la montaña"
         }
       ]
     },
@@ -392,19 +392,19 @@
       "options": [
         {
           "id": "1",
-          "label": "Confianza"
+          "label": "🤝 Confianza"
         },
         {
           "id": "2",
-          "label": "Comunicación"
+          "label": "💬 Comunicación"
         },
         {
           "id": "3",
-          "label": "Compromiso"
+          "label": "💍 Compromiso"
         },
         {
           "id": "4",
-          "label": "Respeto"
+          "label": "🙌 Respeto"
         }
       ]
     },
@@ -416,19 +416,19 @@
       "options": [
         {
           "id": "1",
-          "label": "Viajando"
+          "label": "✈️ Viajando"
         },
         {
           "id": "2",
-          "label": "Cena romántica"
+          "label": "🍷 Con una cena romántica"
         },
         {
           "id": "3",
-          "label": "Intercambiando regalos"
+          "label": "🎁 Intercambiando regalos"
         },
         {
           "id": "4",
-          "label": "Plan tranquilo en casa"
+          "label": "🛋️ Con un plan tranquilo en casa"
         }
       ]
     },
@@ -440,19 +440,19 @@
       "options": [
         {
           "id": "1",
-          "label": "Una gran celebración"
+          "label": "🎉 Una gran celebración"
         },
         {
           "id": "2",
-          "label": "Una vivienda"
+          "label": "🏠 Una vivienda"
         },
         {
           "id": "3",
-          "label": "Un viaje"
+          "label": "✈️ Un viaje"
         },
         {
           "id": "4",
-          "label": "Ahorrar para el futuro"
+          "label": "🐷 Un fondo de ahorro"
         }
       ]
     },
@@ -464,19 +464,19 @@
       "options": [
         {
           "id": "1",
-          "label": "Estabilidad económica"
+          "label": "💰 Estabilidad económica"
         },
         {
           "id": "2",
-          "label": "Experiencia de convivencia"
+          "label": "🏡 Experiencia de convivencia"
         },
         {
           "id": "3",
-          "label": "Seguridad emocional"
+          "label": "💛 Seguridad emocional"
         },
         {
           "id": "4",
-          "label": "Cumplir metas personales"
+          "label": "🎯 Cumplir metas personales"
         }
       ]
     },
@@ -488,19 +488,19 @@
       "options": [
         {
           "id": "1",
-          "label": "Ninguno"
+          "label": "🌱 Una vida sin hijos"
         },
         {
           "id": "2",
-          "label": "Uno"
+          "label": "🍼 Un hijo"
         },
         {
           "id": "3",
-          "label": "Dos"
+          "label": "🧸 Dos hijos"
         },
         {
           "id": "4",
-          "label": "Tres o más"
+          "label": "🎠 Tres o más hijos"
         }
       ]
     },
@@ -512,19 +512,19 @@
       "options": [
         {
           "id": "1",
-          "label": "Antes de los 25"
+          "label": "🎂 Antes de los 25"
         },
         {
           "id": "2",
-          "label": "Entre 25 y 30"
+          "label": "📅 Entre los 25 y los 30"
         },
         {
           "id": "3",
-          "label": "Después de los 30"
+          "label": "🗓️ A partir de los 31"
         },
         {
           "id": "4",
-          "label": "No tengo una edad definida"
+          "label": "🌱 Me imagino una vida sin hijos"
         }
       ]
     },
@@ -536,19 +536,19 @@
       "options": [
         {
           "id": "1",
-          "label": "Estabilidad económica"
+          "label": "💰 Estabilidad económica"
         },
         {
           "id": "2",
-          "label": "Madurez emocional"
+          "label": "💛 Madurez emocional"
         },
         {
           "id": "3",
-          "label": "Vivienda propia"
+          "label": "🏠 Vivienda propia"
         },
         {
           "id": "4",
-          "label": "Estabilidad en pareja"
+          "label": "🤝 Estabilidad en pareja"
         }
       ]
     },
@@ -560,19 +560,19 @@
       "options": [
         {
           "id": "1",
-          "label": "Respeto"
+          "label": "🤝 Respeto"
         },
         {
           "id": "2",
-          "label": "Honestidad"
+          "label": "🗣️ Honestidad"
         },
         {
           "id": "3",
-          "label": "Responsabilidad"
+          "label": "📋 Responsabilidad"
         },
         {
           "id": "4",
-          "label": "Empatía"
+          "label": "🫂 Empatía"
         }
       ]
     },
@@ -584,19 +584,19 @@
       "options": [
         {
           "id": "1",
-          "label": "Paseos"
+          "label": "🚗 Saliendo de paseo"
         },
         {
           "id": "2",
-          "label": "Reuniones familiares"
+          "label": "🍲 Reuniéndonos con la familia"
         },
         {
           "id": "3",
-          "label": "Actividades deportivas"
+          "label": "⚽ Haciendo deporte"
         },
         {
           "id": "4",
-          "label": "Descansando en casa"
+          "label": "🛋️ Descansando en casa"
         }
       ]
     },
@@ -608,19 +608,19 @@
       "options": [
         {
           "id": "1",
-          "label": "Estricto"
+          "label": "📏 Reglas claras y firmes"
         },
         {
           "id": "2",
-          "label": "Flexible"
+          "label": "🕊️ Libertad para decidir, con pocas reglas"
         },
         {
           "id": "3",
-          "label": "Equilibrado"
+          "label": "💬 Límites conversados en familia"
         },
         {
           "id": "4",
-          "label": "Adaptado a cada hijo"
+          "label": "🧩 Acuerdos distintos según lo que necesite cada hijo"
         }
       ]
     },
@@ -632,19 +632,19 @@
       "options": [
         {
           "id": "1",
-          "label": "Ciudad grande"
+          "label": "🏙️ Ciudad grande"
         },
         {
           "id": "2",
-          "label": "Ciudad pequeña"
+          "label": "🏘️ Ciudad pequeña"
         },
         {
           "id": "3",
-          "label": "Campo"
+          "label": "🌾 Campo"
         },
         {
           "id": "4",
-          "label": "Otro país"
+          "label": "✈️ Otro país"
         }
       ]
     },
@@ -656,19 +656,19 @@
       "options": [
         {
           "id": "1",
-          "label": "Viajes anuales"
+          "label": "🧳 Hacer un viaje cada año"
         },
         {
           "id": "2",
-          "label": "Cenas familiares"
+          "label": "🍽️ Cenar juntos un día a la semana"
         },
         {
           "id": "3",
-          "label": "Celebraciones especiales"
+          "label": "🕯️ Inventar un ritual para los cumpleaños"
         },
         {
           "id": "4",
-          "label": "Paseos los domingos"
+          "label": "🚲 Salir de paseo los domingos"
         }
       ]
     },
@@ -680,19 +680,19 @@
       "options": [
         {
           "id": "1",
-          "label": "Un deporte"
+          "label": "⚽ Un deporte"
         },
         {
           "id": "2",
-          "label": "Un instrumento"
+          "label": "🎸 A tocar un instrumento"
         },
         {
           "id": "3",
-          "label": "A cocinar"
+          "label": "🍳 A cocinar"
         },
         {
           "id": "4",
-          "label": "Una habilidad artística"
+          "label": "🎨 A dibujar o pintar"
         }
       ]
     },
@@ -704,19 +704,19 @@
       "options": [
         {
           "id": "1",
-          "label": "Tiempo de calidad"
+          "label": "⏰ Tiempo de calidad"
         },
         {
           "id": "2",
-          "label": "Seguridad económica"
+          "label": "💰 Seguridad económica"
         },
         {
           "id": "3",
-          "label": "Bienestar emocional"
+          "label": "💛 Bienestar emocional"
         },
         {
           "id": "4",
-          "label": "Educación"
+          "label": "📚 Educación"
         }
       ]
     },
@@ -728,19 +728,19 @@
       "options": [
         {
           "id": "1",
-          "label": "Europa"
+          "label": "🏰 Europa"
         },
         {
           "id": "2",
-          "label": "Asia"
+          "label": "🏯 Asia"
         },
         {
           "id": "3",
-          "label": "América"
+          "label": "🗽 América"
         },
         {
           "id": "4",
-          "label": "África"
+          "label": "🦒 África"
         }
       ]
     },
@@ -752,19 +752,19 @@
       "options": [
         {
           "id": "1",
-          "label": "Mochilero"
+          "label": "🎒 De mochileros"
         },
         {
           "id": "2",
-          "label": "De lujo"
+          "label": "🥂 De lujo"
         },
         {
           "id": "3",
-          "label": "Por carretera"
+          "label": "🚗 Por carretera"
         },
         {
           "id": "4",
-          "label": "De aventura"
+          "label": "🧗 De aventura"
         }
       ]
     },
@@ -776,19 +776,19 @@
       "options": [
         {
           "id": "1",
-          "label": "Ver auroras boreales"
+          "label": "🌌 Ver auroras boreales"
         },
         {
           "id": "2",
-          "label": "Conocer las pirámides de Egipto"
+          "label": "🐫 Conocer las pirámides de Egipto"
         },
         {
           "id": "3",
-          "label": "Recorrer Japón"
+          "label": "🗾 Recorrer Japón"
         },
         {
           "id": "4",
-          "label": "Visitar las Maldivas"
+          "label": "🏝️ Visitar las Maldivas"
         }
       ]
     },
@@ -800,19 +800,19 @@
       "options": [
         {
           "id": "1",
-          "label": "Varias veces al año"
+          "label": "✈️ Varias veces al año"
         },
         {
           "id": "2",
-          "label": "Una vez al año"
+          "label": "🧳 Una vez al año"
         },
         {
           "id": "3",
-          "label": "Cada dos años"
+          "label": "🚆 Cada dos años"
         },
         {
           "id": "4",
-          "label": "Cuando sea posible"
+          "label": "🗓️ Cada tres años o más"
         }
       ]
     },
@@ -824,19 +824,19 @@
       "options": [
         {
           "id": "1",
-          "label": "Permanentemente"
+          "label": "🏡 Mudarme de forma permanente"
         },
         {
           "id": "2",
-          "label": "Durante algunos años"
+          "label": "📦 Vivir allá unos años"
         },
         {
           "id": "3",
-          "label": "Solo unos meses"
+          "label": "🧳 Probar durante unos meses"
         },
         {
           "id": "4",
-          "label": "No"
+          "label": "📍 Quedarme a vivir en mi país"
         }
       ]
     },
@@ -848,19 +848,19 @@
       "options": [
         {
           "id": "1",
-          "label": "Bucear"
+          "label": "🤿 Bucear"
         },
         {
           "id": "2",
-          "label": "Escalar una montaña"
+          "label": "🧗 Escalar una montaña"
         },
         {
           "id": "3",
-          "label": "Viajar en globo"
+          "label": "🎈 Viajar en globo"
         },
         {
           "id": "4",
-          "label": "Acampar bajo las estrellas"
+          "label": "⛺ Acampar bajo las estrellas"
         }
       ]
     },
@@ -872,19 +872,19 @@
       "options": [
         {
           "id": "1",
-          "label": "París"
+          "label": "🗼 París"
         },
         {
           "id": "2",
-          "label": "Venecia"
+          "label": "🛶 Venecia"
         },
         {
           "id": "3",
-          "label": "Nueva York"
+          "label": "🗽 Nueva York"
         },
         {
           "id": "4",
-          "label": "Cartagena"
+          "label": "🏖️ Cartagena"
         }
       ]
     },
@@ -896,19 +896,19 @@
       "options": [
         {
           "id": "1",
-          "label": "Dubái"
+          "label": "🏙️ Dubái"
         },
         {
           "id": "2",
-          "label": "Maldivas"
+          "label": "🏝️ Maldivas"
         },
         {
           "id": "3",
-          "label": "Bora Bora"
+          "label": "🌺 Bora Bora"
         },
         {
           "id": "4",
-          "label": "Mónaco"
+          "label": "🛥️ Mónaco"
         }
       ]
     },
@@ -920,19 +920,19 @@
       "options": [
         {
           "id": "1",
-          "label": "Recorrer Europa en tren"
+          "label": "🚆 Recorrer Europa en tren"
         },
         {
           "id": "2",
-          "label": "Hacer un safari"
+          "label": "🦁 Hacer un safari"
         },
         {
           "id": "3",
-          "label": "Visitar Disney"
+          "label": "🏰 Visitar Disney"
         },
         {
           "id": "4",
-          "label": "Recorrer Latinoamérica"
+          "label": "🎒 Recorrer Latinoamérica"
         }
       ]
     },
@@ -944,19 +944,19 @@
       "options": [
         {
           "id": "1",
-          "label": "Fotografías"
+          "label": "📷 Fotografías"
         },
         {
           "id": "2",
-          "label": "Videos"
+          "label": "🎥 Videos"
         },
         {
           "id": "3",
-          "label": "Souvenirs"
+          "label": "🧲 Imanes y otros recuerdos del lugar"
         },
         {
           "id": "4",
-          "label": "Diario de viajes"
+          "label": "📓 Un diario de viajes"
         }
       ]
     },
@@ -968,19 +968,19 @@
       "options": [
         {
           "id": "1",
-          "label": "Comprar una casa"
+          "label": "🏠 Comprar una casa"
         },
         {
           "id": "2",
-          "label": "Comprar un vehículo"
+          "label": "🚗 Comprar un vehículo"
         },
         {
           "id": "3",
-          "label": "Crear un negocio"
+          "label": "🏪 Crear un negocio"
         },
         {
           "id": "4",
-          "label": "Viajar"
+          "label": "✈️ Viajar"
         }
       ]
     },
@@ -992,19 +992,19 @@
       "options": [
         {
           "id": "1",
-          "label": "Todo en conjunto"
+          "label": "🤝 Poner todos los ingresos en una sola cuenta"
         },
         {
           "id": "2",
-          "label": "Cuentas separadas"
+          "label": "💳 Tener cuentas separadas y dividir las facturas"
         },
         {
           "id": "3",
-          "label": "Cuenta conjunta y cuentas personales"
+          "label": "🧾 Compartir una cuenta solo para los gastos del hogar"
         },
         {
           "id": "4",
-          "label": "Acordarlo según las circunstancias"
+          "label": "🎯 Ahorrar en común para metas y manejar los gastos por separado"
         }
       ]
     },
@@ -1016,19 +1016,19 @@
       "options": [
         {
           "id": "1",
-          "label": "Restaurante"
+          "label": "🍽️ Restaurante"
         },
         {
           "id": "2",
-          "label": "Tienda de ropa"
+          "label": "👕 Tienda de ropa"
         },
         {
           "id": "3",
-          "label": "Empresa tecnológica"
+          "label": "💻 Empresa tecnológica"
         },
         {
           "id": "4",
-          "label": "Negocio inmobiliario"
+          "label": "🏘️ Negocio inmobiliario"
         }
       ]
     },
@@ -1040,19 +1040,19 @@
       "options": [
         {
           "id": "1",
-          "label": "Ahorrar"
+          "label": "🐷 Armar un fondo de emergencia"
         },
         {
           "id": "2",
-          "label": "Invertir"
+          "label": "📈 Invertir"
         },
         {
           "id": "3",
-          "label": "Viajar"
+          "label": "✈️ Viajar"
         },
         {
           "id": "4",
-          "label": "Mejorar su calidad de vida"
+          "label": "🛋️ Mejorar mi vivienda"
         }
       ]
     },
@@ -1064,19 +1064,19 @@
       "options": [
         {
           "id": "1",
-          "label": "Económica"
+          "label": "💰 Económica"
         },
         {
           "id": "2",
-          "label": "Laboral"
+          "label": "💼 Laboral"
         },
         {
           "id": "3",
-          "label": "Emocional"
+          "label": "💛 Emocional"
         },
         {
           "id": "4",
-          "label": "Familiar"
+          "label": "🏡 Familiar"
         }
       ]
     },
@@ -1088,19 +1088,19 @@
       "options": [
         {
           "id": "1",
-          "label": "Desde casa"
+          "label": "💻 Desde casa"
         },
         {
           "id": "2",
-          "label": "En una empresa"
+          "label": "🏢 En la oficina de una empresa"
         },
         {
           "id": "3",
-          "label": "Con un negocio propio"
+          "label": "🏪 Con un negocio propio"
         },
         {
           "id": "4",
-          "label": "Viajando"
+          "label": "🌍 En un trabajo que me lleve de viaje"
         }
       ]
     },
@@ -1112,19 +1112,19 @@
       "options": [
         {
           "id": "1",
-          "label": "Automóvil deportivo"
+          "label": "🏎️ Carro deportivo"
         },
         {
           "id": "2",
-          "label": "Camioneta"
+          "label": "🛻 Camioneta"
         },
         {
           "id": "3",
-          "label": "Motocicleta"
+          "label": "🏍️ Moto"
         },
         {
           "id": "4",
-          "label": "Automóvil compacto"
+          "label": "🚗 Carro compacto"
         }
       ]
     },
@@ -1136,19 +1136,19 @@
       "options": [
         {
           "id": "1",
-          "label": "Aceptarla si podemos ir juntos"
+          "label": "✈️ Aceptaría si podemos ir juntos"
         },
         {
           "id": "2",
-          "label": "Intentar una relación a distancia"
+          "label": "📱 Aceptaría y probaría una relación a distancia"
         },
         {
           "id": "3",
-          "label": "Rechazarla"
+          "label": "📍 Me quedaría para seguir con nuestros planes acá"
         },
         {
           "id": "4",
-          "label": "Buscar una alternativa en pareja"
+          "label": "💻 Negociaría trabajar a distancia desde acá"
         }
       ]
     },
@@ -1160,19 +1160,19 @@
       "options": [
         {
           "id": "1",
-          "label": "Tener vivienda propia"
+          "label": "🏠 Tener vivienda propia"
         },
         {
           "id": "2",
-          "label": "Libertad financiera"
+          "label": "💰 Alcanzar la libertad financiera"
         },
         {
           "id": "3",
-          "label": "Recorrer el mundo"
+          "label": "🌍 Recorrer el mundo"
         },
         {
           "id": "4",
-          "label": "Consolidar su carrera"
+          "label": "💼 Consolidar mi carrera"
         }
       ]
     },
@@ -1184,19 +1184,19 @@
       "options": [
         {
           "id": "1",
-          "label": "Bienes raíces"
+          "label": "🏘️ Bienes raíces"
         },
         {
           "id": "2",
-          "label": "Un negocio"
+          "label": "🏪 Un negocio"
         },
         {
           "id": "3",
-          "label": "Educación"
+          "label": "🎓 Educación"
         },
         {
           "id": "4",
-          "label": "Inversiones financieras"
+          "label": "📈 Fondos de inversión"
         }
       ]
     },
@@ -1208,19 +1208,19 @@
       "options": [
         {
           "id": "1",
-          "label": "Viajando"
+          "label": "✈️ Viajando"
         },
         {
           "id": "2",
-          "label": "Disfrutando su hogar"
+          "label": "🏡 Disfrutando mi hogar"
         },
         {
           "id": "3",
-          "label": "En familia"
+          "label": "👪 Compartiendo con mi familia"
         },
         {
           "id": "4",
-          "label": "Cumpliendo nuevos proyectos"
+          "label": "🎯 Sacando adelante nuevos proyectos"
         }
       ]
     },
@@ -1232,19 +1232,19 @@
       "options": [
         {
           "id": "1",
-          "label": "Cerca del mar"
+          "label": "🌊 Cerca del mar"
         },
         {
           "id": "2",
-          "label": "En el campo"
+          "label": "🌾 En el campo"
         },
         {
           "id": "3",
-          "label": "Cerca de su familia"
+          "label": "👪 Cerca de mi familia"
         },
         {
           "id": "4",
-          "label": "En diferentes lugares"
+          "label": "🧳 En distintos lugares durante el año"
         }
       ]
     },
@@ -1256,19 +1256,19 @@
       "options": [
         {
           "id": "1",
-          "label": "Bailar"
+          "label": "💃 Bailar"
         },
         {
           "id": "2",
-          "label": "Viajar"
+          "label": "✈️ Viajar"
         },
         {
           "id": "3",
-          "label": "Cocinar"
+          "label": "🍳 Cocinar"
         },
         {
           "id": "4",
-          "label": "Salir a caminar"
+          "label": "🚶 Salir a caminar"
         }
       ]
     },
@@ -1280,19 +1280,19 @@
       "options": [
         {
           "id": "1",
-          "label": "Besos de buenos días"
+          "label": "💋 Besos de buenos días"
         },
         {
           "id": "2",
-          "label": "Citas románticas"
+          "label": "🥂 Citas románticas"
         },
         {
           "id": "3",
-          "label": "Conversaciones nocturnas"
+          "label": "🌙 Conversaciones antes de dormir"
         },
         {
           "id": "4",
-          "label": "Pequeños detalles"
+          "label": "💌 Dejarnos mensajitos de cariño"
         }
       ]
     },
@@ -1304,19 +1304,19 @@
       "options": [
         {
           "id": "1",
-          "label": "Renovando los votos"
+          "label": "💍 Renovando los votos"
         },
         {
           "id": "2",
-          "label": "Con un gran viaje"
+          "label": "✈️ Con un gran viaje"
         },
         {
           "id": "3",
-          "label": "Con una reunión familiar"
+          "label": "👪 Con una reunión familiar"
         },
         {
           "id": "4",
-          "label": "Con una cena íntima"
+          "label": "🕯️ Con una cena íntima"
         }
       ]
     },
@@ -1328,19 +1328,19 @@
       "options": [
         {
           "id": "1",
-          "label": "Confianza"
+          "label": "🤝 Confianza"
         },
         {
           "id": "2",
-          "label": "Sentido del humor"
+          "label": "😄 Sentido del humor"
         },
         {
           "id": "3",
-          "label": "Complicidad"
+          "label": "😉 Complicidad"
         },
         {
           "id": "4",
-          "label": "Muestras de cariño"
+          "label": "🫂 Muestras de cariño"
         }
       ]
     },
@@ -1352,19 +1352,19 @@
       "options": [
         {
           "id": "1",
-          "label": "Un patrimonio"
+          "label": "🏠 Un patrimonio"
         },
         {
           "id": "2",
-          "label": "Una familia"
+          "label": "👪 Una familia"
         },
         {
           "id": "3",
-          "label": "Muchos recuerdos"
+          "label": "📸 Recuerdos de nuestras aventuras"
         },
         {
           "id": "4",
-          "label": "Proyectos compartidos"
+          "label": "🛠️ Proyectos que hagamos en equipo"
         }
       ]
     },
@@ -1376,19 +1376,19 @@
       "options": [
         {
           "id": "1",
-          "label": "Divertida"
+          "label": "😄 Divertida"
         },
         {
           "id": "2",
-          "label": "Unida"
+          "label": "🤝 Unida"
         },
         {
           "id": "3",
-          "label": "Aventurera"
+          "label": "🧭 Aventurera"
         },
         {
           "id": "4",
-          "label": "Perseverante"
+          "label": "🌱 Capaz de superar momentos difíciles"
         }
       ]
     },
@@ -1400,19 +1400,19 @@
       "options": [
         {
           "id": "1",
-          "label": "Viajar"
+          "label": "✈️ Viajar"
         },
         {
           "id": "2",
-          "label": "Disfrutar la naturaleza"
+          "label": "🌿 Disfrutar la naturaleza"
         },
         {
           "id": "3",
-          "label": "Aprender nuevos pasatiempos"
+          "label": "🎨 Aprender nuevos pasatiempos"
         },
         {
           "id": "4",
-          "label": "Compartir con la familia"
+          "label": "👪 Compartir con la familia"
         }
       ]
     },
@@ -1424,19 +1424,19 @@
       "options": [
         {
           "id": "1",
-          "label": "Haber recorrido el mundo"
+          "label": "🌍 Haber recorrido el mundo"
         },
         {
           "id": "2",
-          "label": "Tener una familia unida"
+          "label": "👪 Tener una familia unida"
         },
         {
           "id": "3",
-          "label": "Vivir sin preocupaciones económicas"
+          "label": "💰 Vivir con tranquilidad económica"
         },
         {
           "id": "4",
-          "label": "Seguir igual de enamorados"
+          "label": "💕 Seguir igual de enamorados"
         }
       ]
     }

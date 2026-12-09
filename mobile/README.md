@@ -50,10 +50,13 @@ el cliente OAuth y las opciones de compilación de cada plataforma.
 Las preguntas oficiales están en [docs/questions](../docs/questions). El juego
 local lee `assets/catalog/<categoría>.json` y la API sirve el catálogo de las
 partidas en línea desde PostgreSQL. Conexión profunda conserva sus 15 preguntas
-de selección múltiple del catálogo anterior.
+del catálogo anterior, ahora con cuatro opciones. Cada opción empieza con
+un emoji acorde con el tono de la respuesta.
 
 Al incorporar preguntas, conserva los identificadores y el orden de las opciones
-existentes. Añade las nuevas preguntas al JSON y a una migración de la API.
+existentes. Añade las nuevas preguntas al JSON y a una migración de la API. Al editar
+una pregunta publicada, crea una nueva versión en la API para conservar los
+enunciados y opciones asociados a las partidas anteriores.
 `predictionPrompt` guarda el enunciado para adivinar cuando la fuente lo incluye.
 En los enunciados y las opciones, `{partnerName}` y `{respondentName}` identifican
 a quien responde, y `{otherPlayerName}` a su pareja. Aplica las migraciones del

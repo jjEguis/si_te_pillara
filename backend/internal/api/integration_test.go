@@ -171,8 +171,22 @@ func TestAPIWithPostgreSQL(t *testing.T) {
 				t.Fatalf("invalid seed for %s", category.Slug)
 			}
 		}
+		var invalid int
+		err := db.QueryRowContext(t.Context(), `SELECT count(*) FROM questions q
+			WHERE q.active AND (q.version <> 2 OR q.type <> 'multiple'
+			OR (SELECT count(*) FROM question_options o WHERE o.question_id = q.id) <> 4)`).Scan(&invalid)
+		if err != nil || invalid != 0 {
+			t.Fatalf("active questions must use version 2 and have four options: %d, %v", invalid, err)
+		}
+		var historicalLabel string
+		err = db.QueryRowContext(t.Context(), `SELECT o.label FROM question_options o
+			JOIN questions q ON q.id = o.question_id
+			WHERE q.slug = 'nh_002' AND q.version = 1 AND NOT q.active AND o.position = 1`).Scan(&historicalLabel)
+		if err != nil || historicalLabel != "{otherPlayerName}" {
+			t.Fatalf("historical options changed: %q, %v", historicalLabel, err)
+		}
 		var options int
-		if err := db.QueryRowContext(t.Context(), "SELECT count(*) FROM question_options").Scan(&options); err != nil || options != 1026 {
+		if err := db.QueryRowContext(t.Context(), "SELECT count(*) FROM question_options").Scan(&options); err != nil || options != 1842 {
 			t.Fatalf("unexpected number of seeded options: %d, %v", options, err)
 		}
 	})

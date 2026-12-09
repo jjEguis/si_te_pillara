@@ -67,6 +67,14 @@ void main() {
     final categories = await repository.loadCategories();
     expect(categories.map((category) => category.id), CategoryId.values);
     final questionIds = <String>{};
+    final emoji = RegExp(
+      r'^[\u2190-\u2bff\u{1f000}-\u{1faff}][^ ]* .+',
+      unicode: true,
+    );
+    final filler = RegExp(
+      r'^(sí|si|no|no lo sé|no sé|no estoy seguro/a|prefiero no responder|tal vez|depende|no aplica|otra opción|otro lugar)[.! ]*$',
+      caseSensitive: false,
+    );
 
     for (final category in categories) {
       final questions = await repository.loadQuestions(category.id);
@@ -78,18 +86,18 @@ void main() {
         expect(questionIds.add(question.id), isTrue);
       }
       for (final question in multipleChoice) {
-        expect(
-          question.options,
-          hasLength(category.id == CategoryId.connection ? 3 : 4),
-        );
+        expect(question.options, hasLength(4), reason: question.id);
         expect(
           question.options.map((option) => option.id).toSet(),
           hasLength(question.options.length),
         );
-        expect(
-          question.options.every((option) => option.label.trim().isNotEmpty),
-          isTrue,
-        );
+        final labels = <String>{};
+        for (final option in question.options) {
+          expect(option.label, matches(emoji), reason: question.id);
+          final text = option.label.substring(option.label.indexOf(' ') + 1);
+          expect(text, isNot(matches(filler)), reason: question.id);
+          expect(labels.add(text.toLowerCase()), isTrue, reason: question.id);
+        }
       }
     }
   });

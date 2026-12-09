@@ -7,15 +7,19 @@
       "options": [
         {
           "id": "1",
-          "label": "Un mensaje"
+          "label": "💌 Un mensaje que me haga sentir pensado/a"
         },
         {
           "id": "2",
-          "label": "Un abrazo"
+          "label": "🫂 Un abrazo largo"
         },
         {
           "id": "3",
-          "label": "Tiempo juntos"
+          "label": "🛋️ Que se quede conmigo un rato"
+        },
+        {
+          "id": "4",
+          "label": "🍲 Que me prepare algo de comer"
         }
       ]
     },
@@ -26,15 +30,19 @@
       "options": [
         {
           "id": "1",
-          "label": "Contarla en persona"
+          "label": "🗣️ Contarla en persona"
         },
         {
           "id": "2",
-          "label": "Enviar un audio"
+          "label": "🎙️ Enviar un audio emocionado"
         },
         {
           "id": "3",
-          "label": "Hacer una llamada"
+          "label": "📞 Hacer una llamada"
+        },
+        {
+          "id": "4",
+          "label": "📸 Mandar una foto del momento"
         }
       ]
     },
@@ -45,15 +53,19 @@
       "options": [
         {
           "id": "1",
-          "label": "Compartir una comida"
+          "label": "🍲 Compartir una comida"
         },
         {
           "id": "2",
-          "label": "Dar un paseo"
+          "label": "🚶 Dar un paseo"
         },
         {
           "id": "3",
-          "label": "Conversar en casa"
+          "label": "🛋️ Conversar en casa"
+        },
+        {
+          "id": "4",
+          "label": "🖼️ Revisar fotos viejas juntos"
         }
       ]
     },
@@ -64,15 +76,19 @@
       "options": [
         {
           "id": "1",
-          "label": "Conversar"
+          "label": "💬 Conversar de algo que nos importe"
         },
         {
           "id": "2",
-          "label": "Hacer algo creativo"
+          "label": "🎨 Hacer algo creativo juntos"
         },
         {
           "id": "3",
-          "label": "Escuchar música"
+          "label": "🎧 Compartir nuestras canciones favoritas"
+        },
+        {
+          "id": "4",
+          "label": "🚲 Salir a recorrer el barrio en bici"
         }
       ]
     },
@@ -83,15 +99,19 @@
       "options": [
         {
           "id": "1",
-          "label": "Ir acompañado"
+          "label": "🤝 Ir acompañado/a"
         },
         {
           "id": "2",
-          "label": "Recibir un mensaje"
+          "label": "💌 Recibir un mensaje antes de empezar"
         },
         {
           "id": "3",
-          "label": "Celebrarlo al final"
+          "label": "🥂 Celebrarlo al final del día"
+        },
+        {
+          "id": "4",
+          "label": "🎒 Que alguien me ayude a prepararlo"
         }
       ]
     },
@@ -102,15 +122,19 @@
       "options": [
         {
           "id": "1",
-          "label": "Escucha"
+          "label": "👂 Que me escuchen mientras me desahogo"
         },
         {
           "id": "2",
-          "label": "Ayuda práctica"
+          "label": "🧰 Que me ayuden con una tarea concreta"
         },
         {
           "id": "3",
-          "label": "Una pausa"
+          "label": "🌿 Que me den un rato de espacio"
+        },
+        {
+          "id": "4",
+          "label": "😂 Que me ayuden a reírme un poco"
         }
       ]
     },
@@ -121,15 +145,19 @@
       "options": [
         {
           "id": "1",
-          "label": "Decirlo"
+          "label": "🗣️ Decir en voz alta qué agradezco"
         },
         {
           "id": "2",
-          "label": "Escribirlo"
+          "label": "📝 Escribir una nota a mano"
         },
         {
           "id": "3",
-          "label": "Mostrarlo con un gesto"
+          "label": "🫶 Devolver el favor en cuanto pueda"
+        },
+        {
+          "id": "4",
+          "label": "🎁 Sorprender con algo que le haga ilusión"
         }
       ]
     },
@@ -140,15 +168,19 @@
       "options": [
         {
           "id": "1",
-          "label": "Fotos"
+          "label": "📷 Mirar fotos de la familia"
         },
         {
           "id": "2",
-          "label": "Historias"
+          "label": "📖 Volver a contar una anécdota"
         },
         {
           "id": "3",
-          "label": "Una comida típica"
+          "label": "🍲 Preparar una receta de la casa"
+        },
+        {
+          "id": "4",
+          "label": "🎶 Escuchar una canción que sonaba en esas reuniones"
         }
       ]
     },
@@ -159,15 +191,19 @@
       "options": [
         {
           "id": "1",
-          "label": "Leer cerca"
+          "label": "📚 Leer uno al lado del otro"
         },
         {
           "id": "2",
-          "label": "Mirar el paisaje"
+          "label": "🌄 Mirar el paisaje"
         },
         {
           "id": "3",
-          "label": "Escuchar música"
+          "label": "🎶 Escuchar un disco de principio a fin"
+        },
+        {
+          "id": "4",
+          "label": "🧩 Armar un rompecabezas en la misma mesa"
         }
       ]
     },
@@ -178,15 +214,19 @@
       "options": [
         {
           "id": "1",
-          "label": "En el sofá"
+          "label": "🛋️ En el sofá con una manta"
         },
         {
           "id": "2",
-          "label": "En un parque"
+          "label": "🌳 En un banco del parque"
         },
         {
           "id": "3",
-          "label": "En una mesa"
+          "label": "☕ Frente a frente en una mesa de café"
+        },
+        {
+          "id": "4",
+          "label": "🚶 Caminando sin un destino fijo"
         }
       ]
     },
@@ -197,15 +237,19 @@
       "options": [
         {
           "id": "1",
-          "label": "Hablar desde el principio"
+          "label": "💬 Hablar desde el principio"
         },
         {
           "id": "2",
-          "label": "Preparar un plan"
+          "label": "🗺️ Preparar un plan antes de contarlo"
         },
         {
           "id": "3",
-          "label": "Pedir tiempo"
+          "label": "⏳ Pedir un tiempo para procesarlo"
+        },
+        {
+          "id": "4",
+          "label": "👂 Escuchar primero cómo lo está viviendo mi pareja"
         }
       ]
     },
@@ -216,15 +260,19 @@
       "options": [
         {
           "id": "1",
-          "label": "Preparar comida"
+          "label": "🥣 Preparar algo de comer para los dos"
         },
         {
           "id": "2",
-          "label": "Enviar un mensaje"
+          "label": "💌 Enviar un mensaje para saber cómo va el día"
         },
         {
           "id": "3",
-          "label": "Hacer una pausa juntos"
+          "label": "☕ Hacer una pausa juntos"
+        },
+        {
+          "id": "4",
+          "label": "🧺 Repartir las tareas para que ambos podamos descansar"
         }
       ]
     },
@@ -235,15 +283,19 @@
       "options": [
         {
           "id": "1",
-          "label": "Escuchar con calma"
+          "label": "👂 Escuchar con calma sin juzgar"
         },
         {
           "id": "2",
-          "label": "Cumplir un acuerdo"
+          "label": "🤝 Cumplir un acuerdo aunque nadie lo recuerde"
         },
         {
           "id": "3",
-          "label": "Compartir una historia"
+          "label": "📖 Compartir una historia personal"
+        },
+        {
+          "id": "4",
+          "label": "🔒 Guardar algo que me contaron en privado"
         }
       ]
     },
@@ -254,15 +306,19 @@
       "options": [
         {
           "id": "1",
-          "label": "Sin pantallas"
+          "label": "📵 Guardar los celulares y conversar"
         },
         {
           "id": "2",
-          "label": "Al aire libre"
+          "label": "🌿 Salir a caminar al aire libre"
         },
         {
           "id": "3",
-          "label": "Con un juego"
+          "label": "🎲 Jugar algo que nos haga reír"
+        },
+        {
+          "id": "4",
+          "label": "🥘 Inventar una receta juntos"
         }
       ]
     },
@@ -273,15 +329,19 @@
       "options": [
         {
           "id": "1",
-          "label": "Una felicitación"
+          "label": "💬 Una felicitación que reconozca el esfuerzo"
         },
         {
           "id": "2",
-          "label": "Una comida"
+          "label": "🍽️ Ir a comer a mi lugar favorito"
         },
         {
           "id": "3",
-          "label": "Un paseo"
+          "label": "🌆 Pasear por algún sitio que me guste"
+        },
+        {
+          "id": "4",
+          "label": "📸 Guardar una foto del momento con la fecha"
         }
       ]
     }

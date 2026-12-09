@@ -8,19 +8,19 @@
       "options": [
         {
           "id": "1",
-          "label": "{otherPlayerName}"
+          "label": "💌 {otherPlayerName}"
         },
         {
           "id": "2",
-          "label": "{respondentName}"
+          "label": "🙈 {respondentName}"
         },
         {
           "id": "3",
-          "label": "Los dos al mismo tiempo"
+          "label": "🤝 Los dos al mismo tiempo"
         },
         {
           "id": "4",
-          "label": "Ninguno, se dio naturalmente"
+          "label": "🌱 Se dio de forma natural"
         }
       ]
     },
@@ -32,19 +32,19 @@
       "options": [
         {
           "id": "1",
-          "label": "Qué persona tan bonita"
+          "label": "😍 Qué persona tan bonita"
         },
         {
           "id": "2",
-          "label": "Me parece interesante"
+          "label": "🤭 Me dio pena saludar"
         },
         {
           "id": "3",
-          "label": "Me puso nervioso/a"
+          "label": "😄 Parece que nos vamos a reír mucho"
         },
         {
           "id": "4",
-          "label": "Quiero conocerle más"
+          "label": "☕ Quiero invitarle a salir"
         }
       ]
     },
@@ -56,19 +56,19 @@
       "options": [
         {
           "id": "1",
-          "label": "Ir a comer"
+          "label": "🍽️ Ir a comer"
         },
         {
           "id": "2",
-          "label": "Salir a caminar"
+          "label": "🚶 Salir a caminar"
         },
         {
           "id": "3",
-          "label": "Ver una película"
+          "label": "🎬 Ver una película"
         },
         {
           "id": "4",
-          "label": "Quedarnos hablando durante horas"
+          "label": "💬 Quedarnos hablando durante horas"
         }
       ]
     },
@@ -80,19 +80,19 @@
       "options": [
         {
           "id": "1",
-          "label": "{otherPlayerName}"
+          "label": "💘 {otherPlayerName}"
         },
         {
           "id": "2",
-          "label": "{respondentName}"
+          "label": "🥰 {respondentName}"
         },
         {
           "id": "3",
-          "label": "Los dos al mismo tiempo"
+          "label": "💞 Los dos al mismo tiempo"
         },
         {
           "id": "4",
-          "label": "Todavía estamos descubriéndolo"
+          "label": "🌱 Todavía estamos empezando a sentirlo"
         }
       ]
     },
@@ -104,19 +104,19 @@
       "options": [
         {
           "id": "1",
-          "label": "Una salida a la playa"
+          "label": "🏖️ Una salida a la playa"
         },
         {
           "id": "2",
-          "label": "Un viaje fuera de la ciudad"
+          "label": "🏞️ Un paseo a la montaña"
         },
         {
           "id": "3",
-          "label": "Una escapada improvisada"
+          "label": "🚗 Una escapada en carro sin rumbo fijo"
         },
         {
           "id": "4",
-          "label": "Una cita especial"
+          "label": "🎶 Una salida a un concierto"
         }
       ]
     },
@@ -128,19 +128,19 @@
       "options": [
         {
           "id": "1",
-          "label": "Haciendo alguna locura"
+          "label": "🎭 Haciendo una imitación"
         },
         {
           "id": "2",
-          "label": "Recordando una anécdota"
+          "label": "📖 Recordando una anécdota"
         },
         {
           "id": "3",
-          "label": "Por un accidente gracioso"
+          "label": "🙃 Cuando un plan salió mal de forma graciosa"
         },
         {
           "id": "4",
-          "label": "Por una conversación absurda"
+          "label": "🗯️ Por una conversación absurda"
         }
       ]
     },
@@ -152,19 +152,19 @@
       "options": [
         {
           "id": "1",
-          "label": "Nuestro primer beso"
+          "label": "💋 Nuestro primer beso"
         },
         {
           "id": "2",
-          "label": "Una sorpresa inesperada"
+          "label": "🎁 Una sorpresa inesperada"
         },
         {
           "id": "3",
-          "label": "Una noche especial"
+          "label": "🕯️ Una cena a solas"
         },
         {
           "id": "4",
-          "label": "Un abrazo en un momento difícil"
+          "label": "🫂 Un abrazo en un momento difícil"
         }
       ]
     },
@@ -176,19 +176,19 @@
       "options": [
         {
           "id": "1",
-          "label": "Nuestro primer viaje"
+          "label": "🧳 Nuestro primer viaje"
         },
         {
           "id": "2",
-          "label": "Nuestra primera cita"
+          "label": "☕ Nuestra primera cita"
         },
         {
           "id": "3",
-          "label": "Una noche juntos"
+          "label": "🌙 Una noche en vela hablando"
         },
         {
           "id": "4",
-          "label": "Cualquier aventura que hayamos vivido"
+          "label": "🥾 Una aventura al aire libre"
         }
       ]
     },
@@ -200,19 +200,19 @@
       "options": [
         {
           "id": "1",
-          "label": "Una de nuestras primeras fotos"
+          "label": "📷 Una de nuestras primeras fotos"
         },
         {
           "id": "2",
-          "label": "Una de un viaje"
+          "label": "🗺️ Una de un viaje"
         },
         {
           "id": "3",
-          "label": "Una espontánea"
+          "label": "😄 Una espontánea en la que salimos riéndonos"
         },
         {
           "id": "4",
-          "label": "Una de una celebración"
+          "label": "🎉 Una de una celebración"
         }
       ]
     },
@@ -224,19 +224,19 @@
       "options": [
         {
           "id": "1",
-          "label": "Por una caída o accidente"
+          "label": "💦 Por un tropiezo o un derrame"
         },
         {
           "id": "2",
-          "label": "Por un comentario inesperado"
+          "label": "💬 Por un comentario inesperado"
         },
         {
           "id": "3",
-          "label": "Por hacer una tontería"
+          "label": "🤪 Por un reto ridículo que hicimos juntos"
         },
         {
           "id": "4",
-          "label": "Por una situación vergonzosa"
+          "label": "😳 Por confundir a alguien en público"
         }
       ]
     },
@@ -248,19 +248,19 @@
       "options": [
         {
           "id": "1",
-          "label": "{otherPlayerName}"
+          "label": "😳 {otherPlayerName}"
         },
         {
           "id": "2",
-          "label": "{respondentName}"
+          "label": "🫣 {respondentName}"
         },
         {
           "id": "3",
-          "label": "Los dos"
+          "label": "🤭 A los dos nos ha pasado por igual"
         },
         {
           "id": "4",
-          "label": "Ninguno, tenemos demasiada confianza"
+          "label": "😌 A ninguno, nos da risa hacer el oso"
         }
       ]
     },
@@ -272,19 +272,19 @@
       "options": [
         {
           "id": "1",
-          "label": "Salir sin saber a dónde ir"
+          "label": "🚶 Salir sin saber a dónde ir"
         },
         {
           "id": "2",
-          "label": "Hacer un viaje inesperado"
+          "label": "🚌 Hacer un viaje inesperado"
         },
         {
           "id": "3",
-          "label": "Terminar en un lugar que no planeábamos"
+          "label": "🍳 Armar una cena con lo que había en casa"
         },
         {
           "id": "4",
-          "label": "Cambiar todos nuestros planes por estar juntos"
+          "label": "🗓️ Cancelar nuestros planes para pasar el día juntos"
         }
       ]
     },
@@ -296,19 +296,19 @@
       "options": [
         {
           "id": "1",
-          "label": "Por comida"
+          "label": "🍟 Por quién se comió lo que habíamos guardado"
         },
         {
           "id": "2",
-          "label": "Por celos"
+          "label": "👀 Por celos"
         },
         {
           "id": "3",
-          "label": "Por quién tenía la razón"
+          "label": "🎬 Por escoger qué ver"
         },
         {
           "id": "4",
-          "label": "Por una tontería que ahora nos da risa"
+          "label": "🗺️ Por cuál era el camino más rápido"
         }
       ]
     },
@@ -320,19 +320,19 @@
       "options": [
         {
           "id": "1",
-          "label": "Pizza"
+          "label": "🍕 Pizza"
         },
         {
           "id": "2",
-          "label": "Hamburguesas"
+          "label": "🍔 Hamburguesas"
         },
         {
           "id": "3",
-          "label": "Helado"
+          "label": "🍦 Helado"
         },
         {
           "id": "4",
-          "label": "Comida rápida o antojos"
+          "label": "🥟 Empanadas"
         }
       ]
     },
@@ -344,19 +344,19 @@
       "options": [
         {
           "id": "1",
-          "label": "Cuando escuchó a {respondentName}"
+          "label": "👂 Cuando escuchó a {respondentName} sin juzgar"
         },
         {
           "id": "2",
-          "label": "Cuando acompañó a {respondentName} en un momento difícil"
+          "label": "🫂 Cuando acompañó a {respondentName} en un momento difícil"
         },
         {
           "id": "3",
-          "label": "Cuando le demostró cariño a {respondentName}"
+          "label": "🤝 Cuando le cumplió una promesa importante a {respondentName}"
         },
         {
           "id": "4",
-          "label": "Cuando compartimos algo muy personal"
+          "label": "🔐 Cuando compartimos algo muy personal"
         }
       ]
     },
@@ -368,19 +368,19 @@
       "options": [
         {
           "id": "1",
-          "label": "El primero"
+          "label": "🫂 El primero"
         },
         {
           "id": "2",
-          "label": "Uno después de extrañarnos"
+          "label": "🧳 Uno después de extrañarnos"
         },
         {
           "id": "3",
-          "label": "Uno en un momento difícil"
+          "label": "❤️‍🩹 Uno en un momento difícil"
         },
         {
           "id": "4",
-          "label": "Uno que llegó inesperadamente"
+          "label": "✨ Uno que llegó inesperadamente"
         }
       ]
     },
@@ -392,19 +392,19 @@
       "options": [
         {
           "id": "1",
-          "label": "Sus palabras"
+          "label": "💬 Sus palabras de ánimo"
         },
         {
           "id": "2",
-          "label": "Sus abrazos y besos"
+          "label": "💋 Sus abrazos y besos"
         },
         {
           "id": "3",
-          "label": "Sus pequeños detalles"
+          "label": "🎁 Que se acuerde de mis antojos"
         },
         {
           "id": "4",
-          "label": "Su manera de cuidar a {respondentName}"
+          "label": "🫶 Su manera de cuidar a {respondentName}"
         }
       ]
     },
@@ -416,19 +416,19 @@
       "options": [
         {
           "id": "1",
-          "label": "Cuando estuvimos lejos"
+          "label": "✈️ Cuando estábamos en ciudades distintas"
         },
         {
           "id": "2",
-          "label": "Cuando no pudimos vernos"
+          "label": "📅 Cuando se nos canceló un plan que esperábamos"
         },
         {
           "id": "3",
-          "label": "Cuando {respondentName} pasó por un día difícil"
+          "label": "🌧️ Cuando {respondentName} pasó por un día difícil"
         },
         {
           "id": "4",
-          "label": "Cuando {respondentName} recordó un momento juntos"
+          "label": "📸 Cuando {respondentName} vio una foto de los dos"
         }
       ]
     },
@@ -440,19 +440,19 @@
       "options": [
         {
           "id": "1",
-          "label": "El día que nos conocimos"
+          "label": "👋 El día que nos conocimos"
         },
         {
           "id": "2",
-          "label": "Nuestra primera cita"
+          "label": "☕ Nuestra primera cita"
         },
         {
           "id": "3",
-          "label": "Nuestro primer viaje"
+          "label": "🧳 Nuestro primer viaje"
         },
         {
           "id": "4",
-          "label": "Un día cotidiano que terminó siendo inolvidable"
+          "label": "🏠 Un día cotidiano que terminó siendo inolvidable"
         }
       ]
     }

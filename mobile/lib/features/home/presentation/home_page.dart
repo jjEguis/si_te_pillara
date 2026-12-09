@@ -60,6 +60,14 @@ class HomePage extends StatelessWidget {
                                     color: PillaraTokens.muted,
                                   ),
                                 ),
+                                const SizedBox(height: 2),
+                                Text(
+                                  'Solo para mayores de 18 años',
+                                  textAlign: TextAlign.center,
+                                  style: type.bodySmall?.copyWith(
+                                    color: PillaraTokens.muted,
+                                  ),
+                                ),
                               ],
                             ),
                           ),
