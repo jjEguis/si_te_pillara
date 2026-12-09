@@ -255,12 +255,12 @@ class _CategoryPreview extends StatelessWidget {
                                 style: Theme.of(context).textTheme.labelMedium
                                     ?.copyWith(color: PillaraTokens.pink),
                               ),
-                              Text(question.prompt),
+                              Text(renderQuestionText(question.prompt)),
                               if (question case MultipleChoiceQuestion(
                                 :final options,
                               ))
                                 for (final option in options)
-                                  Text('• ${option.label}'),
+                                  Text('• ${renderQuestionText(option.label)}'),
                             ],
                           ),
                         ),

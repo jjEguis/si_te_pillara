@@ -134,7 +134,7 @@ class _LocalGamePageState extends State<LocalGamePage> {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         const SizedBox(height: 20),
-        QuestionPrompt(question.prompt),
+        QuestionPrompt(game.prompt!),
         const SizedBox(height: 12),
         Text(
           answering
@@ -147,7 +147,7 @@ class _LocalGamePageState extends State<LocalGamePage> {
         if (question case MultipleChoiceQuestion(:final options))
           QuestionOptions(
             options: options.map(
-              (option) => (id: option.id, label: option.label),
+              (option) => (id: option.id, label: game.optionLabel(option)),
             ),
             selected: _choice,
             onSelect: (choice) => setState(() => _choice = choice),
@@ -208,7 +208,7 @@ class _LocalGamePageState extends State<LocalGamePage> {
 
   Widget _reveal(LocalReveal result) => GameReveal(
     key: ValueKey((game.round, game.player)),
-    prompt: game.question!.prompt,
+    prompt: game.prompt!,
     prediction: (label: 'Predicción de ${game.predictor}', value: result.guess),
     answer: (label: 'Respuesta de ${game.subject}', value: result.answer),
     correct: result.correct,

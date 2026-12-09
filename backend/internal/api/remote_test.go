@@ -29,6 +29,7 @@ func remoteRequest(handler http.Handler, method, path, token, key string, body a
 
 func TestRemoteGameWithPostgreSQL(t *testing.T) {
 	db := testDatabase(t)
+	restoreMixedHistoryForTest(t, db)
 	h := api.New(db)
 	a := register(t, h, "play-a@example.test").AccessToken
 	b := register(t, h, "play-b@example.test").AccessToken

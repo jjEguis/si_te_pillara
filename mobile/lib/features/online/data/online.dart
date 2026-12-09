@@ -234,7 +234,7 @@ class OnlineRepository {
   }
 
   Future<OnlineGame> rematch(OnlineGame game, String key) =>
-      _create(game.categoryId, game.questionType, key);
+      _create(game.categoryId, QuestionKind.multiple.name, key);
 
   Future<OnlineGame> _create(String? id, String kind, String key) async =>
       OnlineGame(

@@ -23,6 +23,7 @@ import 'package:si_te_pillara/features/catalog/domain/catalog.dart';
 import 'package:si_te_pillara/features/catalog/presentation/categories_page.dart';
 import 'package:si_te_pillara/features/catalog/presentation/category_card.dart';
 import 'package:si_te_pillara/features/game/domain/local_game.dart';
+import 'package:si_te_pillara/features/game/presentation/game_question.dart';
 import 'package:si_te_pillara/features/game/presentation/local_game_page.dart';
 import 'package:si_te_pillara/features/game/presentation/game_scoreboard.dart';
 import 'package:si_te_pillara/main.dart';
@@ -54,37 +55,37 @@ void main() {
     }
   });
 
-  test(
-    'all six categories load independent open and multiple-choice data',
-    () async {
-      final repository = AssetCatalogRepository();
-      final categories = await repository.loadCategories();
-      expect(categories.map((category) => category.id), CategoryId.values);
-      final questionIds = <String>{};
+  test('all six categories load independent multiple-choice data', () async {
+    final repository = AssetCatalogRepository();
+    final categories = await repository.loadCategories();
+    expect(categories.map((category) => category.id), CategoryId.values);
+    final questionIds = <String>{};
 
-      for (final category in categories) {
-        final questions = await repository.loadQuestions(category.id);
-        expect(questions.whereType<OpenQuestion>(), isNotEmpty);
-        final multipleChoice = questions.whereType<MultipleChoiceQuestion>();
-        expect(multipleChoice, isNotEmpty);
-        for (final question in questions) {
-          expect(question.prompt.trim(), isNotEmpty);
-          expect(questionIds.add(question.id), isTrue);
-        }
-        for (final question in multipleChoice) {
-          expect(question.options.length, greaterThan(1));
-          expect(
-            question.options.map((option) => option.id).toSet(),
-            hasLength(question.options.length),
-          );
-          expect(
-            question.options.every((option) => option.label.trim().isNotEmpty),
-            isTrue,
-          );
-        }
+    for (final category in categories) {
+      final questions = await repository.loadQuestions(category.id);
+      expect(questions.whereType<OpenQuestion>(), isEmpty);
+      final multipleChoice = questions.whereType<MultipleChoiceQuestion>();
+      expect(multipleChoice, isNotEmpty);
+      for (final question in questions) {
+        expect(question.prompt.trim(), isNotEmpty);
+        expect(questionIds.add(question.id), isTrue);
       }
-    },
-  );
+      for (final question in multipleChoice) {
+        expect(
+          question.options,
+          hasLength(category.id == CategoryId.connection ? 3 : 4),
+        );
+        expect(
+          question.options.map((option) => option.id).toSet(),
+          hasLength(question.options.length),
+        );
+        expect(
+          question.options.every((option) => option.label.trim().isNotEmpty),
+          isTrue,
+        );
+      }
+    }
+  });
 
   for (final size in [
     const Size(320, 800),
@@ -193,8 +194,8 @@ void main() {
       expect(tester.getCenter(symbol).dy, lessThan(restingHeight));
       expect(find.text('Preguntas de ejemplo'), findsNothing);
       await tester.pumpAndSettle();
-      expect(find.text('Abierta'), findsOneWidget);
-      expect(find.text('Selección múltiple'), findsOneWidget);
+      expect(find.text('Abierta'), findsNothing);
+      expect(find.text('Selección múltiple'), findsNWidgets(2));
       await tester.tap(find.text('Cerrar'));
       await tester.pumpAndSettle();
       await tester.tap(find.text('Inicio'));
@@ -223,10 +224,15 @@ void main() {
       }
     }
 
+    String firstOption() => tester
+        .widget<QuestionOptions>(find.byType(QuestionOptions))
+        .options
+        .first
+        .label;
+
     await tap('Jugar ahora');
     expect(find.text('Nueva partida'), findsOneWidget);
-    await tap('Mixto');
-    await tap('Selección múltiple');
+    expect(find.text('Selección múltiple'), findsOneWidget);
     final names = find.byType(TextField);
     await tester.ensureVisible(names.first);
     await tester.enterText(names.first, 'Ana');
@@ -234,7 +240,8 @@ void main() {
     await tester.enterText(names.last, 'Luis');
     await tap('Comenzar');
     expect(find.text('Responde 1 de 10'), findsOneWidget);
-    await tap('Preparar una cena');
+    final initialOption = firstOption();
+    await tap(initialOption);
     final send = find.text('Enviar respuesta');
     await tester.tap(send);
     await tester.tap(send);
@@ -257,25 +264,25 @@ void main() {
       await tap('Omitir pregunta');
     }
     expect(find.text('Pásale el teléfono a Luis'), findsOneWidget);
-    expect(find.text('Preparar una cena'), findsNothing);
+    expect(find.byType(QuestionOptions), findsNothing);
     await tap('Estoy listo');
     expect(find.text('Responde 1 de 10'), findsOneWidget);
-    await tap('Preparar una cena');
+    await tap(firstOption());
     await tap('Enviar respuesta');
 
     for (var player = 0; player < 2; player++) {
-      expect(find.text('Preparar una cena'), findsNothing);
+      expect(find.byType(QuestionOptions), findsNothing);
       await tap('Estoy listo');
       expect(find.text('Adivina 1 de 10'), findsOneWidget);
-      await tap('Preparar una cena');
+      await tap(firstOption());
       await tap('Confirmar predicción');
     }
 
     expect(find.text('Empate'), findsOneWidget);
     expect(find.text('1 ronda jugada · 9 omitidas'), findsOneWidget);
-    expect(find.text('Preparar una cena'), findsNothing);
+    expect(find.byType(QuestionOptions), findsNothing);
     await tap('Ver detalle');
-    expect(find.textContaining('Preparar una cena'), findsWidgets);
+    expect(find.textContaining(initialOption), findsWidgets);
     await tap('Revancha');
     expect(find.text('Responde 1 de 10'), findsOneWidget);
     await tester.tap(find.byTooltip('Volver'));

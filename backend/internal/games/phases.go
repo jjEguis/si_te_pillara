@@ -136,7 +136,7 @@ func phaseSnapshot(ctx context.Context, tx *sql.Tx, g gameRow, viewer uuid.UUID,
 				result.Tied = true
 			}
 		}
-		result.Details, err = resultDetails(ctx, tx, g.GameID)
+		result.Details, err = resultDetails(ctx, tx, g.GameID, result.Players)
 		return result, err
 	}
 	if g.Status != active || result.OwnProgress == result.PhaseTotal {
@@ -149,11 +149,9 @@ func phaseSnapshot(ctx context.Context, tx *sql.Tx, g gameRow, viewer uuid.UUID,
 	if err != nil {
 		return result, err
 	}
-	view := Turn{ID: t.id, Ordinal: t.ordinal, Status: t.status, Type: t.kind, Prompt: t.prompt, Role: "subject"}
-	if g.Phase == predictPhase {
-		view.Role = "predictor"
-	}
-	view.Options, err = loadOptions(ctx, tx, t.question)
+	names := t.names(result.Players)
+	view := t.view(g.Phase == predictPhase, names)
+	view.Options, err = loadOptions(ctx, tx, t.question, names)
 	if err != nil {
 		return result, err
 	}
@@ -163,15 +161,16 @@ func phaseSnapshot(ctx context.Context, tx *sql.Tx, g gameRow, viewer uuid.UUID,
 			return result, err
 		}
 		view.OwnAnswered, view.PartnerAnswered = true, true
-		view.Reveal = &Reveal{Answer: answers[t.subject].label, Prediction: answers[t.predictor].label}
+		view.Reveal = &Reveal{Answer: answers[t.subject].display(names), Prediction: answers[t.predictor].display(names)}
 	}
 	result.Turn = &view
 	return result, nil
 }
 
-func resultDetails(ctx context.Context, tx *sql.Tx, game uuid.UUID) ([]ResultDetail, error) {
+func resultDetails(ctx context.Context, tx *sql.Tx, game uuid.UUID, players []Player) ([]ResultDetail, error) {
 	rows, err := tx.QueryContext(ctx, `SELECT t.ordinal,q.prompt,t.subject_id,t.predictor_id,
-COALESCE(a.answer_text,ao.label),COALESCE(b.answer_text,bo.label),t.accepted
+COALESCE(a.answer_text,ao.label),COALESCE(b.answer_text,bo.label),t.accepted,
+a.option_id IS NOT NULL,b.option_id IS NOT NULL
 FROM turns t JOIN games g ON g.id=t.game_id JOIN questions q ON q.id=t.question_id
 JOIN answers a ON a.turn_id=t.id AND a.user_id=t.subject_id
 JOIN answers b ON b.turn_id=t.id AND b.user_id=t.predictor_id
@@ -184,9 +183,18 @@ WHERE t.game_id=$1 AND g.completed_at>statement_timestamp()-interval '24 hours' 
 	var details []ResultDetail
 	for rows.Next() {
 		var detail ResultDetail
+		var answerOption, predictionOption bool
 		if err := rows.Scan(&detail.Ordinal, &detail.Prompt, &detail.SubjectID, &detail.PredictorID,
-			&detail.Answer, &detail.Prediction, &detail.Accepted); err != nil {
+			&detail.Answer, &detail.Prediction, &detail.Accepted, &answerOption, &predictionOption); err != nil {
 			return nil, err
+		}
+		names := (turnRow{subject: detail.SubjectID, predictor: detail.PredictorID}).names(players)
+		detail.Prompt = names.Replace(detail.Prompt)
+		if answerOption {
+			detail.Answer = names.Replace(detail.Answer)
+		}
+		if predictionOption {
+			detail.Prediction = names.Replace(detail.Prediction)
 		}
 		details = append(details, detail)
 	}

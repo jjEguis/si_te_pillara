@@ -5,6 +5,7 @@ import (
 	"database/sql"
 	"encoding/base64"
 	"errors"
+	"strings"
 	"time"
 
 	"github.com/google/uuid"
@@ -19,7 +20,7 @@ type gameRow struct {
 type turnRow struct {
 	id, question, subject, predictor uuid.UUID
 	ordinal                          int
-	status, kind, prompt             string
+	status, kind, prompt, prediction string
 	accepted                         *bool
 }
 
@@ -74,13 +75,41 @@ func findGame(ctx context.Context, tx *sql.Tx, game, couple, viewer uuid.UUID, w
 }
 
 const selectTurn = `SELECT t.id,t.question_id,t.subject_id,t.predictor_id,t.ordinal,t.status,
-q.type,q.prompt,t.accepted FROM turns t JOIN questions q ON q.id=t.question_id`
+q.type,q.prompt,COALESCE(q.prediction_prompt,q.prompt),t.accepted FROM turns t JOIN questions q ON q.id=t.question_id`
 
 func scanTurn(row *sql.Row) (turnRow, error) {
 	var t turnRow
 	err := row.Scan(
-		&t.id, &t.question, &t.subject, &t.predictor, &t.ordinal, &t.status, &t.kind, &t.prompt, &t.accepted)
+		&t.id, &t.question, &t.subject, &t.predictor, &t.ordinal, &t.status, &t.kind, &t.prompt, &t.prediction, &t.accepted)
 	return t, err
+}
+
+func (t turnRow) names(players []Player) *strings.Replacer {
+	respondent, other := "quien responde", "su pareja"
+	for _, player := range players {
+		switch player.UserID {
+		case t.subject:
+			respondent = player.DisplayName
+		case t.predictor:
+			other = player.DisplayName
+		}
+	}
+	return strings.NewReplacer(
+		"{partnerName}", respondent,
+		"{respondentName}", respondent,
+		"{otherPlayerName}", other,
+	)
+}
+
+func (t turnRow) view(asPredictor bool, names *strings.Replacer) Turn {
+	prompt, role := t.prompt, "subject"
+	if asPredictor {
+		prompt, role = t.prediction, "predictor"
+	}
+	return Turn{
+		ID: t.id, Ordinal: t.ordinal, Status: t.status, Type: t.kind,
+		Prompt: names.Replace(prompt), Role: role,
+	}
 }
 
 func getTurn(ctx context.Context, tx *sql.Tx, game uuid.UUID, ordinal int) (turnRow, error) {
@@ -114,6 +143,13 @@ type savedAnswer struct {
 	label  string
 }
 
+func (a savedAnswer) display(names *strings.Replacer) string {
+	if a.option == nil {
+		return a.label
+	}
+	return names.Replace(a.label)
+}
+
 func getAnswers(ctx context.Context, tx *sql.Tx, turn uuid.UUID) (map[uuid.UUID]savedAnswer, error) {
 	rows, err := tx.QueryContext(ctx, `SELECT a.user_id,a.option_id,a.answer_text,COALESCE(a.answer_text,o.label)
 FROM answers a LEFT JOIN question_options o ON o.id=a.option_id WHERE a.turn_id=$1`, turn)
@@ -133,7 +169,7 @@ FROM answers a LEFT JOIN question_options o ON o.id=a.option_id WHERE a.turn_id=
 	return answers, rows.Err()
 }
 
-func loadOptions(ctx context.Context, tx *sql.Tx, question uuid.UUID) ([]Option, error) {
+func loadOptions(ctx context.Context, tx *sql.Tx, question uuid.UUID, names *strings.Replacer) ([]Option, error) {
 	rows, err := tx.QueryContext(ctx, `SELECT id,label FROM question_options WHERE question_id=$1 ORDER BY position`, question)
 	if err != nil {
 		return nil, err
@@ -145,6 +181,7 @@ func loadOptions(ctx context.Context, tx *sql.Tx, question uuid.UUID) ([]Option,
 		if err := rows.Scan(&o.ID, &o.Label); err != nil {
 			return nil, err
 		}
+		o.Label = names.Replace(o.Label)
 		options = append(options, o)
 	}
 	return options, rows.Err()
@@ -173,13 +210,13 @@ count(*) FILTER (WHERE status='SKIPPED')/2 FROM turns WHERE game_id=$1`, g.GameI
 	if err != nil {
 		return result, err
 	}
-	view := Turn{ID: t.id, Ordinal: t.ordinal, Status: t.status, Type: t.kind, Prompt: t.prompt, Role: "predictor"}
+	names := t.names(players)
+	view := t.view(viewer != t.subject, names)
 	partner := t.subject
 	if viewer == t.subject {
-		view.Role = "subject"
 		partner = t.predictor
 	}
-	view.Options, err = loadOptions(ctx, tx, t.question)
+	view.Options, err = loadOptions(ctx, tx, t.question, names)
 	if err != nil {
 		return result, err
 	}
@@ -190,7 +227,7 @@ count(*) FILTER (WHERE status='SKIPPED')/2 FROM turns WHERE game_id=$1`, g.GameI
 	_, view.OwnAnswered = answers[viewer]
 	_, view.PartnerAnswered = answers[partner]
 	if t.status == revealed {
-		view.Reveal = &Reveal{Answer: answers[t.subject].label, Prediction: answers[t.predictor].label, Accepted: t.accepted}
+		view.Reveal = &Reveal{Answer: answers[t.subject].display(names), Prediction: answers[t.predictor].display(names), Accepted: t.accepted}
 		err = tx.QueryRowContext(ctx, `SELECT EXISTS(SELECT 1 FROM turn_acknowledgements WHERE turn_id=$1 AND user_id=$2)`,
 			t.id, viewer).Scan(&view.OwnAcknowledged)
 		if err != nil {

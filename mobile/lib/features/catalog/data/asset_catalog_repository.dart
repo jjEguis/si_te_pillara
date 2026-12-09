@@ -54,6 +54,7 @@ class AssetCatalogRepository implements CatalogRepository {
             MultipleChoiceQuestion(
               id: id,
               prompt: prompt,
+              predictionPrompt: question['predictionPrompt'] as String?,
               options: List.unmodifiable(
                 options.cast<Map<String, dynamic>>().map(
                   (option) => QuestionOption(

@@ -1,162 +1,686 @@
 {
   "questions": [
     {
-      "id": "future-open-01",
-      "type": "open",
-      "prompt": "¿Qué lugar te gustaría visitar juntos algún día?"
-    },
-    {
-      "id": "future-multiple-01",
+      "id": "nf_001",
       "type": "multiple",
-      "prompt": "¿Qué proyecto te gustaría empezar en pareja?",
+      "prompt": "¿Dónde te gustaría vivir?",
+      "predictionPrompt": "¿Dónde le gustaría vivir a {partnerName}?",
       "options": [
         {
           "id": "1",
-          "label": "Un huerto"
+          "label": "Ciudad"
         },
         {
           "id": "2",
-          "label": "Un álbum de recuerdos"
+          "label": "Campo"
         },
         {
           "id": "3",
-          "label": "Un reto deportivo"
-        }
-      ]
-    },
-    {
-      "id": "future-open-02",
-      "type": "open",
-      "prompt": "¿Qué se te viene a la mente cuando piensas en una escapada?"
-    },
-    {
-      "id": "future-multiple-02",
-      "type": "multiple",
-      "prompt": "¿Con qué opción te quedas si hablamos de una escapada?",
-      "options": [
-        {
-          "id": "1",
-          "label": "Montaña"
-        },
-        {
-          "id": "2",
           "label": "Playa"
         },
         {
-          "id": "3",
-          "label": "Ciudad"
+          "id": "4",
+          "label": "Montaña"
         }
       ]
     },
     {
-      "id": "future-open-03",
-      "type": "open",
-      "prompt": "¿Qué se te viene a la mente cuando piensas en un pasatiempo compartido?"
-    },
-    {
-      "id": "future-multiple-03",
+      "id": "nf_002",
       "type": "multiple",
-      "prompt": "¿Con qué opción te quedas si hablamos de un pasatiempo compartido?",
+      "prompt": "¿Cómo imaginas tu hogar ideal?",
+      "predictionPrompt": "¿Cómo imagina {partnerName} su hogar ideal?",
       "options": [
         {
           "id": "1",
-          "label": "Cocinar"
+          "label": "Apartamento moderno"
         },
         {
           "id": "2",
-          "label": "Jardinería"
+          "label": "Casa con jardín"
         },
         {
           "id": "3",
-          "label": "Fotografía"
+          "label": "Casa campestre"
+        },
+        {
+          "id": "4",
+          "label": "Casa frente al mar"
         }
       ]
     },
     {
-      "id": "future-open-04",
-      "type": "open",
-      "prompt": "¿Qué se te viene a la mente cuando piensas en un viaje largo?"
-    },
-    {
-      "id": "future-multiple-04",
+      "id": "nf_003",
       "type": "multiple",
-      "prompt": "¿Con qué opción te quedas si hablamos de un viaje largo?",
+      "prompt": "¿Cuándo te gustaría empezar a vivir en pareja?",
+      "predictionPrompt": "¿Cuándo le gustaría empezar a vivir en pareja a {partnerName}?",
       "options": [
         {
           "id": "1",
-          "label": "En tren"
+          "label": "Lo antes posible"
         },
         {
           "id": "2",
-          "label": "En auto"
+          "label": "En 1 o 2 años"
         },
         {
           "id": "3",
-          "label": "En avión"
+          "label": "En 3 a 5 años"
+        },
+        {
+          "id": "4",
+          "label": "Cuando sea el momento adecuado"
         }
       ]
     },
     {
-      "id": "future-open-05",
-      "type": "open",
-      "prompt": "¿Qué se te viene a la mente cuando piensas en un hogar cómodo?"
-    },
-    {
-      "id": "future-multiple-05",
+      "id": "nf_004",
       "type": "multiple",
-      "prompt": "¿Con qué opción te quedas si hablamos de un hogar cómodo?",
+      "prompt": "¿Qué estilo de decoración elegirías para tu hogar?",
+      "predictionPrompt": "¿Qué estilo de decoración elegiría {partnerName} para su hogar?",
       "options": [
         {
           "id": "1",
-          "label": "Mucha luz"
+          "label": "Minimalista"
         },
         {
           "id": "2",
-          "label": "Un jardín"
+          "label": "Moderno"
         },
         {
           "id": "3",
-          "label": "Una buena cocina"
+          "label": "Rústico"
+        },
+        {
+          "id": "4",
+          "label": "Clásico"
         }
       ]
     },
     {
-      "id": "future-open-06",
-      "type": "open",
-      "prompt": "¿Qué se te viene a la mente cuando piensas en una tradición nueva?"
-    },
-    {
-      "id": "future-multiple-06",
+      "id": "nf_005",
       "type": "multiple",
-      "prompt": "¿Con qué opción te quedas si hablamos de una tradición nueva?",
+      "prompt": "¿Qué espacio sería indispensable en tu casa?",
+      "predictionPrompt": "¿Qué espacio sería indispensable en la casa de {partnerName}?",
       "options": [
         {
           "id": "1",
-          "label": "Un desayuno mensual"
+          "label": "Cocina amplia"
         },
         {
           "id": "2",
-          "label": "Una noche de juegos"
+          "label": "Habitación grande"
         },
         {
           "id": "3",
-          "label": "Un paseo semanal"
+          "label": "Jardín"
+        },
+        {
+          "id": "4",
+          "label": "Sala de entretenimiento"
         }
       ]
     },
     {
-      "id": "future-open-07",
-      "type": "open",
-      "prompt": "¿Qué se te viene a la mente cuando piensas en una meta de aprendizaje?"
-    },
-    {
-      "id": "future-multiple-07",
+      "id": "nf_006",
       "type": "multiple",
-      "prompt": "¿Con qué opción te quedas si hablamos de una meta de aprendizaje?",
+      "prompt": "¿Cómo preferirías conseguir tu primera vivienda?",
+      "predictionPrompt": "¿Cómo preferiría conseguir su primera vivienda {partnerName}?",
       "options": [
         {
           "id": "1",
-          "label": "Un idioma"
+          "label": "Comprar"
+        },
+        {
+          "id": "2",
+          "label": "Arrendar"
+        },
+        {
+          "id": "3",
+          "label": "Construir"
+        },
+        {
+          "id": "4",
+          "label": "Vivir temporalmente con familiares"
+        }
+      ]
+    },
+    {
+      "id": "nf_007",
+      "type": "multiple",
+      "prompt": "¿Qué mascota te gustaría tener en el futuro?",
+      "predictionPrompt": "¿Qué mascota le gustaría tener a {partnerName} en el futuro?",
+      "options": [
+        {
+          "id": "1",
+          "label": "Perro"
+        },
+        {
+          "id": "2",
+          "label": "Gato"
+        },
+        {
+          "id": "3",
+          "label": "Varias mascotas"
+        },
+        {
+          "id": "4",
+          "label": "Ninguna"
+        }
+      ]
+    },
+    {
+      "id": "nf_008",
+      "type": "multiple",
+      "prompt": "¿Cómo preferirías repartir las tareas del hogar?",
+      "predictionPrompt": "¿Cómo preferiría repartir las tareas del hogar {partnerName}?",
+      "options": [
+        {
+          "id": "1",
+          "label": "Por igual"
+        },
+        {
+          "id": "2",
+          "label": "Según habilidades"
+        },
+        {
+          "id": "3",
+          "label": "Según disponibilidad"
+        },
+        {
+          "id": "4",
+          "label": "Por turnos"
+        }
+      ]
+    },
+    {
+      "id": "nf_009",
+      "type": "multiple",
+      "prompt": "¿Qué tamaño tendría tu hogar ideal?",
+      "predictionPrompt": "¿Qué tamaño tendría el hogar ideal de {partnerName}?",
+      "options": [
+        {
+          "id": "1",
+          "label": "Pequeño"
+        },
+        {
+          "id": "2",
+          "label": "Mediano"
+        },
+        {
+          "id": "3",
+          "label": "Grande"
+        },
+        {
+          "id": "4",
+          "label": "No importa el tamaño"
+        }
+      ]
+    },
+    {
+      "id": "nf_010",
+      "type": "multiple",
+      "prompt": "¿Qué espacio adicional te gustaría tener en casa?",
+      "predictionPrompt": "¿Qué espacio adicional le gustaría tener a {partnerName} en casa?",
+      "options": [
+        {
+          "id": "1",
+          "label": "Piscina"
+        },
+        {
+          "id": "2",
+          "label": "Gimnasio"
+        },
+        {
+          "id": "3",
+          "label": "Sala de cine"
+        },
+        {
+          "id": "4",
+          "label": "Terraza"
+        }
+      ]
+    },
+    {
+      "id": "nf_011",
+      "type": "multiple",
+      "prompt": "¿Te gustaría casarte algún día?",
+      "predictionPrompt": "¿Le gustaría casarse algún día a {partnerName}?",
+      "options": [
+        {
+          "id": "1",
+          "label": "Es uno de mis sueños"
+        },
+        {
+          "id": "2",
+          "label": "Sí, me gustaría"
+        },
+        {
+          "id": "3",
+          "label": "Todavía no lo sé"
+        },
+        {
+          "id": "4",
+          "label": "No lo considero necesario"
+        }
+      ]
+    },
+    {
+      "id": "nf_012",
+      "type": "multiple",
+      "prompt": "¿Cómo imaginas una propuesta de matrimonio ideal?",
+      "predictionPrompt": "¿Cómo imagina {partnerName} una propuesta de matrimonio ideal?",
+      "options": [
+        {
+          "id": "1",
+          "label": "En privado"
+        },
+        {
+          "id": "2",
+          "label": "Durante un viaje"
+        },
+        {
+          "id": "3",
+          "label": "Frente a seres queridos"
+        },
+        {
+          "id": "4",
+          "label": "Espontánea"
+        }
+      ]
+    },
+    {
+      "id": "nf_013",
+      "type": "multiple",
+      "prompt": "¿Cómo sería tu boda ideal?",
+      "predictionPrompt": "¿Cómo sería la boda ideal de {partnerName}?",
+      "options": [
+        {
+          "id": "1",
+          "label": "Grande y elegante"
+        },
+        {
+          "id": "2",
+          "label": "Pequeña e íntima"
+        },
+        {
+          "id": "3",
+          "label": "Al aire libre"
+        },
+        {
+          "id": "4",
+          "label": "Una ceremonia sencilla"
+        }
+      ]
+    },
+    {
+      "id": "nf_014",
+      "type": "multiple",
+      "prompt": "¿Dónde te gustaría celebrar tu boda?",
+      "predictionPrompt": "¿Dónde le gustaría celebrar su boda a {partnerName}?",
+      "options": [
+        {
+          "id": "1",
+          "label": "Playa"
+        },
+        {
+          "id": "2",
+          "label": "Jardín"
+        },
+        {
+          "id": "3",
+          "label": "Salón de eventos"
+        },
+        {
+          "id": "4",
+          "label": "Finca"
+        }
+      ]
+    },
+    {
+      "id": "nf_015",
+      "type": "multiple",
+      "prompt": "¿A qué edad te gustaría casarte?",
+      "predictionPrompt": "¿A qué edad le gustaría casarse a {partnerName}?",
+      "options": [
+        {
+          "id": "1",
+          "label": "Antes de los 25"
+        },
+        {
+          "id": "2",
+          "label": "Entre 25 y 30"
+        },
+        {
+          "id": "3",
+          "label": "Después de los 30"
+        },
+        {
+          "id": "4",
+          "label": "No tengo una edad definida"
+        }
+      ]
+    },
+    {
+      "id": "nf_016",
+      "type": "multiple",
+      "prompt": "¿Dónde te gustaría pasar tu luna de miel?",
+      "predictionPrompt": "¿Dónde le gustaría pasar su luna de miel a {partnerName}?",
+      "options": [
+        {
+          "id": "1",
+          "label": "Isla tropical"
+        },
+        {
+          "id": "2",
+          "label": "Europa"
+        },
+        {
+          "id": "3",
+          "label": "Cabaña romántica"
+        },
+        {
+          "id": "4",
+          "label": "Destino de aventura"
+        }
+      ]
+    },
+    {
+      "id": "nf_017",
+      "type": "multiple",
+      "prompt": "¿Qué considerarías más importante en un matrimonio?",
+      "predictionPrompt": "¿Qué consideraría más importante en un matrimonio {partnerName}?",
+      "options": [
+        {
+          "id": "1",
+          "label": "Confianza"
+        },
+        {
+          "id": "2",
+          "label": "Comunicación"
+        },
+        {
+          "id": "3",
+          "label": "Compromiso"
+        },
+        {
+          "id": "4",
+          "label": "Respeto"
+        }
+      ]
+    },
+    {
+      "id": "nf_018",
+      "type": "multiple",
+      "prompt": "¿Cómo te gustaría celebrar tus aniversarios?",
+      "predictionPrompt": "¿Cómo le gustaría celebrar sus aniversarios a {partnerName}?",
+      "options": [
+        {
+          "id": "1",
+          "label": "Viajando"
+        },
+        {
+          "id": "2",
+          "label": "Cena romántica"
+        },
+        {
+          "id": "3",
+          "label": "Intercambiando regalos"
+        },
+        {
+          "id": "4",
+          "label": "Plan tranquilo en casa"
+        }
+      ]
+    },
+    {
+      "id": "nf_019",
+      "type": "multiple",
+      "prompt": "¿En qué preferirías gastar el presupuesto de una boda?",
+      "predictionPrompt": "¿En qué preferiría gastar el presupuesto de una boda {partnerName}?",
+      "options": [
+        {
+          "id": "1",
+          "label": "Una gran celebración"
+        },
+        {
+          "id": "2",
+          "label": "Una vivienda"
+        },
+        {
+          "id": "3",
+          "label": "Un viaje"
+        },
+        {
+          "id": "4",
+          "label": "Ahorrar para el futuro"
+        }
+      ]
+    },
+    {
+      "id": "nf_020",
+      "type": "multiple",
+      "prompt": "¿Qué necesitarías antes de dar el paso hacia el matrimonio?",
+      "predictionPrompt": "¿Qué necesitaría {partnerName} antes de dar el paso hacia el matrimonio?",
+      "options": [
+        {
+          "id": "1",
+          "label": "Estabilidad económica"
+        },
+        {
+          "id": "2",
+          "label": "Experiencia de convivencia"
+        },
+        {
+          "id": "3",
+          "label": "Seguridad emocional"
+        },
+        {
+          "id": "4",
+          "label": "Cumplir metas personales"
+        }
+      ]
+    },
+    {
+      "id": "nf_021",
+      "type": "multiple",
+      "prompt": "¿Cuántos hijos te gustaría tener?",
+      "predictionPrompt": "¿Cuántos hijos le gustaría tener a {partnerName}?",
+      "options": [
+        {
+          "id": "1",
+          "label": "Ninguno"
+        },
+        {
+          "id": "2",
+          "label": "Uno"
+        },
+        {
+          "id": "3",
+          "label": "Dos"
+        },
+        {
+          "id": "4",
+          "label": "Tres o más"
+        }
+      ]
+    },
+    {
+      "id": "nf_022",
+      "type": "multiple",
+      "prompt": "¿A qué edad te gustaría tener hijos?",
+      "predictionPrompt": "¿A qué edad le gustaría tener hijos a {partnerName}?",
+      "options": [
+        {
+          "id": "1",
+          "label": "Antes de los 25"
+        },
+        {
+          "id": "2",
+          "label": "Entre 25 y 30"
+        },
+        {
+          "id": "3",
+          "label": "Después de los 30"
+        },
+        {
+          "id": "4",
+          "label": "No tengo una edad definida"
+        }
+      ]
+    },
+    {
+      "id": "nf_023",
+      "type": "multiple",
+      "prompt": "¿Qué considerarías indispensable antes de tener hijos?",
+      "predictionPrompt": "¿Qué consideraría indispensable {partnerName} antes de tener hijos?",
+      "options": [
+        {
+          "id": "1",
+          "label": "Estabilidad económica"
+        },
+        {
+          "id": "2",
+          "label": "Madurez emocional"
+        },
+        {
+          "id": "3",
+          "label": "Vivienda propia"
+        },
+        {
+          "id": "4",
+          "label": "Estabilidad en pareja"
+        }
+      ]
+    },
+    {
+      "id": "nf_024",
+      "type": "multiple",
+      "prompt": "¿Qué valor te gustaría enseñarles principalmente a tus hijos?",
+      "predictionPrompt": "¿Qué valor le gustaría enseñarles principalmente a sus hijos a {partnerName}?",
+      "options": [
+        {
+          "id": "1",
+          "label": "Respeto"
+        },
+        {
+          "id": "2",
+          "label": "Honestidad"
+        },
+        {
+          "id": "3",
+          "label": "Responsabilidad"
+        },
+        {
+          "id": "4",
+          "label": "Empatía"
+        }
+      ]
+    },
+    {
+      "id": "nf_025",
+      "type": "multiple",
+      "prompt": "¿Cómo imaginas tus futuros fines de semana en familia?",
+      "predictionPrompt": "¿Cómo imagina {partnerName} sus futuros fines de semana en familia?",
+      "options": [
+        {
+          "id": "1",
+          "label": "Paseos"
+        },
+        {
+          "id": "2",
+          "label": "Reuniones familiares"
+        },
+        {
+          "id": "3",
+          "label": "Actividades deportivas"
+        },
+        {
+          "id": "4",
+          "label": "Descansando en casa"
+        }
+      ]
+    },
+    {
+      "id": "nf_026",
+      "type": "multiple",
+      "prompt": "¿Qué estilo de crianza preferirías?",
+      "predictionPrompt": "¿Qué estilo de crianza preferiría {partnerName}?",
+      "options": [
+        {
+          "id": "1",
+          "label": "Estricto"
+        },
+        {
+          "id": "2",
+          "label": "Flexible"
+        },
+        {
+          "id": "3",
+          "label": "Equilibrado"
+        },
+        {
+          "id": "4",
+          "label": "Adaptado a cada hijo"
+        }
+      ]
+    },
+    {
+      "id": "nf_027",
+      "type": "multiple",
+      "prompt": "¿Dónde preferirías criar a tus hijos?",
+      "predictionPrompt": "¿Dónde preferiría criar a sus hijos {partnerName}?",
+      "options": [
+        {
+          "id": "1",
+          "label": "Ciudad grande"
+        },
+        {
+          "id": "2",
+          "label": "Ciudad pequeña"
+        },
+        {
+          "id": "3",
+          "label": "Campo"
+        },
+        {
+          "id": "4",
+          "label": "Otro país"
+        }
+      ]
+    },
+    {
+      "id": "nf_028",
+      "type": "multiple",
+      "prompt": "¿Qué tradición familiar te gustaría crear?",
+      "predictionPrompt": "¿Qué tradición familiar le gustaría crear a {partnerName}?",
+      "options": [
+        {
+          "id": "1",
+          "label": "Viajes anuales"
+        },
+        {
+          "id": "2",
+          "label": "Cenas familiares"
+        },
+        {
+          "id": "3",
+          "label": "Celebraciones especiales"
+        },
+        {
+          "id": "4",
+          "label": "Paseos los domingos"
+        }
+      ]
+    },
+    {
+      "id": "nf_029",
+      "type": "multiple",
+      "prompt": "¿Qué te gustaría enseñarles a tus hijos?",
+      "predictionPrompt": "¿Qué le gustaría enseñarles a sus hijos a {partnerName}?",
+      "options": [
+        {
+          "id": "1",
+          "label": "Un deporte"
         },
         {
           "id": "2",
@@ -164,199 +688,755 @@
         },
         {
           "id": "3",
-          "label": "Una receta"
+          "label": "A cocinar"
+        },
+        {
+          "id": "4",
+          "label": "Una habilidad artística"
         }
       ]
     },
     {
-      "id": "future-open-08",
-      "type": "open",
-      "prompt": "¿Qué se te viene a la mente cuando piensas en una celebración futura?"
-    },
-    {
-      "id": "future-multiple-08",
+      "id": "nf_030",
       "type": "multiple",
-      "prompt": "¿Con qué opción te quedas si hablamos de una celebración futura?",
+      "prompt": "¿Qué priorizarías al formar una familia?",
+      "predictionPrompt": "¿Qué priorizaría {partnerName} al formar una familia?",
       "options": [
         {
           "id": "1",
-          "label": "Una reunión pequeña"
+          "label": "Tiempo de calidad"
         },
         {
           "id": "2",
-          "label": "Un viaje"
+          "label": "Seguridad económica"
         },
         {
           "id": "3",
-          "label": "Una comida especial"
+          "label": "Bienestar emocional"
+        },
+        {
+          "id": "4",
+          "label": "Educación"
         }
       ]
     },
     {
-      "id": "future-open-09",
-      "type": "open",
-      "prompt": "¿Qué se te viene a la mente cuando piensas en una mañana ideal?"
-    },
-    {
-      "id": "future-multiple-09",
+      "id": "nf_031",
       "type": "multiple",
-      "prompt": "¿Con qué opción te quedas si hablamos de una mañana ideal?",
+      "prompt": "¿Qué continente te gustaría recorrer?",
+      "predictionPrompt": "¿Qué continente le gustaría recorrer a {partnerName}?",
       "options": [
         {
           "id": "1",
-          "label": "Pasear temprano"
+          "label": "Europa"
         },
         {
           "id": "2",
-          "label": "Desayunar con calma"
+          "label": "Asia"
         },
         {
           "id": "3",
-          "label": "Dormir un poco más"
+          "label": "América"
+        },
+        {
+          "id": "4",
+          "label": "África"
         }
       ]
     },
     {
-      "id": "future-open-10",
-      "type": "open",
-      "prompt": "¿Qué se te viene a la mente cuando piensas en un ahorro compartido?"
-    },
-    {
-      "id": "future-multiple-10",
+      "id": "nf_032",
       "type": "multiple",
-      "prompt": "¿Con qué opción te quedas si hablamos de un ahorro compartido?",
+      "prompt": "¿Qué tipo de viaje te gustaría hacer en pareja?",
+      "predictionPrompt": "¿Qué tipo de viaje le gustaría hacer en pareja a {partnerName}?",
       "options": [
         {
           "id": "1",
-          "label": "Un viaje"
+          "label": "Mochilero"
         },
         {
           "id": "2",
-          "label": "Un proyecto en casa"
+          "label": "De lujo"
         },
         {
           "id": "3",
-          "label": "Un curso"
+          "label": "Por carretera"
+        },
+        {
+          "id": "4",
+          "label": "De aventura"
         }
       ]
     },
     {
-      "id": "future-open-11",
-      "type": "open",
-      "prompt": "¿Qué se te viene a la mente cuando piensas en una actividad al aire libre?"
-    },
-    {
-      "id": "future-multiple-11",
+      "id": "nf_033",
       "type": "multiple",
-      "prompt": "¿Con qué opción te quedas si hablamos de una actividad al aire libre?",
+      "prompt": "¿Qué experiencia te gustaría vivir alguna vez?",
+      "predictionPrompt": "¿Qué experiencia le gustaría vivir alguna vez a {partnerName}?",
       "options": [
         {
           "id": "1",
-          "label": "Senderismo"
+          "label": "Ver auroras boreales"
         },
         {
           "id": "2",
-          "label": "Un picnic"
+          "label": "Conocer las pirámides de Egipto"
         },
         {
           "id": "3",
-          "label": "Ciclismo"
+          "label": "Recorrer Japón"
+        },
+        {
+          "id": "4",
+          "label": "Visitar las Maldivas"
         }
       ]
     },
     {
-      "id": "future-open-12",
-      "type": "open",
-      "prompt": "¿Qué se te viene a la mente cuando piensas en una ciudad para explorar?"
-    },
-    {
-      "id": "future-multiple-12",
+      "id": "nf_034",
       "type": "multiple",
-      "prompt": "¿Con qué opción te quedas si hablamos de una ciudad para explorar?",
+      "prompt": "¿Con qué frecuencia te gustaría viajar?",
+      "predictionPrompt": "¿Con qué frecuencia le gustaría viajar a {partnerName}?",
       "options": [
         {
           "id": "1",
-          "label": "Grande"
+          "label": "Varias veces al año"
         },
         {
           "id": "2",
-          "label": "Costera"
+          "label": "Una vez al año"
         },
         {
           "id": "3",
-          "label": "Histórica"
+          "label": "Cada dos años"
+        },
+        {
+          "id": "4",
+          "label": "Cuando sea posible"
         }
       ]
     },
     {
-      "id": "future-open-13",
-      "type": "open",
-      "prompt": "¿Qué se te viene a la mente cuando piensas en un proyecto creativo?"
-    },
-    {
-      "id": "future-multiple-13",
+      "id": "nf_035",
       "type": "multiple",
-      "prompt": "¿Con qué opción te quedas si hablamos de un proyecto creativo?",
+      "prompt": "¿Te gustaría vivir en otro país?",
+      "predictionPrompt": "¿Le gustaría vivir en otro país a {partnerName}?",
       "options": [
         {
           "id": "1",
-          "label": "Un álbum"
+          "label": "Permanentemente"
         },
         {
           "id": "2",
-          "label": "Un video"
+          "label": "Durante algunos años"
         },
         {
           "id": "3",
-          "label": "Un mural"
+          "label": "Solo unos meses"
+        },
+        {
+          "id": "4",
+          "label": "No"
         }
       ]
     },
     {
-      "id": "future-open-14",
-      "type": "open",
-      "prompt": "¿Qué se te viene a la mente cuando piensas en una forma de celebrar un logro?"
-    },
-    {
-      "id": "future-multiple-14",
+      "id": "nf_036",
       "type": "multiple",
-      "prompt": "¿Con qué opción te quedas si hablamos de una forma de celebrar un logro?",
+      "prompt": "¿Qué aventura te gustaría experimentar en pareja?",
+      "predictionPrompt": "¿Qué aventura le gustaría experimentar en pareja a {partnerName}?",
       "options": [
         {
           "id": "1",
-          "label": "Una carta"
+          "label": "Bucear"
         },
         {
           "id": "2",
-          "label": "Un plan juntos"
+          "label": "Escalar una montaña"
         },
         {
           "id": "3",
-          "label": "Una llamada"
+          "label": "Viajar en globo"
+        },
+        {
+          "id": "4",
+          "label": "Acampar bajo las estrellas"
         }
       ]
     },
     {
-      "id": "future-open-15",
-      "type": "open",
-      "prompt": "¿Qué se te viene a la mente cuando piensas en un fin de semana tranquilo?"
-    },
-    {
-      "id": "future-multiple-15",
+      "id": "nf_037",
       "type": "multiple",
-      "prompt": "¿Con qué opción te quedas si hablamos de un fin de semana tranquilo?",
+      "prompt": "¿Qué ciudad te gustaría visitar en una escapada romántica?",
+      "predictionPrompt": "¿Qué ciudad le gustaría visitar a {partnerName} en una escapada romántica?",
       "options": [
         {
           "id": "1",
-          "label": "Leer"
+          "label": "París"
         },
         {
           "id": "2",
+          "label": "Venecia"
+        },
+        {
+          "id": "3",
+          "label": "Nueva York"
+        },
+        {
+          "id": "4",
+          "label": "Cartagena"
+        }
+      ]
+    },
+    {
+      "id": "nf_038",
+      "type": "multiple",
+      "prompt": "¿Qué destino elegirías para unas vacaciones de lujo?",
+      "predictionPrompt": "¿Qué destino elegiría {partnerName} para unas vacaciones de lujo?",
+      "options": [
+        {
+          "id": "1",
+          "label": "Dubái"
+        },
+        {
+          "id": "2",
+          "label": "Maldivas"
+        },
+        {
+          "id": "3",
+          "label": "Bora Bora"
+        },
+        {
+          "id": "4",
+          "label": "Mónaco"
+        }
+      ]
+    },
+    {
+      "id": "nf_039",
+      "type": "multiple",
+      "prompt": "¿Qué viaje especial te gustaría hacer al menos una vez?",
+      "predictionPrompt": "¿Qué viaje especial le gustaría hacer a {partnerName} al menos una vez?",
+      "options": [
+        {
+          "id": "1",
+          "label": "Recorrer Europa en tren"
+        },
+        {
+          "id": "2",
+          "label": "Hacer un safari"
+        },
+        {
+          "id": "3",
+          "label": "Visitar Disney"
+        },
+        {
+          "id": "4",
+          "label": "Recorrer Latinoamérica"
+        }
+      ]
+    },
+    {
+      "id": "nf_040",
+      "type": "multiple",
+      "prompt": "¿Qué recuerdo te gustaría conservar de tus futuros viajes?",
+      "predictionPrompt": "¿Qué recuerdo le gustaría conservar a {partnerName} de sus futuros viajes?",
+      "options": [
+        {
+          "id": "1",
+          "label": "Fotografías"
+        },
+        {
+          "id": "2",
+          "label": "Videos"
+        },
+        {
+          "id": "3",
+          "label": "Souvenirs"
+        },
+        {
+          "id": "4",
+          "label": "Diario de viajes"
+        }
+      ]
+    },
+    {
+      "id": "nf_041",
+      "type": "multiple",
+      "prompt": "¿Cuál sería tu primera gran meta económica?",
+      "predictionPrompt": "¿Cuál sería la primera gran meta económica de {partnerName}?",
+      "options": [
+        {
+          "id": "1",
+          "label": "Comprar una casa"
+        },
+        {
+          "id": "2",
+          "label": "Comprar un vehículo"
+        },
+        {
+          "id": "3",
+          "label": "Crear un negocio"
+        },
+        {
+          "id": "4",
+          "label": "Viajar"
+        }
+      ]
+    },
+    {
+      "id": "nf_042",
+      "type": "multiple",
+      "prompt": "¿Cómo preferirías administrar el dinero en pareja?",
+      "predictionPrompt": "¿Cómo preferiría administrar el dinero en pareja {partnerName}?",
+      "options": [
+        {
+          "id": "1",
+          "label": "Todo en conjunto"
+        },
+        {
+          "id": "2",
+          "label": "Cuentas separadas"
+        },
+        {
+          "id": "3",
+          "label": "Cuenta conjunta y cuentas personales"
+        },
+        {
+          "id": "4",
+          "label": "Acordarlo según las circunstancias"
+        }
+      ]
+    },
+    {
+      "id": "nf_043",
+      "type": "multiple",
+      "prompt": "¿Qué negocio te gustaría emprender?",
+      "predictionPrompt": "¿Qué negocio le gustaría emprender a {partnerName}?",
+      "options": [
+        {
+          "id": "1",
+          "label": "Restaurante"
+        },
+        {
+          "id": "2",
+          "label": "Tienda de ropa"
+        },
+        {
+          "id": "3",
+          "label": "Empresa tecnológica"
+        },
+        {
+          "id": "4",
+          "label": "Negocio inmobiliario"
+        }
+      ]
+    },
+    {
+      "id": "nf_044",
+      "type": "multiple",
+      "prompt": "¿Qué harías si comenzaras a ganar mucho más dinero?",
+      "predictionPrompt": "¿Qué haría {partnerName} si comenzara a ganar mucho más dinero?",
+      "options": [
+        {
+          "id": "1",
+          "label": "Ahorrar"
+        },
+        {
+          "id": "2",
+          "label": "Invertir"
+        },
+        {
+          "id": "3",
+          "label": "Viajar"
+        },
+        {
+          "id": "4",
+          "label": "Mejorar su calidad de vida"
+        }
+      ]
+    },
+    {
+      "id": "nf_045",
+      "type": "multiple",
+      "prompt": "¿Qué tipo de estabilidad buscarías primero?",
+      "predictionPrompt": "¿Qué tipo de estabilidad buscaría primero {partnerName}?",
+      "options": [
+        {
+          "id": "1",
+          "label": "Económica"
+        },
+        {
+          "id": "2",
+          "label": "Laboral"
+        },
+        {
+          "id": "3",
+          "label": "Emocional"
+        },
+        {
+          "id": "4",
+          "label": "Familiar"
+        }
+      ]
+    },
+    {
+      "id": "nf_046",
+      "type": "multiple",
+      "prompt": "¿Cómo te gustaría trabajar en el futuro?",
+      "predictionPrompt": "¿Cómo le gustaría trabajar a {partnerName} en el futuro?",
+      "options": [
+        {
+          "id": "1",
+          "label": "Desde casa"
+        },
+        {
+          "id": "2",
+          "label": "En una empresa"
+        },
+        {
+          "id": "3",
+          "label": "Con un negocio propio"
+        },
+        {
+          "id": "4",
+          "label": "Viajando"
+        }
+      ]
+    },
+    {
+      "id": "nf_047",
+      "type": "multiple",
+      "prompt": "¿Qué vehículo te gustaría tener?",
+      "predictionPrompt": "¿Qué vehículo le gustaría tener a {partnerName}?",
+      "options": [
+        {
+          "id": "1",
+          "label": "Automóvil deportivo"
+        },
+        {
+          "id": "2",
+          "label": "Camioneta"
+        },
+        {
+          "id": "3",
+          "label": "Motocicleta"
+        },
+        {
+          "id": "4",
+          "label": "Automóvil compacto"
+        }
+      ]
+    },
+    {
+      "id": "nf_048",
+      "type": "multiple",
+      "prompt": "¿Qué harías si recibieras una oferta laboral en otro país?",
+      "predictionPrompt": "¿Qué haría {partnerName} si recibiera una oferta laboral en otro país?",
+      "options": [
+        {
+          "id": "1",
+          "label": "Aceptarla si podemos ir juntos"
+        },
+        {
+          "id": "2",
+          "label": "Intentar una relación a distancia"
+        },
+        {
+          "id": "3",
+          "label": "Rechazarla"
+        },
+        {
+          "id": "4",
+          "label": "Buscar una alternativa en pareja"
+        }
+      ]
+    },
+    {
+      "id": "nf_049",
+      "type": "multiple",
+      "prompt": "¿Qué te gustaría lograr antes de los 40 años?",
+      "predictionPrompt": "¿Qué le gustaría lograr a {partnerName} antes de los 40 años?",
+      "options": [
+        {
+          "id": "1",
+          "label": "Tener vivienda propia"
+        },
+        {
+          "id": "2",
+          "label": "Libertad financiera"
+        },
+        {
+          "id": "3",
+          "label": "Recorrer el mundo"
+        },
+        {
+          "id": "4",
+          "label": "Consolidar su carrera"
+        }
+      ]
+    },
+    {
+      "id": "nf_050",
+      "type": "multiple",
+      "prompt": "¿En qué preferirías invertir tus ahorros?",
+      "predictionPrompt": "¿En qué preferiría invertir sus ahorros {partnerName}?",
+      "options": [
+        {
+          "id": "1",
+          "label": "Bienes raíces"
+        },
+        {
+          "id": "2",
+          "label": "Un negocio"
+        },
+        {
+          "id": "3",
+          "label": "Educación"
+        },
+        {
+          "id": "4",
+          "label": "Inversiones financieras"
+        }
+      ]
+    },
+    {
+      "id": "nf_051",
+      "type": "multiple",
+      "prompt": "¿Cómo imaginas tu vida dentro de 20 años?",
+      "predictionPrompt": "¿Cómo imagina {partnerName} su vida dentro de 20 años?",
+      "options": [
+        {
+          "id": "1",
+          "label": "Viajando"
+        },
+        {
+          "id": "2",
+          "label": "Disfrutando su hogar"
+        },
+        {
+          "id": "3",
+          "label": "En familia"
+        },
+        {
+          "id": "4",
+          "label": "Cumpliendo nuevos proyectos"
+        }
+      ]
+    },
+    {
+      "id": "nf_052",
+      "type": "multiple",
+      "prompt": "¿Dónde te gustaría vivir durante tu jubilación?",
+      "predictionPrompt": "¿Dónde le gustaría vivir a {partnerName} durante su jubilación?",
+      "options": [
+        {
+          "id": "1",
+          "label": "Cerca del mar"
+        },
+        {
+          "id": "2",
+          "label": "En el campo"
+        },
+        {
+          "id": "3",
+          "label": "Cerca de su familia"
+        },
+        {
+          "id": "4",
+          "label": "En diferentes lugares"
+        }
+      ]
+    },
+    {
+      "id": "nf_053",
+      "type": "multiple",
+      "prompt": "¿Qué actividad te gustaría seguir haciendo en pareja cuando seas mayor?",
+      "predictionPrompt": "¿Qué actividad le gustaría seguir haciendo en pareja a {partnerName} cuando sea mayor?",
+      "options": [
+        {
+          "id": "1",
+          "label": "Bailar"
+        },
+        {
+          "id": "2",
+          "label": "Viajar"
+        },
+        {
+          "id": "3",
           "label": "Cocinar"
         },
         {
+          "id": "4",
+          "label": "Salir a caminar"
+        }
+      ]
+    },
+    {
+      "id": "nf_054",
+      "type": "multiple",
+      "prompt": "¿Qué costumbre romántica te gustaría conservar toda la vida?",
+      "predictionPrompt": "¿Qué costumbre romántica le gustaría conservar toda la vida a {partnerName}?",
+      "options": [
+        {
+          "id": "1",
+          "label": "Besos de buenos días"
+        },
+        {
+          "id": "2",
+          "label": "Citas románticas"
+        },
+        {
           "id": "3",
-          "label": "Visitar un lugar cercano"
+          "label": "Conversaciones nocturnas"
+        },
+        {
+          "id": "4",
+          "label": "Pequeños detalles"
+        }
+      ]
+    },
+    {
+      "id": "nf_055",
+      "type": "multiple",
+      "prompt": "¿Cómo te gustaría celebrar 50 años de relación?",
+      "predictionPrompt": "¿Cómo le gustaría celebrar 50 años de relación a {partnerName}?",
+      "options": [
+        {
+          "id": "1",
+          "label": "Renovando los votos"
+        },
+        {
+          "id": "2",
+          "label": "Con un gran viaje"
+        },
+        {
+          "id": "3",
+          "label": "Con una reunión familiar"
+        },
+        {
+          "id": "4",
+          "label": "Con una cena íntima"
+        }
+      ]
+    },
+    {
+      "id": "nf_056",
+      "type": "multiple",
+      "prompt": "¿Qué te gustaría que nunca cambiara en tu relación?",
+      "predictionPrompt": "¿Qué le gustaría a {partnerName} que nunca cambiara en su relación?",
+      "options": [
+        {
+          "id": "1",
+          "label": "Confianza"
+        },
+        {
+          "id": "2",
+          "label": "Sentido del humor"
+        },
+        {
+          "id": "3",
+          "label": "Complicidad"
+        },
+        {
+          "id": "4",
+          "label": "Muestras de cariño"
+        }
+      ]
+    },
+    {
+      "id": "nf_057",
+      "type": "multiple",
+      "prompt": "¿Qué te gustaría construir a lo largo de tu vida en pareja?",
+      "predictionPrompt": "¿Qué le gustaría construir a {partnerName} a lo largo de su vida en pareja?",
+      "options": [
+        {
+          "id": "1",
+          "label": "Un patrimonio"
+        },
+        {
+          "id": "2",
+          "label": "Una familia"
+        },
+        {
+          "id": "3",
+          "label": "Muchos recuerdos"
+        },
+        {
+          "id": "4",
+          "label": "Proyectos compartidos"
+        }
+      ]
+    },
+    {
+      "id": "nf_058",
+      "type": "multiple",
+      "prompt": "¿Cómo te gustaría que los demás recordaran tu relación?",
+      "predictionPrompt": "¿Cómo le gustaría a {partnerName} que los demás recordaran su relación?",
+      "options": [
+        {
+          "id": "1",
+          "label": "Divertida"
+        },
+        {
+          "id": "2",
+          "label": "Unida"
+        },
+        {
+          "id": "3",
+          "label": "Aventurera"
+        },
+        {
+          "id": "4",
+          "label": "Perseverante"
+        }
+      ]
+    },
+    {
+      "id": "nf_059",
+      "type": "multiple",
+      "prompt": "¿A qué te gustaría dedicar tu tiempo libre cuando te jubiles?",
+      "predictionPrompt": "¿A qué le gustaría dedicar su tiempo libre a {partnerName} cuando se jubile?",
+      "options": [
+        {
+          "id": "1",
+          "label": "Viajar"
+        },
+        {
+          "id": "2",
+          "label": "Disfrutar la naturaleza"
+        },
+        {
+          "id": "3",
+          "label": "Aprender nuevos pasatiempos"
+        },
+        {
+          "id": "4",
+          "label": "Compartir con la familia"
+        }
+      ]
+    },
+    {
+      "id": "nf_060",
+      "type": "multiple",
+      "prompt": "¿Cuál sería tu mayor sueño al llegar a la vejez en pareja?",
+      "predictionPrompt": "¿Cuál sería el mayor sueño de {partnerName} al llegar a la vejez en pareja?",
+      "options": [
+        {
+          "id": "1",
+          "label": "Haber recorrido el mundo"
+        },
+        {
+          "id": "2",
+          "label": "Tener una familia unida"
+        },
+        {
+          "id": "3",
+          "label": "Vivir sin preocupaciones económicas"
+        },
+        {
+          "id": "4",
+          "label": "Seguir igual de enamorados"
         }
       ]
     }

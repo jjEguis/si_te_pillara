@@ -91,13 +91,14 @@ type Invitation struct {
 }
 
 type Question struct {
-	ID         uuid.UUID
-	CategoryID uuid.UUID
-	Slug       string
-	Version    int32
-	Prompt     string
-	Type       string
-	Active     bool
+	ID               uuid.UUID
+	CategoryID       uuid.UUID
+	Slug             string
+	Version          int32
+	Prompt           string
+	Type             string
+	Active           bool
+	PredictionPrompt sql.NullString
 }
 
 type QuestionOption struct {

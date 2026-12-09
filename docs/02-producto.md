@@ -4,13 +4,13 @@
 
 Inicio, exploración, juego competitivo local y remoto, perfil, vinculación, historial y resultados. Sin chat, pagos, ranking global ni preguntas generadas por IA. La app es gratuita inicialmente. La pregunta diaria queda para una fase posterior. El registro se usa para jugar en línea y retomar el progreso.
 
-Las categorías son Nuestra historia, ¿Cuánto me conoces?, Preguntas trampa, Nuestro futuro, Sin filtros y Conexión profunda. Hay preguntas abiertas y de selección múltiple. El resultado no es una medida psicológica de la relación. En línea se puede elegir una categoría o dejar que la ruleta elija una para toda la partida. La ruleta prioriza las categorías disponibles que aún no salieron para la pareja y después las que llevan más tiempo sin salir.
+Las categorías son Nuestra historia, ¿Cuánto me conoces?, Preguntas trampa, Nuestro futuro, Sin filtros y Conexión profunda. Las partidas nuevas usan preguntas de selección múltiple. Sin filtros está indicada para mayores de 18 años. El resultado no es una medida psicológica de la relación. En línea se puede elegir una categoría o dejar que la ruleta elija una para toda la partida. La ruleta prioriza las categorías disponibles que aún no salieron para la pareja y después las que llevan más tiempo sin salir.
 
 ## Partidas nuevas
 
 Todas las partidas tienen 10 rondas con las mismas preguntas para ambas personas. Cada persona confirma sus respuestas sobre sí misma a su ritmo. Cuando ambas terminan, cada una adivina las respuestas de su pareja, también a su ritmo. La app conserva cada confirmación. En línea se puede volver desde la tarjeta de **Pareja**, que indica qué hacer o quién sigue jugando.
 
-Al terminar las predicciones se revelan las respuestas. La selección múltiple se corrige al comparar opciones. En las preguntas abiertas, quien dio la respuesta original decide si la predicción fue equivalente. Cada acierto suma un punto a quien adivinó. Gana quien tiene más puntos y los totales iguales producen un empate. Se muestra primero el marcador y se puede abrir el detalle o iniciar una revancha.
+Al terminar las predicciones se revelan las respuestas. La selección múltiple se corrige al comparar opciones. En partidas anteriores con preguntas abiertas, quien dio la respuesta original decide si la predicción fue equivalente. Cada acierto suma un punto a quien adivinó. Gana quien tiene más puntos y los totales iguales producen un empate. Se muestra primero el marcador y se puede abrir el detalle o iniciar una revancha.
 
 En la fase de respuestas se puede omitir una pregunta para ambos jugadores. En local también se puede omitir durante las predicciones. El marcador refleja las oportunidades válidas y las omisiones. Si se omiten todas, el resumen indica que no hay un resultado competitivo. Abandonar cierra la partida y no cuenta como una derrota. Las partidas creadas antes del cambio conservan sus reglas y duración originales.
 

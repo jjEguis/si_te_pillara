@@ -25,10 +25,15 @@ class GameCategory {
 }
 
 sealed class CatalogQuestion {
-  const CatalogQuestion({required this.id, required this.prompt});
+  const CatalogQuestion({
+    required this.id,
+    required this.prompt,
+    this.predictionPrompt,
+  });
 
   final String id;
   final String prompt;
+  final String? predictionPrompt;
 }
 
 final class OpenQuestion extends CatalogQuestion {
@@ -39,6 +44,7 @@ final class MultipleChoiceQuestion extends CatalogQuestion {
   const MultipleChoiceQuestion({
     required super.id,
     required super.prompt,
+    super.predictionPrompt,
     required this.options,
   });
 
@@ -57,3 +63,16 @@ abstract interface class CatalogRepository {
 
   Future<List<CatalogQuestion>> loadQuestions(CategoryId category);
 }
+
+final _playerPlaceholders = RegExp(
+  r'\{(partnerName|respondentName|otherPlayerName)\}',
+);
+
+String renderQuestionText(
+  String template, {
+  String respondent = 'quien responde',
+  String otherPlayer = 'su pareja',
+}) => template.replaceAllMapped(
+  _playerPlaceholders,
+  (match) => match[1] == 'otherPlayerName' ? otherPlayer : respondent,
+);

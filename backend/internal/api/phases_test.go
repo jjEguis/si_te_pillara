@@ -14,6 +14,7 @@ import (
 
 func TestOnlinePhasesWithPostgreSQL(t *testing.T) {
 	db := testDatabase(t)
+	restoreMixedHistoryForTest(t, db)
 	h := api.New(db)
 	a := register(t, h, "phase-a@example.test").AccessToken
 	b := register(t, h, "phase-b@example.test").AccessToken
@@ -175,5 +176,89 @@ func TestRouletteRotationAndSkip(t *testing.T) {
 	}
 	if final := get(b); final.Status != "COMPLETED" || final.SkippedRounds != 10 || final.PlayedRounds != 0 || len(final.Details) != 0 || final.Version <= old.Version || final.WinnerID != nil || final.Tied {
 		t.Fatalf("all skipped should end for both without a score: %+v", final)
+	}
+}
+
+func TestOfficialQuestionsInOnlinePhases(t *testing.T) {
+	db := testDatabase(t)
+	// Keep exactly ten eligible questions so the role-sensitive question is always drawn.
+	if _, err := db.ExecContext(t.Context(), `UPDATE questions SET active = false
+		WHERE category_id = (SELECT id FROM categories WHERE slug = 'history')
+		  AND slug NOT BETWEEN 'nh_002' AND 'nh_011'`); err != nil {
+		t.Fatal(err)
+	}
+
+	h := api.New(db)
+	ana := register(t, h, "official-ana@example.test").AccessToken
+	response := request(h, "POST", "/v1/auth/register", "", map[string]string{
+		"email": "official-luis@example.test", "password": password, "displayName": "Luis",
+	})
+	status(t, response, 201)
+	luis := read[session](t, response).AccessToken
+	status(t, request(h, "POST", "/v1/couples/join", luis, map[string]string{"code": invite(t, h, ana)}), 200)
+	category := read[struct{ Categories []catalog.Category }](t, request(h, "GET", "/v1/categories", "", nil)).Categories[0]
+	response = remoteRequest(h, "POST", "/v1/games", ana, "create-official", games.CreateInput{CategoryID: category.ID})
+	status(t, response, 201)
+	game := read[games.Snapshot](t, response)
+	if game.QuestionType != "multiple" || game.QuestionCount != 10 {
+		t.Fatalf("unexpected official game: %+v", game)
+	}
+	path := "/v1/games/" + game.GameID.String()
+	status(t, remoteRequest(h, "POST", path+"/join", luis, "join-official", nil), 200)
+
+	const personal = "¿Quién dio el primer paso?"
+	optionIDs := make(map[string]uuid.UUID)
+	for _, phase := range []string{"ANSWER", "PREDICT"} {
+		for _, player := range []struct{ token, name, partner string }{{ana, "Ana", "Luis"}, {luis, "Luis", "Ana"}} {
+			subject, other, prompt := player.name, player.partner, personal
+			if phase == "PREDICT" {
+				subject, other = other, subject
+				prompt = "¿Quién cree " + subject + " que dio el primer paso?"
+			}
+
+			found := false
+			for range 10 {
+				response := request(h, "GET", path, player.token, nil)
+				status(t, response, 200)
+				current := read[games.Snapshot](t, response)
+				turn := current.Turn
+				if current.Phase != phase || turn == nil || len(turn.Options) != 4 || turn.Reveal != nil {
+					t.Fatalf("unexpected turn in %s: %+v", phase, turn)
+				}
+				first := turn.Options[0]
+				if turn.Prompt == prompt {
+					found = true
+					if first.Label != other || turn.Options[1].Label != subject {
+						t.Fatalf("unexpected rendered options in %s: %+v", phase, turn.Options)
+					}
+					if phase == "ANSWER" {
+						optionIDs[subject] = first.ID
+					} else if first.ID != optionIDs[subject] {
+						t.Fatal("the displayed option changed identity between phases")
+					}
+				}
+				status(t, remoteRequest(h, "POST", path+"/turns/"+turn.ID.String()+"/answers",
+					player.token, uuid.NewString(), map[string]uuid.UUID{"optionId": first.ID}), 200)
+			}
+			if !found {
+				t.Fatalf("missing prompt %q in %s", prompt, phase)
+			}
+		}
+	}
+
+	response = request(h, "GET", path, ana, nil)
+	status(t, response, 200)
+	final := read[games.Snapshot](t, response)
+	if final.Phase != "RESULTS" || !final.Tied || final.Players[0].Score != 10 || final.Players[1].Score != 10 {
+		t.Fatalf("unexpected official game result: %+v", final)
+	}
+	labels := make(map[string]bool)
+	for _, detail := range final.Details {
+		if detail.Prompt == personal && detail.Answer == detail.Prediction {
+			labels[detail.Answer] = true
+		}
+	}
+	if len(labels) != 2 || !labels["Ana"] || !labels["Luis"] {
+		t.Fatalf("unexpected rendered result labels: %v", labels)
 	}
 }

@@ -144,7 +144,6 @@ GoRouter buildRouter(CatalogRepository catalog) {
             online: online,
             startOnline: state.uri.queryParameters['online'] == '1',
             startRoulette: state.uri.queryParameters['roulette'] == '1',
-            initialKind: state.uri.queryParameters['kind'],
             onPair: () => context.goNamed('couple'),
             onRemote: (game) =>
                 context.goNamed('game-remote', pathParameters: {'id': game.id}),
