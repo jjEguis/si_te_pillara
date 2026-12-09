@@ -60,6 +60,12 @@ class _LocalGamePageState extends State<LocalGamePage> {
         TurnStage.completed || TurnStage.abandoned => 'Partida',
       },
       onBack: widget.onExit,
+      subtitle: switch (stage) {
+        TurnStage.answer ||
+        TurnStage.guess ||
+        TurnStage.reveal => game.categoryTitle,
+        _ => null,
+      },
       progress: stage == TurnStage.answer || stage == TurnStage.guess
           ? game.round / game.total
           : null,

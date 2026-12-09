@@ -164,7 +164,7 @@ class _HeroPhoto extends StatelessWidget {
           Colors.black,
           Colors.transparent,
         ],
-        stops: [0, .26, .47, .74, 1],
+        stops: [0, .22, .40, .80, 1],
       ).createShader(bounds),
       child: Image.asset(
         'assets/images/couple-hero.webp',
@@ -291,8 +291,8 @@ class _AuroraLight extends CustomPainter {
         center: Alignment(-.31 + .07 * drift, -.27 + .07 * drift),
         radius: .29,
         colors: const [
-          Color(0x668a4e9b),
-          Color(0x24865596),
+          Color(0x998a4e9b),
+          Color(0x3d865596),
           Colors.transparent,
         ],
       ).createShader(bounds);
@@ -300,7 +300,7 @@ class _AuroraLight extends CustomPainter {
     paint.shader = RadialGradient(
       center: Alignment(.35 - .06 * drift, .3 - .05 * drift),
       radius: .28,
-      colors: const [Color(0x62a74a6a), Color(0x279e4a78), Colors.transparent],
+      colors: const [Color(0x8fa74a6a), Color(0x409e4a78), Colors.transparent],
     ).createShader(bounds);
     canvas.drawRect(bounds, paint);
     canvas.restore();

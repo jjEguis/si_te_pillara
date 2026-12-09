@@ -9,6 +9,7 @@ class GameFrame extends StatelessWidget {
     required this.title,
     required this.onBack,
     required this.child,
+    this.subtitle,
     this.progress,
     this.steps,
     this.progressGroup,
@@ -17,6 +18,7 @@ class GameFrame extends StatelessWidget {
   });
 
   final String title;
+  final String? subtitle;
   final VoidCallback onBack;
   final Widget child;
   final double? progress;
@@ -60,11 +62,32 @@ class GameFrame extends StatelessWidget {
                           padding: const EdgeInsets.symmetric(horizontal: 48),
                           child: Semantics(
                             header: true,
-                            child: Text(
-                              title,
-                              textAlign: TextAlign.center,
-                              style: Theme.of(context).textTheme.displaySmall
-                                  ?.copyWith(fontSize: 27, letterSpacing: -.8),
+                            child: Column(
+                              children: [
+                                Text(
+                                  title,
+                                  textAlign: TextAlign.center,
+                                  style: Theme.of(context)
+                                      .textTheme
+                                      .displaySmall
+                                      ?.copyWith(
+                                        fontSize: 27,
+                                        letterSpacing: -.8,
+                                      ),
+                                ),
+                                if (subtitle case final String value)
+                                  Padding(
+                                    padding: const EdgeInsets.only(top: 2),
+                                    child: Text(
+                                      value,
+                                      textAlign: TextAlign.center,
+                                      style: const TextStyle(
+                                        color: PillaraTokens.muted,
+                                        fontSize: 12,
+                                      ),
+                                    ),
+                                  ),
+                              ],
                             ),
                           ),
                         ),

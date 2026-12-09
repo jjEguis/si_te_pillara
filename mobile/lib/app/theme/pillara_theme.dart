@@ -24,12 +24,12 @@ class PillaraTokens extends ThemeExtension<PillaraTokens> {
   static const optionGlass = LinearGradient(
     begin: Alignment.topLeft,
     end: Alignment.bottomRight,
-    colors: [Color(0xe8413142), Color(0xd8241a28), Color(0xe23a2739)],
+    colors: [Color(0xef4c3447), Color(0xe02b1e2d), Color(0xed472e42)],
   );
   static const selectionGlass = LinearGradient(
     begin: Alignment.topLeft,
     end: Alignment.bottomRight,
-    colors: [Color(0xff704351), Color(0xff48263e), Color(0xff75475b)],
+    colors: [Color(0xff8a5165), Color(0xff5c3050), Color(0xff8f5670)],
   );
 
   static const microMotion = Duration(milliseconds: 180);
@@ -41,7 +41,7 @@ class PillaraTokens extends ThemeExtension<PillaraTokens> {
   static const glassElevated = LinearGradient(
     begin: Alignment.topLeft,
     end: Alignment.bottomRight,
-    colors: [Color(0xd9443044), Color(0xd7251b27), Color(0xda352337)],
+    colors: [Color(0xea4e3549), Color(0xe02f2232), Color(0xe8452c41)],
     stops: [0, .56, 1],
   );
   static const heroAction = LinearGradient(

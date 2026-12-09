@@ -14,20 +14,34 @@ class AmbientBackground extends StatelessWidget {
     decoration: const BoxDecoration(
       color: PillaraTokens.background,
       gradient: RadialGradient(
-        center: Alignment(-1.08, 0.4),
-        radius: 1.38,
-        colors: [Color(0xff2a1822), PillaraTokens.background],
+        center: Alignment(-.92, -.86),
+        radius: 1.55,
+        colors: [
+          Color(0xff54263f),
+          Color(0xff2c1626),
+          PillaraTokens.background,
+        ],
+        stops: [0, .46, 1],
       ),
     ),
     child: DecoratedBox(
       decoration: const BoxDecoration(
         gradient: RadialGradient(
-          center: Alignment(1.03, 0.96),
-          radius: .82,
-          colors: [Color(0x70582c49), Color(0x00582c49)],
+          center: Alignment(1.03, .96),
+          radius: .92,
+          colors: [Color(0x9a74356f), Color(0x0074356f)],
         ),
       ),
-      child: child,
+      child: DecoratedBox(
+        decoration: const BoxDecoration(
+          gradient: RadialGradient(
+            center: Alignment(.1, .2),
+            radius: .9,
+            colors: [Color(0x554d1f3d), Color(0x004d1f3d)],
+          ),
+        ),
+        child: child,
+      ),
     ),
   );
 }
