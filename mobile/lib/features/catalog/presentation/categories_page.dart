@@ -9,13 +9,11 @@ import 'category_card.dart';
 class CategoriesPage extends StatefulWidget {
   const CategoriesPage({
     required this.repository,
-    required this.onBack,
     required this.onPlay,
     super.key,
   });
 
   final CatalogRepository repository;
-  final VoidCallback onBack;
   final ValueChanged<CategoryId> onPlay;
 
   @override
@@ -38,34 +36,14 @@ class _CategoriesPageState extends State<CategoriesPage> {
         child: ListView(
           padding: EdgeInsets.fromLTRB(inset, 48, inset, 18),
           children: [
-            Stack(
-              alignment: Alignment.center,
-              children: [
-                Align(
-                  alignment: Alignment.centerLeft,
-                  child: IconButton(
-                    onPressed: widget.onBack,
-                    icon: const Icon(Icons.arrow_back_rounded),
-                    tooltip: 'Volver a Inicio',
-                    style: IconButton.styleFrom(
-                      minimumSize: const Size.square(48),
-                      visualDensity: VisualDensity.standard,
-                    ),
-                  ),
-                ),
-                Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 48),
-                  child: Semantics(
-                    header: true,
-                    child: Text(
-                      'Categorías',
-                      textAlign: TextAlign.center,
-                      style: Theme.of(context).textTheme.displaySmall
-                          ?.copyWith(fontSize: 36),
-                    ),
-                  ),
-                ),
-              ],
+            Semantics(
+              header: true,
+              child: Text(
+                'Categorías',
+                textAlign: TextAlign.center,
+                style: Theme.of(context).textTheme.displaySmall
+                    ?.copyWith(fontSize: 36),
+              ),
             ),
             const SizedBox(height: 6),
             Text(

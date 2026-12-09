@@ -493,11 +493,7 @@ void main() {
       MaterialApp(
         theme: pillaraTheme(),
         home: Scaffold(
-          body: CategoriesPage(
-            repository: catalog,
-            onBack: () {},
-            onPlay: (_) {},
-          ),
+          body: CategoriesPage(repository: catalog, onPlay: (_) {}),
         ),
       ),
     );

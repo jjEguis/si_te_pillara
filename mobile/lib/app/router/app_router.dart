@@ -56,7 +56,6 @@ GoRouter buildRouter(CatalogRepository catalog) {
               key: state.pageKey,
               child: CategoriesPage(
                 repository: catalog,
-                onBack: () => context.goNamed('home'),
                 onPlay: (category) => context.goNamed(
                   'game-setup',
                   queryParameters: {'category': category.name},
