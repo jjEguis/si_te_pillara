@@ -25,7 +25,7 @@ func (s Service) Bind(router chi.Router) {
 	router.Get("/games/{id}", s.get)
 	router.Post("/games/{id}/join", s.command("join"))
 	router.Post("/games/{id}/cancel", s.command("cancel"))
-	for segment, action := range map[string]string{"answers": "answer", "skip": "skip", "validate": "validate", "ack": "ack"} {
+	for segment, action := range map[string]string{"answers": "answer", "validate": "validate", "ack": "ack"} {
 		router.Post("/games/{id}/turns/{turnId}/"+segment, s.command(action))
 	}
 	router.Get("/statistics/me", s.stats)

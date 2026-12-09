@@ -138,12 +138,34 @@ func TestRemoteGameWithPostgreSQL(t *testing.T) {
 	}
 	status(t, command(turn.ID, "ack", a, "ack-1-partner-a", nil), 200)
 	status(t, command(turn.ID, "ack", b, "ack-1-partner-b", nil), 200)
-	mirror := get(a).Turn
-	status(t, command(mirror.ID, "skip", b, "skip-mirror-1", nil), 200)
-	status(t, command(mirror.ID, "skip", b, "skip-mirror-1", nil), 200)
+	// Juega un turno completo con los dos jugadores.
+	play := func() {
+		t.Helper()
+		snap := get(a)
+		if snap.Turn == nil {
+			t.Fatal("expected a turn")
+		}
+		current := snap.Turn
+		subject, predictor := a, b
+		if current.Role == "predictor" {
+			subject, predictor = b, a
+		}
+		if current.Type == "open" {
+			status(t, command(current.ID, "answers", subject, uuid.NewString(), map[string]string{"answerText": "Una respuesta"}), 200)
+			status(t, command(current.ID, "answers", predictor, uuid.NewString(), map[string]string{"answerText": "Otra respuesta"}), 200)
+			status(t, command(current.ID, "validate", subject, uuid.NewString(), map[string]bool{"accepted": false}), 200)
+		} else {
+			option := map[string]any{"optionId": current.Options[0].ID}
+			status(t, command(current.ID, "answers", subject, uuid.NewString(), option), 200)
+			status(t, command(current.ID, "answers", predictor, uuid.NewString(), option), 200)
+		}
+		status(t, command(current.ID, "ack", a, uuid.NewString(), nil), 200)
+		status(t, command(current.ID, "ack", b, uuid.NewString(), nil), 200)
+	}
+	play()
 	snap = get(a)
-	if snap.Turn.Ordinal != 2 || snap.SkippedRounds != 1 || snap.Players[1].Score != 0 || snap.Turn.Type != "open" {
-		t.Fatal("mirror skip was not atomic")
+	if snap.Turn.Ordinal != 2 || snap.Turn.Type != "open" {
+		t.Fatalf("unexpected turn after the mirror: %+v", snap.Turn)
 	}
 	free := snap.Turn
 	both := concurrent(
@@ -165,20 +187,19 @@ func TestRemoteGameWithPostgreSQL(t *testing.T) {
 	}
 	h = api.New(db)
 	snap = get(b)
-	if snap.Turn.Ordinal != 3 || snap.Turn.Reveal != nil || snap.Players[1].Score != 1 {
-		t.Fatal("persisted state not recovered")
+	if snap.Turn.Ordinal != 3 || snap.Turn.Reveal != nil || snap.Players[1].Score != 2 {
+		t.Fatalf("persisted state not recovered: %+v", snap)
 	}
-	for i := 0; i < 4; i++ {
-		next := get(a).Turn
-		status(t, command(next.ID, "skip", a, uuid.NewString(), nil), 200)
+	for i := 0; i < 10 && get(a).Status != "COMPLETED"; i++ {
+		play()
 	}
 	snap = get(a)
-	if snap.Status != "COMPLETED" || snap.Turn != nil || snap.SkippedRounds != 5 || snap.Players[1].Score != 0 {
+	if snap.Status != "COMPLETED" || snap.Turn != nil || snap.PlayedRounds != 5 {
 		t.Fatalf("invalid terminal snapshot: %+v", snap)
 	}
 	score := request(h, "GET", "/v1/statistics/me", b, nil)
 	status(t, score, 200)
-	if got := read[games.Stats](t, score); got.Matches != 1 || got.Opportunities != 0 || got.OwnWins != 0 {
+	if got := read[games.Stats](t, score); got.Matches != 1 || got.Opportunities != 10 {
 		t.Fatalf("invalid totals: %+v", got)
 	}
 	history := request(h, "GET", "/v1/games?status=completed&limit=1", a, nil)

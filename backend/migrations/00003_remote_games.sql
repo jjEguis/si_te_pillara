@@ -29,7 +29,7 @@ CREATE TABLE turns (
     ordinal integer NOT NULL CHECK (ordinal BETWEEN 0 AND 29),
     subject_id uuid NOT NULL,
     predictor_id uuid NOT NULL,
-    status text NOT NULL DEFAULT 'PENDING' CHECK (status IN ('PENDING', 'OPEN', 'REVEALED', 'ADVANCED', 'SKIPPED')),
+    status text NOT NULL DEFAULT 'PENDING' CHECK (status IN ('PENDING', 'OPEN', 'REVEALED', 'ADVANCED')),
     accepted boolean,
     CHECK (subject_id <> predictor_id),
     UNIQUE (game_id, ordinal),
@@ -59,7 +59,7 @@ CREATE TABLE score_events (
     user_id uuid NOT NULL REFERENCES users(id),
     delta integer NOT NULL,
     reason text NOT NULL,
-    CHECK ((reason = 'correct' AND delta = 1) OR (reason = 'mirror_skip' AND delta = -1)),
+    CHECK (reason = 'correct' AND delta = 1),
     PRIMARY KEY (turn_id, user_id, reason)
 );
 

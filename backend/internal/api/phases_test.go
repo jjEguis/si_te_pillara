@@ -131,7 +131,7 @@ func TestOnlinePhasesWithPostgreSQL(t *testing.T) {
 	}
 }
 
-func TestRouletteRotationAndSkip(t *testing.T) {
+func TestRouletteRotation(t *testing.T) {
 	db := testDatabase(t)
 	h := api.New(db)
 	a := register(t, h, "roulette-a@example.test").AccessToken
@@ -160,22 +160,6 @@ func TestRouletteRotationAndSkip(t *testing.T) {
 	}
 	if again := spin("next-roulette"); again.CategoryID != first.CategoryID {
 		t.Fatal("wheel did not prioritize the least recent category")
-	}
-	path := "/v1/games/" + first.GameID.String()
-	status(t, remoteRequest(h, "POST", path+"/join", b, "join-roulette", nil), 200)
-	get := func(player string) games.Snapshot {
-		t.Helper()
-		response := request(h, "GET", path, player, nil)
-		status(t, response, 200)
-		return read[games.Snapshot](t, response)
-	}
-	old := get(a)
-	for range 10 {
-		g := get(a)
-		status(t, remoteRequest(h, "POST", path+"/turns/"+g.Turn.ID.String()+"/skip", a, uuid.NewString(), nil), 200)
-	}
-	if final := get(b); final.Status != "COMPLETED" || final.SkippedRounds != 10 || final.PlayedRounds != 0 || len(final.Details) != 0 || final.Version <= old.Version || final.WinnerID != nil || final.Tied {
-		t.Fatalf("all skipped should end for both without a score: %+v", final)
 	}
 }
 

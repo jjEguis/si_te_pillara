@@ -13,13 +13,13 @@ import (
 func phaseRules(phase string) (role, included, submitted string) {
 	switch phase {
 	case answerPhase:
-		return "t.subject_id", "true", `t.status='SKIPPED' OR EXISTS (
+		return "t.subject_id", "true", `EXISTS (
 SELECT 1 FROM answers a WHERE a.turn_id=t.id AND a.user_id=t.subject_id)`
 	case predictPhase:
-		return "t.predictor_id", "true", `t.status='SKIPPED' OR EXISTS (
+		return "t.predictor_id", "true", `EXISTS (
 SELECT 1 FROM answers a WHERE a.turn_id=t.id AND a.user_id=t.predictor_id)`
 	default:
-		return "t.subject_id", "q.type='open' AND t.status<>'SKIPPED'", "t.accepted IS NOT NULL"
+		return "t.subject_id", "q.type='open'", "t.accepted IS NOT NULL"
 	}
 }
 
@@ -50,7 +50,7 @@ AND (`+included+`) AND NOT (`+submitted+`) ORDER BY t.ordinal LIMIT 1`, g.GameID
 
 func applyPhaseCommand(ctx context.Context, tx *sql.Tx, g *gameRow, viewer uuid.UUID, c Command) (bool, error) {
 	allowed := (c.Action == "answer" && (g.Phase == answerPhase || g.Phase == predictPhase)) ||
-		(c.Action == "skip" && g.Phase == answerPhase) || (c.Action == "validate" && g.Phase == reviewPhase)
+		(c.Action == "validate" && g.Phase == reviewPhase)
 	if !allowed {
 		return false, closed
 	}
@@ -67,14 +67,6 @@ func applyPhaseCommand(ctx context.Context, tx *sql.Tx, g *gameRow, viewer uuid.
 		changed, err = recordAnswer(ctx, tx, t, viewer, c)
 	case "validate":
 		changed, err = validate(ctx, tx, *g, t, viewer, c.Accepted)
-	case "skip":
-		base := t.ordinal / 2 * 2
-		if _, err = tx.ExecContext(ctx, `DELETE FROM answers a USING turns t
-WHERE a.turn_id=t.id AND t.game_id=$1 AND t.ordinal IN ($2,$2+1)`, g.GameID, base); err != nil {
-			return false, err
-		}
-		_, err = tx.ExecContext(ctx, `UPDATE turns SET status='SKIPPED' WHERE game_id=$1 AND ordinal IN ($2,$2+1)`, g.GameID, base)
-		changed = err == nil
 	}
 	if err != nil || !changed {
 		return changed, err
@@ -97,7 +89,7 @@ func advancePhase(ctx context.Context, tx *sql.Tx, g *gameRow, viewer uuid.UUID)
 			g.Phase = predictPhase
 		case predictPhase:
 			if _, err := tx.ExecContext(ctx, `UPDATE turns t SET status='REVEALED',accepted=(a.option_id=b.option_id)
-FROM answers a,answers b WHERE t.game_id=$1 AND t.status<>'SKIPPED'
+FROM answers a,answers b WHERE t.game_id=$1
 AND a.turn_id=t.id AND a.user_id=t.subject_id AND b.turn_id=t.id AND b.user_id=t.predictor_id`, g.GameID); err != nil {
 				return err
 			}

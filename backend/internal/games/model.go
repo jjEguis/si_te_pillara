@@ -93,13 +93,12 @@ type Reveal struct {
 
 type Snapshot struct {
 	Summary
-	Players       []Player       `json:"players"`
-	Turn          *Turn          `json:"turn,omitempty"`
-	PlayedRounds  int            `json:"playedRounds"`
-	SkippedRounds int            `json:"skippedRounds"`
-	Details       []ResultDetail `json:"details,omitempty"`
-	WinnerID      *uuid.UUID     `json:"winnerId,omitempty"`
-	Tied          bool           `json:"tied,omitempty"`
+	Players      []Player       `json:"players"`
+	Turn         *Turn          `json:"turn,omitempty"`
+	PlayedRounds int            `json:"playedRounds"`
+	Details      []ResultDetail `json:"details,omitempty"`
+	WinnerID     *uuid.UUID     `json:"winnerId,omitempty"`
+	Tied         bool           `json:"tied,omitempty"`
 }
 
 type ResultDetail struct {

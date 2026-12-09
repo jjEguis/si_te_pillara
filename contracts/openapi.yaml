@@ -797,53 +797,6 @@ paths:
           $ref: '#/components/responses/Error'
         default:
           $ref: '#/components/responses/Error'
-  /v1/games/{id}/turns/{turnId}/skip:
-    post:
-      operationId: skipTurn
-      tags:
-      - Partidas
-      summary: Omite la pregunta y su turno espejo
-      description: En partidas por bloques se permite durante la fase ANSWER.
-      security:
-      - bearerAuth: []
-      parameters:
-      - name: id
-        in: path
-        schema:
-          type: string
-          format: uuid
-        required: true
-      - name: turnId
-        in: path
-        schema:
-          type: string
-          format: uuid
-        required: true
-      - name: Idempotency-Key
-        in: header
-        schema:
-          type: string
-          pattern: ^[A-Za-z0-9_-]{8,128}$
-        required: false
-      responses:
-        '200':
-          description: Solicitud completada.
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/GameSnapshot'
-        '400':
-          $ref: '#/components/responses/Error'
-        '401':
-          $ref: '#/components/responses/Error'
-        '403':
-          $ref: '#/components/responses/Error'
-        '404':
-          $ref: '#/components/responses/Error'
-        '409':
-          $ref: '#/components/responses/Error'
-        default:
-          $ref: '#/components/responses/Error'
   /v1/statistics/me:
     get:
       operationId: coupleStatistics
@@ -1340,9 +1293,6 @@ components:
         playedRounds:
           type: integer
           minimum: 0
-        skippedRounds:
-          type: integer
-          minimum: 0
       required:
       - gameId
       - categoryId
@@ -1356,7 +1306,6 @@ components:
       - createdAt
       - players
       - playedRounds
-      - skippedRounds
     GamePhase:
       type: string
       description: Solo aparece en partidas por bloques.

@@ -195,9 +195,8 @@ func snapshot(ctx context.Context, tx *sql.Tx, g gameRow, viewer uuid.UUID) (Sna
 		return result, err
 	}
 	result.Players = players
-	err = tx.QueryRowContext(ctx, `SELECT count(*) FILTER (WHERE status='ADVANCED')/2,
-count(*) FILTER (WHERE status='SKIPPED')/2 FROM turns WHERE game_id=$1`, g.GameID).
-		Scan(&result.PlayedRounds, &result.SkippedRounds)
+	err = tx.QueryRowContext(ctx, `SELECT count(*) FILTER (WHERE status='ADVANCED')/2 FROM turns WHERE game_id=$1`, g.GameID).
+		Scan(&result.PlayedRounds)
 	if err != nil {
 		return result, err
 	}
