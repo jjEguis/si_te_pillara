@@ -139,6 +139,25 @@ class _GameSetupPageState extends State<GameSetupPage> {
     }
   }
 
+  Future<void> _spinLocal(List<_SetupCategory> sectors) async {
+    if (_starting || sectors.isEmpty) return;
+    final target = math.Random().nextInt(sectors.length);
+    setState(() {
+      _starting = true;
+      _spinning = true;
+      _error = null;
+      _landed = null;
+    });
+    await _wheelKey.currentState?.spinTo(target);
+    if (!mounted) return;
+    setState(() {
+      _spinning = false;
+      _starting = false;
+      _landed = sectors[target].title;
+      _category = sectors[target].id;
+    });
+  }
+
   Future<void> _start(_SetupCategory selected) async {
     if (_starting) return;
     final category = selected.id;
@@ -284,22 +303,20 @@ class _GameSetupPageState extends State<GameSetupPage> {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
-                    if (_online) ...[
-                      SlidingSegments<bool>(
-                        options: const [
-                          (value: false, label: 'Elegir categoría'),
-                          (value: true, label: 'Ruleta'),
-                        ],
-                        selected: false,
-                        onSelect: _starting
-                            ? null
-                            : (roulette) => setState(() {
-                                _roulette = roulette;
-                                _error = null;
-                              }),
-                      ),
-                      const SizedBox(height: 16),
-                    ],
+                    SlidingSegments<bool>(
+                      options: const [
+                        (value: false, label: 'Elegir categoría'),
+                        (value: true, label: 'Ruleta'),
+                      ],
+                      selected: false,
+                      onSelect: _starting
+                          ? null
+                          : (roulette) => setState(() {
+                              _roulette = roulette;
+                              _error = null;
+                            }),
+                    ),
+                    const SizedBox(height: 16),
                     DropdownButtonFormField<CategoryId>(
                       key: ValueKey((selected!.id, _online)),
                       initialValue: selected.id,
@@ -496,7 +513,7 @@ class _GameSetupPageState extends State<GameSetupPage> {
                       ),
                     ),
                   SizedBox(height: wheelSpacing),
-                  if (_landed case final String title)
+                  if (_landed case final String title) ...[
                     Semantics(
                       liveRegion: true,
                       child: Text(
@@ -504,8 +521,16 @@ class _GameSetupPageState extends State<GameSetupPage> {
                         textAlign: TextAlign.center,
                         style: Theme.of(context).textTheme.titleMedium,
                       ),
-                    )
-                  else
+                    ),
+                    if (!_online) ...[
+                      const SizedBox(height: 14),
+                      PillButton(
+                        label: 'Usar esta categoría',
+                        primary: true,
+                        onPressed: _closeRoulette,
+                      ),
+                    ],
+                  ] else
                     Semantics(
                       liveRegion: _starting,
                       child: PillButton(
@@ -518,7 +543,9 @@ class _GameSetupPageState extends State<GameSetupPage> {
                         primary: true,
                         onPressed: _starting
                             ? null
-                            : () => _createRemote(null, sectors: sectors),
+                            : () => _online
+                                  ? _createRemote(null, sectors: sectors)
+                                  : _spinLocal(sectors),
                       ),
                     ),
                 ],

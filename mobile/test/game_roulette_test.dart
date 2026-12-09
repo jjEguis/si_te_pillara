@@ -159,6 +159,51 @@ void main() {
     expect(find.text(_title), findsOneWidget);
   });
 
+  testWidgets('local roulette picks a category and returns to the setup', (
+    tester,
+  ) async {
+    final started = <LocalGame>[];
+    final categories = await AssetCatalogRepository().loadCategories();
+    final titles = {for (final category in categories) category.title};
+    await tester.pumpWidget(
+      MaterialApp(
+        theme: pillaraTheme(),
+        home: GameSetupPage(
+          repository: AssetCatalogRepository(),
+          online: _Remote(),
+          onBack: () {},
+          onPair: () {},
+          onStart: started.add,
+          onRemote: (_) {},
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    await tester.ensureVisible(find.text('Ruleta'));
+    await tester.tap(find.text('Ruleta'));
+    await tester.pumpAndSettle();
+    expect(find.text('Ruleta de categorías'), findsOneWidget);
+
+    await tester.ensureVisible(find.text('Girar ruleta'));
+    await tester.tap(find.text('Girar ruleta'));
+    await tester.pumpAndSettle();
+    final landed = titles.firstWhere(
+      (title) => find.text(title).evaluate().isNotEmpty,
+    );
+    expect(find.text('Usar esta categoría'), findsOneWidget);
+
+    await tester.tap(find.text('Usar esta categoría'));
+    await tester.pumpAndSettle();
+    expect(find.text('Nueva partida'), findsOneWidget);
+
+    await tester.ensureVisible(find.text('Comenzar'));
+    await tester.tap(find.text('Comenzar'));
+    await tester.pumpAndSettle();
+    expect(started.single.categoryTitle, landed);
+    expect(tester.takeException(), isNull);
+  });
+
   testWidgets('has a return to the online setup at 200% text on a phone', (
     tester,
   ) async {
