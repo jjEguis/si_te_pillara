@@ -4,6 +4,7 @@ import '../../../app/theme/pillara_theme.dart';
 import '../../../shared/widgets/design_widgets.dart';
 import '../../../shared/widgets/sliding_segments.dart';
 import '../domain/catalog.dart';
+import 'category_art.dart';
 import 'category_card.dart';
 
 class CategoriesPage extends StatefulWidget {
@@ -215,7 +216,18 @@ class _CategoryPreview extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          Text(category.title, style: Theme.of(context).textTheme.titleLarge),
+          Row(
+            children: [
+              CategoryEmblem(category: category.id, size: 72),
+              const SizedBox(width: 14),
+              Expanded(
+                child: Text(
+                  category.title,
+                  style: Theme.of(context).textTheme.titleLarge,
+                ),
+              ),
+            ],
+          ),
           const SizedBox(height: 6),
           const Text('Preguntas de ejemplo'),
           const SizedBox(height: 16),

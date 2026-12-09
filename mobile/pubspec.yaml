@@ -31,6 +31,7 @@ flutter:
   uses-material-design: true
   assets:
     - assets/catalog/
+    - assets/categories/
     - assets/images/
     - assets/fonts/OFL-Manrope.txt
     - assets/fonts/OFL-PlayfairDisplay.txt

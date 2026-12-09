@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../../app/theme/pillara_theme.dart';
 import '../domain/catalog.dart';
+import 'category_art.dart';
 
 class CategoryCard extends StatefulWidget {
   const CategoryCard({
@@ -58,34 +59,19 @@ class _CategoryCardState extends State<CategoryCard>
   @override
   Widget build(BuildContext context) {
     final category = widget.category;
-    final (icon, accent, light) = switch (category.id) {
-      CategoryId.history => (
-        Icons.favorite_border_rounded,
-        const Color(0xffa64d76),
-        const Color(0xffffbed8),
-      ),
+    final (accent, light) = switch (category.id) {
+      CategoryId.history => (const Color(0xffa64d76), const Color(0xffffbed8)),
       CategoryId.knowledge => (
-        Icons.psychology_outlined,
         const Color(0xff8056ac),
         const Color(0xffe9cbff),
       ),
-      CategoryId.trick => (
-        Icons.local_fire_department_outlined,
-        const Color(0xffa85c44),
-        const Color(0xffffc7a6),
-      ),
-      CategoryId.future => (
-        Icons.nightlight_outlined,
-        const Color(0xff6257a1),
-        const Color(0xffd8d0ff),
-      ),
+      CategoryId.trick => (const Color(0xffa85c44), const Color(0xffffc7a6)),
+      CategoryId.future => (const Color(0xff6257a1), const Color(0xffd8d0ff)),
       CategoryId.unfiltered => (
-        Icons.visibility_outlined,
         const Color(0xffa04d65),
         const Color(0xffffc5cb),
       ),
       CategoryId.connection => (
-        Icons.auto_awesome_outlined,
         const Color(0xff925892),
         const Color(0xfff6d1f5),
       ),
@@ -102,19 +88,10 @@ class _CategoryCardState extends State<CategoryCard>
           child: Transform.scale(scale: 1 + .15 * lift, child: child),
         );
       },
-      child: SizedBox.square(
-        dimension: 42,
-        child: Center(
-          child: Icon(
-            icon,
-            color: light,
-            size: 28,
-            shadows: [
-              Shadow(color: accent, blurRadius: 16),
-              Shadow(color: light.withValues(alpha: .45), blurRadius: 4),
-            ],
-          ),
-        ),
+      child: CategoryEmblem(
+        key: ValueKey('category-emblem-${category.id.name}'),
+        category: category.id,
+        size: widget.tile ? 84 : 56,
       ),
     );
     final text = Column(

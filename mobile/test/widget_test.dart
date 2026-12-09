@@ -16,12 +16,14 @@ import 'package:material_ui/material_ui.dart'
         Scaffold,
         MediaQuery,
         SizedBox,
-        TextField;
+        TextField,
+        ValueKey;
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:si_te_pillara/app/theme/pillara_theme.dart';
 import 'package:si_te_pillara/features/catalog/data/asset_catalog_repository.dart';
 import 'package:si_te_pillara/features/catalog/domain/catalog.dart';
 import 'package:si_te_pillara/features/catalog/presentation/categories_page.dart';
+import 'package:si_te_pillara/features/catalog/presentation/category_art.dart';
 import 'package:si_te_pillara/features/catalog/presentation/category_card.dart';
 import 'package:si_te_pillara/features/game/domain/local_game.dart';
 import 'package:si_te_pillara/features/game/data/local_game_history.dart';
@@ -99,6 +101,13 @@ void main() {
           expect(labels.add(text.toLowerCase()), isTrue, reason: question.id);
         }
       }
+    }
+  });
+
+  test('every category has its Romantic Chrome art', () async {
+    for (final id in CategoryId.values) {
+      final data = await rootBundle.load(id.artAsset);
+      expect(data.lengthInBytes, greaterThan(0), reason: id.name);
     }
   });
 
@@ -200,7 +209,7 @@ void main() {
       expect(find.text('Nuestra historia'), findsNothing);
       expect(find.text('Conexión profunda'), findsOneWidget);
 
-      final symbol = find.byIcon(Icons.auto_awesome_outlined);
+      final symbol = find.byKey(const ValueKey('category-emblem-connection'));
       final restingHeight = tester.getCenter(symbol).dy;
       await tester.tap(find.text('Conexión profunda'));
       await tester.tap(find.text('Conexión profunda'));

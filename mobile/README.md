@@ -69,3 +69,9 @@ backend al publicar una versión con un catálogo actualizado.
 
 Playfair Display y Manrope se sirven como fuentes locales con sus licencias
 OFL. La foto de Inicio es un recurso generado para este prototipo.
+
+Los iconos de categoría son PNG RGBA 512×512 del pack Romantic Chrome,
+en `assets/categories/`. Se muestran con `BoxFit.contain`, sin glow
+añadido, y el título de la categoría siempre los acompaña como
+identificación accesible. La dirección artística está en
+`docs/si_te_pillara_romantic_chrome_assets/docs/DIRECCION_ARTISTICA.md`.
