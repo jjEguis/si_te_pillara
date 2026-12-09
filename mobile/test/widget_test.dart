@@ -282,37 +282,43 @@ void main() {
     expect(find.text('Responde 2 de 10'), findsOneWidget);
     expect(find.text('Pásale el teléfono a Luis'), findsNothing);
 
-    final skip = find.text('Omitir pregunta');
-    await tester.tap(skip);
-    await tester.tap(skip);
-    await tester.pumpAndSettle();
-    expect(find.text('Responde 3 de 10'), findsOneWidget);
+    // Ya no existe la opción de omitir la pregunta.
+    expect(find.text('Omitir pregunta'), findsNothing);
 
     await tester.tap(find.byTooltip('Volver'));
     await tester.pumpAndSettle();
     expect(find.text('¿Abandonar la partida?'), findsOneWidget);
     await tap('Seguir jugando');
 
-    for (var i = 0; i < 8; i++) {
-      await tap('Omitir pregunta');
+    // Ana completa sus 10 respuestas.
+    for (var round = 2; round <= 10; round++) {
+      expect(find.text('Responde $round de 10'), findsOneWidget);
+      await tap(firstOption());
+      await tap('Enviar respuesta');
     }
     expect(find.text('Pásale el teléfono a Luis'), findsOneWidget);
     expect(find.byType(QuestionOptions), findsNothing);
     await tap('Estoy listo');
-    expect(find.text('Responde 1 de 10'), findsOneWidget);
-    await tap(firstOption());
-    await tap('Enviar respuesta');
+    // Luis responde las suyas.
+    for (var round = 1; round <= 10; round++) {
+      expect(find.text('Responde $round de 10'), findsOneWidget);
+      await tap(firstOption());
+      await tap('Enviar respuesta');
+    }
 
+    // Cada jugador predice las respuestas del otro.
     for (var player = 0; player < 2; player++) {
       expect(find.byType(QuestionOptions), findsNothing);
       await tap('Estoy listo');
-      expect(find.text('Adivina 1 de 10'), findsOneWidget);
-      await tap(firstOption());
-      await tap('Confirmar predicción');
+      for (var round = 1; round <= 10; round++) {
+        expect(find.text('Adivina $round de 10'), findsOneWidget);
+        await tap(firstOption());
+        await tap('Confirmar predicción');
+      }
     }
 
     expect(find.text('Empate'), findsOneWidget);
-    expect(find.text('1 ronda jugada · 9 omitidas'), findsOneWidget);
+    expect(find.text('10 rondas jugadas · 0 omitidas'), findsOneWidget);
     expect(find.byType(QuestionOptions), findsNothing);
     await tap('Ver detalle');
     expect(find.textContaining(initialOption), findsWidgets);
@@ -332,7 +338,7 @@ void main() {
     expect(find.text('Luis'), findsOneWidget);
     expect(find.text('Jugadores'), findsOneWidget);
     expect(find.text('Partida'), findsOneWidget);
-    final scores = find.text('1');
+    final scores = find.text('10');
     expect(scores, findsNWidgets(2));
     for (final (index, name) in ['Ana', 'Luis'].indexed) {
       final namePosition = tester.getTopLeft(find.text(name));

@@ -113,16 +113,6 @@ class _LocalGamePageState extends State<LocalGamePage> {
                   });
                 },
         ),
-        TextButton(
-          onPressed: () {
-            if (turn != (game.stage, game.round)) return;
-            _change(() {
-              _clearDraft();
-              game.skip();
-            });
-          },
-          child: const Text('Omitir pregunta'),
-        ),
       ],
     );
   }

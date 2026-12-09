@@ -409,11 +409,6 @@ class _OnlineGamePageState extends State<OnlineGamePage> {
                     );
                   },
           ),
-          if (!game.phased || game.phase == 'ANSWER')
-            TextButton(
-              onPressed: _busy ? null : () => _command('skip', turn: turn.id),
-              child: const Text('Omitir pregunta'),
-            ),
         ],
         if (judge) ...[
           PillButton(
