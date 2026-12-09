@@ -4,6 +4,7 @@ import 'dart:ui' show Size;
 import 'package:flutter/services.dart'
     show FontLoader, LogicalKeyboardKey, rootBundle;
 import 'package:flutter_test/flutter_test.dart';
+import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:material_ui/material_ui.dart'
     show
         AnimatedScale,
@@ -23,6 +24,9 @@ import 'package:si_te_pillara/features/catalog/domain/catalog.dart';
 import 'package:si_te_pillara/features/catalog/presentation/categories_page.dart';
 import 'package:si_te_pillara/features/catalog/presentation/category_card.dart';
 import 'package:si_te_pillara/features/game/domain/local_game.dart';
+import 'package:si_te_pillara/features/game/data/local_game_history.dart';
+import 'package:si_te_pillara/features/game/presentation/local_statistics_page.dart';
+import 'package:si_te_pillara/features/online/data/online.dart';
 import 'package:si_te_pillara/features/game/presentation/game_question.dart';
 import 'package:si_te_pillara/features/game/presentation/local_game_page.dart';
 import 'package:si_te_pillara/features/game/presentation/game_scoreboard.dart';
@@ -35,7 +39,10 @@ void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
   late CatalogRepository widgetRepository;
 
-  setUp(() => SharedPreferences.setMockInitialValues({}));
+  setUp(() {
+    SharedPreferences.setMockInitialValues({});
+    FlutterSecureStorage.setMockInitialValues({});
+  });
 
   setUpAll(() async {
     final source = AssetCatalogRepository();
@@ -599,6 +606,62 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
+  testWidgets('statistics combine online and local matches in the same view', (
+    tester,
+  ) async {
+    SharedPreferences.setMockInitialValues({
+      'local_match_history_v1': [
+        '{"finishedAt":"2026-12-08T12:00:00Z","mode":"competitive",'
+            '"firstScore":8,"secondScore":6,"rounds":10,"skipped":0,'
+            '"categoryTitle":"Nuestra historia","questionKind":"multiple"}',
+      ],
+    });
+    await tester.binding.setSurfaceSize(const Size(390, 844));
+    addTearDown(() => tester.binding.setSurfaceSize(null));
+    String? opened;
+    await tester.pumpWidget(
+      MaterialApp(
+        theme: pillaraTheme(),
+        home: Scaffold(
+          body: LocalStatisticsPage(
+            history: const LocalGameHistory(),
+            online: _OnlineHistory(failFirst: true),
+            onPlay: () {},
+            onOnlineGame: (id) => opened = id,
+          ),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    expect(find.text('1 partida'), findsOneWidget);
+    final retry = find.text('Reintentar carga de partidas en línea');
+    await tester.ensureVisible(retry);
+    await tester.pumpAndSettle();
+    await tester.tap(retry);
+    await tester.pumpAndSettle();
+    await tester.scrollUntilVisible(find.text('Historial'), -200);
+
+    expect(find.text('2 partidas'), findsOneWidget);
+    expect(find.text('85%'), findsNWidgets(2));
+    expect(find.text('10 · 10'), findsNWidgets(2));
+    expect(find.textContaining('En línea'), findsWidgets);
+    expect(find.textContaining('Local'), findsWidgets);
+
+    await tester.tap(find.text('Historial'));
+    await tester.pumpAndSettle();
+    final online = find.text('Nuestro futuro');
+    final local = find.text('Partida competitiva');
+    expect(tester.getTopLeft(online).dy, lessThan(tester.getTopLeft(local).dy));
+    await tester.tap(online);
+    await tester.pumpAndSettle();
+    final result = find.text('Ver resultado');
+    await tester.ensureVisible(result);
+    await tester.pumpAndSettle();
+    await tester.tap(result);
+    expect(opened, 'online-game');
+  });
+
   testWidgets('the primary actions remain reachable with large text', (
     tester,
   ) async {
@@ -661,4 +724,51 @@ class _RetryCatalog implements CatalogRepository {
   @override
   Future<List<CatalogQuestion>> loadQuestions(CategoryId category) =>
       throw StateError('This catalog has no categories');
+}
+
+class _OnlineHistory extends OnlineRepository {
+  _OnlineHistory({this.failFirst = false});
+
+  final bool failFirst;
+  int _requests = 0;
+
+  OnlineGame _match({bool details = false}) => OnlineGame({
+    'gameId': 'online-game',
+    'categoryId': 'future',
+    'categoryTitle': 'Nuestro futuro',
+    'mode': 'competitive',
+    'questionType': 'multiple',
+    'createdBy': 'ana',
+    'status': 'COMPLETED',
+    'questionCount': 10,
+    'version': 6,
+    'completedAt': '2026-12-09T12:00:00Z',
+    if (details) ...{
+      'playedRounds': 10,
+      'skippedRounds': 0,
+      'players': [
+        {'userId': 'ana', 'displayName': 'Ana', 'score': 10},
+        {'userId': 'luis', 'displayName': 'Luis', 'score': 10},
+      ],
+    },
+  });
+
+  @override
+  Future<({List<OnlineGame> games, String? next})> list({
+    bool history = false,
+    String? cursor,
+    int? limit,
+  }) async {
+    if (_requests++ == 0 && failFirst) {
+      throw const OnlineError('CONNECTION', 'Sin conexión');
+    }
+    return (games: [_match()], next: null);
+  }
+
+  @override
+  Future<OnlineGame> get(String id) async => _match(details: true);
+
+  @override
+  Future<OnlineStatistics> statistics() async =>
+      (matches: 1, wins: 0, losses: 0, ties: 1, correct: 20, opportunities: 20);
 }

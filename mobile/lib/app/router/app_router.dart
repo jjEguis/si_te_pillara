@@ -14,7 +14,6 @@ import '../../features/home/presentation/home_page.dart';
 import '../../features/online/data/online.dart';
 import '../../features/online/presentation/account_page.dart';
 import '../../features/online/presentation/online_game_page.dart';
-import '../../features/online/presentation/online_history_page.dart';
 import '../../features/online/presentation/online_pair_page.dart';
 import '../../shared/widgets/design_widgets.dart';
 import '../../shared/widgets/floating_tab_bar.dart';
@@ -70,6 +69,13 @@ GoRouter buildRouter(CatalogRepository catalog) {
               key: state.pageKey,
               child: LocalStatisticsPage(
                 history: history,
+                online: online,
+                showHistory: state.uri.queryParameters['view'] == 'history',
+                onOnlineGame: (id) => context.pushNamed(
+                  'game-remote',
+                  pathParameters: {'id': id},
+                  queryParameters: {'from': 'statistics'},
+                ),
                 onPlay: () => context.goNamed('game-setup'),
               ),
             ),
@@ -89,7 +95,10 @@ GoRouter buildRouter(CatalogRepository catalog) {
                   'game-setup',
                   queryParameters: {'online': '1'},
                 ),
-                onHistory: () => context.go('/statistics/remote'),
+                onHistory: () => context.goNamed(
+                  'statistics',
+                  queryParameters: {'view': 'history'},
+                ),
               ),
             ),
           ),
@@ -110,12 +119,7 @@ GoRouter buildRouter(CatalogRepository catalog) {
       ),
       GoRoute(
         path: '/statistics/remote',
-        builder: (context, state) => OnlineHistoryPage(
-          repository: online,
-          onBack: () => context.goNamed('couple'),
-          onGame: (id) =>
-              context.goNamed('game-remote', pathParameters: {'id': id}),
-        ),
+        redirect: (context, state) => '/ranking?view=history',
       ),
       GoRoute(
         path: '/game/remote/:id',
@@ -124,7 +128,18 @@ GoRouter buildRouter(CatalogRepository catalog) {
           key: ValueKey(state.pathParameters['id']),
           repository: online,
           id: state.pathParameters['id']!,
-          onBack: () => context.goNamed('couple'),
+          onBack: () {
+            if (state.uri.queryParameters['from'] != 'statistics') {
+              context.goNamed('couple');
+            } else if (context.canPop()) {
+              context.pop();
+            } else {
+              context.goNamed(
+                'statistics',
+                queryParameters: {'view': 'history'},
+              );
+            }
+          },
           onRematch: (id) =>
               context.goNamed('game-remote', pathParameters: {'id': id}),
           onRoulette: (kind) => context.goNamed(

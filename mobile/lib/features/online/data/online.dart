@@ -25,6 +25,15 @@ const _sessionRequired = OnlineError(
   'Inicia sesión para jugar en línea.',
 );
 
+typedef OnlineStatistics = ({
+  int matches,
+  int wins,
+  int losses,
+  int ties,
+  int correct,
+  int opportunities,
+});
+
 class OnlineRepository {
   OnlineRepository()
     : _http = Dio(
@@ -293,13 +302,15 @@ class OnlineRepository {
     );
   }
 
-  Future<({int matches, int wins, int losses, int ties})> statistics() async {
+  Future<OnlineStatistics> statistics() async {
     final data = await _send('GET', '/v1/statistics/me');
     return (
       matches: data['matches'] as int,
       wins: data['ownWins'] as int,
       losses: data['partnerWins'] as int,
       ties: data['ties'] as int,
+      correct: data['correct'] as int,
+      opportunities: data['opportunities'] as int,
     );
   }
 
