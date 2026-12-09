@@ -3,7 +3,9 @@ package auth
 import (
 	"context"
 	"database/sql"
+	"encoding/json"
 	"errors"
+	"log/slog"
 	"net/http"
 	"strings"
 	"time"
@@ -28,7 +30,7 @@ func GoogleTokens(clientID string) GoogleVerifier {
 	return oidc.NewVerifier("https://accounts.google.com", keys, &oidc.Config{ClientID: clientID})
 }
 
-func (h *Handler) GoogleLogin(verifier GoogleVerifier) http.HandlerFunc {
+func (h *Handler) GoogleLogin(verifier GoogleVerifier, avatarTransport http.RoundTripper) http.HandlerFunc {
 	return func(w http.ResponseWriter, r *http.Request) {
 		w.Header().Set("Cache-Control", "no-store")
 		if verifier == nil {
@@ -48,9 +50,10 @@ func (h *Handler) GoogleLogin(verifier GoogleVerifier) http.HandlerFunc {
 		ctx := r.Context()
 		token, err := verifier.Verify(ctx, input.IDToken)
 		var claims struct {
-			Email    string `json:"email"`
-			Verified bool   `json:"email_verified"`
-			Name     string `json:"name"`
+			Email    string          `json:"email"`
+			Verified bool            `json:"email_verified"`
+			Name     string          `json:"name"`
+			Picture  json.RawMessage `json:"picture"`
 		}
 		if err != nil || token.Claims(&claims) != nil || !claims.Verified || token.Subject == "" || len(token.Subject) > 255 {
 			httpapi.Error(w, r, http.StatusUnauthorized, "INVALID_GOOGLE_CREDENTIAL", "No pudimos verificar tu cuenta de Google. Inténtalo de nuevo.")
@@ -89,6 +92,13 @@ func (h *Handler) GoogleLogin(verifier GoogleVerifier) http.HandlerFunc {
 		if err != nil {
 			httpapi.Internal(w, r, err)
 			return
+		}
+		var picture string
+		if len(claims.Picture) > 0 {
+			_ = json.Unmarshal(claims.Picture, &picture)
+		}
+		if err := users.SaveGoogleAvatar(ctx, h.queries, avatarTransport, userID, picture); err != nil {
+			slog.WarnContext(ctx, "could not update Google avatar")
 		}
 		httpapi.JSON(w, http.StatusOK, session)
 	}

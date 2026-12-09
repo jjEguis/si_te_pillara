@@ -58,8 +58,6 @@ func apply(ctx context.Context, tx *sql.Tx, g *gameRow, viewer uuid.UUID, c Comm
 		return validate(ctx, tx, *g, t, viewer, c.Accepted)
 	case "ack":
 		return acknowledge(ctx, tx, g, t, viewer)
-	case "skip":
-		return skip(ctx, tx, g, t)
 	default:
 		return false, closed
 	}
@@ -206,25 +204,5 @@ func acknowledge(ctx context.Context, tx *sql.Tx, g *gameRow, t turnRow, viewer 
 		return false, err
 	}
 	g.current++
-	return true, openCurrent(ctx, tx, g)
-}
-
-func skip(ctx context.Context, tx *sql.Tx, g *gameRow, t turnRow) (bool, error) {
-	if t.status != open {
-		return false, closed
-	}
-	base := t.ordinal / 2 * 2
-	if _, err := tx.ExecContext(ctx, `INSERT INTO score_events(turn_id,user_id,delta,reason)
-SELECT e.turn_id,e.user_id,-1,'mirror_skip' FROM score_events e JOIN turns t ON t.id=e.turn_id
-WHERE t.game_id=$1 AND t.ordinal IN ($2,$2+1) AND e.reason='correct'`, g.GameID, base); err != nil {
-		return false, err
-	}
-	if _, err := tx.ExecContext(ctx, `DELETE FROM answers a USING turns t WHERE t.id=a.turn_id AND t.game_id=$1 AND t.ordinal IN ($2,$2+1)`, g.GameID, base); err != nil {
-		return false, err
-	}
-	if _, err := tx.ExecContext(ctx, `UPDATE turns SET status='SKIPPED',accepted=NULL WHERE game_id=$1 AND ordinal IN ($2,$2+1)`, g.GameID, base); err != nil {
-		return false, err
-	}
-	g.current = base + 2
 	return true, openCurrent(ctx, tx, g)
 }

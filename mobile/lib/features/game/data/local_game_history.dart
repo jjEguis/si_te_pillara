@@ -11,7 +11,6 @@ class MatchSummary {
     required this.firstScore,
     required this.secondScore,
     required this.rounds,
-    required this.skipped,
     this.firstName,
     this.secondName,
     this.categoryTitle,
@@ -23,7 +22,6 @@ class MatchSummary {
   final int firstScore;
   final int secondScore;
   final int rounds;
-  final int skipped;
   final String? firstName;
   final String? secondName;
   final String? categoryTitle;
@@ -38,14 +36,12 @@ class MatchSummary {
         'firstScore': final int first,
         'secondScore': final int second,
         'rounds': final int rounds,
-        'skipped': final int skipped,
       }) {
         final date = DateTime.tryParse(time);
         final modes = GameMode.values.where((option) => option.name == mode);
         if (date != null &&
             modes.isNotEmpty &&
             rounds >= 0 &&
-            skipped >= 0 &&
             first >= 0 &&
             first <= rounds &&
             second >= 0 &&
@@ -56,7 +52,6 @@ class MatchSummary {
             firstScore: first,
             secondScore: second,
             rounds: rounds,
-            skipped: skipped,
             firstName: switch (data['firstName']) {
               final String name when name.trim().isNotEmpty => name,
               _ => null,
@@ -87,7 +82,6 @@ class MatchSummary {
     'firstScore': firstScore,
     'secondScore': secondScore,
     'rounds': rounds,
-    'skipped': skipped,
     if (firstName != null) 'firstName': firstName,
     if (secondName != null) 'secondName': secondName,
     if (categoryTitle != null) 'categoryTitle': categoryTitle,
@@ -116,7 +110,6 @@ class LocalGameHistory {
       firstScore: game.score(0),
       secondScore: game.score(1),
       rounds: game.opportunities,
-      skipped: game.skipped,
       firstName: game.name(0),
       secondName: game.name(1),
       categoryTitle: game.categoryTitle,

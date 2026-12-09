@@ -17,10 +17,12 @@ import (
 )
 
 type Profile struct {
-	ID          uuid.UUID `json:"id"`
-	Email       string    `json:"email"`
-	DisplayName string    `json:"displayName"`
-	CreatedAt   time.Time `json:"createdAt"`
+	ID                uuid.UUID `json:"id"`
+	Email             string    `json:"email"`
+	DisplayName       string    `json:"displayName"`
+	CreatedAt         time.Time `json:"createdAt"`
+	HasAvatar         bool      `json:"hasAvatar,omitempty"`
+	HasUploadedAvatar bool      `json:"hasUploadedAvatar,omitempty"`
 }
 
 var ErrEmailExists = errors.New("email already in use")
@@ -71,7 +73,7 @@ func (h Handler) Get(w http.ResponseWriter, r *http.Request) {
 		httpapi.Internal(w, r, err)
 		return
 	}
-	httpapi.JSON(w, http.StatusOK, profile(u))
+	h.writeProfile(w, r, u)
 }
 
 func (h Handler) Patch(w http.ResponseWriter, r *http.Request) {
@@ -91,5 +93,17 @@ func (h Handler) Patch(w http.ResponseWriter, r *http.Request) {
 		httpapi.Internal(w, r, err)
 		return
 	}
-	httpapi.JSON(w, http.StatusOK, profile(u))
+	h.writeProfile(w, r, u)
+}
+
+func (h Handler) writeProfile(w http.ResponseWriter, r *http.Request, u dbgen.User) {
+	flags, err := h.Queries.GetAvatarFlags(r.Context(), u.ID)
+	if err != nil {
+		httpapi.Internal(w, r, err)
+		return
+	}
+	p := profile(u)
+	p.HasAvatar = flags.HasAvatar
+	p.HasUploadedAvatar = flags.HasUploadedAvatar
+	httpapi.JSON(w, http.StatusOK, p)
 }

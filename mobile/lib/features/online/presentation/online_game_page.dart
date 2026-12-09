@@ -13,6 +13,7 @@ import '../../game/presentation/game_scoreboard.dart';
 import '../data/online.dart';
 import '../data/online_feed.dart';
 import 'online_pair_page.dart';
+import 'profile_avatar.dart';
 
 class OnlineGamePage extends StatefulWidget {
   const OnlineGamePage({
@@ -20,12 +21,13 @@ class OnlineGamePage extends StatefulWidget {
     required this.id,
     required this.onBack,
     required this.onRematch,
+    required this.onStatistics,
     required this.onRoulette,
     super.key,
   });
   final OnlineRepository repository;
   final String id;
-  final VoidCallback onBack;
+  final VoidCallback onBack, onStatistics;
   final ValueChanged<String> onRematch, onRoulette;
 
   @override
@@ -40,6 +42,9 @@ class _OnlineGamePageState extends State<OnlineGamePage> {
   bool _animateReveal = false;
   bool _resultSeen = false;
   bool _animateResult = false;
+  bool _detailsAvailable = false;
+  bool _showDetails = false;
+  Timer? _detailsExpiry;
   OnlineGame? _game;
   OnlineFeed? _feed;
   String? _viewer, _error, _choice;
@@ -89,6 +94,9 @@ class _OnlineGamePageState extends State<OnlineGamePage> {
           _visibleReveal = null;
           _animateReveal = false;
           _animateResult = false;
+          _detailsExpiry?.cancel();
+          _detailsAvailable = false;
+          _showDetails = false;
           _feed?.dispose();
           _feed = null;
           _text.clear();
@@ -107,7 +115,15 @@ class _OnlineGamePageState extends State<OnlineGamePage> {
 
   void _apply(OnlineGame game, {required bool clearError}) {
     if (game.version < (_game?.version ?? 0)) return;
+    final detailTime = game.completedAt
+        ?.add(const Duration(hours: 24))
+        .difference(DateTime.now());
+    _detailsExpiry?.cancel();
     setState(() {
+      _detailsAvailable =
+          game.details.isNotEmpty &&
+          (detailTime == null || detailTime > Duration.zero);
+      if (!_detailsAvailable) _showDetails = false;
       if (_game?.phase != game.phase ||
           _game?.turn?.id != game.turn?.id ||
           game.turn?.ownAnswered == true) {
@@ -133,6 +149,14 @@ class _OnlineGamePageState extends State<OnlineGamePage> {
       _game = game;
       if (clearError) _error = null;
     });
+    if (_detailsAvailable && detailTime != null) {
+      _detailsExpiry = Timer(detailTime, () {
+        setState(() {
+          _detailsAvailable = false;
+          _showDetails = false;
+        });
+      });
+    }
     if (game.status == 'COMPLETED' || game.status == 'CANCELLED') {
       _feed?.dispose();
       _feed = null;
@@ -213,6 +237,7 @@ class _OnlineGamePageState extends State<OnlineGamePage> {
   @override
   void dispose() {
     _life.dispose();
+    _detailsExpiry?.cancel();
     _feed?.dispose();
     _text.dispose();
     super.dispose();
@@ -245,6 +270,8 @@ class _OnlineGamePageState extends State<OnlineGamePage> {
           ? 'Partida en línea'
           : 'Ronda $round de ${game!.count}',
       onBack: widget.onBack,
+      subtitle: finished ? game?.title : null,
+      adaptiveHeader: finished,
       progress: finished || waiting
           ? null
           : phase != null && game!.phaseTotal > 0
@@ -315,30 +342,34 @@ class _OnlineGamePageState extends State<OnlineGamePage> {
   }
 
   Widget _actions(OnlineGame game) {
-    if (game.status == 'CANCELLED' || game.status == 'COMPLETED') {
+    if (game.status == 'CANCELLED') {
+      return PillButton(
+        label: 'Volver a Pareja',
+        primary: true,
+        onPressed: widget.onBack,
+      );
+    }
+    if (game.status == 'COMPLETED') {
       return Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          if (game.status == 'COMPLETED') ...[
-            PillButton(
-              label: 'Revancha',
-              icon: Icons.arrow_forward_rounded,
-              primary: true,
-              onPressed: _busy ? null : () => _rematch(game),
-            ),
-            const SizedBox(height: 10),
-            PillButton(
-              label: 'Revancha con ruleta',
-              onPressed: _busy
-                  ? null
-                  : () => widget.onRoulette(game.questionType),
-            ),
-            const SizedBox(height: 10),
-          ],
           PillButton(
-            label: 'Volver a Pareja',
-            primary: game.status == 'CANCELLED',
-            onPressed: widget.onBack,
+            label: 'Jugar de nuevo',
+            icon: Icons.arrow_forward_rounded,
+            primary: true,
+            onPressed: _busy ? null : () => _rematch(game),
+          ),
+          const SizedBox(height: 10),
+          PillButton(
+            label: 'Ver estadísticas',
+            icon: Icons.bar_chart_rounded,
+            onPressed: _busy ? null : widget.onStatistics,
+          ),
+          TextButton(
+            onPressed: _busy
+                ? null
+                : () => widget.onRoulette(game.questionType),
+            child: const Text('Revancha con ruleta'),
           ),
         ],
       );
@@ -383,11 +414,6 @@ class _OnlineGamePageState extends State<OnlineGamePage> {
                     );
                   },
           ),
-          if (!game.phased || game.phase == 'ANSWER')
-            TextButton(
-              onPressed: _busy ? null : () => _command('skip', turn: turn.id),
-              child: const Text('Omitir pregunta'),
-            ),
         ],
         if (judge) ...[
           PillButton(
@@ -560,6 +586,7 @@ class _OnlineGamePageState extends State<OnlineGamePage> {
         : players.length != 2 || players[0].score == players[1].score
         ? -1
         : (players[0].score > players[1].score ? 0 : 1);
+    final you = players.indexWhere((player) => player.id == _viewer);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
@@ -571,61 +598,80 @@ class _OnlineGamePageState extends State<OnlineGamePage> {
           competitive: game.competitive,
           opportunities: played,
           winner: winner < 0 ? null : winner,
+          youIndex: you < 0 ? null : you,
+          playerAvatar: (index) {
+            final player = players[index];
+            return ProfileAvatar(
+              key: ValueKey(player.id),
+              repository: widget.repository,
+              userId: player.id,
+              name: player.name,
+              hasAvatar: player.hasAvatar,
+              size: 56,
+            );
+          },
           animate: _animateResult,
         ),
         const SizedBox(height: 14),
-        Text('Categoría · ${game.title}', textAlign: TextAlign.center),
         if (kind != null)
           Text(
             'Tipo de preguntas · ${kind.label}',
             textAlign: TextAlign.center,
           ),
-        if (!game.phased || (game.skipped ?? 0) > 0)
+        if (!game.phased)
           Text(
-            '$played jugadas · ${game.skipped ?? 0} omitidas',
+            '$played jugadas',
             textAlign: TextAlign.center,
             style: const TextStyle(color: PillaraTokens.muted),
           ),
-        if (game.details.isNotEmpty) ...[
-          const SizedBox(height: 16),
-          ExpansionTile(
-            title: const Text('Ver detalle de respuestas'),
-            subtitle: const Text('Disponible durante 24 horas'),
-            children: [
-              for (final detail in game.details)
-                Padding(
-                  padding: const EdgeInsets.only(bottom: 16),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.stretch,
-                    children: [
-                      Text(
-                        detail.prompt,
-                        style: Theme.of(context).textTheme.titleMedium,
-                      ),
-                      const SizedBox(height: 8),
-                      GameResponsePair(
-                        prediction: (
-                          label:
-                              'Predicción de ${_name(game, detail.predictorId)}',
-                          value: detail.prediction,
-                        ),
-                        answer: (
-                          label:
-                              'Respuesta de ${_name(game, detail.subjectId)}',
-                          value: detail.answer,
-                        ),
-                        correct: detail.accepted,
-                      ),
-                      const SizedBox(height: 6),
-                      Text(
-                        detail.accepted ? 'Acierto · +1 punto' : 'No coincidió',
-                        style: const TextStyle(color: PillaraTokens.muted),
-                      ),
-                    ],
-                  ),
-                ),
-            ],
+        if (_detailsAvailable) ...[
+          const SizedBox(height: 8),
+          Center(
+            child: Semantics(
+              expanded: _showDetails,
+              child: TextButton(
+                onPressed: () => setState(() => _showDetails = !_showDetails),
+                child: Text(_showDetails ? 'Ocultar detalle' : 'Ver detalle'),
+              ),
+            ),
           ),
+          const Text(
+            'Disponible durante 24 horas',
+            textAlign: TextAlign.center,
+            style: TextStyle(color: PillaraTokens.muted),
+          ),
+          if (_showDetails)
+            for (final detail in game.details)
+              Padding(
+                padding: const EdgeInsets.only(bottom: 16),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    Text(
+                      detail.prompt,
+                      style: Theme.of(context).textTheme.titleMedium,
+                    ),
+                    const SizedBox(height: 8),
+                    GameResponsePair(
+                      prediction: (
+                        label:
+                            'Predicción de ${_name(game, detail.predictorId)}',
+                        value: detail.prediction,
+                      ),
+                      answer: (
+                        label: 'Respuesta de ${_name(game, detail.subjectId)}',
+                        value: detail.answer,
+                      ),
+                      correct: detail.accepted,
+                    ),
+                    const SizedBox(height: 6),
+                    Text(
+                      detail.accepted ? 'Acierto · +1 punto' : 'No coincidió',
+                      style: const TextStyle(color: PillaraTokens.muted),
+                    ),
+                  ],
+                ),
+              ),
         ],
       ],
     );

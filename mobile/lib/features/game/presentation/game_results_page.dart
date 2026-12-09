@@ -12,11 +12,12 @@ class GameResultsPage extends StatefulWidget {
     required this.game,
     required this.onExit,
     required this.onRematch,
+    required this.onStatistics,
     this.saved,
     super.key,
   });
   final LocalGame game;
-  final VoidCallback onExit;
+  final VoidCallback onExit, onStatistics;
   final VoidCallback onRematch;
   final Future<bool>? saved;
 
@@ -38,23 +39,28 @@ class _GameResultsPageState extends State<GameResultsPage> {
         : (first > second ? 0 : 1);
     return GameFrame(
       title: 'Resultados',
+      subtitle: game.categoryTitle,
+      adaptiveHeader: true,
       onBack: widget.onExit,
       footer: Column(
         children: [
           PillButton(
-            label: 'Revancha',
+            label: 'Jugar de nuevo',
             icon: Icons.arrow_forward_rounded,
             primary: true,
             onPressed: widget.onRematch,
           ),
           const SizedBox(height: 10),
-          PillButton(label: 'Volver a Inicio', onPressed: widget.onExit),
+          PillButton(
+            label: 'Ver estadísticas',
+            icon: Icons.bar_chart_rounded,
+            onPressed: widget.onStatistics,
+          ),
         ],
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          const SizedBox(height: 36),
           GameScoreboard(
             players: [
               (name: game.first, score: first),
@@ -66,17 +72,19 @@ class _GameResultsPageState extends State<GameResultsPage> {
           ),
           const SizedBox(height: 20),
           Text(
-            '${game.opportunities} ${game.opportunities == 1 ? 'ronda jugada' : 'rondas jugadas'} · ${game.skipped} ${game.skipped == 1 ? 'omitida' : 'omitidas'}',
+            '${game.opportunities} ${game.opportunities == 1 ? 'ronda jugada' : 'rondas jugadas'}',
             textAlign: TextAlign.center,
             style: const TextStyle(color: PillaraTokens.muted),
           ),
           if (game.opportunities > 0) ...[
-            const SizedBox(height: 20),
-            Semantics(
-              expanded: _showDetails,
-              child: PillButton(
-                label: _showDetails ? 'Ocultar detalle' : 'Ver detalle',
-                onPressed: () => setState(() => _showDetails = !_showDetails),
+            const SizedBox(height: 8),
+            Center(
+              child: Semantics(
+                expanded: _showDetails,
+                child: TextButton(
+                  onPressed: () => setState(() => _showDetails = !_showDetails),
+                  child: Text(_showDetails ? 'Ocultar detalle' : 'Ver detalle'),
+                ),
               ),
             ),
             if (_showDetails)

@@ -71,7 +71,7 @@ func NewObserved(db *sql.DB, recorder *metrics.Recorder) http.Handler {
 		v1.With(httpapi.LimitIP(90, time.Minute)).Get("/realtime", hub.Connect)
 		v1.With(httpapi.LimitIP(10, time.Minute)).Post("/auth/register", accounts.Register)
 		v1.With(httpapi.LimitIP(20, time.Minute)).Post("/auth/login", accounts.Login)
-		v1.With(httpapi.LimitIP(20, time.Minute)).Post("/auth/google", accounts.GoogleLogin(auth.GoogleTokens(os.Getenv("GOOGLE_CLIENT_ID"))))
+		v1.With(httpapi.LimitIP(20, time.Minute)).Post("/auth/google", accounts.GoogleLogin(auth.GoogleTokens(os.Getenv("GOOGLE_CLIENT_ID")), nil))
 		v1.With(httpapi.LimitIP(30, time.Minute)).Post("/auth/refresh", accounts.Refresh)
 		v1.Group(func(private chi.Router) {
 			private.Use(accounts.Require)
@@ -80,6 +80,9 @@ func NewObserved(db *sql.DB, recorder *metrics.Recorder) http.Handler {
 			private.Post("/auth/logout", accounts.Logout)
 			private.Get("/me", profiles.Get)
 			private.Patch("/me", profiles.Patch)
+			private.Post("/me/avatar", profiles.UploadAvatar)
+			private.Delete("/me/avatar", profiles.DeleteAvatar)
+			private.Get("/users/{id}/avatar", profiles.Avatar)
 			private.With(httpapi.LimitIP(15, time.Minute)).Post("/couples/invitations", pairs.Invite)
 			private.With(httpapi.LimitIP(20, time.Minute)).Post("/couples/join", pairs.Join)
 			private.Get("/couples/me", pairs.Get)

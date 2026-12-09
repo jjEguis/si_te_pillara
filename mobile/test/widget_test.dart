@@ -16,12 +16,14 @@ import 'package:material_ui/material_ui.dart'
         Scaffold,
         MediaQuery,
         SizedBox,
-        TextField;
+        TextField,
+        ValueKey;
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:si_te_pillara/app/theme/pillara_theme.dart';
 import 'package:si_te_pillara/features/catalog/data/asset_catalog_repository.dart';
 import 'package:si_te_pillara/features/catalog/domain/catalog.dart';
 import 'package:si_te_pillara/features/catalog/presentation/categories_page.dart';
+import 'package:si_te_pillara/features/catalog/presentation/category_art.dart';
 import 'package:si_te_pillara/features/catalog/presentation/category_card.dart';
 import 'package:si_te_pillara/features/game/domain/local_game.dart';
 import 'package:si_te_pillara/features/game/data/local_game_history.dart';
@@ -101,6 +103,13 @@ void main() {
           expect(labels.add(text.toLowerCase()), isTrue, reason: question.id);
         }
       }
+    }
+  });
+
+  test('every category has its Romantic Chrome art', () async {
+    for (final id in CategoryId.values) {
+      final data = await rootBundle.load(id.artAsset);
+      expect(data.lengthInBytes, greaterThan(0), reason: id.name);
     }
   });
 
@@ -202,7 +211,7 @@ void main() {
       expect(find.text('Nuestra historia'), findsNothing);
       expect(find.text('Conexión profunda'), findsOneWidget);
 
-      final symbol = find.byIcon(Icons.auto_awesome_outlined);
+      final symbol = find.byKey(const ValueKey('category-emblem-connection'));
       final restingHeight = tester.getCenter(symbol).dy;
       await tester.tap(find.text('Conexión profunda'));
       await tester.tap(find.text('Conexión profunda'));
@@ -221,6 +230,24 @@ void main() {
       expect(tester.takeException(), isNull);
     });
   }
+
+  testWidgets('settings open from home and come back', (tester) async {
+    await tester.binding.setSurfaceSize(const Size(390, 844));
+    addTearDown(() => tester.binding.setSurfaceSize(null));
+    await tester.pumpWidget(PillaraApp(repository: widgetRepository));
+    await tester.pump();
+
+    await tester.tap(find.byTooltip('Ajustes'));
+    await tester.pumpAndSettle();
+    expect(find.text('Ajustes'), findsOneWidget);
+    expect(find.text('Notificaciones'), findsOneWidget);
+
+    await tester.tap(find.byTooltip('Volver'));
+    // Inicio mantiene animado el fondo; no se espera a que se detenga.
+    await tester.pump(const Duration(milliseconds: 400));
+    expect(find.text('Jugar ahora'), findsOneWidget);
+    expect(tester.takeException(), isNull);
+  });
 
   testWidgets('local blocks protect handoff and lead to details and rematch', (
     tester,
@@ -266,41 +293,47 @@ void main() {
     expect(find.text('Responde 2 de 10'), findsOneWidget);
     expect(find.text('Pásale el teléfono a Luis'), findsNothing);
 
-    final skip = find.text('Omitir pregunta');
-    await tester.tap(skip);
-    await tester.tap(skip);
-    await tester.pumpAndSettle();
-    expect(find.text('Responde 3 de 10'), findsOneWidget);
+    // Ya no existe la opción de omitir la pregunta.
+    expect(find.text('Omitir pregunta'), findsNothing);
 
     await tester.tap(find.byTooltip('Volver'));
     await tester.pumpAndSettle();
     expect(find.text('¿Abandonar la partida?'), findsOneWidget);
     await tap('Seguir jugando');
 
-    for (var i = 0; i < 8; i++) {
-      await tap('Omitir pregunta');
+    // Ana completa sus 10 respuestas.
+    for (var round = 2; round <= 10; round++) {
+      expect(find.text('Responde $round de 10'), findsOneWidget);
+      await tap(firstOption());
+      await tap('Enviar respuesta');
     }
     expect(find.text('Pásale el teléfono a Luis'), findsOneWidget);
     expect(find.byType(QuestionOptions), findsNothing);
     await tap('Estoy listo');
-    expect(find.text('Responde 1 de 10'), findsOneWidget);
-    await tap(firstOption());
-    await tap('Enviar respuesta');
+    // Luis responde las suyas.
+    for (var round = 1; round <= 10; round++) {
+      expect(find.text('Responde $round de 10'), findsOneWidget);
+      await tap(firstOption());
+      await tap('Enviar respuesta');
+    }
 
+    // Cada jugador predice las respuestas del otro.
     for (var player = 0; player < 2; player++) {
       expect(find.byType(QuestionOptions), findsNothing);
       await tap('Estoy listo');
-      expect(find.text('Adivina 1 de 10'), findsOneWidget);
-      await tap(firstOption());
-      await tap('Confirmar predicción');
+      for (var round = 1; round <= 10; round++) {
+        expect(find.text('Adivina $round de 10'), findsOneWidget);
+        await tap(firstOption());
+        await tap('Confirmar predicción');
+      }
     }
 
     expect(find.text('Empate'), findsOneWidget);
-    expect(find.text('1 ronda jugada · 9 omitidas'), findsOneWidget);
+    expect(find.text('10 rondas jugadas'), findsOneWidget);
     expect(find.byType(QuestionOptions), findsNothing);
     await tap('Ver detalle');
     expect(find.textContaining(initialOption), findsWidgets);
-    await tap('Revancha');
+    await tap('Jugar de nuevo');
     expect(find.text('Responde 1 de 10'), findsOneWidget);
     await tester.tap(find.byTooltip('Volver'));
     await tester.pumpAndSettle();
@@ -316,7 +349,7 @@ void main() {
     expect(find.text('Luis'), findsOneWidget);
     expect(find.text('Jugadores'), findsOneWidget);
     expect(find.text('Partida'), findsOneWidget);
-    final scores = find.text('1');
+    final scores = find.text('10');
     expect(scores, findsNWidgets(2));
     for (final (index, name) in ['Ana', 'Luis'].indexed) {
       final namePosition = tester.getTopLeft(find.text(name));
@@ -354,29 +387,31 @@ void main() {
     );
 
     await showScoreboard(reduceMotion: false);
-    expect(find.text('0 de 10'), findsNWidgets(2));
+    expect(find.text('0 / 10'), findsNWidgets(2));
     await tester.pump(const Duration(milliseconds: 320));
     final hearts = find.byIcon(Icons.favorite_rounded);
-    expect(hearts, findsNothing);
-    expect(find.text('0 de 10'), findsNothing);
-    expect(find.text('8 de 10'), findsNothing);
+    // Corazón del trofeo y los dos que acompañan al porcentaje.
+    expect(hearts, findsNWidgets(3));
+    expect(find.text('0 / 10'), findsNothing);
+    expect(find.text('8 / 10'), findsNothing);
     await tester.pumpAndSettle();
-    expect(find.text('8 de 10'), findsOneWidget);
-    expect(find.text('6 de 10'), findsOneWidget);
+    expect(find.text('8 / 10'), findsOneWidget);
+    expect(find.text('6 / 10'), findsOneWidget);
     await showScoreboard(reduceMotion: false);
-    expect(find.text('8 de 10'), findsOneWidget);
+    expect(find.text('8 / 10'), findsOneWidget);
 
     await tester.pumpWidget(const SizedBox.shrink());
     await showScoreboard(reduceMotion: true);
-    expect(find.text('8 de 10'), findsOneWidget);
-    expect(find.text('6 de 10'), findsOneWidget);
+    expect(find.text('8 / 10'), findsOneWidget);
+    expect(find.text('6 / 10'), findsOneWidget);
 
     await tester.pumpWidget(const SizedBox.shrink());
     await showScoreboard(reduceMotion: false, tied: true);
     await tester.pump(const Duration(milliseconds: 320));
-    expect(hearts, findsNWidgets(4));
+    // Los dos del porcentaje más los cuatro de la celebración de empate.
+    expect(hearts, findsNWidgets(6));
     await tester.pumpAndSettle();
-    expect(hearts, findsNothing);
+    expect(hearts, findsNWidgets(2));
   });
 
   testWidgets('long open answers stay private and are legible at 200%', (
@@ -454,9 +489,10 @@ void main() {
         ),
       );
 
-      expect(find.text('8 de 10'), findsNWidgets(2));
+      expect(find.text('8 / 10'), findsNWidgets(2));
       await tester.pump(const Duration(milliseconds: 350));
-      expect(find.byIcon(Icons.favorite_rounded), findsNothing);
+      // Solo quedan los corazones que acompañan al porcentaje, sin celebración.
+      expect(find.byIcon(Icons.favorite_rounded), findsNWidgets(2));
     },
   );
 
@@ -577,11 +613,11 @@ void main() {
     SharedPreferences.setMockInitialValues({
       'local_match_history_v1': [
         '{"finishedAt":"2026-12-08T12:00:00Z","mode":"competitive",'
-            '"firstScore":8,"secondScore":7,"rounds":10,"skipped":0,'
+            '"firstScore":8,"secondScore":7,"rounds":10,'
             '"firstName":"Ana","secondName":"Luis",'
             '"categoryTitle":"Nuestra historia","questionKind":"mixed"}',
         '{"finishedAt":"2026-12-06T12:00:00Z","mode":"competitive",'
-            '"firstScore":10,"secondScore":6,"rounds":10,"skipped":1}',
+            '"firstScore":10,"secondScore":6,"rounds":10}',
       ],
     });
     await tester.binding.setSurfaceSize(const Size(390, 844));
@@ -622,7 +658,7 @@ void main() {
     SharedPreferences.setMockInitialValues({
       'local_match_history_v1': [
         '{"finishedAt":"2026-12-08T12:00:00Z","mode":"competitive",'
-            '"firstScore":8,"secondScore":6,"rounds":10,"skipped":0,'
+            '"firstScore":8,"secondScore":6,"rounds":10,'
             '"categoryTitle":"Nuestra historia","questionKind":"multiple"}',
       ],
     });
@@ -699,6 +735,9 @@ void main() {
 
     await tester.sendKeyEvent(LogicalKeyboardKey.tab);
     await tester.pump();
+    // El primer foco es el acceso a Ajustes; el segundo, la acción principal.
+    await tester.sendKeyEvent(LogicalKeyboardKey.tab);
+    await tester.pump();
     await tester.sendKeyEvent(LogicalKeyboardKey.enter);
     await tester.pumpAndSettle();
     expect(find.text('Comenzar'), findsOneWidget);
@@ -755,7 +794,6 @@ class _OnlineHistory extends OnlineRepository {
     'completedAt': '2026-12-09T12:00:00Z',
     if (details) ...{
       'playedRounds': 10,
-      'skippedRounds': 0,
       'players': [
         {'userId': 'ana', 'displayName': 'Ana', 'score': 10},
         {'userId': 'luis', 'displayName': 'Luis', 'score': 10},

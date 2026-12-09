@@ -22,6 +22,11 @@ completadas en el dispositivo. Se guardan la fecha, el modo, los puntos
 y los totales de rondas jugadas y omitidas. La pantalla de resultados
 permite jugar de nuevo con la misma configuración.
 
+El engranaje de Inicio abre Ajustes: preferencias de tema e idioma,
+información de privacidad y acceso a cuenta y pareja. Las opciones que
+todavía no existen (notificaciones, sonidos, vibración, tema claro u
+otros idiomas) se muestran como «Próximamente».
+
 La [revisión de F2](../docs/review/f2/README.md) reúne las capturas y la
 verificación del flujo local.
 
@@ -76,3 +81,9 @@ enlazada y vuelve a generar el subconjunto con Python y FontTools 4.69.1.
 ```sh
 python3 mobile/tool/subset_question_emojis.py /ruta/a/Noto-COLRv1.ttf
 ```
+
+Los iconos de categoría son PNG RGBA 512×512 del pack Romantic Chrome,
+en `assets/categories/`. Se muestran con `BoxFit.contain`, sin glow
+añadido, y el título de la categoría siempre los acompaña como
+identificación accesible. La dirección artística está en
+`docs/si_te_pillara_romantic_chrome_assets/docs/DIRECCION_ARTISTICA.md`.

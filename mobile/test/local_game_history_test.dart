@@ -49,7 +49,7 @@ void main() {
   test('reads older summaries without player names', () {
     final saved = MatchSummary.fromJson(
       '{"finishedAt":"2026-01-01T00:00:00Z","mode":"casual",'
-      '"firstScore":0,"secondScore":0,"rounds":1,"skipped":0}',
+      '"firstScore":0,"secondScore":0,"rounds":1}',
     );
     expect(saved, isNotNull);
     expect(saved!.rounds, 1);

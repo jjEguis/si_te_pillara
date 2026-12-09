@@ -69,7 +69,6 @@ class _LocalRound {
   final answers = List<String?>.filled(2, null);
   final guesses = List<String?>.filled(2, null);
   final correct = List<bool?>.filled(2, null);
-  bool omitted = false;
 
   LocalReveal reveal(int subject, String Function(String) render) => (
     answer: _label(answers[subject]!, render),
@@ -120,16 +119,13 @@ class LocalGame {
   TurnStage get nextStage => _block.stage;
   int get round => _index + 1;
   int get total => _rounds.length;
-  int get skipped => _rounds.where((item) => item.omitted).length;
-  int get opportunities => total - skipped;
+  int get opportunities => total;
   bool get active =>
       _stage != TurnStage.completed && _stage != TurnStage.abandoned;
 
   String name(int player) => player == 0 ? first : second;
   int score(int player) => _stage == TurnStage.completed
-      ? _rounds
-            .where((item) => !item.omitted && item.correct[1 - player] == true)
-            .length
+      ? _rounds.where((item) => item.correct[1 - player] == true).length
       : 0;
   String get player => name(_block.player);
   int get _subject =>
@@ -165,13 +161,12 @@ class LocalGame {
   List<LocalRoundResult> get results => _stage == TurnStage.completed
       ? [
           for (final (index, item) in _rounds.indexed)
-            if (!item.omitted)
-              (
-                prompt: item.question.prompt,
-                round: index + 1,
-                first: item.reveal(0, (template) => _renderFor(template, 0)),
-                second: item.reveal(1, (template) => _renderFor(template, 1)),
-              ),
+            (
+              prompt: item.question.prompt,
+              round: index + 1,
+              first: item.reveal(0, (template) => _renderFor(template, 0)),
+              second: item.reveal(1, (template) => _renderFor(template, 1)),
+            ),
         ]
       : [];
 
@@ -214,13 +209,6 @@ class LocalGame {
     }
   }
 
-  void skip() {
-    if (_stage != TurnStage.answer && _stage != TurnStage.guess) return;
-    _current.omitted = true;
-    _current.clear();
-    _nextQuestion();
-  }
-
   void _nextQuestion() {
     final previousBlock = _block;
     var start = _index + 1;
@@ -229,7 +217,7 @@ class LocalGame {
       final review = block.stage == TurnStage.reveal;
       if (review && mode == GameMode.casual) break;
       final next = _rounds.indexWhere(
-        (item) => !item.omitted && (!review || item.question is OpenQuestion),
+        (item) => !review || item.question is OpenQuestion,
         start,
       );
       if (next >= 0) {

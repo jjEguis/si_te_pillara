@@ -1,7 +1,10 @@
+import 'dart:math' as math;
+
 import 'package:material_ui/material_ui.dart';
 
 import '../../../app/theme/pillara_theme.dart';
 import '../../../shared/widgets/design_widgets.dart';
+import '../../online/presentation/profile_avatar.dart';
 
 class GameScoreboard extends StatelessWidget {
   const GameScoreboard({
@@ -9,6 +12,8 @@ class GameScoreboard extends StatelessWidget {
     required this.competitive,
     required this.opportunities,
     required this.winner,
+    this.playerAvatar,
+    this.youIndex,
     this.animate = true,
     super.key,
   });
@@ -17,6 +22,8 @@ class GameScoreboard extends StatelessWidget {
   final bool competitive;
   final int opportunities;
   final int? winner;
+  final Widget Function(int index)? playerAvatar;
+  final int? youIndex;
   final bool animate;
 
   @override
@@ -25,172 +32,307 @@ class GameScoreboard extends StatelessWidget {
     return TweenAnimationBuilder<double>(
       tween: Tween(begin: reduceMotion ? 1 : 0, end: 1),
       duration: reduceMotion ? Duration.zero : PillaraTokens.celebrationMotion,
-      builder: (context, progress, emblem) =>
-          _result(context, reduceMotion ? 1 : progress, emblem!),
-      child: Icon(
-        winner == null
-            ? Icons.favorite_border_rounded
-            : Icons.emoji_events_outlined,
-        size: 72,
-        color: PillaraTokens.pink,
-      ),
+      builder: (context, progress, _) =>
+          _result(context, reduceMotion ? 1 : progress),
     );
   }
 
-  Widget _result(BuildContext context, double progress, Widget emblem) {
+  Widget _result(BuildContext context, double progress) {
     final type = Theme.of(context).textTheme;
-    final winnerIndex = winner;
-    final tied = competitive && opportunities > 0 && winnerIndex == null;
-    final entrance = const Interval(
-      0,
-      .68,
-      curve: Curves.easeOutBack,
-    ).transform(progress);
-    final card = const Interval(
-      .18,
-      .78,
-      curve: Curves.easeOutCubic,
-    ).transform(progress);
+    final hasScores = competitive && opportunities > 0;
+    final winnerIndex = hasScores ? winner : null;
     final tally = const Interval(
-      .27,
+      .20,
       1,
       curve: Curves.easeOutCubic,
     ).transform(progress);
-    final light = 4 * progress * (1 - progress);
-    final drift = Curves.easeOutCubic.transform(progress);
+    final accent = winnerIndex == null
+        ? PillaraTokens.pink
+        : PillaraTokens.peach;
+    final hitRate = hasScores && players.isNotEmpty
+        ? (100 *
+                  players.fold(0, (sum, player) => sum + player.score) /
+                  (opportunities * players.length))
+              .round()
+        : null;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        Stack(
-          alignment: Alignment.center,
-          children: [
-            if (light > 0)
-              IgnorePointer(
-                child: SizedBox(
-                  width: 144,
-                  height: 72,
-                  child: DecoratedBox(
-                    decoration: BoxDecoration(
-                      gradient: RadialGradient(
-                        colors: [
-                          (winnerIndex == null
-                                  ? PillaraTokens.pink
-                                  : PillaraTokens.peach)
-                              .withValues(alpha: .45 * light),
-                          Colors.transparent,
-                        ],
-                      ),
-                    ),
-                  ),
-                ),
-              ),
-            Transform.scale(
-              scale: .76 + .24 * entrance,
-              child: DecoratedBox(
-                decoration: BoxDecoration(
-                  shape: BoxShape.circle,
-                  gradient: PillaraTokens.glassElevated,
-                  border: Border.all(color: PillaraTokens.glassEdge),
-                ),
-                child: Padding(
-                  padding: const EdgeInsets.all(16),
-                  child: emblem,
-                ),
-              ),
-            ),
-            if (tied && light > 0)
-              IgnorePointer(
-                child: ExcludeSemantics(
-                  child: Stack(
-                    alignment: Alignment.center,
-                    clipBehavior: Clip.none,
-                    children: [
-                      for (final (x, y, size) in const [
-                        (-69.0, -24.0, 18.0),
-                        (-47.0, -43.0, 13.0),
-                        (49.0, -39.0, 16.0),
-                        (70.0, -19.0, 12.0),
-                      ])
-                        Transform.translate(
-                          offset: Offset(x * (.48 + .52 * drift), y * drift),
-                          child: Icon(
-                            Icons.favorite_rounded,
-                            size: size,
-                            color: PillaraTokens.pink.withValues(alpha: light),
-                          ),
-                        ),
-                    ],
-                  ),
-                ),
-              ),
-          ],
-        ),
-        const SizedBox(height: 18),
-        Text(
-          '¡Partida terminada!',
-          textAlign: TextAlign.center,
-          style: type.displaySmall?.copyWith(fontSize: 36),
+        _ResultEmblem(
+          won: winnerIndex != null,
+          tied: hasScores && winnerIndex == null,
+          progress: progress,
+          accent: accent,
         ),
         const SizedBox(height: 10),
+        Text(
+          '¡Partida completada!',
+          textAlign: TextAlign.center,
+          style: type.displaySmall?.copyWith(fontSize: 30, letterSpacing: -.65),
+        ),
+        const SizedBox(height: 8),
         Text(
           switch (winnerIndex) {
             final int index => '${players[index].name} ganó la partida',
             _ when !competitive => 'Partida casual',
-            _ when opportunities == 0 => 'Sin resultado competitivo',
+            _ when !hasScores => 'Sin resultado competitivo',
             _ => 'Empate',
           },
           textAlign: TextAlign.center,
           style: type.titleMedium,
         ),
-        if (competitive) ...[
-          const SizedBox(height: 24),
-          Transform.translate(
-            offset: Offset(0, 12 * (1 - card)),
-            child: GlassCard(
-              radius: 22,
-              elevated: true,
-              child: Padding(
-                padding: const EdgeInsets.symmetric(
-                  vertical: 20,
-                  horizontal: 10,
-                ),
-                child: Row(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    for (final (index, player) in players.indexed)
-                      Expanded(
-                        child: Column(
-                          children: [
-                            if (winnerIndex == index)
-                              const Icon(
-                                Icons.workspace_premium_outlined,
-                                color: PillaraTokens.peach,
-                              )
-                            else if (winnerIndex != null)
-                              const SizedBox(height: 24),
-                            Text(player.name, textAlign: TextAlign.center),
-                            const SizedBox(height: 7),
-                            Text(
-                              '${(player.score * tally).round()} de $opportunities',
-                              semanticsLabel:
-                                  '${player.score} de $opportunities',
-                              textAlign: TextAlign.center,
-                              style: type.displaySmall?.copyWith(
-                                fontSize: 31,
-                                letterSpacing: -.4,
+        const SizedBox(height: 20),
+        IntrinsicHeight(
+          child: Row(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              for (final (index, player) in players.indexed) ...[
+                if (index > 0) const SizedBox(width: 10),
+                Expanded(
+                  child: GlassCard(
+                    radius: 22,
+                    elevated: winnerIndex == index,
+                    child: Padding(
+                      padding: const EdgeInsets.symmetric(
+                        vertical: 14,
+                        horizontal: 10,
+                      ),
+                      child: Column(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        children: [
+                          playerAvatar?.call(index) ??
+                              ProfileAvatar(name: player.name, size: 56),
+                          const SizedBox(height: 8),
+                          Text(
+                            index == youIndex ? 'Tú' : player.name,
+                            textAlign: TextAlign.center,
+                            maxLines: 4,
+                            overflow: TextOverflow.ellipsis,
+                            style: type.titleMedium,
+                          ),
+                          if (hasScores) ...[
+                            const SizedBox(height: 6),
+                            FittedBox(
+                              fit: BoxFit.scaleDown,
+                              child: Text(
+                                '${(player.score * tally).round()} / $opportunities',
+                                semanticsLabel:
+                                    '${player.score} de $opportunities aciertos',
+                                textAlign: TextAlign.center,
+                                style: type.displaySmall?.copyWith(
+                                  fontSize: 26,
+                                  letterSpacing: -.4,
+                                  color: winnerIndex == index
+                                      ? PillaraTokens.peach
+                                      : PillaraTokens.ink,
+                                ),
                               ),
                             ),
-                            const Text('aciertos'),
                           ],
-                        ),
+                        ],
                       ),
-                  ],
+                    ),
+                  ),
                 ),
+              ],
+            ],
+          ),
+        ),
+        if (hitRate case final int value) ...[
+          const SizedBox(height: 18),
+          Text(
+            'Aciertos en la partida',
+            textAlign: TextAlign.center,
+            style: type.bodyMedium?.copyWith(color: PillaraTokens.muted),
+          ),
+          const SizedBox(height: 3),
+          Row(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              Icon(
+                Icons.favorite_rounded,
+                size: 14,
+                color: accent.withValues(alpha: .45),
               ),
-            ),
+              const SizedBox(width: 8),
+              Text('$value %', style: type.titleLarge?.copyWith(color: accent)),
+              const SizedBox(width: 8),
+              Icon(
+                Icons.favorite_rounded,
+                size: 14,
+                color: accent.withValues(alpha: .45),
+              ),
+            ],
           ),
         ],
       ],
     );
   }
+}
+
+class _ResultEmblem extends StatelessWidget {
+  const _ResultEmblem({
+    required this.won,
+    required this.tied,
+    required this.progress,
+    required this.accent,
+  });
+
+  final bool won;
+  final bool tied;
+  final double progress;
+  final Color accent;
+
+  @override
+  Widget build(BuildContext context) {
+    final flash = 4 * progress * (1 - progress);
+    final entrance = Curves.easeOutCubic.transform(progress);
+    return ExcludeSemantics(
+      child: SizedBox(
+        height: 124,
+        child: Stack(
+          alignment: Alignment.center,
+          children: [
+            SizedBox(
+              width: 176,
+              height: 124,
+              child: DecoratedBox(
+                decoration: BoxDecoration(
+                  gradient: RadialGradient(
+                    colors: [
+                      accent.withValues(alpha: (won ? .16 : .10) + .08 * flash),
+                      accent.withValues(alpha: .03),
+                      Colors.transparent,
+                    ],
+                    stops: const [0, .64, 1],
+                  ),
+                ),
+              ),
+            ),
+            if (won)
+              _LaurelWreath(
+                color: accent.withValues(alpha: .5),
+                progress: progress,
+              ),
+            Transform.scale(
+              scale: .86 + .14 * entrance,
+              child: Stack(
+                alignment: Alignment.center,
+                children: [
+                  Icon(
+                    won
+                        ? Icons.emoji_events_outlined
+                        : Icons.favorite_border_rounded,
+                    size: 74,
+                    color: accent,
+                    shadows: [
+                      Shadow(
+                        offset: const Offset(0, 2),
+                        blurRadius: 14,
+                        color: accent.withValues(alpha: won ? .18 : .1),
+                      ),
+                    ],
+                  ),
+                  if (won)
+                    Transform.translate(
+                      offset: const Offset(0, -9),
+                      child: Icon(
+                        Icons.favorite_rounded,
+                        size: 18,
+                        color: accent.withValues(alpha: .85),
+                      ),
+                    ),
+                ],
+              ),
+            ),
+            if (tied && flash > 0)
+              for (final (x, y, size) in const [
+                (-69.0, -24.0, 18.0),
+                (-47.0, -43.0, 13.0),
+                (49.0, -39.0, 16.0),
+                (70.0, -19.0, 12.0),
+              ])
+                Transform.translate(
+                  offset: Offset(x * (.48 + .52 * entrance), y * entrance),
+                  child: Icon(
+                    Icons.favorite_rounded,
+                    size: size,
+                    color: accent.withValues(alpha: .45 * flash),
+                  ),
+                ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+class _LaurelWreath extends StatelessWidget {
+  const _LaurelWreath({required this.color, required this.progress});
+
+  final Color color;
+  final double progress;
+
+  @override
+  Widget build(BuildContext context) => CustomPaint(
+    size: const Size(176, 124),
+    painter: _LaurelPainter(color: color, progress: progress),
+  );
+}
+
+class _LaurelPainter extends CustomPainter {
+  _LaurelPainter({required this.color, required this.progress});
+
+  final Color color;
+  final double progress;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final center = Offset(size.width / 2, size.height * .54);
+    final rx = size.width * .46;
+    final ry = size.height * .44;
+    final reveal = Curves.easeOutCubic.transform(progress.clamp(0, 1));
+    if (reveal <= 0) return;
+    final stem = Paint()
+      ..color = color.withValues(alpha: .35)
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = 1.2
+      ..strokeCap = StrokeCap.round;
+    for (final side in const [1.0, -1.0]) {
+      Offset point(double t) {
+        final angle = math.pi / 2 - side * t * 2.05;
+        return center + Offset(math.cos(angle) * rx, math.sin(angle) * ry);
+      }
+
+      final path = Path()..moveTo(point(0).dx, point(0).dy);
+      const steps = 24;
+      for (var step = 1; step <= steps; step++) {
+        final p = point(reveal * step / steps);
+        path.lineTo(p.dx, p.dy);
+      }
+      canvas.drawPath(path, stem);
+      const leaves = 8;
+      for (var leaf = 0; leaf < leaves; leaf++) {
+        final t = (leaf + .7) / (leaves + .3);
+        if (t > reveal) continue;
+        final fade = math.sin(math.pi * t).clamp(.2, 1.0);
+        final angle = math.pi / 2 - side * t * 2.05;
+        final position = point(t);
+        canvas.save();
+        canvas.translate(position.dx, position.dy);
+        canvas.rotate(angle + side * .8);
+        final width = 5 + 3 * fade;
+        final height = 11 + 6 * fade;
+        canvas.drawOval(
+          Rect.fromCenter(center: Offset.zero, width: width, height: height),
+          Paint()..color = color.withValues(alpha: .6 * fade),
+        );
+        canvas.restore();
+      }
+    }
+  }
+
+  @override
+  bool shouldRepaint(covariant _LaurelPainter oldDelegate) =>
+      oldDelegate.color != color || oldDelegate.progress != progress;
 }

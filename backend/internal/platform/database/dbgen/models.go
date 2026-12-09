@@ -147,3 +147,9 @@ type User struct {
 	DisplayName string
 	CreatedAt   time.Time
 }
+
+type UserAvatar struct {
+	UserID uuid.UUID
+	Source string
+	Image  []byte
+}

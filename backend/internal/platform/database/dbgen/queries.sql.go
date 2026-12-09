@@ -153,6 +153,20 @@ func (q *Queries) DeactivateMembers(ctx context.Context, coupleID uuid.UUID) err
 	return err
 }
 
+const deleteAvatar = `-- name: DeleteAvatar :exec
+DELETE FROM user_avatars WHERE user_id = $1 AND source = $2
+`
+
+type DeleteAvatarParams struct {
+	UserID uuid.UUID
+	Source string
+}
+
+func (q *Queries) DeleteAvatar(ctx context.Context, arg DeleteAvatarParams) error {
+	_, err := q.db.ExecContext(ctx, deleteAvatar, arg.UserID, arg.Source)
+	return err
+}
+
 const endCouple = `-- name: EndCouple :one
 UPDATE couples c SET status = 'ended', ended_at = statement_timestamp()
 FROM couple_members m
@@ -168,23 +182,33 @@ func (q *Queries) EndCouple(ctx context.Context, userID uuid.UUID) (uuid.UUID, e
 }
 
 const findActiveCouple = `-- name: FindActiveCouple :one
-SELECT c.id, c.created_at, other.user_id AS partner_id
+SELECT c.id, c.created_at, other.user_id AS partner_id, u.display_name AS partner_name,
+       EXISTS (SELECT 1 FROM user_avatars WHERE user_id = u.id)::boolean AS partner_has_avatar
 FROM couple_members mine
 JOIN couples c ON c.id = mine.couple_id AND c.status = 'active'
 JOIN couple_members other ON other.couple_id = c.id AND other.user_id <> mine.user_id AND other.active
+JOIN users u ON u.id = other.user_id
 WHERE mine.user_id = $1 AND mine.active
 `
 
 type FindActiveCoupleRow struct {
-	ID        uuid.UUID
-	CreatedAt time.Time
-	PartnerID uuid.UUID
+	ID               uuid.UUID
+	CreatedAt        time.Time
+	PartnerID        uuid.UUID
+	PartnerName      string
+	PartnerHasAvatar bool
 }
 
 func (q *Queries) FindActiveCouple(ctx context.Context, userID uuid.UUID) (FindActiveCoupleRow, error) {
 	row := q.db.QueryRowContext(ctx, findActiveCouple, userID)
 	var i FindActiveCoupleRow
-	err := row.Scan(&i.ID, &i.CreatedAt, &i.PartnerID)
+	err := row.Scan(
+		&i.ID,
+		&i.CreatedAt,
+		&i.PartnerID,
+		&i.PartnerName,
+		&i.PartnerHasAvatar,
+	)
 	return i, err
 }
 
@@ -214,6 +238,25 @@ func (q *Queries) FindSession(ctx context.Context, accessHash []byte) (FindSessi
 	row := q.db.QueryRowContext(ctx, findSession, accessHash)
 	var i FindSessionRow
 	err := row.Scan(&i.ID, &i.UserID)
+	return i, err
+}
+
+const getAvatarFlags = `-- name: GetAvatarFlags :one
+SELECT (count(*) > 0)::boolean AS has_avatar,
+       (count(*) FILTER (WHERE a.source = 'upload') > 0)::boolean AS has_uploaded_avatar
+FROM user_avatars a
+WHERE a.user_id = $1
+`
+
+type GetAvatarFlagsRow struct {
+	HasAvatar         bool
+	HasUploadedAvatar bool
+}
+
+func (q *Queries) GetAvatarFlags(ctx context.Context, userID uuid.UUID) (GetAvatarFlagsRow, error) {
+	row := q.db.QueryRowContext(ctx, getAvatarFlags, userID)
+	var i GetAvatarFlagsRow
+	err := row.Scan(&i.HasAvatar, &i.HasUploadedAvatar)
 	return i, err
 }
 
@@ -258,6 +301,33 @@ func (q *Queries) GetUserByEmail(ctx context.Context, email string) (User, error
 		&i.CreatedAt,
 	)
 	return i, err
+}
+
+const getVisibleAvatar = `-- name: GetVisibleAvatar :one
+SELECT a.image
+FROM user_avatars a
+WHERE a.user_id = $1
+  AND (a.user_id = $2::uuid OR EXISTS (
+    SELECT 1
+    FROM couple_members mine
+    JOIN couples c ON c.id = mine.couple_id AND c.status = 'active'
+    JOIN couple_members other ON other.couple_id = c.id AND other.active AND other.user_id = a.user_id
+    WHERE mine.user_id = $2 AND mine.active
+  ))
+ORDER BY (a.source = 'upload') DESC
+LIMIT 1
+`
+
+type GetVisibleAvatarParams struct {
+	OwnerID  uuid.UUID
+	ViewerID uuid.UUID
+}
+
+func (q *Queries) GetVisibleAvatar(ctx context.Context, arg GetVisibleAvatarParams) ([]byte, error) {
+	row := q.db.QueryRowContext(ctx, getVisibleAvatar, arg.OwnerID, arg.ViewerID)
+	var image []byte
+	err := row.Scan(&image)
+	return image, err
 }
 
 const hasActiveMembership = `-- name: HasActiveMembership :one
@@ -440,4 +510,21 @@ func (q *Queries) RotateSession(ctx context.Context, arg RotateSessionParams) (R
 	var i RotateSessionRow
 	err := row.Scan(&i.ID, &i.AccessExpiresAt, &i.ExpiresAt)
 	return i, err
+}
+
+const saveAvatar = `-- name: SaveAvatar :exec
+INSERT INTO user_avatars (user_id, source, image)
+VALUES ($1, $2, $3)
+ON CONFLICT (user_id, source) DO UPDATE SET image = EXCLUDED.image
+`
+
+type SaveAvatarParams struct {
+	UserID uuid.UUID
+	Source string
+	Image  []byte
+}
+
+func (q *Queries) SaveAvatar(ctx context.Context, arg SaveAvatarParams) error {
+	_, err := q.db.ExecContext(ctx, saveAvatar, arg.UserID, arg.Source, arg.Image)
+	return err
 }

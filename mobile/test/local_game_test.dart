@@ -108,24 +108,6 @@ void main() {
     expect(game.results.first.second.guess, 'Rosa');
   });
 
-  test('an omitted question removes both players’ opportunities', () {
-    final game = start([choice, open]);
-    expect(game.submit('pink'), isTrue);
-    game.skip();
-    game.acceptHandoff();
-    expect(game.question, choice);
-    expect(game.submit('purple'), isTrue);
-    game.acceptHandoff();
-    expect(game.question, choice);
-    expect(game.submit('purple'), isTrue);
-    game.acceptHandoff();
-    game.skip();
-    expect(game.stage, TurnStage.completed);
-    expect(game.opportunities, 0);
-    expect(game.skipped, 2);
-    expect([game.score(0), game.score(1)], [0, 0]);
-  });
-
   test('open answers are reviewed only after both prediction blocks', () {
     final game = start([open]);
     final inputs = ['La playa', 'Un paseo', 'Caminar', 'El bosque'];
