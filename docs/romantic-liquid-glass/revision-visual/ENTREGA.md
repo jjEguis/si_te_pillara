@@ -62,6 +62,13 @@ Variantes interactivas a 390 × 844: filtro `Nuevas`, vista previa de categoría
 `categorias-filtro-nuevas-390x844.png`, `categorias-vista-previa-390x844.png` y
 `estadisticas-historial-390x844.png`.
 
+Estados en línea con el backend local (`docker compose`, API en `127.0.0.1:8086`) y una pareja de prueba
+vinculada: `pareja-conectada-390x844.png`, `nueva-partida-online-390x844.png`,
+`nueva-partida-online-ruleta-390x844.png`, `ruleta-lista-390x844.png`,
+`ruleta-girando-390x844.png` y `espera-remota-390x844.png`. La ruleta solo existe en el modo En línea:
+el servidor decide la categoría; en local no aplica. Se ajustó su rueda (segmentos más vivos, puntero
+melocotón y corazón central) sin tocar el aura de fondo.
+
 Las vistas de juego se recorrieron en el navegador con una partida local completa automatizada sobre el
 árbol de accesibilidad de Flutter Web. Se capturaron `responde`, `adivina`, `entrega privada`,
 `revelación` y `resultados`, tanto con preguntas de selección múltiple como abiertas
