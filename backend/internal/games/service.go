@@ -76,7 +76,7 @@ func (s Service) Create(ctx context.Context, viewer uuid.UUID, in CreateInput, k
 		in.Mode = "competitive"
 	}
 	if in.QuestionType == "" {
-		in.QuestionType = "mixed"
+		in.QuestionType = "multiple"
 	}
 	roulette := in.CategorySelection == "roulette"
 	if (in.CategoryID == uuid.Nil) != roulette || (in.CategorySelection != "" && in.CategorySelection != "manual" && !roulette) ||

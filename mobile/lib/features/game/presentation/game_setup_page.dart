@@ -20,7 +20,6 @@ class GameSetupPage extends StatefulWidget {
     required this.onPair,
     this.startOnline = false,
     this.startRoulette = false,
-    this.initialKind,
     this.categoryId,
     super.key,
   });
@@ -28,7 +27,7 @@ class GameSetupPage extends StatefulWidget {
   final CatalogRepository repository;
   final VoidCallback onBack;
   final ValueChanged<LocalGame> onStart;
-  final String? categoryId, initialKind;
+  final String? categoryId;
   final OnlineRepository online;
   final ValueChanged<OnlineGame> onRemote;
   final VoidCallback onPair;
@@ -69,11 +68,7 @@ class _GameSetupPageState extends State<GameSetupPage> {
     _shownCatalog = _categories();
   }
 
-  late var _kind =
-      QuestionKind.values
-          .where((kind) => kind.name == widget.initialKind)
-          .firstOrNull ??
-      QuestionKind.mixed;
+  static const _kind = QuestionKind.multiple;
   CategoryId? _category;
   String? _error;
 
@@ -147,10 +142,14 @@ class _GameSetupPageState extends State<GameSetupPage> {
     try {
       final catalog = await widget.repository.loadQuestions(category);
       if (!mounted) return;
-      final questions = selectQuestions(catalog, _kind, roundCount);
+      final questions = selectQuestions(
+        catalog.toList()..shuffle(),
+        _kind,
+        roundCount,
+      );
       if (questions.length != roundCount) {
         setState(
-          () => _error = 'Esta categoría no tiene suficientes preguntas. Cambia el tipo de pregunta.',
+          () => _error = 'Esta categoría no tiene suficientes preguntas. Elige otra categoría.',
         );
         return;
       }
@@ -251,24 +250,9 @@ class _GameSetupPageState extends State<GameSetupPage> {
                 onPressed: _starting ? null : widget.onPair,
                 child: const Text('Gestionar cuenta y pareja'),
               ),
-            DropdownButtonFormField<QuestionKind>(
-              initialValue: _kind,
-              isExpanded: true,
-              decoration: gameField(
-                'Tipo de preguntas',
-                icon: Icons.layers_outlined,
-              ),
-              items: [
-                for (final kind in QuestionKind.values)
-                  DropdownMenuItem(value: kind, child: Text(kind.label)),
-              ],
-              onChanged: _starting
-                  ? null
-                  : (kind) => setState(() {
-                      _kind = kind!;
-                      _error = null;
-                      if (_online) _refreshCatalog();
-                    }),
+            InputDecorator(
+              decoration: gameField('Tipo de preguntas'),
+              child: Text(_kind.label),
             ),
             const SizedBox(height: 16),
             if (snapshot.hasError)

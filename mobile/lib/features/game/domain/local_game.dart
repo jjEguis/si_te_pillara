@@ -71,17 +71,19 @@ class _LocalRound {
   final correct = List<bool?>.filled(2, null);
   bool omitted = false;
 
-  LocalReveal reveal(int subject) => (
-    answer: _label(answers[subject]!),
-    guess: _label(guesses[subject]!),
+  LocalReveal reveal(int subject, String Function(String) render) => (
+    answer: _label(answers[subject]!, render),
+    guess: _label(guesses[subject]!, render),
     correct: correct[subject],
   );
 
-  String _label(String value) => switch (question) {
-    MultipleChoiceQuestion(:final options) =>
-      options.firstWhere((option) => option.id == value).label,
-    OpenQuestion() => value,
-  };
+  String _label(String value, String Function(String) render) =>
+      switch (question) {
+        MultipleChoiceQuestion(:final options) => render(
+          options.firstWhere((option) => option.id == value).label,
+        ),
+        OpenQuestion() => value,
+      };
 
   void clear() {
     answers.fillRange(0, 2, null);
@@ -138,8 +140,27 @@ class LocalGame {
   CatalogQuestion? get question =>
       active && _stage != TurnStage.handoff ? _current.question : null;
 
-  LocalReveal? get reveal =>
-      _stage == TurnStage.reveal ? _current.reveal(_subject) : null;
+  String? get prompt {
+    final current = question;
+    if (current == null) return null;
+    final template = _stage == TurnStage.guess
+        ? current.predictionPrompt ?? current.prompt
+        : current.prompt;
+    return _renderFor(template, _subject);
+  }
+
+  String optionLabel(QuestionOption option) =>
+      _renderFor(option.label, _subject);
+
+  String _renderFor(String template, int respondent) => renderQuestionText(
+    template,
+    respondent: name(respondent),
+    otherPlayer: name(1 - respondent),
+  );
+
+  LocalReveal? get reveal => _stage == TurnStage.reveal
+      ? _current.reveal(_subject, (template) => _renderFor(template, _subject))
+      : null;
 
   List<LocalRoundResult> get results => _stage == TurnStage.completed
       ? [
@@ -148,8 +169,8 @@ class LocalGame {
               (
                 prompt: item.question.prompt,
                 round: index + 1,
-                first: item.reveal(0),
-                second: item.reveal(1),
+                first: item.reveal(0, (template) => _renderFor(template, 0)),
+                second: item.reveal(1, (template) => _renderFor(template, 1)),
               ),
         ]
       : [];

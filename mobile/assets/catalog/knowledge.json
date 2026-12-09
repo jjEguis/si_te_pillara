@@ -1,158 +1,32 @@
 {
   "questions": [
     {
-      "id": "knowledge-open-01",
-      "type": "open",
-      "prompt": "¿Qué pequeño detalle suele alegrarte el día?"
-    },
-    {
-      "id": "knowledge-multiple-01",
+      "id": "cmc_001",
       "type": "multiple",
-      "prompt": "¿Cómo prefieres pasar una tarde libre?",
+      "prompt": "¿Qué comida rápida prefiero?",
       "options": [
         {
           "id": "1",
-          "label": "En casa"
+          "label": "Hamburguesa"
         },
         {
           "id": "2",
-          "label": "Al aire libre"
+          "label": "Pizza"
         },
         {
           "id": "3",
-          "label": "Con amigos"
+          "label": "Perro caliente"
+        },
+        {
+          "id": "4",
+          "label": "Salchipapa"
         }
       ]
     },
     {
-      "id": "knowledge-open-02",
-      "type": "open",
-      "prompt": "¿Qué se te viene a la mente cuando piensas en una mañana libre?"
-    },
-    {
-      "id": "knowledge-multiple-02",
+      "id": "cmc_002",
       "type": "multiple",
-      "prompt": "¿Con qué opción te quedas si hablamos de una mañana libre?",
-      "options": [
-        {
-          "id": "1",
-          "label": "Dormir"
-        },
-        {
-          "id": "2",
-          "label": "Leer"
-        },
-        {
-          "id": "3",
-          "label": "Hacer ejercicio"
-        }
-      ]
-    },
-    {
-      "id": "knowledge-open-03",
-      "type": "open",
-      "prompt": "¿Qué se te viene a la mente cuando piensas en un desayuno ideal?"
-    },
-    {
-      "id": "knowledge-multiple-03",
-      "type": "multiple",
-      "prompt": "¿Con qué opción te quedas si hablamos de un desayuno ideal?",
-      "options": [
-        {
-          "id": "1",
-          "label": "Pan"
-        },
-        {
-          "id": "2",
-          "label": "Fruta"
-        },
-        {
-          "id": "3",
-          "label": "Huevos"
-        }
-      ]
-    },
-    {
-      "id": "knowledge-open-04",
-      "type": "open",
-      "prompt": "¿Qué se te viene a la mente cuando piensas en un día lluvioso?"
-    },
-    {
-      "id": "knowledge-multiple-04",
-      "type": "multiple",
-      "prompt": "¿Con qué opción te quedas si hablamos de un día lluvioso?",
-      "options": [
-        {
-          "id": "1",
-          "label": "Ver una película"
-        },
-        {
-          "id": "2",
-          "label": "Salir con sombrilla"
-        },
-        {
-          "id": "3",
-          "label": "Escuchar música"
-        }
-      ]
-    },
-    {
-      "id": "knowledge-open-05",
-      "type": "open",
-      "prompt": "¿Qué se te viene a la mente cuando piensas en un plan de fin de semana?"
-    },
-    {
-      "id": "knowledge-multiple-05",
-      "type": "multiple",
-      "prompt": "¿Con qué opción te quedas si hablamos de un plan de fin de semana?",
-      "options": [
-        {
-          "id": "1",
-          "label": "Descansar"
-        },
-        {
-          "id": "2",
-          "label": "Visitar amigos"
-        },
-        {
-          "id": "3",
-          "label": "Salir a conocer un lugar"
-        }
-      ]
-    },
-    {
-      "id": "knowledge-open-06",
-      "type": "open",
-      "prompt": "¿Qué se te viene a la mente cuando piensas en un género de película?"
-    },
-    {
-      "id": "knowledge-multiple-06",
-      "type": "multiple",
-      "prompt": "¿Con qué opción te quedas si hablamos de un género de película?",
-      "options": [
-        {
-          "id": "1",
-          "label": "Comedia"
-        },
-        {
-          "id": "2",
-          "label": "Aventura"
-        },
-        {
-          "id": "3",
-          "label": "Misterio"
-        }
-      ]
-    },
-    {
-      "id": "knowledge-open-07",
-      "type": "open",
-      "prompt": "¿Qué se te viene a la mente cuando piensas en un sabor de helado?"
-    },
-    {
-      "id": "knowledge-multiple-07",
-      "type": "multiple",
-      "prompt": "¿Con qué opción te quedas si hablamos de un sabor de helado?",
+      "prompt": "¿Qué sabor de helado elegiría?",
       "options": [
         {
           "id": "1",
@@ -164,199 +38,1345 @@
         },
         {
           "id": "3",
-          "label": "Fruta"
+          "label": "Fresa"
+        },
+        {
+          "id": "4",
+          "label": "Arequipe"
         }
       ]
     },
     {
-      "id": "knowledge-open-08",
-      "type": "open",
-      "prompt": "¿Qué se te viene a la mente cuando piensas en una hora para tomar un descanso?"
-    },
-    {
-      "id": "knowledge-multiple-08",
+      "id": "cmc_003",
       "type": "multiple",
-      "prompt": "¿Con qué opción te quedas si hablamos de una hora para tomar un descanso?",
+      "prompt": "¿Qué bebida prefiero?",
       "options": [
         {
           "id": "1",
-          "label": "Por la mañana"
+          "label": "Gaseosa"
         },
         {
           "id": "2",
-          "label": "Al mediodía"
+          "label": "Jugo natural"
         },
         {
           "id": "3",
-          "label": "Por la tarde"
+          "label": "Agua"
+        },
+        {
+          "id": "4",
+          "label": "Té frío"
         }
       ]
     },
     {
-      "id": "knowledge-open-09",
-      "type": "open",
-      "prompt": "¿Qué se te viene a la mente cuando piensas en una actividad relajante?"
-    },
-    {
-      "id": "knowledge-multiple-09",
+      "id": "cmc_004",
       "type": "multiple",
-      "prompt": "¿Con qué opción te quedas si hablamos de una actividad relajante?",
+      "prompt": "¿Qué tipo de comida disfruto más?",
       "options": [
         {
           "id": "1",
-          "label": "Meditar"
+          "label": "Italiana"
         },
         {
           "id": "2",
+          "label": "Mexicana"
+        },
+        {
+          "id": "3",
+          "label": "Colombiana"
+        },
+        {
+          "id": "4",
+          "label": "Asiática"
+        }
+      ]
+    },
+    {
+      "id": "cmc_005",
+      "type": "multiple",
+      "prompt": "¿Cómo prefiero los huevos?",
+      "options": [
+        {
+          "id": "1",
+          "label": "Revueltos"
+        },
+        {
+          "id": "2",
+          "label": "Fritos"
+        },
+        {
+          "id": "3",
+          "label": "Cocidos"
+        },
+        {
+          "id": "4",
+          "label": "En tortilla"
+        }
+      ]
+    },
+    {
+      "id": "cmc_006",
+      "type": "multiple",
+      "prompt": "¿Qué elegiría de postre?",
+      "options": [
+        {
+          "id": "1",
+          "label": "Brownie"
+        },
+        {
+          "id": "2",
+          "label": "Helado"
+        },
+        {
+          "id": "3",
+          "label": "Cheesecake"
+        },
+        {
+          "id": "4",
+          "label": "Tres leches"
+        }
+      ]
+    },
+    {
+      "id": "cmc_007",
+      "type": "multiple",
+      "prompt": "¿Qué prefiero desayunar?",
+      "options": [
+        {
+          "id": "1",
+          "label": "Arepa"
+        },
+        {
+          "id": "2",
+          "label": "Sándwich"
+        },
+        {
+          "id": "3",
+          "label": "Pancakes"
+        },
+        {
+          "id": "4",
+          "label": "Empanadas"
+        }
+      ]
+    },
+    {
+      "id": "cmc_008",
+      "type": "multiple",
+      "prompt": "¿Qué fruta prefiero?",
+      "options": [
+        {
+          "id": "1",
+          "label": "Mango"
+        },
+        {
+          "id": "2",
+          "label": "Fresa"
+        },
+        {
+          "id": "3",
+          "label": "Sandía"
+        },
+        {
+          "id": "4",
+          "label": "Uvas"
+        }
+      ]
+    },
+    {
+      "id": "cmc_009",
+      "type": "multiple",
+      "prompt": "¿Qué salsa elegiría?",
+      "options": [
+        {
+          "id": "1",
+          "label": "BBQ"
+        },
+        {
+          "id": "2",
+          "label": "Mayonesa"
+        },
+        {
+          "id": "3",
+          "label": "Salsa de ajo"
+        },
+        {
+          "id": "4",
+          "label": "Salsa de tomate"
+        }
+      ]
+    },
+    {
+      "id": "cmc_010",
+      "type": "multiple",
+      "prompt": "¿Qué proteína prefiero comer?",
+      "options": [
+        {
+          "id": "1",
+          "label": "Pollo"
+        },
+        {
+          "id": "2",
+          "label": "Carne de res"
+        },
+        {
+          "id": "3",
+          "label": "Cerdo"
+        },
+        {
+          "id": "4",
+          "label": "Pescado"
+        }
+      ]
+    },
+    {
+      "id": "cmc_011",
+      "type": "multiple",
+      "prompt": "¿Qué tipo de chocolate prefiero?",
+      "options": [
+        {
+          "id": "1",
+          "label": "Blanco"
+        },
+        {
+          "id": "2",
+          "label": "Negro"
+        },
+        {
+          "id": "3",
+          "label": "Con leche"
+        },
+        {
+          "id": "4",
+          "label": "Con frutos secos"
+        }
+      ]
+    },
+    {
+      "id": "cmc_012",
+      "type": "multiple",
+      "prompt": "¿Qué comería durante una película?",
+      "options": [
+        {
+          "id": "1",
+          "label": "Crispetas"
+        },
+        {
+          "id": "2",
+          "label": "Papas fritas"
+        },
+        {
+          "id": "3",
+          "label": "Chocolates"
+        },
+        {
+          "id": "4",
+          "label": "Nachos"
+        }
+      ]
+    },
+    {
+      "id": "cmc_013",
+      "type": "multiple",
+      "prompt": "¿Qué nivel de picante prefiero?",
+      "options": [
+        {
+          "id": "1",
+          "label": "Nada"
+        },
+        {
+          "id": "2",
+          "label": "Suave"
+        },
+        {
+          "id": "3",
+          "label": "Medio"
+        },
+        {
+          "id": "4",
+          "label": "Muy picante"
+        }
+      ]
+    },
+    {
+      "id": "cmc_014",
+      "type": "multiple",
+      "prompt": "¿Qué bebida caliente elegiría?",
+      "options": [
+        {
+          "id": "1",
+          "label": "Café"
+        },
+        {
+          "id": "2",
+          "label": "Chocolate"
+        },
+        {
+          "id": "3",
+          "label": "Té"
+        },
+        {
+          "id": "4",
+          "label": "Aromática"
+        }
+      ]
+    },
+    {
+      "id": "cmc_015",
+      "type": "multiple",
+      "prompt": "¿Qué sabor disfruto más?",
+      "options": [
+        {
+          "id": "1",
+          "label": "Dulce"
+        },
+        {
+          "id": "2",
+          "label": "Salado"
+        },
+        {
+          "id": "3",
+          "label": "Ácido"
+        },
+        {
+          "id": "4",
+          "label": "Picante"
+        }
+      ]
+    },
+    {
+      "id": "cmc_016",
+      "type": "multiple",
+      "prompt": "¿Qué género musical prefiero?",
+      "options": [
+        {
+          "id": "1",
+          "label": "Vallenato"
+        },
+        {
+          "id": "2",
+          "label": "Reguetón"
+        },
+        {
+          "id": "3",
+          "label": "Pop"
+        },
+        {
+          "id": "4",
+          "label": "Rock"
+        }
+      ]
+    },
+    {
+      "id": "cmc_017",
+      "type": "multiple",
+      "prompt": "¿Qué género de películas disfruto más?",
+      "options": [
+        {
+          "id": "1",
+          "label": "Terror"
+        },
+        {
+          "id": "2",
+          "label": "Romance"
+        },
+        {
+          "id": "3",
+          "label": "Acción"
+        },
+        {
+          "id": "4",
+          "label": "Comedia"
+        }
+      ]
+    },
+    {
+      "id": "cmc_018",
+      "type": "multiple",
+      "prompt": "¿Qué prefiero ver en mi tiempo libre?",
+      "options": [
+        {
+          "id": "1",
+          "label": "Películas"
+        },
+        {
+          "id": "2",
+          "label": "Series"
+        },
+        {
+          "id": "3",
+          "label": "Documentales"
+        },
+        {
+          "id": "4",
+          "label": "Videos cortos"
+        }
+      ]
+    },
+    {
+      "id": "cmc_019",
+      "type": "multiple",
+      "prompt": "¿Qué instrumento me gustaría tocar?",
+      "options": [
+        {
+          "id": "1",
+          "label": "Guitarra"
+        },
+        {
+          "id": "2",
+          "label": "Piano"
+        },
+        {
+          "id": "3",
+          "label": "Batería"
+        },
+        {
+          "id": "4",
+          "label": "Acordeón"
+        }
+      ]
+    },
+    {
+      "id": "cmc_020",
+      "type": "multiple",
+      "prompt": "¿Qué aplicación de entretenimiento prefiero?",
+      "options": [
+        {
+          "id": "1",
+          "label": "TikTok"
+        },
+        {
+          "id": "2",
+          "label": "YouTube"
+        },
+        {
+          "id": "3",
+          "label": "Netflix"
+        },
+        {
+          "id": "4",
+          "label": "Instagram"
+        }
+      ]
+    },
+    {
+      "id": "cmc_021",
+      "type": "multiple",
+      "prompt": "¿Qué tipo de videojuegos prefiero?",
+      "options": [
+        {
+          "id": "1",
+          "label": "Aventura"
+        },
+        {
+          "id": "2",
+          "label": "Deportes"
+        },
+        {
+          "id": "3",
+          "label": "Terror"
+        },
+        {
+          "id": "4",
+          "label": "Estrategia"
+        }
+      ]
+    },
+    {
+      "id": "cmc_022",
+      "type": "multiple",
+      "prompt": "¿Qué tipo de concierto disfrutaría más?",
+      "options": [
+        {
+          "id": "1",
+          "label": "Acústico"
+        },
+        {
+          "id": "2",
+          "label": "Festival"
+        },
+        {
+          "id": "3",
+          "label": "Estadio"
+        },
+        {
+          "id": "4",
+          "label": "Íntimo"
+        }
+      ]
+    },
+    {
+      "id": "cmc_023",
+      "type": "multiple",
+      "prompt": "¿Qué música pondría para relajarme?",
+      "options": [
+        {
+          "id": "1",
+          "label": "Romántica"
+        },
+        {
+          "id": "2",
+          "label": "Instrumental"
+        },
+        {
+          "id": "3",
+          "label": "Vallenato"
+        },
+        {
+          "id": "4",
+          "label": "Pop"
+        }
+      ]
+    },
+    {
+      "id": "cmc_024",
+      "type": "multiple",
+      "prompt": "¿Qué tipo de contenido me hace reír más?",
+      "options": [
+        {
+          "id": "1",
+          "label": "Memes"
+        },
+        {
+          "id": "2",
+          "label": "Humor negro"
+        },
+        {
+          "id": "3",
+          "label": "Comedia absurda"
+        },
+        {
+          "id": "4",
+          "label": "Humor cotidiano"
+        }
+      ]
+    },
+    {
+      "id": "cmc_025",
+      "type": "multiple",
+      "prompt": "¿Qué prefiero hacer durante un viaje largo?",
+      "options": [
+        {
+          "id": "1",
+          "label": "Escuchar música"
+        },
+        {
+          "id": "2",
+          "label": "Dormir"
+        },
+        {
+          "id": "3",
+          "label": "Ver películas"
+        },
+        {
+          "id": "4",
+          "label": "Conversar"
+        }
+      ]
+    },
+    {
+      "id": "cmc_026",
+      "type": "multiple",
+      "prompt": "¿Qué color prefiero para vestir?",
+      "options": [
+        {
+          "id": "1",
+          "label": "Negro"
+        },
+        {
+          "id": "2",
+          "label": "Blanco"
+        },
+        {
+          "id": "3",
+          "label": "Azul"
+        },
+        {
+          "id": "4",
+          "label": "Beige"
+        }
+      ]
+    },
+    {
+      "id": "cmc_027",
+      "type": "multiple",
+      "prompt": "¿Qué estilo de ropa prefiero?",
+      "options": [
+        {
+          "id": "1",
+          "label": "Casual"
+        },
+        {
+          "id": "2",
+          "label": "Elegante"
+        },
+        {
+          "id": "3",
+          "label": "Deportivo"
+        },
+        {
+          "id": "4",
+          "label": "Oversize"
+        }
+      ]
+    },
+    {
+      "id": "cmc_028",
+      "type": "multiple",
+      "prompt": "¿Qué tipo de calzado prefiero?",
+      "options": [
+        {
+          "id": "1",
+          "label": "Tenis"
+        },
+        {
+          "id": "2",
+          "label": "Sandalias"
+        },
+        {
+          "id": "3",
+          "label": "Botas"
+        },
+        {
+          "id": "4",
+          "label": "Zapatos formales"
+        }
+      ]
+    },
+    {
+      "id": "cmc_029",
+      "type": "multiple",
+      "prompt": "¿Qué aroma prefiero?",
+      "options": [
+        {
+          "id": "1",
+          "label": "Dulce"
+        },
+        {
+          "id": "2",
+          "label": "Cítrico"
+        },
+        {
+          "id": "3",
+          "label": "Amaderado"
+        },
+        {
+          "id": "4",
+          "label": "Floral"
+        }
+      ]
+    },
+    {
+      "id": "cmc_030",
+      "type": "multiple",
+      "prompt": "¿Qué accesorio elegiría?",
+      "options": [
+        {
+          "id": "1",
+          "label": "Reloj"
+        },
+        {
+          "id": "2",
+          "label": "Cadena"
+        },
+        {
+          "id": "3",
+          "label": "Anillo"
+        },
+        {
+          "id": "4",
+          "label": "Pulsera"
+        }
+      ]
+    },
+    {
+      "id": "cmc_031",
+      "type": "multiple",
+      "prompt": "¿Qué tipo de decoración prefiero?",
+      "options": [
+        {
+          "id": "1",
+          "label": "Minimalista"
+        },
+        {
+          "id": "2",
+          "label": "Moderna"
+        },
+        {
+          "id": "3",
+          "label": "Vintage"
+        },
+        {
+          "id": "4",
+          "label": "Rústica"
+        }
+      ]
+    },
+    {
+      "id": "cmc_032",
+      "type": "multiple",
+      "prompt": "¿Qué mascota tendría?",
+      "options": [
+        {
+          "id": "1",
+          "label": "Perro"
+        },
+        {
+          "id": "2",
+          "label": "Gato"
+        },
+        {
+          "id": "3",
+          "label": "Conejo"
+        },
+        {
+          "id": "4",
+          "label": "Ninguna"
+        }
+      ]
+    },
+    {
+      "id": "cmc_033",
+      "type": "multiple",
+      "prompt": "¿Qué tipo de fotografías prefiero?",
+      "options": [
+        {
+          "id": "1",
+          "label": "Espontáneas"
+        },
+        {
+          "id": "2",
+          "label": "Posadas"
+        },
+        {
+          "id": "3",
+          "label": "Paisajes"
+        },
+        {
+          "id": "4",
+          "label": "Selfies"
+        }
+      ]
+    },
+    {
+      "id": "cmc_034",
+      "type": "multiple",
+      "prompt": "¿Qué tipo de regalo me gustaría recibir?",
+      "options": [
+        {
+          "id": "1",
+          "label": "Ropa"
+        },
+        {
+          "id": "2",
+          "label": "Tecnología"
+        },
+        {
+          "id": "3",
+          "label": "Perfume"
+        },
+        {
+          "id": "4",
+          "label": "Algo personalizado"
+        }
+      ]
+    },
+    {
+      "id": "cmc_035",
+      "type": "multiple",
+      "prompt": "¿Qué iluminación prefiero en mi habitación?",
+      "options": [
+        {
+          "id": "1",
+          "label": "Cálida"
+        },
+        {
+          "id": "2",
+          "label": "Blanca"
+        },
+        {
+          "id": "3",
+          "label": "Luces de colores"
+        },
+        {
+          "id": "4",
+          "label": "Oscuridad"
+        }
+      ]
+    },
+    {
+      "id": "cmc_036",
+      "type": "multiple",
+      "prompt": "¿Qué plan elegiría un viernes por la noche?",
+      "options": [
+        {
+          "id": "1",
+          "label": "Fiesta"
+        },
+        {
+          "id": "2",
+          "label": "Cine"
+        },
+        {
+          "id": "3",
+          "label": "Restaurante"
+        },
+        {
+          "id": "4",
+          "label": "Quedarme en casa"
+        }
+      ]
+    },
+    {
+      "id": "cmc_037",
+      "type": "multiple",
+      "prompt": "¿Dónde preferiría pasar mis vacaciones?",
+      "options": [
+        {
+          "id": "1",
+          "label": "Playa"
+        },
+        {
+          "id": "2",
+          "label": "Montaña"
+        },
+        {
+          "id": "3",
+          "label": "Ciudad"
+        },
+        {
+          "id": "4",
+          "label": "Campo"
+        }
+      ]
+    },
+    {
+      "id": "cmc_038",
+      "type": "multiple",
+      "prompt": "¿Qué actividad prefiero al aire libre?",
+      "options": [
+        {
+          "id": "1",
           "label": "Caminar"
         },
         {
+          "id": "2",
+          "label": "Nadar"
+        },
+        {
           "id": "3",
-          "label": "Dibujar"
+          "label": "Montar bicicleta"
+        },
+        {
+          "id": "4",
+          "label": "Hacer un picnic"
         }
       ]
     },
     {
-      "id": "knowledge-open-10",
-      "type": "open",
-      "prompt": "¿Qué se te viene a la mente cuando piensas en una comida rápida?"
-    },
-    {
-      "id": "knowledge-multiple-10",
+      "id": "cmc_039",
       "type": "multiple",
-      "prompt": "¿Con qué opción te quedas si hablamos de una comida rápida?",
+      "prompt": "¿Qué deporte disfruto más?",
       "options": [
         {
           "id": "1",
-          "label": "Pizza"
+          "label": "Fútbol"
         },
         {
           "id": "2",
-          "label": "Empanadas"
+          "label": "Baloncesto"
         },
         {
           "id": "3",
-          "label": "Sándwich"
-        }
-      ]
-    },
-    {
-      "id": "knowledge-open-11",
-      "type": "open",
-      "prompt": "¿Qué se te viene a la mente cuando piensas en un día de mucho trabajo?"
-    },
-    {
-      "id": "knowledge-multiple-11",
-      "type": "multiple",
-      "prompt": "¿Con qué opción te quedas si hablamos de un día de mucho trabajo?",
-      "options": [
-        {
-          "id": "1",
-          "label": "Silencio"
-        },
-        {
-          "id": "2",
-          "label": "Música"
-        },
-        {
-          "id": "3",
-          "label": "Una conversación breve"
-        }
-      ]
-    },
-    {
-      "id": "knowledge-open-12",
-      "type": "open",
-      "prompt": "¿Qué se te viene a la mente cuando piensas en un deporte para practicar?"
-    },
-    {
-      "id": "knowledge-multiple-12",
-      "type": "multiple",
-      "prompt": "¿Con qué opción te quedas si hablamos de un deporte para practicar?",
-      "options": [
-        {
-          "id": "1",
           "label": "Natación"
         },
         {
-          "id": "2",
-          "label": "Ciclismo"
-        },
-        {
-          "id": "3",
-          "label": "Fútbol"
+          "id": "4",
+          "label": "Voleibol"
         }
       ]
     },
     {
-      "id": "knowledge-open-13",
-      "type": "open",
-      "prompt": "¿Qué se te viene a la mente cuando piensas en un plan cultural?"
-    },
-    {
-      "id": "knowledge-multiple-13",
+      "id": "cmc_040",
       "type": "multiple",
-      "prompt": "¿Con qué opción te quedas si hablamos de un plan cultural?",
+      "prompt": "¿Qué habilidad me gustaría aprender?",
       "options": [
         {
           "id": "1",
-          "label": "Museo"
+          "label": "Bailar"
         },
         {
           "id": "2",
-          "label": "Concierto"
+          "label": "Cocinar"
         },
         {
           "id": "3",
-          "label": "Teatro"
+          "label": "Tocar un instrumento"
+        },
+        {
+          "id": "4",
+          "label": "Pintar"
         }
       ]
     },
     {
-      "id": "knowledge-open-14",
-      "type": "open",
-      "prompt": "¿Qué se te viene a la mente cuando piensas en un tipo de libro?"
-    },
-    {
-      "id": "knowledge-multiple-14",
+      "id": "cmc_041",
       "type": "multiple",
-      "prompt": "¿Con qué opción te quedas si hablamos de un tipo de libro?",
+      "prompt": "¿En qué preferiría gastar dinero?",
       "options": [
         {
           "id": "1",
-          "label": "Novela"
+          "label": "Ropa"
         },
         {
           "id": "2",
-          "label": "Biografía"
+          "label": "Comida"
         },
         {
           "id": "3",
-          "label": "Ensayo"
+          "label": "Tecnología"
+        },
+        {
+          "id": "4",
+          "label": "Viajes"
         }
       ]
     },
     {
-      "id": "knowledge-open-15",
-      "type": "open",
-      "prompt": "¿Qué se te viene a la mente cuando piensas en un clima agradable?"
-    },
-    {
-      "id": "knowledge-multiple-15",
+      "id": "cmc_042",
       "type": "multiple",
-      "prompt": "¿Con qué opción te quedas si hablamos de un clima agradable?",
+      "prompt": "¿Qué plan de cumpleaños preferiría?",
       "options": [
         {
           "id": "1",
-          "label": "Fresco"
+          "label": "Fiesta grande"
         },
         {
           "id": "2",
-          "label": "Cálido"
+          "label": "Cena familiar"
         },
         {
           "id": "3",
-          "label": "Templado"
+          "label": "Viaje"
+        },
+        {
+          "id": "4",
+          "label": "Plan tranquilo"
+        }
+      ]
+    },
+    {
+      "id": "cmc_043",
+      "type": "multiple",
+      "prompt": "¿Qué actividad elegiría en un parque de diversiones?",
+      "options": [
+        {
+          "id": "1",
+          "label": "Montaña rusa"
+        },
+        {
+          "id": "2",
+          "label": "Rueda de la fortuna"
+        },
+        {
+          "id": "3",
+          "label": "Casa del terror"
+        },
+        {
+          "id": "4",
+          "label": "Carros chocones"
+        }
+      ]
+    },
+    {
+      "id": "cmc_044",
+      "type": "multiple",
+      "prompt": "¿Qué tipo de viaje prefiero?",
+      "options": [
+        {
+          "id": "1",
+          "label": "Aventura"
+        },
+        {
+          "id": "2",
+          "label": "Descanso"
+        },
+        {
+          "id": "3",
+          "label": "Cultural"
+        },
+        {
+          "id": "4",
+          "label": "Gastronómico"
+        }
+      ]
+    },
+    {
+      "id": "cmc_045",
+      "type": "multiple",
+      "prompt": "¿Qué haría en una tarde lluviosa?",
+      "options": [
+        {
+          "id": "1",
+          "label": "Dormir"
+        },
+        {
+          "id": "2",
+          "label": "Ver películas"
+        },
+        {
+          "id": "3",
+          "label": "Leer"
+        },
+        {
+          "id": "4",
+          "label": "Jugar"
+        }
+      ]
+    },
+    {
+      "id": "cmc_046",
+      "type": "multiple",
+      "prompt": "¿Qué lugar elegiría para una cita?",
+      "options": [
+        {
+          "id": "1",
+          "label": "Playa"
+        },
+        {
+          "id": "2",
+          "label": "Restaurante"
+        },
+        {
+          "id": "3",
+          "label": "Cine"
+        },
+        {
+          "id": "4",
+          "label": "Mirador"
+        }
+      ]
+    },
+    {
+      "id": "cmc_047",
+      "type": "multiple",
+      "prompt": "¿Qué experiencia me gustaría vivir?",
+      "options": [
+        {
+          "id": "1",
+          "label": "Paracaidismo"
+        },
+        {
+          "id": "2",
+          "label": "Buceo"
+        },
+        {
+          "id": "3",
+          "label": "Viajar en globo"
+        },
+        {
+          "id": "4",
+          "label": "Acampar"
+        }
+      ]
+    },
+    {
+      "id": "cmc_048",
+      "type": "multiple",
+      "prompt": "¿Qué haría con un día completamente libre?",
+      "options": [
+        {
+          "id": "1",
+          "label": "Descansar"
+        },
+        {
+          "id": "2",
+          "label": "Salir de compras"
+        },
+        {
+          "id": "3",
+          "label": "Practicar un hobby"
+        },
+        {
+          "id": "4",
+          "label": "Visitar amigos"
+        }
+      ]
+    },
+    {
+      "id": "cmc_049",
+      "type": "multiple",
+      "prompt": "¿Qué tipo de alojamiento prefiero?",
+      "options": [
+        {
+          "id": "1",
+          "label": "Hotel"
+        },
+        {
+          "id": "2",
+          "label": "Cabaña"
+        },
+        {
+          "id": "3",
+          "label": "Apartamento"
+        },
+        {
+          "id": "4",
+          "label": "Camping"
+        }
+      ]
+    },
+    {
+      "id": "cmc_050",
+      "type": "multiple",
+      "prompt": "¿Qué actividad elegiría para aprender algo nuevo?",
+      "options": [
+        {
+          "id": "1",
+          "label": "Curso de cocina"
+        },
+        {
+          "id": "2",
+          "label": "Clases de baile"
+        },
+        {
+          "id": "3",
+          "label": "Fotografía"
+        },
+        {
+          "id": "4",
+          "label": "Idiomas"
+        }
+      ]
+    },
+    {
+      "id": "cmc_051",
+      "type": "multiple",
+      "prompt": "¿Qué hago primero al despertar?",
+      "options": [
+        {
+          "id": "1",
+          "label": "Revisar el celular"
+        },
+        {
+          "id": "2",
+          "label": "Bañarme"
+        },
+        {
+          "id": "3",
+          "label": "Desayunar"
+        },
+        {
+          "id": "4",
+          "label": "Seguir durmiendo"
+        }
+      ]
+    },
+    {
+      "id": "cmc_052",
+      "type": "multiple",
+      "prompt": "¿Qué momento del día disfruto más?",
+      "options": [
+        {
+          "id": "1",
+          "label": "Mañana"
+        },
+        {
+          "id": "2",
+          "label": "Tarde"
+        },
+        {
+          "id": "3",
+          "label": "Atardecer"
+        },
+        {
+          "id": "4",
+          "label": "Noche"
+        }
+      ]
+    },
+    {
+      "id": "cmc_053",
+      "type": "multiple",
+      "prompt": "¿Qué suelo olvidar con más frecuencia?",
+      "options": [
+        {
+          "id": "1",
+          "label": "Llaves"
+        },
+        {
+          "id": "2",
+          "label": "Celular"
+        },
+        {
+          "id": "3",
+          "label": "Billetera"
+        },
+        {
+          "id": "4",
+          "label": "Cargador"
+        }
+      ]
+    },
+    {
+      "id": "cmc_054",
+      "type": "multiple",
+      "prompt": "¿Qué tarea doméstica me gusta menos?",
+      "options": [
+        {
+          "id": "1",
+          "label": "Lavar platos"
+        },
+        {
+          "id": "2",
+          "label": "Barrer"
+        },
+        {
+          "id": "3",
+          "label": "Lavar ropa"
+        },
+        {
+          "id": "4",
+          "label": "Limpiar el baño"
+        }
+      ]
+    },
+    {
+      "id": "cmc_055",
+      "type": "multiple",
+      "prompt": "¿Qué hago cuando estoy aburrido?",
+      "options": [
+        {
+          "id": "1",
+          "label": "Dormir"
+        },
+        {
+          "id": "2",
+          "label": "Comer"
+        },
+        {
+          "id": "3",
+          "label": "Revisar redes"
+        },
+        {
+          "id": "4",
+          "label": "Buscar algo que ver"
+        }
+      ]
+    },
+    {
+      "id": "cmc_056",
+      "type": "multiple",
+      "prompt": "¿Qué me molesta más?",
+      "options": [
+        {
+          "id": "1",
+          "label": "Impuntualidad"
+        },
+        {
+          "id": "2",
+          "label": "Ruido"
+        },
+        {
+          "id": "3",
+          "label": "Desorden"
+        },
+        {
+          "id": "4",
+          "label": "Interrupciones"
+        }
+      ]
+    },
+    {
+      "id": "cmc_057",
+      "type": "multiple",
+      "prompt": "¿Qué clima disfruto más?",
+      "options": [
+        {
+          "id": "1",
+          "label": "Soleado"
+        },
+        {
+          "id": "2",
+          "label": "Lluvioso"
+        },
+        {
+          "id": "3",
+          "label": "Nublado"
+        },
+        {
+          "id": "4",
+          "label": "Frío"
+        }
+      ]
+    },
+    {
+      "id": "cmc_058",
+      "type": "multiple",
+      "prompt": "¿Cómo prefiero comunicarme?",
+      "options": [
+        {
+          "id": "1",
+          "label": "Mensajes"
+        },
+        {
+          "id": "2",
+          "label": "Llamadas"
+        },
+        {
+          "id": "3",
+          "label": "Audios"
+        },
+        {
+          "id": "4",
+          "label": "En persona"
+        }
+      ]
+    },
+    {
+      "id": "cmc_059",
+      "type": "multiple",
+      "prompt": "¿Cuánto suelo tardar en arreglarme?",
+      "options": [
+        {
+          "id": "1",
+          "label": "Menos de 15 min"
+        },
+        {
+          "id": "2",
+          "label": "15-30 min"
+        },
+        {
+          "id": "3",
+          "label": "30-60 min"
+        },
+        {
+          "id": "4",
+          "label": "Más de una hora"
+        }
+      ]
+    },
+    {
+      "id": "cmc_060",
+      "type": "multiple",
+      "prompt": "¿Qué hago normalmente antes de dormir?",
+      "options": [
+        {
+          "id": "1",
+          "label": "Revisar redes"
+        },
+        {
+          "id": "2",
+          "label": "Escuchar música"
+        },
+        {
+          "id": "3",
+          "label": "Ver una serie"
+        },
+        {
+          "id": "4",
+          "label": "Leer"
         }
       ]
     }

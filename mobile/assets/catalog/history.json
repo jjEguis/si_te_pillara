@@ -1,18 +1,62 @@
 {
   "questions": [
     {
-      "id": "history-open-01",
-      "type": "open",
-      "prompt": "¿Qué momento juntos recuerdas con especial cariño?"
-    },
-    {
-      "id": "history-multiple-01",
+      "id": "nh_002",
       "type": "multiple",
-      "prompt": "¿Qué plan harías para recordar una fecha especial?",
+      "prompt": "¿Quién dio el primer paso?",
+      "predictionPrompt": "¿Quién cree {partnerName} que dio el primer paso?",
       "options": [
         {
           "id": "1",
-          "label": "Preparar una cena"
+          "label": "{otherPlayerName}"
+        },
+        {
+          "id": "2",
+          "label": "{respondentName}"
+        },
+        {
+          "id": "3",
+          "label": "Los dos al mismo tiempo"
+        },
+        {
+          "id": "4",
+          "label": "Ninguno, se dio naturalmente"
+        }
+      ]
+    },
+    {
+      "id": "nh_003",
+      "type": "multiple",
+      "prompt": "¿Qué fue lo primero que pensaste cuando viste a tu pareja?",
+      "predictionPrompt": "¿Qué fue lo primero que pensó {partnerName} cuando te vio?",
+      "options": [
+        {
+          "id": "1",
+          "label": "Qué persona tan bonita"
+        },
+        {
+          "id": "2",
+          "label": "Me parece interesante"
+        },
+        {
+          "id": "3",
+          "label": "Me puso nervioso/a"
+        },
+        {
+          "id": "4",
+          "label": "Quiero conocerle más"
+        }
+      ]
+    },
+    {
+      "id": "nh_004",
+      "type": "multiple",
+      "prompt": "¿Cuál fue nuestro primer plan juntos?",
+      "predictionPrompt": "¿Cuál cree {partnerName} que fue su primer plan juntos?",
+      "options": [
+        {
+          "id": "1",
+          "label": "Ir a comer"
         },
         {
           "id": "2",
@@ -20,343 +64,395 @@
         },
         {
           "id": "3",
-          "label": "Ver fotos juntos"
+          "label": "Ver una película"
+        },
+        {
+          "id": "4",
+          "label": "Quedarnos hablando durante horas"
         }
       ]
     },
     {
-      "id": "history-open-02",
-      "type": "open",
-      "prompt": "¿Qué se te viene a la mente cuando piensas en una primera cita?"
-    },
-    {
-      "id": "history-multiple-02",
+      "id": "nh_005",
       "type": "multiple",
-      "prompt": "¿Con qué opción te quedas si hablamos de una primera cita?",
+      "prompt": "¿Quién se enamoró primero?",
+      "predictionPrompt": "¿Quién cree {partnerName} que se enamoró primero?",
       "options": [
         {
           "id": "1",
-          "label": "Caminar"
+          "label": "{otherPlayerName}"
         },
         {
           "id": "2",
-          "label": "Tomar café"
+          "label": "{respondentName}"
         },
         {
           "id": "3",
-          "label": "Ir al cine"
+          "label": "Los dos al mismo tiempo"
+        },
+        {
+          "id": "4",
+          "label": "Todavía estamos descubriéndolo"
         }
       ]
     },
     {
-      "id": "history-open-03",
-      "type": "open",
-      "prompt": "¿Qué se te viene a la mente cuando piensas en un aniversario?"
-    },
-    {
-      "id": "history-multiple-03",
+      "id": "nh_006",
       "type": "multiple",
-      "prompt": "¿Con qué opción te quedas si hablamos de un aniversario?",
+      "prompt": "¿Cuál ha sido uno de nuestros viajes o salidas más memorables?",
+      "predictionPrompt": "¿Cuál considera {partnerName} uno de sus viajes o salidas más memorables?",
       "options": [
         {
           "id": "1",
-          "label": "Una cena"
+          "label": "Una salida a la playa"
         },
         {
           "id": "2",
-          "label": "Una escapada"
+          "label": "Un viaje fuera de la ciudad"
         },
         {
           "id": "3",
-          "label": "Un plan en casa"
+          "label": "Una escapada improvisada"
+        },
+        {
+          "id": "4",
+          "label": "Una cita especial"
         }
       ]
     },
     {
-      "id": "history-open-04",
-      "type": "open",
-      "prompt": "¿Qué se te viene a la mente cuando piensas en una foto favorita?"
-    },
-    {
-      "id": "history-multiple-04",
+      "id": "nh_007",
       "type": "multiple",
-      "prompt": "¿Con qué opción te quedas si hablamos de una foto favorita?",
+      "prompt": "¿Cuál ha sido el momento en que más nos hemos reído juntos?",
+      "predictionPrompt": "¿En qué momento cree {partnerName} que más se han reído juntos?",
       "options": [
         {
           "id": "1",
-          "label": "Un viaje"
+          "label": "Haciendo alguna locura"
         },
         {
           "id": "2",
-          "label": "Una celebración"
+          "label": "Recordando una anécdota"
         },
         {
           "id": "3",
-          "label": "Un día cualquiera"
+          "label": "Por un accidente gracioso"
+        },
+        {
+          "id": "4",
+          "label": "Por una conversación absurda"
         }
       ]
     },
     {
-      "id": "history-open-05",
-      "type": "open",
-      "prompt": "¿Qué se te viene a la mente cuando piensas en una tradición compartida?"
-    },
-    {
-      "id": "history-multiple-05",
+      "id": "nh_008",
       "type": "multiple",
-      "prompt": "¿Con qué opción te quedas si hablamos de una tradición compartida?",
+      "prompt": "¿Cuál ha sido nuestro momento más romántico?",
+      "predictionPrompt": "¿Cuál considera {partnerName} su momento más romántico?",
       "options": [
         {
           "id": "1",
-          "label": "Cocinar"
+          "label": "Nuestro primer beso"
         },
         {
           "id": "2",
-          "label": "Salir a caminar"
+          "label": "Una sorpresa inesperada"
         },
         {
           "id": "3",
-          "label": "Ver una serie"
+          "label": "Una noche especial"
+        },
+        {
+          "id": "4",
+          "label": "Un abrazo en un momento difícil"
         }
       ]
     },
     {
-      "id": "history-open-06",
-      "type": "open",
-      "prompt": "¿Qué se te viene a la mente cuando piensas en un regalo memorable?"
-    },
-    {
-      "id": "history-multiple-06",
+      "id": "nh_009",
       "type": "multiple",
-      "prompt": "¿Con qué opción te quedas si hablamos de un regalo memorable?",
+      "prompt": "¿Qué experiencia repetirías con tu pareja?",
+      "predictionPrompt": "¿Qué experiencia repetiría {partnerName} contigo?",
       "options": [
         {
           "id": "1",
-          "label": "Una carta"
+          "label": "Nuestro primer viaje"
         },
         {
           "id": "2",
-          "label": "Una salida"
+          "label": "Nuestra primera cita"
         },
         {
           "id": "3",
-          "label": "Un detalle práctico"
+          "label": "Una noche juntos"
+        },
+        {
+          "id": "4",
+          "label": "Cualquier aventura que hayamos vivido"
         }
       ]
     },
     {
-      "id": "history-open-07",
-      "type": "open",
-      "prompt": "¿Qué se te viene a la mente cuando piensas en una primera conversación?"
-    },
-    {
-      "id": "history-multiple-07",
+      "id": "nh_010",
       "type": "multiple",
-      "prompt": "¿Con qué opción te quedas si hablamos de una primera conversación?",
+      "prompt": "¿Cuál ha sido nuestra foto más especial?",
+      "predictionPrompt": "¿Cuál considera {partnerName} su foto más especial?",
       "options": [
         {
           "id": "1",
-          "label": "Películas"
+          "label": "Una de nuestras primeras fotos"
         },
         {
           "id": "2",
-          "label": "Comida"
+          "label": "Una de un viaje"
         },
         {
           "id": "3",
-          "label": "Viajes"
+          "label": "Una espontánea"
+        },
+        {
+          "id": "4",
+          "label": "Una de una celebración"
         }
       ]
     },
     {
-      "id": "history-open-08",
-      "type": "open",
-      "prompt": "¿Qué se te viene a la mente cuando piensas en un recuerdo divertido?"
-    },
-    {
-      "id": "history-multiple-08",
+      "id": "nh_011",
       "type": "multiple",
-      "prompt": "¿Con qué opción te quedas si hablamos de un recuerdo divertido?",
+      "prompt": "¿Por qué motivo nos hemos reído hasta llorar?",
+      "predictionPrompt": "¿Por qué motivo recuerda {partnerName} que se han reído hasta llorar?",
       "options": [
         {
           "id": "1",
-          "label": "Una anécdota"
+          "label": "Por una caída o accidente"
         },
         {
           "id": "2",
-          "label": "Un juego"
+          "label": "Por un comentario inesperado"
         },
         {
           "id": "3",
-          "label": "Un malentendido"
+          "label": "Por hacer una tontería"
+        },
+        {
+          "id": "4",
+          "label": "Por una situación vergonzosa"
         }
       ]
     },
     {
-      "id": "history-open-09",
-      "type": "open",
-      "prompt": "¿Qué se te viene a la mente cuando piensas en un lugar especial?"
-    },
-    {
-      "id": "history-multiple-09",
+      "id": "nh_012",
       "type": "multiple",
-      "prompt": "¿Con qué opción te quedas si hablamos de un lugar especial?",
+      "prompt": "¿Quién ha pasado más vergüenza frente al otro?",
+      "predictionPrompt": "¿Quién cree {partnerName} que ha pasado más vergüenza frente al otro?",
       "options": [
         {
           "id": "1",
-          "label": "Un parque"
+          "label": "{otherPlayerName}"
         },
         {
           "id": "2",
-          "label": "Una casa"
+          "label": "{respondentName}"
         },
         {
           "id": "3",
-          "label": "Un restaurante"
+          "label": "Los dos"
+        },
+        {
+          "id": "4",
+          "label": "Ninguno, tenemos demasiada confianza"
         }
       ]
     },
     {
-      "id": "history-open-10",
-      "type": "open",
-      "prompt": "¿Qué se te viene a la mente cuando piensas en una salida improvisada?"
-    },
-    {
-      "id": "history-multiple-10",
+      "id": "nh_013",
       "type": "multiple",
-      "prompt": "¿Con qué opción te quedas si hablamos de una salida improvisada?",
+      "prompt": "¿Cuál ha sido nuestro plan más improvisado?",
+      "predictionPrompt": "¿Cuál considera {partnerName} su plan más improvisado?",
       "options": [
         {
           "id": "1",
-          "label": "Pasear"
+          "label": "Salir sin saber a dónde ir"
         },
         {
           "id": "2",
-          "label": "Comer fuera"
+          "label": "Hacer un viaje inesperado"
         },
         {
           "id": "3",
-          "label": "Visitar un museo"
+          "label": "Terminar en un lugar que no planeábamos"
+        },
+        {
+          "id": "4",
+          "label": "Cambiar todos nuestros planes por estar juntos"
         }
       ]
     },
     {
-      "id": "history-open-11",
-      "type": "open",
-      "prompt": "¿Qué se te viene a la mente cuando piensas en una primera celebración?"
-    },
-    {
-      "id": "history-multiple-11",
+      "id": "nh_014",
       "type": "multiple",
-      "prompt": "¿Con qué opción te quedas si hablamos de una primera celebración?",
+      "prompt": "¿Cuál ha sido nuestra discusión más absurda?",
+      "predictionPrompt": "¿Cuál considera {partnerName} su discusión más absurda?",
       "options": [
         {
           "id": "1",
-          "label": "Un cumpleaños"
+          "label": "Por comida"
         },
         {
           "id": "2",
-          "label": "Una fiesta"
+          "label": "Por celos"
         },
         {
           "id": "3",
-          "label": "Un logro"
+          "label": "Por quién tenía la razón"
+        },
+        {
+          "id": "4",
+          "label": "Por una tontería que ahora nos da risa"
         }
       ]
     },
     {
-      "id": "history-open-12",
-      "type": "open",
-      "prompt": "¿Qué se te viene a la mente cuando piensas en una canción que recuerdas?"
-    },
-    {
-      "id": "history-multiple-12",
+      "id": "nh_015",
       "type": "multiple",
-      "prompt": "¿Con qué opción te quedas si hablamos de una canción que recuerdas?",
+      "prompt": "¿Qué comida hemos compartido más veces?",
+      "predictionPrompt": "¿Qué comida cree {partnerName} que han compartido más veces?",
       "options": [
         {
           "id": "1",
-          "label": "Una canción tranquila"
+          "label": "Pizza"
         },
         {
           "id": "2",
-          "label": "Una canción alegre"
+          "label": "Hamburguesas"
         },
         {
           "id": "3",
-          "label": "Una canción nostálgica"
+          "label": "Helado"
+        },
+        {
+          "id": "4",
+          "label": "Comida rápida o antojos"
         }
       ]
     },
     {
-      "id": "history-open-13",
-      "type": "open",
-      "prompt": "¿Qué se te viene a la mente cuando piensas en una tarde que repetirías?"
-    },
-    {
-      "id": "history-multiple-13",
+      "id": "nh_016",
       "type": "multiple",
-      "prompt": "¿Con qué opción te quedas si hablamos de una tarde que repetirías?",
+      "prompt": "¿En qué momento sentiste que podías confiar plenamente en tu pareja?",
+      "predictionPrompt": "¿En qué momento sintió {partnerName} que podía confiar plenamente en ti?",
       "options": [
         {
           "id": "1",
-          "label": "Una tarde en casa"
+          "label": "Cuando escuchó a {respondentName}"
         },
         {
           "id": "2",
-          "label": "Una visita"
+          "label": "Cuando acompañó a {respondentName} en un momento difícil"
         },
         {
           "id": "3",
-          "label": "Una aventura"
+          "label": "Cuando le demostró cariño a {respondentName}"
+        },
+        {
+          "id": "4",
+          "label": "Cuando compartimos algo muy personal"
         }
       ]
     },
     {
-      "id": "history-open-14",
-      "type": "open",
-      "prompt": "¿Qué se te viene a la mente cuando piensas en un recuerdo de vacaciones?"
-    },
-    {
-      "id": "history-multiple-14",
+      "id": "nh_017",
       "type": "multiple",
-      "prompt": "¿Con qué opción te quedas si hablamos de un recuerdo de vacaciones?",
+      "prompt": "¿Cuál ha sido el abrazo que más recuerdas?",
+      "predictionPrompt": "¿Cuál es el abrazo que más recuerda {partnerName}?",
       "options": [
         {
           "id": "1",
-          "label": "El camino"
+          "label": "El primero"
         },
         {
           "id": "2",
-          "label": "Los paisajes"
+          "label": "Uno después de extrañarnos"
         },
         {
           "id": "3",
-          "label": "La comida"
+          "label": "Uno en un momento difícil"
+        },
+        {
+          "id": "4",
+          "label": "Uno que llegó inesperadamente"
         }
       ]
     },
     {
-      "id": "history-open-15",
-      "type": "open",
-      "prompt": "¿Qué se te viene a la mente cuando piensas en un recuerdo que guardarías?"
-    },
-    {
-      "id": "history-multiple-15",
+      "id": "nh_018",
       "type": "multiple",
-      "prompt": "¿Con qué opción te quedas si hablamos de un recuerdo que guardarías?",
+      "prompt": "¿Qué detalle de tu pareja te ha hecho sentir más amado/a?",
+      "predictionPrompt": "¿Qué detalle tuyo ha hecho sentir más amado/a a {partnerName}?",
       "options": [
         {
           "id": "1",
-          "label": "Una foto"
+          "label": "Sus palabras"
         },
         {
           "id": "2",
-          "label": "Una nota"
+          "label": "Sus abrazos y besos"
         },
         {
           "id": "3",
-          "label": "Un recuerdo sin objeto"
+          "label": "Sus pequeños detalles"
+        },
+        {
+          "id": "4",
+          "label": "Su manera de cuidar a {respondentName}"
+        }
+      ]
+    },
+    {
+      "id": "nh_019",
+      "type": "multiple",
+      "prompt": "¿Cuál ha sido el momento en que más has extrañado a tu pareja?",
+      "predictionPrompt": "¿En qué momento te ha extrañado más {partnerName}?",
+      "options": [
+        {
+          "id": "1",
+          "label": "Cuando estuvimos lejos"
+        },
+        {
+          "id": "2",
+          "label": "Cuando no pudimos vernos"
+        },
+        {
+          "id": "3",
+          "label": "Cuando {respondentName} pasó por un día difícil"
+        },
+        {
+          "id": "4",
+          "label": "Cuando {respondentName} recordó un momento juntos"
+        }
+      ]
+    },
+    {
+      "id": "nh_020",
+      "type": "multiple",
+      "prompt": "Si pudieras volver a vivir un día con tu pareja, ¿cuál elegirías?",
+      "predictionPrompt": "Si pudiera volver a vivir un día contigo, ¿cuál elegiría {partnerName}?",
+      "options": [
+        {
+          "id": "1",
+          "label": "El día que nos conocimos"
+        },
+        {
+          "id": "2",
+          "label": "Nuestra primera cita"
+        },
+        {
+          "id": "3",
+          "label": "Nuestro primer viaje"
+        },
+        {
+          "id": "4",
+          "label": "Un día cotidiano que terminó siendo inolvidable"
         }
       ]
     }

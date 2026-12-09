@@ -1,230 +1,34 @@
 {
   "questions": [
     {
-      "id": "unfiltered-open-01",
-      "type": "open",
-      "prompt": "¿Qué conversación te gustaría tener con más calma?"
-    },
-    {
-      "id": "unfiltered-multiple-01",
+      "id": "sf_001",
       "type": "multiple",
-      "prompt": "¿Qué te ayuda a hablar de algo difícil?",
+      "prompt": "Si pudiéramos escaparnos una noche, ¿adónde me llevarías y qué haríamos?",
+      "predictionPrompt": "Si pudieran escaparse una noche, ¿adónde te llevaría {partnerName} y qué harían?",
       "options": [
         {
           "id": "1",
-          "label": "Tiempo para pensar"
+          "label": "Playa y paseo nocturno"
         },
         {
           "id": "2",
-          "label": "Un paseo"
+          "label": "Cabaña y cena"
         },
         {
           "id": "3",
-          "label": "Un lugar tranquilo"
+          "label": "Hotel y noche íntima"
+        },
+        {
+          "id": "4",
+          "label": "Viaje improvisado"
         }
       ]
     },
     {
-      "id": "unfiltered-open-02",
-      "type": "open",
-      "prompt": "¿Qué se te viene a la mente cuando piensas en una petición difícil?"
-    },
-    {
-      "id": "unfiltered-multiple-02",
+      "id": "sf_002",
       "type": "multiple",
-      "prompt": "¿Con qué opción te quedas si hablamos de una petición difícil?",
-      "options": [
-        {
-          "id": "1",
-          "label": "Por escrito"
-        },
-        {
-          "id": "2",
-          "label": "En un paseo"
-        },
-        {
-          "id": "3",
-          "label": "En una conversación tranquila"
-        }
-      ]
-    },
-    {
-      "id": "unfiltered-open-03",
-      "type": "open",
-      "prompt": "¿Qué se te viene a la mente cuando piensas en un malentendido?"
-    },
-    {
-      "id": "unfiltered-multiple-03",
-      "type": "multiple",
-      "prompt": "¿Con qué opción te quedas si hablamos de un malentendido?",
-      "options": [
-        {
-          "id": "1",
-          "label": "Aclararlo enseguida"
-        },
-        {
-          "id": "2",
-          "label": "Tomar una pausa"
-        },
-        {
-          "id": "3",
-          "label": "Hablar al día siguiente"
-        }
-      ]
-    },
-    {
-      "id": "unfiltered-open-04",
-      "type": "open",
-      "prompt": "¿Qué se te viene a la mente cuando piensas en una muestra de cariño?"
-    },
-    {
-      "id": "unfiltered-multiple-04",
-      "type": "multiple",
-      "prompt": "¿Con qué opción te quedas si hablamos de una muestra de cariño?",
-      "options": [
-        {
-          "id": "1",
-          "label": "Palabras"
-        },
-        {
-          "id": "2",
-          "label": "Un gesto"
-        },
-        {
-          "id": "3",
-          "label": "Tiempo juntos"
-        }
-      ]
-    },
-    {
-      "id": "unfiltered-open-05",
-      "type": "open",
-      "prompt": "¿Qué se te viene a la mente cuando piensas en una forma de pedir espacio?"
-    },
-    {
-      "id": "unfiltered-multiple-05",
-      "type": "multiple",
-      "prompt": "¿Con qué opción te quedas si hablamos de una forma de pedir espacio?",
-      "options": [
-        {
-          "id": "1",
-          "label": "Un mensaje directo"
-        },
-        {
-          "id": "2",
-          "label": "Una conversación breve"
-        },
-        {
-          "id": "3",
-          "label": "Un acuerdo previo"
-        }
-      ]
-    },
-    {
-      "id": "unfiltered-open-06",
-      "type": "open",
-      "prompt": "¿Qué se te viene a la mente cuando piensas en un tema nuevo?"
-    },
-    {
-      "id": "unfiltered-multiple-06",
-      "type": "multiple",
-      "prompt": "¿Con qué opción te quedas si hablamos de un tema nuevo?",
-      "options": [
-        {
-          "id": "1",
-          "label": "Hablarlo poco a poco"
-        },
-        {
-          "id": "2",
-          "label": "Buscar ejemplos"
-        },
-        {
-          "id": "3",
-          "label": "Elegir un momento tranquilo"
-        }
-      ]
-    },
-    {
-      "id": "unfiltered-open-07",
-      "type": "open",
-      "prompt": "¿Qué se te viene a la mente cuando piensas en un desacuerdo sobre planes?"
-    },
-    {
-      "id": "unfiltered-multiple-07",
-      "type": "multiple",
-      "prompt": "¿Con qué opción te quedas si hablamos de un desacuerdo sobre planes?",
-      "options": [
-        {
-          "id": "1",
-          "label": "Un turno para cada idea"
-        },
-        {
-          "id": "2",
-          "label": "Una tercera opción"
-        },
-        {
-          "id": "3",
-          "label": "Cambiar de fecha"
-        }
-      ]
-    },
-    {
-      "id": "unfiltered-open-08",
-      "type": "open",
-      "prompt": "¿Qué se te viene a la mente cuando piensas en una contribución en casa?"
-    },
-    {
-      "id": "unfiltered-multiple-08",
-      "type": "multiple",
-      "prompt": "¿Con qué opción te quedas si hablamos de una contribución en casa?",
-      "options": [
-        {
-          "id": "1",
-          "label": "Organizar"
-        },
-        {
-          "id": "2",
-          "label": "Cocinar"
-        },
-        {
-          "id": "3",
-          "label": "Hacer compras"
-        }
-      ]
-    },
-    {
-      "id": "unfiltered-open-09",
-      "type": "open",
-      "prompt": "¿Qué se te viene a la mente cuando piensas en un gesto inesperado?"
-    },
-    {
-      "id": "unfiltered-multiple-09",
-      "type": "multiple",
-      "prompt": "¿Con qué opción te quedas si hablamos de un gesto inesperado?",
-      "options": [
-        {
-          "id": "1",
-          "label": "Un detalle"
-        },
-        {
-          "id": "2",
-          "label": "Un mensaje"
-        },
-        {
-          "id": "3",
-          "label": "Un plan sorpresa"
-        }
-      ]
-    },
-    {
-      "id": "unfiltered-open-10",
-      "type": "open",
-      "prompt": "¿Qué se te viene a la mente cuando piensas en una conversación importante?"
-    },
-    {
-      "id": "unfiltered-multiple-10",
-      "type": "multiple",
-      "prompt": "¿Con qué opción te quedas si hablamos de una conversación importante?",
+      "prompt": "¿Dónde te gustaría que fuera nuestra primera vez?",
+      "predictionPrompt": "¿Dónde le gustaría a {partnerName} que fuera su primera vez contigo?",
       "options": [
         {
           "id": "1",
@@ -232,131 +36,399 @@
         },
         {
           "id": "2",
-          "label": "Durante un paseo"
+          "label": "En un hotel"
         },
         {
           "id": "3",
-          "label": "Por llamada"
+          "label": "En una cabaña"
+        },
+        {
+          "id": "4",
+          "label": "En otro lugar privado"
         }
       ]
     },
     {
-      "id": "unfiltered-open-11",
-      "type": "open",
-      "prompt": "¿Qué se te viene a la mente cuando piensas en un momento de poca energía?"
-    },
-    {
-      "id": "unfiltered-multiple-11",
+      "id": "sf_003",
       "type": "multiple",
-      "prompt": "¿Con qué opción te quedas si hablamos de un momento de poca energía?",
+      "prompt": "¿Qué parte de mi cuerpo te excita más?",
+      "predictionPrompt": "¿Qué parte de tu cuerpo excita más a {partnerName}?",
       "options": [
         {
           "id": "1",
-          "label": "Un rato a solas"
+          "label": "Labios"
         },
         {
           "id": "2",
-          "label": "Un abrazo"
+          "label": "Espalda"
         },
         {
           "id": "3",
-          "label": "Una conversación corta"
+          "label": "Piernas"
+        },
+        {
+          "id": "4",
+          "label": "Otra parte"
         }
       ]
     },
     {
-      "id": "unfiltered-open-12",
-      "type": "open",
-      "prompt": "¿Qué se te viene a la mente cuando piensas en un límite personal?"
-    },
-    {
-      "id": "unfiltered-multiple-12",
+      "id": "sf_004",
       "type": "multiple",
-      "prompt": "¿Con qué opción te quedas si hablamos de un límite personal?",
+      "prompt": "¿Cuál sería tu idea de masaje perfecto para vivir un momento íntimo?",
+      "predictionPrompt": "¿Cuál sería la idea de masaje perfecto de {partnerName} para vivir un momento íntimo?",
       "options": [
         {
           "id": "1",
-          "label": "Decirlo en el momento"
+          "label": "Con aceite"
         },
         {
           "id": "2",
-          "label": "Explicarlo con ejemplos"
+          "label": "Con música"
         },
         {
           "id": "3",
-          "label": "Hablar de antemano"
+          "label": "Con luz tenue"
+        },
+        {
+          "id": "4",
+          "label": "Espontáneo"
         }
       ]
     },
     {
-      "id": "unfiltered-open-13",
-      "type": "open",
-      "prompt": "¿Qué se te viene a la mente cuando piensas en un día de silencio?"
-    },
-    {
-      "id": "unfiltered-multiple-13",
+      "id": "sf_005",
       "type": "multiple",
-      "prompt": "¿Con qué opción te quedas si hablamos de un día de silencio?",
+      "prompt": "¿En qué parte de la casa te gustaría hacerlo?",
+      "predictionPrompt": "¿En qué parte de la casa le gustaría hacerlo a {partnerName}?",
       "options": [
         {
           "id": "1",
-          "label": "Escuchar música"
+          "label": "Habitación"
         },
         {
           "id": "2",
-          "label": "Leer juntos"
+          "label": "Sala"
         },
         {
           "id": "3",
-          "label": "Salir a caminar"
+          "label": "Baño"
+        },
+        {
+          "id": "4",
+          "label": "Otro lugar"
         }
       ]
     },
     {
-      "id": "unfiltered-open-14",
-      "type": "open",
-      "prompt": "¿Qué se te viene a la mente cuando piensas en una disculpa?"
-    },
-    {
-      "id": "unfiltered-multiple-14",
+      "id": "sf_006",
       "type": "multiple",
-      "prompt": "¿Con qué opción te quedas si hablamos de una disculpa?",
+      "prompt": "¿Te has masturbado pensando en mí?",
+      "predictionPrompt": "¿Se ha masturbado {partnerName} pensando en ti?",
       "options": [
         {
           "id": "1",
-          "label": "Una conversación"
+          "label": "Sí, varias veces"
         },
         {
           "id": "2",
-          "label": "Una nota"
+          "label": "Sí, una vez"
         },
         {
           "id": "3",
-          "label": "Un gesto concreto"
+          "label": "No"
+        },
+        {
+          "id": "4",
+          "label": "Prefiero no responder"
         }
       ]
     },
     {
-      "id": "unfiltered-open-15",
-      "type": "open",
-      "prompt": "¿Qué se te viene a la mente cuando piensas en un cambio de planes?"
-    },
-    {
-      "id": "unfiltered-multiple-15",
+      "id": "sf_007",
       "type": "multiple",
-      "prompt": "¿Con qué opción te quedas si hablamos de un cambio de planes?",
+      "prompt": "¿Qué juguetes sexuales utilizarías conmigo?",
+      "predictionPrompt": "¿Qué juguetes sexuales utilizaría {partnerName} contigo?",
       "options": [
         {
           "id": "1",
-          "label": "Avisar temprano"
+          "label": "Vibrador"
         },
         {
           "id": "2",
-          "label": "Buscar otro plan"
+          "label": "Otro accesorio"
         },
         {
           "id": "3",
-          "label": "Aplazarlo"
+          "label": "Ninguno"
+        },
+        {
+          "id": "4",
+          "label": "No lo sé"
+        }
+      ]
+    },
+    {
+      "id": "sf_008",
+      "type": "multiple",
+      "prompt": "¿Dejarías que te metiera un dedo por el ano?",
+      "predictionPrompt": "¿Dejaría {partnerName} que le metieras un dedo por el ano?",
+      "options": [
+        {
+          "id": "1",
+          "label": "Sí"
+        },
+        {
+          "id": "2",
+          "label": "No"
+        },
+        {
+          "id": "3",
+          "label": "Tal vez"
+        },
+        {
+          "id": "4",
+          "label": "Prefiero no responder"
+        }
+      ]
+    },
+    {
+      "id": "sf_009",
+      "type": "multiple",
+      "prompt": "¿Qué te gustaría que te echara en tus partes íntimas?",
+      "predictionPrompt": "¿Qué le gustaría a {partnerName} que le echaras en sus partes íntimas?",
+      "options": [
+        {
+          "id": "1",
+          "label": "Lubricante adecuado"
+        },
+        {
+          "id": "2",
+          "label": "Nada"
+        },
+        {
+          "id": "3",
+          "label": "Depende del producto"
+        },
+        {
+          "id": "4",
+          "label": "Prefiero no responder"
+        }
+      ]
+    },
+    {
+      "id": "sf_010",
+      "type": "multiple",
+      "prompt": "¿Qué posición sexual te gusta más?",
+      "predictionPrompt": "¿Qué posición sexual le gusta más a {partnerName}?",
+      "options": [
+        {
+          "id": "1",
+          "label": "Una clásica"
+        },
+        {
+          "id": "2",
+          "label": "Una de lado"
+        },
+        {
+          "id": "3",
+          "label": "Otra posición"
+        },
+        {
+          "id": "4",
+          "label": "No tengo favorita"
+        }
+      ]
+    },
+    {
+      "id": "sf_011",
+      "type": "multiple",
+      "prompt": "¿Qué te gustaría que hiciera si entraras desnudo/a a la habitación?",
+      "predictionPrompt": "¿Qué le gustaría a {partnerName} que hicieras si entrara desnudo/a a la habitación?",
+      "options": [
+        {
+          "id": "1",
+          "label": "Darle un beso"
+        },
+        {
+          "id": "2",
+          "label": "Abrazarle"
+        },
+        {
+          "id": "3",
+          "label": "Hacerle un cumplido"
+        },
+        {
+          "id": "4",
+          "label": "Dejar que tome la iniciativa"
+        }
+      ]
+    },
+    {
+      "id": "sf_012",
+      "type": "multiple",
+      "prompt": "¿Cómo te gustaría que te tratara en la cama?",
+      "predictionPrompt": "¿Cómo le gustaría a {partnerName} que le trataras en la cama?",
+      "options": [
+        {
+          "id": "1",
+          "label": "Con ternura"
+        },
+        {
+          "id": "2",
+          "label": "Con pasión"
+        },
+        {
+          "id": "3",
+          "label": "Con espontaneidad"
+        },
+        {
+          "id": "4",
+          "label": "Depende del momento"
+        }
+      ]
+    },
+    {
+      "id": "sf_013",
+      "type": "multiple",
+      "prompt": "¿Dejarías que me viniera dentro de ti?",
+      "predictionPrompt": "¿Dejaría {partnerName} que te vinieras dentro de su cuerpo?",
+      "options": [
+        {
+          "id": "1",
+          "label": "Sí"
+        },
+        {
+          "id": "2",
+          "label": "No"
+        },
+        {
+          "id": "3",
+          "label": "Depende de la protección y el acuerdo"
+        },
+        {
+          "id": "4",
+          "label": "No aplica"
+        }
+      ]
+    },
+    {
+      "id": "sf_014",
+      "type": "multiple",
+      "prompt": "¿En qué parte de tu cuerpo dejarías que terminara?",
+      "predictionPrompt": "¿En qué parte de su cuerpo dejaría {partnerName} que terminaras?",
+      "options": [
+        {
+          "id": "1",
+          "label": "En una zona acordada"
+        },
+        {
+          "id": "2",
+          "label": "Depende del momento"
+        },
+        {
+          "id": "3",
+          "label": "En ninguna"
+        },
+        {
+          "id": "4",
+          "label": "Prefiero no responder"
+        }
+      ]
+    },
+    {
+      "id": "sf_015",
+      "type": "multiple",
+      "prompt": "¿Qué posición extraña intentarías conmigo?",
+      "predictionPrompt": "¿Qué posición extraña intentaría {partnerName} contigo?",
+      "options": [
+        {
+          "id": "1",
+          "label": "Una que no hayamos probado"
+        },
+        {
+          "id": "2",
+          "label": "Una que elijamos juntos"
+        },
+        {
+          "id": "3",
+          "label": "Ninguna"
+        },
+        {
+          "id": "4",
+          "label": "No lo sé"
+        }
+      ]
+    },
+    {
+      "id": "sf_016",
+      "type": "multiple",
+      "prompt": "¿De qué te gustaría que me disfrazara al momento de tener intimidad?",
+      "predictionPrompt": "¿De qué le gustaría a {partnerName} que te disfrazaras al momento de tener intimidad?",
+      "options": [
+        {
+          "id": "1",
+          "label": "Personaje de película"
+        },
+        {
+          "id": "2",
+          "label": "Profesión ficticia"
+        },
+        {
+          "id": "3",
+          "label": "Personaje de fantasía"
+        },
+        {
+          "id": "4",
+          "label": "Ningún disfraz"
+        }
+      ]
+    },
+    {
+      "id": "sf_017",
+      "type": "multiple",
+      "prompt": "¿Te tatuarías algo relacionado conmigo?",
+      "predictionPrompt": "¿Se tatuaría {partnerName} algo relacionado contigo?",
+      "options": [
+        {
+          "id": "1",
+          "label": "Sí, un símbolo"
+        },
+        {
+          "id": "2",
+          "label": "Sí, una fecha"
+        },
+        {
+          "id": "3",
+          "label": "Quizá más adelante"
+        },
+        {
+          "id": "4",
+          "label": "No"
+        }
+      ]
+    },
+    {
+      "id": "sf_018",
+      "type": "multiple",
+      "prompt": "¿Has imaginado que estás con otra persona mientras estás conmigo?",
+      "predictionPrompt": "¿Ha imaginado {partnerName} estar con otra persona mientras está contigo?",
+      "options": [
+        {
+          "id": "1",
+          "label": "Sí"
+        },
+        {
+          "id": "2",
+          "label": "No"
+        },
+        {
+          "id": "3",
+          "label": "No lo recuerdo"
+        },
+        {
+          "id": "4",
+          "label": "Prefiero no responder"
         }
       ]
     }

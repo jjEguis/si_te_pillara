@@ -23,22 +23,57 @@ LocalGame start(List<CatalogQuestion> questions) => LocalGame(
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
-  test('each category supports ten rounds in every format', () async {
+  test('the official catalog supports ten multiple-choice rounds', () async {
     final repo = AssetCatalogRepository();
-    for (final category in await repo.loadCategories()) {
+    const counts = [19, 60, 32, 60, 18, 15];
+    final categories = await repo.loadCategories();
+    expect(categories.map((category) => category.id), CategoryId.values);
+    for (final (index, category) in categories.indexed) {
       final questions = await repo.loadQuestions(category.id);
-      for (final kind in QuestionKind.values) {
-        final selected = selectQuestions(questions, kind, 10);
-        expect(selected, hasLength(10));
-        expect(selected.map((question) => question.id).toSet(), hasLength(10));
-        if (kind == QuestionKind.mixed) {
-          expect(selected.whereType<OpenQuestion>(), isNotEmpty);
-          expect(selected.whereType<MultipleChoiceQuestion>(), isNotEmpty);
-        }
-      }
+      expect(questions, hasLength(counts[index]));
+      expect(questions.whereType<OpenQuestion>(), isEmpty);
+      final selected = selectQuestions(questions, QuestionKind.multiple, 10);
+      expect(selected.map((question) => question.id).toSet(), hasLength(10));
     }
     expect(selectQuestions([choice], QuestionKind.mixed, 10), isEmpty);
   });
+
+  test(
+    'official wording follows the respondent without changing option IDs',
+    () async {
+      final repo = AssetCatalogRepository();
+      final question = (await repo.loadQuestions(CategoryId.history))
+          .whereType<MultipleChoiceQuestion>()
+          .singleWhere((question) => question.id == 'nh_002');
+      final game = start([question]);
+
+      expect(game.prompt, '¿Quién dio el primer paso?');
+      expect(question.options.map((option) => game.optionLabel(option)), [
+        'Luis',
+        'Ana',
+        'Los dos al mismo tiempo',
+        'Ninguno, se dio naturalmente',
+      ]);
+      final pick = question.options.first.id;
+      expect(game.submit(pick), isTrue);
+      game.acceptHandoff();
+      expect(game.optionLabel(question.options.first), 'Ana');
+      expect(game.submit(pick), isTrue);
+
+      game.acceptHandoff();
+      expect(game.prompt, '¿Quién cree Luis que dio el primer paso?');
+      expect(game.optionLabel(question.options.first), 'Ana');
+      expect(game.submit(pick), isTrue);
+      game.acceptHandoff();
+      expect(game.prompt, '¿Quién cree Ana que dio el primer paso?');
+      expect(game.optionLabel(question.options.first), 'Luis');
+      expect(game.submit(pick), isTrue);
+
+      expect(game.results.single.first.answer, 'Luis');
+      expect(game.results.single.second.answer, 'Ana');
+      expect([game.score(0), game.score(1)], [1, 1]);
+    },
+  );
 
   test('each player completes a block of ten before passing the phone', () {
     final game = start(List.filled(10, choice));

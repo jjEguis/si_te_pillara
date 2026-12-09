@@ -1,11 +1,6 @@
 {
   "questions": [
     {
-      "id": "connection-open-01",
-      "type": "open",
-      "prompt": "¿Qué te hace sentir escuchado en una conversación?"
-    },
-    {
       "id": "connection-multiple-01",
       "type": "multiple",
       "prompt": "¿Qué gesto valoras más en un día difícil?",
@@ -23,11 +18,6 @@
           "label": "Tiempo juntos"
         }
       ]
-    },
-    {
-      "id": "connection-open-02",
-      "type": "open",
-      "prompt": "¿Qué se te viene a la mente cuando piensas en una buena noticia?"
     },
     {
       "id": "connection-multiple-02",
@@ -49,11 +39,6 @@
       ]
     },
     {
-      "id": "connection-open-03",
-      "type": "open",
-      "prompt": "¿Qué se te viene a la mente cuando piensas en una visita a alguien querido?"
-    },
-    {
       "id": "connection-multiple-03",
       "type": "multiple",
       "prompt": "¿Con qué opción te quedas si hablamos de una visita a alguien querido?",
@@ -71,11 +56,6 @@
           "label": "Conversar en casa"
         }
       ]
-    },
-    {
-      "id": "connection-open-04",
-      "type": "open",
-      "prompt": "¿Qué se te viene a la mente cuando piensas en una tarde de conexión?"
     },
     {
       "id": "connection-multiple-04",
@@ -97,11 +77,6 @@
       ]
     },
     {
-      "id": "connection-open-05",
-      "type": "open",
-      "prompt": "¿Qué se te viene a la mente cuando piensas en un día importante?"
-    },
-    {
       "id": "connection-multiple-05",
       "type": "multiple",
       "prompt": "¿Con qué opción te quedas si hablamos de un día importante?",
@@ -119,11 +94,6 @@
           "label": "Celebrarlo al final"
         }
       ]
-    },
-    {
-      "id": "connection-open-06",
-      "type": "open",
-      "prompt": "¿Qué se te viene a la mente cuando piensas en un momento de estrés?"
     },
     {
       "id": "connection-multiple-06",
@@ -145,11 +115,6 @@
       ]
     },
     {
-      "id": "connection-open-07",
-      "type": "open",
-      "prompt": "¿Qué se te viene a la mente cuando piensas en un detalle de gratitud?"
-    },
-    {
       "id": "connection-multiple-07",
       "type": "multiple",
       "prompt": "¿Con qué opción te quedas si hablamos de un detalle de gratitud?",
@@ -167,11 +132,6 @@
           "label": "Mostrarlo con un gesto"
         }
       ]
-    },
-    {
-      "id": "connection-open-08",
-      "type": "open",
-      "prompt": "¿Qué se te viene a la mente cuando piensas en un recuerdo familiar?"
     },
     {
       "id": "connection-multiple-08",
@@ -193,11 +153,6 @@
       ]
     },
     {
-      "id": "connection-open-09",
-      "type": "open",
-      "prompt": "¿Qué se te viene a la mente cuando piensas en un silencio cómodo?"
-    },
-    {
       "id": "connection-multiple-09",
       "type": "multiple",
       "prompt": "¿Con qué opción te quedas si hablamos de un silencio cómodo?",
@@ -215,11 +170,6 @@
           "label": "Escuchar música"
         }
       ]
-    },
-    {
-      "id": "connection-open-10",
-      "type": "open",
-      "prompt": "¿Qué se te viene a la mente cuando piensas en una conversación larga?"
     },
     {
       "id": "connection-multiple-10",
@@ -241,11 +191,6 @@
       ]
     },
     {
-      "id": "connection-open-11",
-      "type": "open",
-      "prompt": "¿Qué se te viene a la mente cuando piensas en un cambio importante?"
-    },
-    {
       "id": "connection-multiple-11",
       "type": "multiple",
       "prompt": "¿Con qué opción te quedas si hablamos de un cambio importante?",
@@ -263,11 +208,6 @@
           "label": "Pedir tiempo"
         }
       ]
-    },
-    {
-      "id": "connection-open-12",
-      "type": "open",
-      "prompt": "¿Qué se te viene a la mente cuando piensas en una rutina de cuidado?"
     },
     {
       "id": "connection-multiple-12",
@@ -289,11 +229,6 @@
       ]
     },
     {
-      "id": "connection-open-13",
-      "type": "open",
-      "prompt": "¿Qué se te viene a la mente cuando piensas en un gesto de confianza?"
-    },
-    {
       "id": "connection-multiple-13",
       "type": "multiple",
       "prompt": "¿Con qué opción te quedas si hablamos de un gesto de confianza?",
@@ -313,11 +248,6 @@
       ]
     },
     {
-      "id": "connection-open-14",
-      "type": "open",
-      "prompt": "¿Qué se te viene a la mente cuando piensas en un tiempo libre compartido?"
-    },
-    {
       "id": "connection-multiple-14",
       "type": "multiple",
       "prompt": "¿Con qué opción te quedas si hablamos de un tiempo libre compartido?",
@@ -335,11 +265,6 @@
           "label": "Con un juego"
         }
       ]
-    },
-    {
-      "id": "connection-open-15",
-      "type": "open",
-      "prompt": "¿Qué se te viene a la mente cuando piensas en un logro reciente?"
     },
     {
       "id": "connection-multiple-15",

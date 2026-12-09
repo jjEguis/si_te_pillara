@@ -142,6 +142,16 @@ func concurrent(first, second func() *httptest.ResponseRecorder) [2]*httptest.Re
 	return [2]*httptest.ResponseRecorder{<-results, <-results}
 }
 
+func restoreMixedHistoryForTest(t *testing.T, db *sql.DB) {
+	t.Helper()
+	_, err := db.ExecContext(t.Context(), `UPDATE questions q
+		SET active = q.slug LIKE 'history-%'
+		FROM categories c WHERE q.category_id = c.id AND c.slug = 'history'`)
+	if err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestAPIWithPostgreSQL(t *testing.T) {
 	db := testDatabase(t)
 	handler := api.New(db)
@@ -155,13 +165,14 @@ func TestAPIWithPostgreSQL(t *testing.T) {
 		if len(list.Categories) != 6 || list.Categories[0].Slug != "history" {
 			t.Fatal("unexpected categories")
 		}
+		counts := map[string]int{"history": 19, "knowledge": 60, "trick": 32, "future": 60, "unfiltered": 18, "connection": 15}
 		for _, category := range list.Categories {
-			if category.ID == uuid.Nil || category.OpenCount != 15 || category.MultipleCount != 15 {
+			if category.ID == uuid.Nil || category.OpenCount != 0 || int(category.MultipleCount) != counts[category.Slug] {
 				t.Fatalf("invalid seed for %s", category.Slug)
 			}
 		}
 		var options int
-		if err := db.QueryRowContext(t.Context(), "SELECT count(*) FROM question_options").Scan(&options); err != nil || options != 270 {
+		if err := db.QueryRowContext(t.Context(), "SELECT count(*) FROM question_options").Scan(&options); err != nil || options != 1026 {
 			t.Fatalf("unexpected number of seeded options: %d, %v", options, err)
 		}
 	})

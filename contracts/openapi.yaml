@@ -1081,11 +1081,12 @@ components:
           default: competitive
         questionType:
           type: string
+          description: El catálogo activo admite selección múltiple en partidas nuevas.
           enum:
           - multiple
           - open
           - mixed
-          default: mixed
+          default: multiple
       oneOf:
       - required: [categoryId]
         properties:

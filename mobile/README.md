@@ -45,15 +45,19 @@ del juego en línea y la comprobación con dos clientes.
 El [acceso con Google](../docs/07-auth-google.md) requiere configurar
 el cliente OAuth y las opciones de compilación de cada plataforma.
 
-## Catálogo provisional
+## Catálogo de preguntas
 
-`assets/catalog/categories.json` contiene las categorías y los filtros.
-Cada archivo con el identificador de categoría contiene sus preguntas.
-Usa identificadores de pregunta estables. Una pregunta `open` tiene
-`id` y `prompt`. Una pregunta `multiple` incluye además una lista
-`options` con `id` y `label`. Sustituir el contenido solo requiere editar
-el JSON. Para una partida en línea, la API elige el contenido de su catálogo
-versionado y entrega la pregunta del turno vigente.
+Las preguntas oficiales están en [docs/questions](../docs/questions). El juego
+local lee `assets/catalog/<categoría>.json` y la API sirve el catálogo de las
+partidas en línea desde PostgreSQL. Conexión profunda conserva sus 15 preguntas
+de selección múltiple del catálogo anterior.
+
+Al incorporar preguntas, conserva los identificadores y el orden de las opciones
+existentes. Añade las nuevas preguntas al JSON y a una migración de la API.
+`predictionPrompt` guarda el enunciado para adivinar cuando la fuente lo incluye.
+En los enunciados y las opciones, `{partnerName}` y `{respondentName}` identifican
+a quien responde, y `{otherPlayerName}` a su pareja. Aplica las migraciones del
+backend al publicar una versión con un catálogo actualizado.
 
 Playfair Display y Manrope se sirven como fuentes locales con sus licencias
 OFL. La foto de Inicio es un recurso generado para este prototipo.
