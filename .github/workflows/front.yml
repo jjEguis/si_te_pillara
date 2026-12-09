@@ -30,7 +30,8 @@ jobs:
         working-directory: mobile
         run: |
           flutter pub get --enforce-lockfile
-          flutter build web
+          flutter build web \
+            --dart-define=GOOGLE_CLIENT_ID=${{ vars.GOOGLE_CLIENT_ID }}
       - name: Normalize credentials
         env:
           RAW_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
