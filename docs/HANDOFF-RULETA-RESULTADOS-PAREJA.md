@@ -17,3 +17,11 @@ El [plan aprobado](superpowers/plans/2026-12-09-ruleta-resultados-pareja.md) ide
 - Ejecutar `go test -race ./...` desde `backend` con `TEST_DATABASE_URL` de PostgreSQL local desechable. Regenerar sqlc si se tocan consultas y validar `contracts/openapi.yaml`.
 - Capturas de revisión de esta sesión en `/tmp/pillara-redesign-review`. Son fixtures de diseño y pruebas, no imágenes de usuarios reales. Si ese directorio no existe, reproducir los estados desde los tests dedicados.
 - Usar `git status` y `git log -5 --oneline` para confirmar qué se alcanzó a guardar después de escribir este relevo. Hacer un commit por etapa y verificar índice limpio. El usuario no ha pedido push, PR ni despliegue en esta ejecución.
+
+## Verificación local completada (2026-12-09)
+
+- Flutter: `pub get --enforce-lockfile`, `analyze` sin issues, 47 pruebas y `build web` correctos. Se corrigió un `GlobalKey` duplicado en `test/pair_capture_preview.dart`.
+- Go: `go vet`, `go build` y `go test -race ./...` con PostgreSQL 17 desechable en Docker, incluidas las pruebas de integración de avatares.
+- `contracts/openapi.yaml` válido con Redocly y `sqlc generate` sin diferencias.
+- Commits locales: `2c2a322` ruleta, `9e61c9e` resultados, `26a198f` pareja y `4b4fdc0` docs. Índice limpio.
+- Queda pendiente solo lo que exige dispositivo o cuenta real: galería nativa, inicio de sesión Google y verificación en Android/iOS.
