@@ -33,6 +33,8 @@ flutter:
     - assets/images/
     - assets/fonts/OFL-Manrope.txt
     - assets/fonts/OFL-PlayfairDisplay.txt
+    - assets/fonts/OFL-PillaraEmoji.txt
+    - assets/fonts/PillaraEmoji.ttf
   fonts:
     - family: Playfair Display
       fonts:

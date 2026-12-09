@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../../../app/theme/pillara_theme.dart';
+import 'game_preparation.dart';
 
 class QuestionEntrance extends StatelessWidget {
   const QuestionEntrance({
@@ -203,6 +204,7 @@ class _QuestionOption extends StatelessWidget {
                   style: const TextStyle(
                     fontSize: 15,
                     fontWeight: FontWeight.w600,
+                    fontFamilyFallback: [QuestionEmojiFont.family],
                   ),
                 ),
               ),
