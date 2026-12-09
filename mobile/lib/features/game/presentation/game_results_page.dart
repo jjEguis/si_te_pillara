@@ -72,7 +72,7 @@ class _GameResultsPageState extends State<GameResultsPage> {
           ),
           const SizedBox(height: 20),
           Text(
-            '${game.opportunities} ${game.opportunities == 1 ? 'ronda jugada' : 'rondas jugadas'} · ${game.skipped} ${game.skipped == 1 ? 'omitida' : 'omitidas'}',
+            '${game.opportunities} ${game.opportunities == 1 ? 'ronda jugada' : 'rondas jugadas'}',
             textAlign: TextAlign.center,
             style: const TextStyle(color: PillaraTokens.muted),
           ),

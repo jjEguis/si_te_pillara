@@ -613,9 +613,9 @@ class _OnlineGamePageState extends State<OnlineGamePage> {
             'Tipo de preguntas · ${kind.label}',
             textAlign: TextAlign.center,
           ),
-        if (!game.phased || (game.skipped ?? 0) > 0)
+        if (!game.phased)
           Text(
-            '$played jugadas · ${game.skipped ?? 0} omitidas',
+            '$played jugadas',
             textAlign: TextAlign.center,
             style: const TextStyle(color: PillaraTokens.muted),
           ),

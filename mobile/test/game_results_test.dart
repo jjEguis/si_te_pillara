@@ -41,16 +41,16 @@ void main() {
     expect(find.text('L'), findsOneWidget);
   });
 
-  testWidgets('all rounds skipped keeps the names and omits the hit rate', (
+  testWidgets('casual results keep the names and omit the hit rate', (
     tester,
   ) async {
     final game = LocalGame(
       first: 'Ana María Valentina Rodríguez',
       second: 'Luis Fernando Alejandro González',
-      mode: GameMode.competitive,
+      mode: GameMode.casual,
       categoryTitle: 'Nuestra historia',
       questions: const [OpenQuestion(id: 'one', prompt: 'Primera pregunta')],
-    )..skip();
+    );
     await tester.binding.setSurfaceSize(const Size(360, 800));
     addTearDown(() => tester.binding.setSurfaceSize(null));
     tester.platformDispatcher.textScaleFactorTestValue = 2;
@@ -71,12 +71,11 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('Nuestra historia'), findsOneWidget);
     expect(tester.getSize(find.text('Resultados')).height, lessThan(70));
-    expect(find.text('Sin resultado competitivo'), findsOneWidget);
-    expect(find.text('0 rondas jugadas · 1 omitida'), findsOneWidget);
+    expect(find.text('Partida casual'), findsOneWidget);
+    expect(find.text('1 ronda jugada'), findsOneWidget);
     expect(find.text(game.first), findsOneWidget);
     expect(find.text(game.second), findsOneWidget);
     expect(find.text('Aciertos en la partida'), findsNothing);
-    expect(find.text('Ver detalle'), findsNothing);
     await tester.tap(find.text('Jugar de nuevo'));
     await tester.tap(find.text('Ver estadísticas'));
     expect(rematches, 1);
@@ -146,7 +145,6 @@ class _CompletedGameRepository extends OnlineRepository {
     'completedAt': completedAt.toUtc().toIso8601String(),
     'questionCount': 10,
     'playedRounds': 3,
-    'skippedRounds': 7,
     'winnerId': 'ana',
     'players': [
       {'userId': 'ana', 'displayName': 'Ana', 'score': 2},

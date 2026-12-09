@@ -318,7 +318,7 @@ void main() {
     }
 
     expect(find.text('Empate'), findsOneWidget);
-    expect(find.text('10 rondas jugadas · 0 omitidas'), findsOneWidget);
+    expect(find.text('10 rondas jugadas'), findsOneWidget);
     expect(find.byType(QuestionOptions), findsNothing);
     await tap('Ver detalle');
     expect(find.textContaining(initialOption), findsWidgets);
@@ -602,11 +602,11 @@ void main() {
     SharedPreferences.setMockInitialValues({
       'local_match_history_v1': [
         '{"finishedAt":"2026-12-08T12:00:00Z","mode":"competitive",'
-            '"firstScore":8,"secondScore":7,"rounds":10,"skipped":0,'
+            '"firstScore":8,"secondScore":7,"rounds":10,'
             '"firstName":"Ana","secondName":"Luis",'
             '"categoryTitle":"Nuestra historia","questionKind":"mixed"}',
         '{"finishedAt":"2026-12-06T12:00:00Z","mode":"competitive",'
-            '"firstScore":10,"secondScore":6,"rounds":10,"skipped":1}',
+            '"firstScore":10,"secondScore":6,"rounds":10}',
       ],
     });
     await tester.binding.setSurfaceSize(const Size(390, 844));
@@ -647,7 +647,7 @@ void main() {
     SharedPreferences.setMockInitialValues({
       'local_match_history_v1': [
         '{"finishedAt":"2026-12-08T12:00:00Z","mode":"competitive",'
-            '"firstScore":8,"secondScore":6,"rounds":10,"skipped":0,'
+            '"firstScore":8,"secondScore":6,"rounds":10,'
             '"categoryTitle":"Nuestra historia","questionKind":"multiple"}',
       ],
     });
@@ -783,7 +783,6 @@ class _OnlineHistory extends OnlineRepository {
     'completedAt': '2026-12-09T12:00:00Z',
     if (details) ...{
       'playedRounds': 10,
-      'skippedRounds': 0,
       'players': [
         {'userId': 'ana', 'displayName': 'Ana', 'score': 10},
         {'userId': 'luis', 'displayName': 'Luis', 'score': 10},

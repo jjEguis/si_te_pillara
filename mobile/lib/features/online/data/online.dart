@@ -472,7 +472,6 @@ class OnlineGame {
         _ => null,
       },
       played = json['playedRounds'] as int?,
-      skipped = json['skippedRounds'] as int?,
       players = ((json['players'] ?? []) as List)
           .cast<Map<String, dynamic>>()
           .map(
@@ -521,7 +520,7 @@ class OnlineGame {
     };
   }
 
-  final int? played, skipped;
+  final int? played;
   final OnlineTurn? turn;
   final List<({String id, String name, int score, bool hasAvatar})> players;
 }

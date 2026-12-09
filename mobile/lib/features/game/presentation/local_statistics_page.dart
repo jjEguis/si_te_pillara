@@ -403,9 +403,7 @@ class _StatisticsMatch {
   MatchSummary? get summary {
     if (local != null) return local;
     final game = online!;
-    if (game.played == null ||
-        game.skipped == null ||
-        game.players.length != 2) {
+    if (game.played == null || game.players.length != 2) {
       return null;
     }
     return MatchSummary(
@@ -414,7 +412,6 @@ class _StatisticsMatch {
       firstScore: game.players.first.score,
       secondScore: game.players.last.score,
       rounds: game.played!,
-      skipped: game.skipped!,
       firstName: game.players.first.name,
       secondName: game.players.last.name,
       categoryTitle: game.title,
@@ -705,7 +702,6 @@ class _HistoryDetails extends StatelessWidget {
       if (match.questionKind case final kind?)
         ('Tipo de preguntas', kind.label),
       ('Rondas jugadas', '${match.rounds}'),
-      ('Rondas omitidas', '${match.skipped}'),
     ];
 
     return Column(
