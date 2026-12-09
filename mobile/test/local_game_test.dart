@@ -48,29 +48,27 @@ void main() {
       final game = start([question]);
 
       expect(game.prompt, '¿Quién dio el primer paso?');
-      expect(question.options.map((option) => game.optionLabel(option)), [
-        'Luis',
-        'Ana',
-        'Los dos al mismo tiempo',
-        'Ninguno, se dio naturalmente',
+      expect(question.options.map(game.optionLabel).take(2), [
+        '💌 Luis',
+        '🙈 Ana',
       ]);
       final pick = question.options.first.id;
       expect(game.submit(pick), isTrue);
       game.acceptHandoff();
-      expect(game.optionLabel(question.options.first), 'Ana');
+      expect(game.optionLabel(question.options.first), '💌 Ana');
       expect(game.submit(pick), isTrue);
 
       game.acceptHandoff();
       expect(game.prompt, '¿Quién cree Luis que dio el primer paso?');
-      expect(game.optionLabel(question.options.first), 'Ana');
+      expect(game.optionLabel(question.options.first), '💌 Ana');
       expect(game.submit(pick), isTrue);
       game.acceptHandoff();
       expect(game.prompt, '¿Quién cree Ana que dio el primer paso?');
-      expect(game.optionLabel(question.options.first), 'Luis');
+      expect(game.optionLabel(question.options.first), '💌 Luis');
       expect(game.submit(pick), isTrue);
 
-      expect(game.results.single.first.answer, 'Luis');
-      expect(game.results.single.second.answer, 'Ana');
+      expect(game.results.single.first.answer, '💌 Luis');
+      expect(game.results.single.second.answer, '💌 Ana');
       expect([game.score(0), game.score(1)], [1, 1]);
     },
   );

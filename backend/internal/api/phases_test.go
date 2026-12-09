@@ -228,7 +228,7 @@ func TestOfficialQuestionsInOnlinePhases(t *testing.T) {
 				first := turn.Options[0]
 				if turn.Prompt == prompt {
 					found = true
-					if first.Label != other || turn.Options[1].Label != subject {
+					if first.Label != "💌 "+other || turn.Options[1].Label != "🙈 "+subject {
 						t.Fatalf("unexpected rendered options in %s: %+v", phase, turn.Options)
 					}
 					if phase == "ANSWER" {
@@ -258,7 +258,7 @@ func TestOfficialQuestionsInOnlinePhases(t *testing.T) {
 			labels[detail.Answer] = true
 		}
 	}
-	if len(labels) != 2 || !labels["Ana"] || !labels["Luis"] {
+	if len(labels) != 2 || !labels["💌 Ana"] || !labels["💌 Luis"] {
 		t.Fatalf("unexpected rendered result labels: %v", labels)
 	}
 }
