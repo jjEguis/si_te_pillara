@@ -22,6 +22,11 @@ completadas en el dispositivo. Se guardan la fecha, el modo, los puntos
 y los totales de rondas jugadas y omitidas. La pantalla de resultados
 permite jugar de nuevo con la misma configuración.
 
+El engranaje de Inicio abre Ajustes: preferencias de tema e idioma,
+información de privacidad y acceso a cuenta y pareja. Las opciones que
+todavía no existen (notificaciones, sonidos, vibración, tema claro u
+otros idiomas) se muestran como «Próximamente».
+
 La [revisión de F2](../docs/review/f2/README.md) reúne las capturas y la
 verificación del flujo local.
 

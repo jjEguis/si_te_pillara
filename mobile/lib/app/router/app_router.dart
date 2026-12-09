@@ -15,6 +15,7 @@ import '../../features/online/data/online.dart';
 import '../../features/online/presentation/account_page.dart';
 import '../../features/online/presentation/online_game_page.dart';
 import '../../features/online/presentation/online_pair_page.dart';
+import '../../features/settings/presentation/settings_page.dart';
 import '../../shared/widgets/design_widgets.dart';
 import '../../shared/widgets/floating_tab_bar.dart';
 
@@ -45,6 +46,7 @@ GoRouter buildRouter(CatalogRepository catalog) {
               child: HomePage(
                 onPlay: () => context.goNamed('game-setup'),
                 onLink: () => context.goNamed('couple'),
+                onSettings: () => context.pushNamed('settings'),
               ),
             ),
           ),
@@ -103,6 +105,14 @@ GoRouter buildRouter(CatalogRepository catalog) {
             ),
           ),
         ],
+      ),
+      GoRoute(
+        path: '/settings',
+        name: 'settings',
+        builder: (context, state) => SettingsPage(
+          onBack: () => context.pop(),
+          onCouple: () => context.goNamed('couple'),
+        ),
       ),
       GoRoute(
         path: '/auth/:action',

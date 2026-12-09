@@ -7,15 +7,28 @@ import '../../../app/theme/pillara_theme.dart';
 import '../../../shared/widgets/design_widgets.dart';
 
 class HomePage extends StatelessWidget {
-  const HomePage({required this.onPlay, required this.onLink, super.key});
+  const HomePage({
+    required this.onPlay,
+    required this.onLink,
+    required this.onSettings,
+    super.key,
+  });
 
   final VoidCallback onPlay;
   final VoidCallback onLink;
+  final VoidCallback onSettings;
 
   @override
   Widget build(BuildContext context) {
     final inset = PillaraTokens.of(context).pageInset;
     final type = Theme.of(context).textTheme;
+    final largeText = MediaQuery.textScalerOf(context).scale(16) > 24;
+    final settings = IconButton(
+      onPressed: onSettings,
+      tooltip: 'Ajustes',
+      style: IconButton.styleFrom(minimumSize: const Size.square(48)),
+      icon: const Icon(Icons.settings_outlined, color: PillaraTokens.muted),
+    );
     return Center(
       child: ConstrainedBox(
         constraints: const BoxConstraints(maxWidth: 560),
@@ -34,7 +47,28 @@ class HomePage extends StatelessWidget {
                       padding: EdgeInsets.fromLTRB(inset, 20, inset, 14),
                       child: Column(
                         children: [
-                          Semantics(header: true, child: const _BrandLockup()),
+                          // Con texto al 200 % la marca ocupa varias líneas;
+                          // reservar ancho para el engranaje desbordaría.
+                          Semantics(
+                            header: true,
+                            child: Stack(
+                              alignment: Alignment.center,
+                              children: [
+                                Padding(
+                                  padding: largeText
+                                      ? EdgeInsets.zero
+                                      : const EdgeInsets.symmetric(
+                                          horizontal: 48,
+                                        ),
+                                  child: const _BrandLockup(),
+                                ),
+                                Align(
+                                  alignment: Alignment.centerRight,
+                                  child: settings,
+                                ),
+                              ],
+                            ),
+                          ),
                           const SizedBox(height: 16),
                           ConstrainedBox(
                             constraints: const BoxConstraints(maxWidth: 300),
