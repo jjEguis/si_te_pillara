@@ -3,17 +3,24 @@ import 'package:material_ui/material_ui.dart';
 import '../../../app/theme/pillara_theme.dart';
 import '../../../shared/widgets/design_widgets.dart';
 import '../../../shared/widgets/sliding_segments.dart';
+import '../../online/data/online.dart';
 import '../data/local_game_history.dart';
 import '../domain/local_game.dart';
 
 class LocalStatisticsPage extends StatefulWidget {
   const LocalStatisticsPage({
     required this.history,
+    required this.online,
     required this.onPlay,
+    required this.onOnlineGame,
+    this.showHistory = false,
     super.key,
   });
   final LocalGameHistory history;
+  final OnlineRepository online;
   final VoidCallback onPlay;
+  final ValueChanged<String> onOnlineGame;
+  final bool showHistory;
 
   @override
   State<LocalStatisticsPage> createState() => _LocalStatisticsPageState();
@@ -21,7 +28,113 @@ class LocalStatisticsPage extends StatefulWidget {
 
 class _LocalStatisticsPageState extends State<LocalStatisticsPage> {
   late Future<List<MatchSummary>> _history = widget.history.read();
-  bool _showHistory = false;
+  late bool _showHistory = widget.showHistory;
+  final _onlineGames = <String, OnlineGame>{};
+  OnlineStatistics? _onlineStats;
+  String? _next;
+  bool _loadingOnline = false;
+  bool _onlineError = false;
+
+  @override
+  void initState() {
+    super.initState();
+    _loadOnline();
+  }
+
+  @override
+  void didUpdateWidget(LocalStatisticsPage oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (oldWidget.showHistory != widget.showHistory) {
+      _showHistory = widget.showHistory;
+    }
+  }
+
+  Future<void> _loadOnline() async {
+    if (_loadingOnline) return;
+    setState(() {
+      _loadingOnline = true;
+      _onlineError = false;
+    });
+    try {
+      final page = await widget.online.list(history: true, cursor: _next);
+      if (!mounted) return;
+      setState(() {
+        for (final game in page.games) {
+          if (game.completedAt != null) {
+            _onlineGames.putIfAbsent(game.id, () => game);
+          }
+        }
+      });
+
+      // Only the latest and recent cards need full scoreboards.
+      final recent = _onlineGames.values.toList()
+        ..sort((a, b) => b.completedAt!.compareTo(a.completedAt!));
+      await Future.wait([
+        if (_onlineStats == null) _loadOnlineStats(),
+        for (final game in recent.take(3))
+          if (game.played == null) _loadOnlineDetail(game.id),
+      ]);
+      if (mounted) setState(() => _next = page.next);
+    } on OnlineError catch (error) {
+      if (!mounted) return;
+      if (error.code == 'UNAUTHORIZED' || error.code == 'NO_ACTIVE_COUPLE') {
+        setState(() {
+          _onlineGames.clear();
+          _onlineStats = null;
+          _next = null;
+        });
+      } else {
+        setState(() => _onlineError = true);
+      }
+    } catch (_) {
+      if (mounted) setState(() => _onlineError = true);
+    } finally {
+      if (mounted) setState(() => _loadingOnline = false);
+    }
+  }
+
+  Future<void> _loadOnlineStats() async {
+    final statistics = await widget.online.statistics();
+    if (mounted) setState(() => _onlineStats = statistics);
+  }
+
+  Future<void> _loadOnlineDetail(String id) async {
+    try {
+      final game = await widget.online.get(id);
+      if (mounted && game.completedAt != null) {
+        setState(() => _onlineGames[id] = game);
+      }
+    } on OnlineError catch (error) {
+      if (error.code == 'UNAUTHORIZED' || error.code == 'NO_ACTIVE_COUPLE') {
+        rethrow;
+      }
+      // The match still links to its result if the scoreboard cannot load.
+    }
+  }
+
+  Widget _onlineStatus() {
+    if (_loadingOnline) {
+      return const Padding(
+        padding: EdgeInsets.all(12),
+        child: Center(
+          child: CircularProgressIndicator(
+            semanticsLabel: 'Cargando partidas en línea',
+          ),
+        ),
+      );
+    }
+    if (_onlineError || (_showHistory && _next != null)) {
+      return TextButton(
+        onPressed: _loadOnline,
+        child: Text(
+          _onlineError
+              ? 'Reintentar carga de partidas en línea'
+              : 'Ver más partidas',
+        ),
+      );
+    }
+    return const SizedBox.shrink();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -80,26 +193,34 @@ class _LocalStatisticsPageState extends State<LocalStatisticsPage> {
                     ),
                   );
                 }
-                final matches = snapshot.data!;
+                final local = snapshot.data!;
+                final matches = [
+                  for (final match in local) _StatisticsMatch.local(match),
+                  for (final entry in _onlineGames.values)
+                    _StatisticsMatch.online(entry),
+                ]..sort((a, b) => b.finishedAt.compareTo(a.finishedAt));
                 if (matches.isEmpty) {
                   return Column(
                     children: [
-                      const Icon(
-                        Icons.sports_esports_outlined,
-                        size: 38,
-                        color: PillaraTokens.pink,
-                      ),
-                      const SizedBox(height: 12),
-                      const Text(
-                        'Aquí aparecerán las partidas que terminen en este dispositivo.',
-                        textAlign: TextAlign.center,
-                      ),
-                      const SizedBox(height: 20),
-                      PillButton(
-                        label: 'Jugar ahora',
-                        primary: true,
-                        onPressed: widget.onPlay,
-                      ),
+                      if (!_loadingOnline) ...[
+                        const Icon(
+                          Icons.sports_esports_outlined,
+                          size: 38,
+                          color: PillaraTokens.pink,
+                        ),
+                        const SizedBox(height: 12),
+                        const Text(
+                          'Aquí aparecerán tus partidas terminadas.',
+                          textAlign: TextAlign.center,
+                        ),
+                        const SizedBox(height: 20),
+                        PillButton(
+                          label: 'Jugar ahora',
+                          primary: true,
+                          onPressed: widget.onPlay,
+                        ),
+                      ],
+                      _onlineStatus(),
                     ],
                   );
                 }
@@ -114,6 +235,9 @@ class _LocalStatisticsPageState extends State<LocalStatisticsPage> {
                             radius: PillaraTokens.of(context).cardRadius,
                             gradient: PillaraTokens.optionGlass,
                             child: ExpansionTile(
+                              key: match.online == null
+                                  ? ObjectKey(match.local)
+                                  : ValueKey(match.online!.id),
                               shape: const Border(),
                               collapsedShape: const Border(),
                               expandedCrossAxisAlignment:
@@ -125,35 +249,44 @@ class _LocalStatisticsPageState extends State<LocalStatisticsPage> {
                                 12,
                               ),
                               title: Text(
-                                match.mode == GameMode.casual
-                                    ? 'Partida casual'
-                                    : 'Partida competitiva',
+                                match.online?.title ?? match.modeTitle,
                               ),
                               subtitle: Text(
-                                format.formatMediumDate(
-                                  match.finishedAt.toLocal(),
-                                ),
+                                '${match.type} · ${format.formatMediumDate(match.finishedAt.toLocal())}',
                               ),
-                              children: [_HistoryDetails(match: match)],
+                              children: [
+                                if (match.summary case final summary?)
+                                  _HistoryDetails(match: summary),
+                                if (match.online case final game?)
+                                  TextButton(
+                                    onPressed: () =>
+                                        widget.onOnlineGame(game.id),
+                                    child: const Text('Ver resultado'),
+                                  ),
+                              ],
                             ),
                           ),
                         ),
+                      _onlineStatus(),
                     ],
                   );
                 }
-                final competitive = matches.where(
+                final competitive = local.where(
                   (match) => match.mode == GameMode.competitive,
                 );
                 final opportunities = competitive.fold(
-                  0,
+                  _onlineStats?.opportunities ?? 0,
                   (total, match) => total + match.rounds * 2,
                 );
                 final hits = competitive.fold(
-                  0,
+                  _onlineStats?.correct ?? 0,
                   (total, match) =>
                       total + match.firstScore + match.secondScore,
                 );
                 final rate = opportunities == 0 ? null : hits / opportunities;
+                final count =
+                    local.length +
+                    (_onlineStats?.matches ?? _onlineGames.length);
                 final format = MaterialLocalizations.of(context);
                 return Column(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -193,6 +326,14 @@ class _LocalStatisticsPageState extends State<LocalStatisticsPage> {
                                       color: PillaraTokens.muted,
                                     ),
                                   ),
+                                  if (_onlineStats case final online?
+                                      when online.matches > 0)
+                                    Text(
+                                      'En línea · ${online.wins} victorias · ${online.losses} derrotas · ${online.ties} empates',
+                                      style: text.bodySmall?.copyWith(
+                                        color: PillaraTokens.muted,
+                                      ),
+                                    ),
                                 ],
                               ),
                             ),
@@ -213,7 +354,7 @@ class _LocalStatisticsPageState extends State<LocalStatisticsPage> {
                         Text('Partidas recientes', style: text.titleMedium),
                         const Spacer(),
                         Text(
-                          '${matches.length} ${matches.length == 1 ? 'partida' : 'partidas'}',
+                          '$count ${count == 1 ? 'partida' : 'partidas'}',
                           style: text.bodyMedium?.copyWith(
                             color: PillaraTokens.muted,
                           ),
@@ -232,6 +373,7 @@ class _LocalStatisticsPageState extends State<LocalStatisticsPage> {
                           onTap: () => setState(() => _showHistory = true),
                         ),
                       ),
+                    _onlineStatus(),
                   ],
                 );
               },
@@ -243,15 +385,56 @@ class _LocalStatisticsPageState extends State<LocalStatisticsPage> {
   }
 }
 
+class _StatisticsMatch {
+  const _StatisticsMatch.local(MatchSummary match)
+    : local = match,
+      online = null;
+  const _StatisticsMatch.online(OnlineGame game) : local = null, online = game;
+
+  final MatchSummary? local;
+  final OnlineGame? online;
+
+  DateTime get finishedAt => local?.finishedAt ?? online!.completedAt!;
+  String get type => online == null ? 'Local' : 'En línea';
+  bool get casual => local?.mode == GameMode.casual || online?.mode == 'casual';
+  String get modeTitle => casual ? 'Partida casual' : 'Partida competitiva';
+  String get title => local?.categoryTitle ?? online?.title ?? modeTitle;
+
+  MatchSummary? get summary {
+    if (local != null) return local;
+    final game = online!;
+    if (game.played == null ||
+        game.skipped == null ||
+        game.players.length != 2) {
+      return null;
+    }
+    return MatchSummary(
+      finishedAt: finishedAt,
+      mode: casual ? GameMode.casual : GameMode.competitive,
+      firstScore: game.players.first.score,
+      secondScore: game.players.last.score,
+      rounds: game.played!,
+      skipped: game.skipped!,
+      firstName: game.players.first.name,
+      secondName: game.players.last.name,
+      categoryTitle: game.title,
+      questionKind: QuestionKind.values
+          .where((kind) => kind.name == game.questionType)
+          .firstOrNull,
+    );
+  }
+}
+
 class _LatestMatchPanel extends StatelessWidget {
   const _LatestMatchPanel({required this.match});
 
-  final MatchSummary match;
+  final _StatisticsMatch match;
 
   @override
   Widget build(BuildContext context) {
     final text = Theme.of(context).textTheme;
     final format = MaterialLocalizations.of(context);
+    final summary = match.summary;
     return GlassCard(
       radius: PillaraTokens.of(context).cardRadius,
       elevated: true,
@@ -276,33 +459,34 @@ class _LatestMatchPanel extends StatelessWidget {
               style: text.bodyMedium?.copyWith(color: PillaraTokens.muted),
             ),
             const SizedBox(height: 12),
-            Row(
-              crossAxisAlignment: CrossAxisAlignment.center,
-              children: [
-                Expanded(
-                  child: _PlayerBadge(
-                    name: match.firstName,
-                    fallback: 'Jugador 1',
+            if (summary != null)
+              Row(
+                crossAxisAlignment: CrossAxisAlignment.center,
+                children: [
+                  Expanded(
+                    child: _PlayerBadge(
+                      name: summary.firstName,
+                      fallback: 'Jugador 1',
+                    ),
                   ),
-                ),
-                Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 8),
-                  child: Text(
-                    '${match.firstScore} · ${match.secondScore}',
-                    style: text.displaySmall?.copyWith(fontSize: 30),
+                  Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: 8),
+                    child: Text(
+                      '${summary.firstScore} · ${summary.secondScore}',
+                      style: text.displaySmall?.copyWith(fontSize: 30),
+                    ),
                   ),
-                ),
-                Expanded(
-                  child: _PlayerBadge(
-                    name: match.secondName,
-                    fallback: 'Jugador 2',
+                  Expanded(
+                    child: _PlayerBadge(
+                      name: summary.secondName,
+                      fallback: 'Jugador 2',
+                    ),
                   ),
-                ),
-              ],
-            ),
+                ],
+              ),
             const SizedBox(height: 10),
             Text(
-              '${match.categoryTitle ?? (match.mode == GameMode.casual ? 'Partida casual' : 'Partida competitiva')}'
+              '${match.title} · ${match.type}'
               ' · ${format.formatMediumDate(match.finishedAt.toLocal())}',
               textAlign: TextAlign.center,
               style: text.bodyMedium?.copyWith(
@@ -386,19 +570,14 @@ class _RecentMatch extends StatelessWidget {
     required this.onTap,
   });
 
-  final MatchSummary match;
+  final _StatisticsMatch match;
   final String date;
   final VoidCallback onTap;
 
   @override
   Widget build(BuildContext context) {
     final text = Theme.of(context).textTheme;
-    final title =
-        match.categoryTitle ??
-        (match.mode == GameMode.casual
-            ? 'Partida casual'
-            : 'Partida competitiva');
-    final hasScore = match.mode == GameMode.competitive && match.rounds > 0;
+    final summary = match.summary;
     final radius = BorderRadius.circular(18);
     return GlassCard(
       radius: 18,
@@ -420,7 +599,7 @@ class _RecentMatch extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      title,
+                      match.title,
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
                       style: text.bodyMedium?.copyWith(
@@ -428,7 +607,7 @@ class _RecentMatch extends StatelessWidget {
                       ),
                     ),
                     Text(
-                      date,
+                      '${match.type} · $date',
                       style: text.bodyMedium?.copyWith(
                         color: PillaraTokens.muted,
                         fontSize: 12,
@@ -437,9 +616,9 @@ class _RecentMatch extends StatelessWidget {
                   ],
                 ),
               ),
-              if (hasScore)
+              if (summary != null && !match.casual && summary.rounds > 0)
                 Text(
-                  '${match.firstScore} · ${match.secondScore}',
+                  '${summary.firstScore} · ${summary.secondScore}',
                   style: text.bodyMedium?.copyWith(fontWeight: FontWeight.w700),
                 ),
               const SizedBox(width: 4),

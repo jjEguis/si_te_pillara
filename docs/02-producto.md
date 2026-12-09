@@ -18,6 +18,7 @@ En la fase de respuestas se puede omitir una pregunta para ambos jugadores. En l
 
 - **Local.** Pantalla neutra al entregar el celular entre bloques. Las respuestas se guardan en memoria durante la partida y el detalle queda disponible hasta salir del resultado. Al tocar una partida en el historial se muestran los nombres de ambos jugadores, la categoría y el tipo de preguntas. Las partidas guardadas antes de este cambio conservan el resumen original.
 - **Remoto.** Registro o acceso, vinculación por código de seis caracteres y de un solo uso, invitación a partida y progreso independiente. La persona que recibe la invitación debe aceptarla. El detalle de resultados está disponible para los dos participantes durante 24 horas. El historial guarda resúmenes.
+- **Estadísticas.** Desde una misma pantalla se consultan el resumen y el historial de partidas terminadas. Cada partida indica si fue local o en línea. Los aciertos competitivos combinan las oportunidades de ambos modos y el historial en línea corresponde a la pareja activa.
 - **Pareja.** Un vínculo activo por usuario. Desvincular requiere confirmación, cancela las partidas activas y revoca el acceso al historial compartido. La eliminación de cuenta y la retención general quedan pendientes de definición antes de la publicación final.
 
 ## Estados y criterios de aceptación
