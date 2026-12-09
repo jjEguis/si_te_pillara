@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'package:material_ui/material_ui.dart';
 
 import '../../../app/theme/pillara_theme.dart';
@@ -11,6 +13,7 @@ class GameScoreboard extends StatelessWidget {
     required this.opportunities,
     required this.winner,
     this.playerAvatar,
+    this.youIndex,
     this.animate = true,
     super.key,
   });
@@ -20,6 +23,7 @@ class GameScoreboard extends StatelessWidget {
   final int opportunities;
   final int? winner;
   final Widget Function(int index)? playerAvatar;
+  final int? youIndex;
   final bool animate;
 
   @override
@@ -45,6 +49,12 @@ class GameScoreboard extends StatelessWidget {
     final accent = winnerIndex == null
         ? PillaraTokens.pink
         : PillaraTokens.peach;
+    final hitRate = hasScores && players.isNotEmpty
+        ? (100 *
+                  players.fold(0, (sum, player) => sum + player.score) /
+                  (opportunities * players.length))
+              .round()
+        : null;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
@@ -56,7 +66,7 @@ class GameScoreboard extends StatelessWidget {
         ),
         const SizedBox(height: 10),
         Text(
-          '¡Partida terminada!',
+          '¡Partida completada!',
           textAlign: TextAlign.center,
           style: type.displaySmall?.copyWith(fontSize: 30, letterSpacing: -.65),
         ),
@@ -94,7 +104,7 @@ class GameScoreboard extends StatelessWidget {
                               ProfileAvatar(name: player.name, size: 56),
                           const SizedBox(height: 8),
                           Text(
-                            player.name,
+                            index == youIndex ? 'Tú' : player.name,
                             textAlign: TextAlign.center,
                             maxLines: 4,
                             overflow: TextOverflow.ellipsis,
@@ -102,22 +112,21 @@ class GameScoreboard extends StatelessWidget {
                           ),
                           if (hasScores) ...[
                             const SizedBox(height: 6),
-                            Text(
-                              '${(player.score * tally).round()} de $opportunities',
-                              semanticsLabel:
-                                  '${player.score} de $opportunities',
-                              textAlign: TextAlign.center,
-                              style: type.displaySmall?.copyWith(
-                                fontSize: 26,
-                                letterSpacing: -.4,
-                                color: winnerIndex == index
-                                    ? PillaraTokens.peach
-                                    : PillaraTokens.ink,
+                            FittedBox(
+                              fit: BoxFit.scaleDown,
+                              child: Text(
+                                '${(player.score * tally).round()} / $opportunities',
+                                semanticsLabel:
+                                    '${player.score} de $opportunities aciertos',
+                                textAlign: TextAlign.center,
+                                style: type.displaySmall?.copyWith(
+                                  fontSize: 26,
+                                  letterSpacing: -.4,
+                                  color: winnerIndex == index
+                                      ? PillaraTokens.peach
+                                      : PillaraTokens.ink,
+                                ),
                               ),
-                            ),
-                            const Text(
-                              'aciertos',
-                              style: TextStyle(color: PillaraTokens.muted),
                             ),
                           ],
                         ],
@@ -129,7 +138,7 @@ class GameScoreboard extends StatelessWidget {
             ],
           ),
         ),
-        if (hasScores && players.isNotEmpty) ...[
+        if (hitRate case final int value) ...[
           const SizedBox(height: 18),
           Text(
             'Aciertos en la partida',
@@ -137,10 +146,23 @@ class GameScoreboard extends StatelessWidget {
             style: type.bodyMedium?.copyWith(color: PillaraTokens.muted),
           ),
           const SizedBox(height: 3),
-          Text(
-            '${(100 * players.fold(0, (sum, player) => sum + player.score) / (opportunities * players.length)).round()} %',
-            textAlign: TextAlign.center,
-            style: type.titleLarge?.copyWith(color: accent),
+          Row(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              Icon(
+                Icons.favorite_rounded,
+                size: 14,
+                color: accent.withValues(alpha: .45),
+              ),
+              const SizedBox(width: 8),
+              Text('$value %', style: type.titleLarge?.copyWith(color: accent)),
+              const SizedBox(width: 8),
+              Icon(
+                Icons.favorite_rounded,
+                size: 14,
+                color: accent.withValues(alpha: .45),
+              ),
+            ],
           ),
         ],
       ],
@@ -167,19 +189,19 @@ class _ResultEmblem extends StatelessWidget {
     final entrance = Curves.easeOutCubic.transform(progress);
     return ExcludeSemantics(
       child: SizedBox(
-        height: 112,
+        height: 124,
         child: Stack(
           alignment: Alignment.center,
           children: [
             SizedBox(
-              width: 164,
-              height: 112,
+              width: 176,
+              height: 124,
               child: DecoratedBox(
                 decoration: BoxDecoration(
                   gradient: RadialGradient(
                     colors: [
-                      accent.withValues(alpha: (won ? .24 : .13) + .16 * flash),
-                      accent.withValues(alpha: .045),
+                      accent.withValues(alpha: (won ? .16 : .10) + .08 * flash),
+                      accent.withValues(alpha: .03),
                       Colors.transparent,
                     ],
                     stops: const [0, .64, 1],
@@ -187,20 +209,39 @@ class _ResultEmblem extends StatelessWidget {
                 ),
               ),
             ),
+            if (won)
+              _LaurelWreath(
+                color: accent.withValues(alpha: .5),
+                progress: progress,
+              ),
             Transform.scale(
               scale: .86 + .14 * entrance,
-              child: Icon(
-                won
-                    ? Icons.emoji_events_outlined
-                    : Icons.favorite_border_rounded,
-                size: 78,
-                color: accent,
-                shadows: [
-                  Shadow(
-                    offset: const Offset(0, 2),
-                    blurRadius: 22,
-                    color: accent.withValues(alpha: won ? .42 : .22),
+              child: Stack(
+                alignment: Alignment.center,
+                children: [
+                  Icon(
+                    won
+                        ? Icons.emoji_events_outlined
+                        : Icons.favorite_border_rounded,
+                    size: 74,
+                    color: accent,
+                    shadows: [
+                      Shadow(
+                        offset: const Offset(0, 2),
+                        blurRadius: 14,
+                        color: accent.withValues(alpha: won ? .18 : .1),
+                      ),
+                    ],
                   ),
+                  if (won)
+                    Transform.translate(
+                      offset: const Offset(0, -9),
+                      child: Icon(
+                        Icons.favorite_rounded,
+                        size: 18,
+                        color: accent.withValues(alpha: .85),
+                      ),
+                    ),
                 ],
               ),
             ),
@@ -216,7 +257,7 @@ class _ResultEmblem extends StatelessWidget {
                   child: Icon(
                     Icons.favorite_rounded,
                     size: size,
-                    color: accent.withValues(alpha: .62 * flash),
+                    color: accent.withValues(alpha: .45 * flash),
                   ),
                 ),
           ],
@@ -224,4 +265,74 @@ class _ResultEmblem extends StatelessWidget {
       ),
     );
   }
+}
+
+class _LaurelWreath extends StatelessWidget {
+  const _LaurelWreath({required this.color, required this.progress});
+
+  final Color color;
+  final double progress;
+
+  @override
+  Widget build(BuildContext context) => CustomPaint(
+    size: const Size(176, 124),
+    painter: _LaurelPainter(color: color, progress: progress),
+  );
+}
+
+class _LaurelPainter extends CustomPainter {
+  _LaurelPainter({required this.color, required this.progress});
+
+  final Color color;
+  final double progress;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final center = Offset(size.width / 2, size.height * .54);
+    final rx = size.width * .46;
+    final ry = size.height * .44;
+    final reveal = Curves.easeOutCubic.transform(progress.clamp(0, 1));
+    if (reveal <= 0) return;
+    final stem = Paint()
+      ..color = color.withValues(alpha: .35)
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = 1.2
+      ..strokeCap = StrokeCap.round;
+    for (final side in const [1.0, -1.0]) {
+      Offset point(double t) {
+        final angle = math.pi / 2 - side * t * 2.05;
+        return center + Offset(math.cos(angle) * rx, math.sin(angle) * ry);
+      }
+
+      final path = Path()..moveTo(point(0).dx, point(0).dy);
+      const steps = 24;
+      for (var step = 1; step <= steps; step++) {
+        final p = point(reveal * step / steps);
+        path.lineTo(p.dx, p.dy);
+      }
+      canvas.drawPath(path, stem);
+      const leaves = 8;
+      for (var leaf = 0; leaf < leaves; leaf++) {
+        final t = (leaf + .7) / (leaves + .3);
+        if (t > reveal) continue;
+        final fade = math.sin(math.pi * t).clamp(.2, 1.0);
+        final angle = math.pi / 2 - side * t * 2.05;
+        final position = point(t);
+        canvas.save();
+        canvas.translate(position.dx, position.dy);
+        canvas.rotate(angle + side * .8);
+        final width = 5 + 3 * fade;
+        final height = 11 + 6 * fade;
+        canvas.drawOval(
+          Rect.fromCenter(center: Offset.zero, width: width, height: height),
+          Paint()..color = color.withValues(alpha: .6 * fade),
+        );
+        canvas.restore();
+      }
+    }
+  }
+
+  @override
+  bool shouldRepaint(covariant _LaurelPainter oldDelegate) =>
+      oldDelegate.color != color || oldDelegate.progress != progress;
 }

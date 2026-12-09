@@ -220,6 +220,24 @@ void main() {
     });
   }
 
+  testWidgets('settings open from home and come back', (tester) async {
+    await tester.binding.setSurfaceSize(const Size(390, 844));
+    addTearDown(() => tester.binding.setSurfaceSize(null));
+    await tester.pumpWidget(PillaraApp(repository: widgetRepository));
+    await tester.pump();
+
+    await tester.tap(find.byTooltip('Ajustes'));
+    await tester.pumpAndSettle();
+    expect(find.text('Ajustes'), findsOneWidget);
+    expect(find.text('Notificaciones'), findsOneWidget);
+
+    await tester.tap(find.byTooltip('Volver'));
+    // Inicio mantiene animado el fondo; no se espera a que se detenga.
+    await tester.pump(const Duration(milliseconds: 400));
+    expect(find.text('Jugar ahora'), findsOneWidget);
+    expect(tester.takeException(), isNull);
+  });
+
   testWidgets('local blocks protect handoff and lead to details and rematch', (
     tester,
   ) async {
@@ -352,29 +370,31 @@ void main() {
     );
 
     await showScoreboard(reduceMotion: false);
-    expect(find.text('0 de 10'), findsNWidgets(2));
+    expect(find.text('0 / 10'), findsNWidgets(2));
     await tester.pump(const Duration(milliseconds: 320));
     final hearts = find.byIcon(Icons.favorite_rounded);
-    expect(hearts, findsNothing);
-    expect(find.text('0 de 10'), findsNothing);
-    expect(find.text('8 de 10'), findsNothing);
+    // Corazón del trofeo y los dos que acompañan al porcentaje.
+    expect(hearts, findsNWidgets(3));
+    expect(find.text('0 / 10'), findsNothing);
+    expect(find.text('8 / 10'), findsNothing);
     await tester.pumpAndSettle();
-    expect(find.text('8 de 10'), findsOneWidget);
-    expect(find.text('6 de 10'), findsOneWidget);
+    expect(find.text('8 / 10'), findsOneWidget);
+    expect(find.text('6 / 10'), findsOneWidget);
     await showScoreboard(reduceMotion: false);
-    expect(find.text('8 de 10'), findsOneWidget);
+    expect(find.text('8 / 10'), findsOneWidget);
 
     await tester.pumpWidget(const SizedBox.shrink());
     await showScoreboard(reduceMotion: true);
-    expect(find.text('8 de 10'), findsOneWidget);
-    expect(find.text('6 de 10'), findsOneWidget);
+    expect(find.text('8 / 10'), findsOneWidget);
+    expect(find.text('6 / 10'), findsOneWidget);
 
     await tester.pumpWidget(const SizedBox.shrink());
     await showScoreboard(reduceMotion: false, tied: true);
     await tester.pump(const Duration(milliseconds: 320));
-    expect(hearts, findsNWidgets(4));
+    // Los dos del porcentaje más los cuatro de la celebración de empate.
+    expect(hearts, findsNWidgets(6));
     await tester.pumpAndSettle();
-    expect(hearts, findsNothing);
+    expect(hearts, findsNWidgets(2));
   });
 
   testWidgets('long open answers stay private and are legible at 200%', (
@@ -452,9 +472,10 @@ void main() {
         ),
       );
 
-      expect(find.text('8 de 10'), findsNWidgets(2));
+      expect(find.text('8 / 10'), findsNWidgets(2));
       await tester.pump(const Duration(milliseconds: 350));
-      expect(find.byIcon(Icons.favorite_rounded), findsNothing);
+      // Solo quedan los corazones que acompañan al porcentaje, sin celebración.
+      expect(find.byIcon(Icons.favorite_rounded), findsNWidgets(2));
     },
   );
 
@@ -695,6 +716,9 @@ void main() {
     await tester.pumpWidget(PillaraApp(repository: widgetRepository));
     await tester.pump();
 
+    await tester.sendKeyEvent(LogicalKeyboardKey.tab);
+    await tester.pump();
+    // El primer foco es el acceso a Ajustes; el segundo, la acción principal.
     await tester.sendKeyEvent(LogicalKeyboardKey.tab);
     await tester.pump();
     await tester.sendKeyEvent(LogicalKeyboardKey.enter);

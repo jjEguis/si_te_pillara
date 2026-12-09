@@ -35,6 +35,8 @@ void main() {
 
     expect(find.text('Aciertos en la partida'), findsOneWidget);
     expect(find.text('63 %'), findsOneWidget);
+    expect(find.text('3 / 4'), findsOneWidget);
+    expect(find.text('2 / 4'), findsOneWidget);
     expect(find.text('AM'), findsOneWidget);
     expect(find.text('L'), findsOneWidget);
   });
@@ -104,8 +106,9 @@ void main() {
       ),
     );
     await tester.pumpAndSettle();
-    expect(find.text('2 de 3'), findsOneWidget);
+    expect(find.text('2 / 3'), findsOneWidget);
     expect(find.text('33 %'), findsOneWidget);
+    expect(find.text('Tú'), findsOneWidget);
     final detail = find.text('Ver detalle');
     await tester.ensureVisible(detail);
     await tester.tap(detail);
@@ -116,7 +119,7 @@ void main() {
     await tester.pumpAndSettle();
     expect(detail, findsNothing);
     expect(find.text('Primera pregunta'), findsNothing);
-    expect(find.text('2 de 3'), findsOneWidget);
+    expect(find.text('2 / 3'), findsOneWidget);
   });
 }
 

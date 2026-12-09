@@ -586,6 +586,7 @@ class _OnlineGamePageState extends State<OnlineGamePage> {
         : players.length != 2 || players[0].score == players[1].score
         ? -1
         : (players[0].score > players[1].score ? 0 : 1);
+    final you = players.indexWhere((player) => player.id == _viewer);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
@@ -597,6 +598,7 @@ class _OnlineGamePageState extends State<OnlineGamePage> {
           competitive: game.competitive,
           opportunities: played,
           winner: winner < 0 ? null : winner,
+          youIndex: you < 0 ? null : you,
           playerAvatar: (index) {
             final player = players[index];
             return ProfileAvatar(
