@@ -1,21 +1,32 @@
+import 'dart:async';
 import 'dart:ui' show Size;
 
-import 'package:flutter/services.dart' show FontLoader, rootBundle;
+import 'package:flutter/services.dart'
+    show FontLoader, LogicalKeyboardKey, rootBundle;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart'
     show
+        AnimatedScale,
         FractionallySizedBox,
         Icon,
+        Image,
         Icons,
         MaterialApp,
+        Scaffold,
         MediaQuery,
         SizedBox,
         TextField;
 import 'package:shared_preferences/shared_preferences.dart';
+import 'package:si_te_pillara/app/theme/pillara_theme.dart';
 import 'package:si_te_pillara/features/catalog/data/asset_catalog_repository.dart';
 import 'package:si_te_pillara/features/catalog/domain/catalog.dart';
+import 'package:si_te_pillara/features/catalog/presentation/categories_page.dart';
+import 'package:si_te_pillara/features/catalog/presentation/category_card.dart';
+import 'package:si_te_pillara/features/game/domain/local_game.dart';
+import 'package:si_te_pillara/features/game/presentation/local_game_page.dart';
 import 'package:si_te_pillara/features/game/presentation/game_scoreboard.dart';
 import 'package:si_te_pillara/main.dart';
+import 'package:si_te_pillara/shared/widgets/design_widgets.dart';
 import 'package:si_te_pillara/shared/widgets/floating_tab_bar.dart';
 import 'package:si_te_pillara/shared/widgets/sliding_segments.dart';
 
@@ -75,15 +86,36 @@ void main() {
     },
   );
 
-  for (final size in [const Size(360, 800), const Size(390, 844)]) {
+  for (final size in [
+    const Size(320, 800),
+    const Size(360, 800),
+    const Size(390, 844),
+    const Size(1024, 853),
+  ]) {
     testWidgets('home, categories and navigation render at $size', (
       tester,
     ) async {
       await tester.binding.setSurfaceSize(size);
       addTearDown(() => tester.binding.setSurfaceSize(null));
       await tester.pumpWidget(PillaraApp(repository: widgetRepository));
-      await tester.pumpAndSettle();
+      await tester.pump();
 
+      final photo = tester.getRect(find.byType(Image));
+      final title = tester.getRect(find.text('¿Cuánto nos conocemos?'));
+      final wordmark = tester.getRect(find.byType(BrandWordmark));
+      final heart = tester.getRect(find.byIcon(Icons.favorite_border_rounded));
+      final play = tester.getRect(
+        find.ancestor(
+          of: find.text('Jugar ahora'),
+          matching: find.byType(PillButton),
+        ),
+      );
+      expect(title.center.dy, lessThan(photo.center.dy));
+      expect(wordmark.center.dy, lessThan(photo.center.dy));
+      expect(heart.center.dy, lessThan(photo.center.dy));
+      expect(heart.center.dx, lessThan(wordmark.center.dx));
+      expect(play.center.dy, greaterThan(photo.center.dy));
+      expect(play.center.dx, closeTo(photo.center.dx, 1));
       expect(find.text('Jugar ahora'), findsOneWidget);
       expect(find.text('Vincular pareja'), findsOneWidget);
       expect(
@@ -115,6 +147,25 @@ void main() {
 
       expect(find.text('Nuestra historia'), findsOneWidget);
       expect(
+        find.text('Elige un tema y descubre cuánto se conocen.'),
+        findsOneWidget,
+      );
+      final cards = find.byType(CategoryCard);
+      final first = tester.getTopLeft(cards.at(0));
+      final second = tester.getTopLeft(cards.at(1));
+      if (size.width == 320) {
+        expect(second.dx, first.dx);
+        expect(second.dy, greaterThan(first.dy));
+      } else {
+        expect(second.dx, greaterThan(first.dx));
+        expect(second.dy, first.dy);
+        expect(
+          tester.getSize(cards.at(0)).height,
+          closeTo(tester.getSize(cards.at(1)).height, .5),
+        );
+        expect(tester.getSize(cards.at(0)).height, greaterThan(150));
+      }
+      expect(
         tester.widget<FloatingTabBar>(find.byType(FloatingTabBar)).active,
         PillaraTab.categories,
       );
@@ -136,6 +187,7 @@ void main() {
       final symbol = find.byIcon(Icons.auto_awesome_outlined);
       final restingHeight = tester.getCenter(symbol).dy;
       await tester.tap(find.text('Conexión profunda'));
+      await tester.tap(find.text('Conexión profunda'));
       await tester.pump();
       await tester.pump(const Duration(milliseconds: 110));
       expect(tester.getCenter(symbol).dy, lessThan(restingHeight));
@@ -146,7 +198,7 @@ void main() {
       await tester.tap(find.text('Cerrar'));
       await tester.pumpAndSettle();
       await tester.tap(find.text('Inicio'));
-      await tester.pumpAndSettle();
+      await tester.pump();
       expect(find.text('Jugar ahora'), findsOneWidget);
       expect(tester.takeException(), isNull);
     });
@@ -158,13 +210,17 @@ void main() {
     await tester.binding.setSurfaceSize(const Size(390, 844));
     addTearDown(() => tester.binding.setSurfaceSize(null));
     await tester.pumpWidget(PillaraApp(repository: widgetRepository));
-    await tester.pumpAndSettle();
+    await tester.pump();
 
-    Future<void> tap(String text) async {
+    Future<void> tap(String text, {bool settle = true}) async {
       final widget = find.text(text);
       await tester.ensureVisible(widget);
       await tester.tap(widget);
-      await tester.pumpAndSettle();
+      if (settle) {
+        await tester.pumpAndSettle();
+      } else {
+        await tester.pump();
+      }
     }
 
     await tap('Jugar ahora');
@@ -179,16 +235,25 @@ void main() {
     await tap('Comenzar');
     expect(find.text('Responde 1 de 10'), findsOneWidget);
     await tap('Preparar una cena');
-    await tap('Enviar respuesta');
+    final send = find.text('Enviar respuesta');
+    await tester.tap(send);
+    await tester.tap(send);
+    await tester.pumpAndSettle();
     expect(find.text('Responde 2 de 10'), findsOneWidget);
     expect(find.text('Pásale el teléfono a Luis'), findsNothing);
+
+    final skip = find.text('Omitir pregunta');
+    await tester.tap(skip);
+    await tester.tap(skip);
+    await tester.pumpAndSettle();
+    expect(find.text('Responde 3 de 10'), findsOneWidget);
 
     await tester.tap(find.byTooltip('Volver'));
     await tester.pumpAndSettle();
     expect(find.text('¿Abandonar la partida?'), findsOneWidget);
     await tap('Seguir jugando');
 
-    for (var i = 0; i < 9; i++) {
+    for (var i = 0; i < 8; i++) {
       await tap('Omitir pregunta');
     }
     expect(find.text('Pásale el teléfono a Luis'), findsOneWidget);
@@ -215,7 +280,8 @@ void main() {
     expect(find.text('Responde 1 de 10'), findsOneWidget);
     await tester.tap(find.byTooltip('Volver'));
     await tester.pumpAndSettle();
-    await tap('Abandonar');
+    await tap('Abandonar', settle: false);
+    await tester.pump(const Duration(milliseconds: 400));
     await tap('Estadísticas');
     expect(find.text('1 partida'), findsOneWidget);
     await tap('Historial');
@@ -289,15 +355,241 @@ void main() {
     expect(hearts, findsNothing);
   });
 
+  testWidgets('long open answers stay private and are legible at 200%', (
+    tester,
+  ) async {
+    await tester.binding.setSurfaceSize(const Size(360, 800));
+    addTearDown(() => tester.binding.setSurfaceSize(null));
+    tester.platformDispatcher.textScaleFactorTestValue = 2;
+    addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
+
+    final game = LocalGame(
+      first: 'Ana',
+      second: 'Luis',
+      mode: GameMode.competitive,
+      questions: const [
+        OpenQuestion(id: 'open', prompt: '¿Cómo sería nuestra tarde perfecta?'),
+      ],
+    );
+    final privateAnswer = List.filled(8, 'Pasear juntos. ').join().trim();
+    await tester.pumpWidget(
+      MaterialApp(
+        theme: pillaraTheme(),
+        builder: (context, child) => MediaQuery(
+          data: MediaQuery.of(context).copyWith(disableAnimations: true),
+          child: child!,
+        ),
+        home: LocalGamePage(game: game, onExit: () {}, onFinish: () {}),
+      ),
+    );
+
+    Future<void> tap(String label) async {
+      final target = find.text(label);
+      await tester.ensureVisible(target);
+      await tester.pump();
+      await tester.tap(target);
+      await tester.pumpAndSettle();
+    }
+
+    for (final (input, action) in [
+      (privateAnswer, 'Enviar respuesta'),
+      ('Tomar un café', 'Enviar respuesta'),
+      ('Tomar un café', 'Confirmar predicción'),
+      (privateAnswer, 'Confirmar predicción'),
+    ]) {
+      final field = find.byType(TextField);
+      expect(tester.widget<TextField>(field).autofillHints, isNull);
+      await tester.ensureVisible(field);
+      await tester.pump();
+      await tester.enterText(field, input);
+      await tester.pump();
+      await tap(action);
+      expect(find.byType(TextField), findsNothing);
+      expect(find.text(privateAnswer), findsNothing);
+      await tap('Estoy listo');
+    }
+
+    expect(find.text(privateAnswer), findsWidgets);
+    expect(find.text('Respuesta de Ana'), findsOneWidget);
+    expect(find.text('Predicción de Luis'), findsOneWidget);
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets(
+    'historical results start at the final score without celebration',
+    (tester) async {
+      await tester.pumpWidget(
+        const MaterialApp(
+          home: GameScoreboard(
+            players: [(name: 'Ana', score: 8), (name: 'Luis', score: 8)],
+            competitive: true,
+            opportunities: 10,
+            winner: null,
+            animate: false,
+          ),
+        ),
+      );
+
+      expect(find.text('8 de 10'), findsNWidgets(2));
+      await tester.pump(const Duration(milliseconds: 350));
+      expect(find.byIcon(Icons.favorite_rounded), findsNothing);
+    },
+  );
+
   testWidgets('home actions have accessible labels', (tester) async {
     final semantics = tester.ensureSemantics();
     try {
       await tester.pumpWidget(PillaraApp(repository: widgetRepository));
-      await tester.pumpAndSettle();
+      await tester.pump();
       await expectLater(tester, meetsGuideline(labeledTapTargetGuideline));
     } finally {
       semantics.dispose();
     }
+  });
+
+  for (final reduceMotion in [false, true]) {
+    testWidgets('home press respects reduced motion ($reduceMotion)', (
+      tester,
+    ) async {
+      await tester.pumpWidget(
+        MaterialApp(
+          theme: pillaraTheme(),
+          builder: (context, child) => MediaQuery(
+            data: MediaQuery.of(context)
+                .copyWith(disableAnimations: reduceMotion),
+            child: child!,
+          ),
+          home: Scaffold(
+            body: PillButton(
+              label: 'Jugar ahora',
+              primary: true,
+              reactive: true,
+              onPressed: () {},
+            ),
+          ),
+        ),
+      );
+      final button = find.text('Jugar ahora');
+      final scale = find.byType(AnimatedScale);
+      final gesture = await tester.startGesture(tester.getCenter(button));
+      await tester.pump();
+
+      if (reduceMotion) {
+        expect(scale, findsNothing);
+      } else {
+        expect(tester.widget<AnimatedScale>(scale).scale, .97);
+      }
+      await gesture.up();
+      await tester.pumpAndSettle();
+      if (!reduceMotion) expect(tester.widget<AnimatedScale>(scale).scale, 1);
+    });
+  }
+
+  testWidgets('categories show loading, retry an error, and report empty', (
+    tester,
+  ) async {
+    final catalog = _RetryCatalog();
+    await tester.pumpWidget(
+      MaterialApp(
+        theme: pillaraTheme(),
+        home: Scaffold(
+          body: CategoriesPage(repository: catalog, onPlay: (_) {}),
+        ),
+      ),
+    );
+    expect(find.bySemanticsLabel('Cargando categorías'), findsOneWidget);
+
+    catalog.firstLoad.completeError(StateError('catálogo no disponible'));
+    await tester.pump();
+    final retry = find.text('No pudimos cargar el catálogo. Reintentar');
+    expect(retry, findsOneWidget);
+    await tester.tap(retry);
+    await tester.pumpAndSettle();
+
+    expect(
+      find.text('Todavía no hay categorías para este filtro.'),
+      findsOneWidget,
+    );
+    expect(retry, findsNothing);
+  });
+
+  testWidgets('filters and the category preview remain usable at 200%', (
+    tester,
+  ) async {
+    await tester.binding.setSurfaceSize(const Size(360, 800));
+    addTearDown(() => tester.binding.setSurfaceSize(null));
+    tester.platformDispatcher.textScaleFactorTestValue = 2;
+    addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
+    await tester.pumpWidget(PillaraApp(repository: widgetRepository));
+    await tester.pump();
+    await tester.tap(
+      find.descendant(
+        of: find.byType(FloatingTabBar),
+        matching: find.text('Categorías'),
+      ),
+    );
+    await tester.pumpAndSettle();
+    final cards = find.byType(CategoryCard);
+    final first = tester.getTopLeft(cards.at(0));
+    final second = tester.getTopLeft(cards.at(1));
+    expect(second.dx, first.dx);
+    expect(second.dy, greaterThan(first.dy));
+
+    await tester.tap(find.text('Nuevas'));
+    await tester.pumpAndSettle();
+    final category = find.text('Conexión profunda');
+    await tester.ensureVisible(category);
+    await tester.pump();
+    await tester.tap(category);
+    await tester.pumpAndSettle();
+
+    expect(find.text('Preguntas de ejemplo'), findsOneWidget);
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('statistics summarize the latest match and keep older ones', (
+    tester,
+  ) async {
+    SharedPreferences.setMockInitialValues({
+      'local_match_history_v1': [
+        '{"finishedAt":"2026-12-08T12:00:00Z","mode":"competitive",'
+            '"firstScore":8,"secondScore":7,"rounds":10,"skipped":0,'
+            '"firstName":"Ana","secondName":"Luis",'
+            '"categoryTitle":"Nuestra historia","questionKind":"mixed"}',
+        '{"finishedAt":"2026-12-06T12:00:00Z","mode":"competitive",'
+            '"firstScore":10,"secondScore":6,"rounds":10,"skipped":1}',
+      ],
+    });
+    await tester.binding.setSurfaceSize(const Size(390, 844));
+    addTearDown(() => tester.binding.setSurfaceSize(null));
+    await tester.pumpWidget(PillaraApp(repository: widgetRepository));
+    await tester.pump();
+    await tester.tap(
+      find.descendant(
+        of: find.byType(FloatingTabBar),
+        matching: find.text('Estadísticas'),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    expect(find.text('Última partida'), findsOneWidget);
+    expect(find.text('8 · 7'), findsNWidgets(2));
+    expect(find.text('Ana'), findsOneWidget);
+    expect(find.text('Luis'), findsOneWidget);
+    expect(find.text('Nuestra historia'), findsOneWidget);
+    expect(find.text('78%'), findsNWidgets(2));
+    expect(find.text('Partida competitiva'), findsOneWidget);
+
+    await tester.tap(find.text('Partida competitiva'));
+    await tester.pumpAndSettle();
+    expect(find.text('Partida competitiva'), findsNWidgets(2));
+    await tester.tap(find.text('Partida competitiva').last);
+    await tester.pumpAndSettle();
+    expect(
+      find.text('Esta partida no tiene nombres guardados.'),
+      findsOneWidget,
+    );
+    expect(tester.takeException(), isNull);
   });
 
   testWidgets('the primary actions remain reachable with large text', (
@@ -308,9 +600,26 @@ void main() {
     tester.platformDispatcher.textScaleFactorTestValue = 2;
     addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
     await tester.pumpWidget(PillaraApp(repository: widgetRepository));
-    await tester.pumpAndSettle();
+    await tester.pump();
+    expect(find.text('Vincular pareja'), findsOneWidget);
     await tester.ensureVisible(find.text('Jugar ahora'));
     await tester.tap(find.text('Jugar ahora'));
+    await tester.pumpAndSettle();
+    expect(find.text('Comenzar'), findsOneWidget);
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('home actions are reachable and activatable by keyboard', (
+    tester,
+  ) async {
+    await tester.binding.setSurfaceSize(const Size(390, 844));
+    addTearDown(() => tester.binding.setSurfaceSize(null));
+    await tester.pumpWidget(PillaraApp(repository: widgetRepository));
+    await tester.pump();
+
+    await tester.sendKeyEvent(LogicalKeyboardKey.tab);
+    await tester.pump();
+    await tester.sendKeyEvent(LogicalKeyboardKey.enter);
     await tester.pumpAndSettle();
     expect(find.text('Comenzar'), findsOneWidget);
     expect(tester.takeException(), isNull);
@@ -329,4 +638,20 @@ class _LoadedCatalog implements CatalogRepository {
   @override
   Future<List<CatalogQuestion>> loadQuestions(CategoryId category) async =>
       questions[category]!;
+}
+
+class _RetryCatalog implements CatalogRepository {
+  final firstLoad = Completer<List<GameCategory>>();
+  bool _didRequest = false;
+
+  @override
+  Future<List<GameCategory>> loadCategories() {
+    if (_didRequest) return Future.value([]);
+    _didRequest = true;
+    return firstLoad.future;
+  }
+
+  @override
+  Future<List<CatalogQuestion>> loadQuestions(CategoryId category) =>
+      throw StateError('This catalog has no categories');
 }

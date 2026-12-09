@@ -4,6 +4,7 @@ import 'package:flutter/foundation.dart';
 import 'package:google_sign_in/google_sign_in.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../../app/theme/pillara_theme.dart';
 import '../../../shared/widgets/design_widgets.dart';
 import '../../game/presentation/game_frame.dart';
 import '../data/online.dart';
@@ -158,103 +159,113 @@ class _AccountPageState extends State<AccountPage> {
                 ),
               ),
       ),
-      child: AutofillGroup(
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            if (_supportsGoogle) ...[
-              if (_googleStatus == _GoogleStatus.ready)
-                googleButton(
-                  _busy
-                      ? null
-                      : () => _submit(
-                          () async =>
-                              _finishGoogle(await _google.authenticate()),
-                        ),
-                )
-              else
-                Semantics(
-                  liveRegion: true,
-                  child: Text(
-                    switch (_googleStatus) {
-                      _GoogleStatus.loading => 'Conectando con Google…',
-                      _GoogleStatus.timedOut =>
-                        'Google está tardando en conectarse.',
-                      _GoogleStatus.failed => 'No pudimos cargar Google. Vuelve a abrir la app para intentarlo.',
-                      _ => 'El acceso con Google todavía no está disponible.',
-                    },
-                    textAlign: TextAlign.center,
-                    style: Theme.of(context).textTheme.bodyMedium,
+      child: GlassCard(
+        radius: PillaraTokens.of(context).cardRadius,
+        elevated: true,
+        child: Padding(
+          padding: const EdgeInsets.all(16),
+          child: AutofillGroup(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                if (_supportsGoogle) ...[
+                  if (_googleStatus == _GoogleStatus.ready)
+                    googleButton(
+                      _busy
+                          ? null
+                          : () => _submit(
+                              () async =>
+                                  _finishGoogle(await _google.authenticate()),
+                            ),
+                    )
+                  else
+                    Semantics(
+                      liveRegion: true,
+                      child: Text(
+                        switch (_googleStatus) {
+                          _GoogleStatus.loading => 'Conectando con Google…',
+                          _GoogleStatus.timedOut =>
+                            'Google está tardando en conectarse.',
+                          _GoogleStatus.failed => 'No pudimos cargar Google. Vuelve a abrir la app para intentarlo.',
+                          _ =>
+                            'El acceso con Google todavía no está disponible.',
+                        },
+                        textAlign: TextAlign.center,
+                        style: Theme.of(context).textTheme.bodyMedium,
+                      ),
+                    ),
+                  if (_googleStatus == _GoogleStatus.timedOut)
+                    TextButton(
+                      onPressed: _busy ? null : _prepareGoogle,
+                      child: const Text('Reintentar conexión con Google'),
+                    ),
+                  const SizedBox(height: 24),
+                  Text(
+                    'O continúa con tu correo',
+                    style: Theme.of(context).textTheme.titleSmall,
+                  ),
+                  const SizedBox(height: 12),
+                ],
+                if (widget.register) ...[
+                  TextField(
+                    controller: _name,
+                    readOnly: _busy,
+                    decoration: gameField('Nombre visible'),
+                    autofillHints: const [AutofillHints.nickname],
+                    textInputAction: TextInputAction.next,
+                  ),
+                  const SizedBox(height: 16),
+                ],
+                TextField(
+                  controller: _email,
+                  readOnly: _busy,
+                  keyboardType: TextInputType.emailAddress,
+                  autofillHints: const [AutofillHints.email],
+                  decoration: gameField('Correo electrónico'),
+                  textInputAction: TextInputAction.next,
+                ),
+                const SizedBox(height: 16),
+                TextField(
+                  controller: _password,
+                  readOnly: _busy,
+                  obscureText: true,
+                  enableSuggestions: false,
+                  autocorrect: false,
+                  autofillHints: [
+                    widget.register
+                        ? AutofillHints.newPassword
+                        : AutofillHints.password,
+                  ],
+                  decoration: gameField('Contraseña').copyWith(
+                    helperText: widget.register
+                        ? 'Usa al menos 12 caracteres.'
+                        : null,
                   ),
                 ),
-              if (_googleStatus == _GoogleStatus.timedOut)
-                TextButton(
-                  onPressed: _busy ? null : _prepareGoogle,
-                  child: const Text('Reintentar conexión con Google'),
-                ),
-              const SizedBox(height: 24),
-              Text(
-                'O continúa con tu correo',
-                style: Theme.of(context).textTheme.titleSmall,
-              ),
-              const SizedBox(height: 12),
-            ],
-            if (widget.register) ...[
-              TextField(
-                controller: _name,
-                readOnly: _busy,
-                decoration: gameField('Nombre visible'),
-                autofillHints: const [AutofillHints.nickname],
-                textInputAction: TextInputAction.next,
-              ),
-              const SizedBox(height: 16),
-            ],
-            TextField(
-              controller: _email,
-              readOnly: _busy,
-              keyboardType: TextInputType.emailAddress,
-              autofillHints: const [AutofillHints.email],
-              decoration: gameField('Correo electrónico'),
-              textInputAction: TextInputAction.next,
-            ),
-            const SizedBox(height: 16),
-            TextField(
-              controller: _password,
-              readOnly: _busy,
-              obscureText: true,
-              enableSuggestions: false,
-              autocorrect: false,
-              autofillHints: [
-                widget.register
-                    ? AutofillHints.newPassword
-                    : AutofillHints.password,
+                if (_error case final String error) ...[
+                  const SizedBox(height: 16),
+                  Semantics(
+                    liveRegion: true,
+                    child: Text(
+                      error,
+                      style: TextStyle(
+                        color: Theme.of(context).colorScheme.error,
+                      ),
+                    ),
+                  ),
+                ],
+                if (_busy)
+                  const Padding(
+                    padding: EdgeInsets.only(top: 20),
+                    child: Center(
+                      child: CircularProgressIndicator(
+                        semanticsLabel: 'Conectando',
+                      ),
+                    ),
+                  ),
               ],
-              decoration: gameField('Contraseña').copyWith(
-                helperText: widget.register
-                    ? 'Usa al menos 12 caracteres.'
-                    : null,
-              ),
             ),
-            if (_error case final String error) ...[
-              const SizedBox(height: 16),
-              Semantics(
-                liveRegion: true,
-                child: Text(
-                  error,
-                  style: TextStyle(color: Theme.of(context).colorScheme.error),
-                ),
-              ),
-            ],
-            if (_busy)
-              const Padding(
-                padding: EdgeInsets.only(top: 20),
-                child: Center(
-                  child: CircularProgressIndicator(
-                    semanticsLabel: 'Conectando',
-                  ),
-                ),
-              ),
-          ],
+          ),
         ),
       ),
     );

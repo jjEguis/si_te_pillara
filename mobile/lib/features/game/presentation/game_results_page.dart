@@ -4,6 +4,7 @@ import '../../../app/theme/pillara_theme.dart';
 import '../../../shared/widgets/design_widgets.dart';
 import '../domain/local_game.dart';
 import 'game_frame.dart';
+import 'game_reveal.dart';
 import 'game_scoreboard.dart';
 
 class GameResultsPage extends StatefulWidget {
@@ -126,11 +127,18 @@ class _GameResultsPageState extends State<GameResultsPage> {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text('Respuesta de ${game.name(player)}: ${turn.answer}'),
-                    Text(
-                      'Predicción de ${game.name(1 - player)}: ${turn.guess}',
-                      style: const TextStyle(color: PillaraTokens.muted),
+                    GameResponsePair(
+                      prediction: (
+                        label: 'Predicción de ${game.name(1 - player)}',
+                        value: turn.guess,
+                      ),
+                      answer: (
+                        label: 'Respuesta de ${game.name(player)}',
+                        value: turn.answer,
+                      ),
+                      correct: turn.correct,
                     ),
+                    const SizedBox(height: 6),
                     if (turn.correct case final bool correct)
                       Text(
                         correct ? 'Acierto · +1 punto' : 'No coincidió',

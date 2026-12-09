@@ -254,7 +254,10 @@ class _GameSetupPageState extends State<GameSetupPage> {
             DropdownButtonFormField<QuestionKind>(
               initialValue: _kind,
               isExpanded: true,
-              decoration: gameField('Tipo de preguntas'),
+              decoration: gameField(
+                'Tipo de preguntas',
+                icon: Icons.layers_outlined,
+              ),
               items: [
                 for (final kind in QuestionKind.values)
                   DropdownMenuItem(value: kind, child: Text(kind.label)),
@@ -332,7 +335,10 @@ class _GameSetupPageState extends State<GameSetupPage> {
                         key: ValueKey((selected!.id, _online)),
                         initialValue: selected.id,
                         isExpanded: true,
-                        decoration: gameField('Categoría'),
+                        decoration: gameField(
+                          'Categoría',
+                          icon: Icons.favorite_border_rounded,
+                        ),
                         items: [
                           for (final category in categories)
                             DropdownMenuItem(
@@ -348,36 +354,87 @@ class _GameSetupPageState extends State<GameSetupPage> {
                               }),
                       ),
                     const SizedBox(height: 18),
-                    const Text(
-                      '10 rondas · Responde y luego adivina',
-                      style: TextStyle(color: PillaraTokens.muted),
+                    Row(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        const Icon(
+                          Icons.info_outline_rounded,
+                          size: 17,
+                          color: PillaraTokens.muted,
+                        ),
+                        const SizedBox(width: 7),
+                        Expanded(
+                          child: Text(
+                            '10 rondas · Responde y luego adivina',
+                            style: TextStyle(color: PillaraTokens.muted),
+                          ),
+                        ),
+                      ],
                     ),
-                    if (!_online) ...[
-                      const SizedBox(height: 22),
-                      Text(
-                        '¿Quiénes juegan?',
-                        style: Theme.of(context).textTheme.titleMedium,
-                      ),
-                      const SizedBox(height: 9),
-                      TextField(
-                        controller: _first,
-                        maxLength: 24,
-                        decoration: gameField(
-                          'Nombre del jugador 1',
-                          hint: 'Jugador 1',
-                        ).copyWith(counterText: ''),
-                        textInputAction: TextInputAction.next,
-                      ),
-                      const SizedBox(height: 10),
-                      TextField(
-                        controller: _second,
-                        maxLength: 24,
-                        decoration: gameField(
-                          'Nombre del jugador 2',
-                          hint: 'Jugador 2',
-                        ).copyWith(counterText: ''),
-                      ),
-                    ],
+                    AnimatedSize(
+                      duration: MediaQuery.disableAnimationsOf(context)
+                          ? Duration.zero
+                          : const Duration(milliseconds: 200),
+                      curve: Curves.easeOutCubic,
+                      alignment: Alignment.topCenter,
+                      child: _online
+                          ? const SizedBox.shrink()
+                          : Padding(
+                              padding: const EdgeInsets.only(top: 18),
+                              child: GlassCard(
+                                radius: PillaraTokens.of(context).cardRadius,
+                                elevated: true,
+                                child: Padding(
+                                  padding: const EdgeInsets.all(14),
+                                  child: Column(
+                                    crossAxisAlignment:
+                                        CrossAxisAlignment.stretch,
+                                    children: [
+                                      Row(
+                                        children: [
+                                          const Icon(
+                                            Icons.group_outlined,
+                                            size: 20,
+                                            color: PillaraTokens.pink,
+                                          ),
+                                          const SizedBox(width: 8),
+                                          Expanded(
+                                            child: Text(
+                                              '¿Quiénes juegan?',
+                                              style: Theme.of(context)
+                                                  .textTheme
+                                                  .titleMedium,
+                                            ),
+                                          ),
+                                        ],
+                                      ),
+                                      const SizedBox(height: 9),
+                                      TextField(
+                                        controller: _first,
+                                        maxLength: 24,
+                                        decoration: gameField(
+                                          'Nombre del jugador 1',
+                                          hint: 'Jugador 1',
+                                          icon: Icons.person_outline_rounded,
+                                        ).copyWith(counterText: ''),
+                                        textInputAction: TextInputAction.next,
+                                      ),
+                                      const SizedBox(height: 10),
+                                      TextField(
+                                        controller: _second,
+                                        maxLength: 24,
+                                        decoration: gameField(
+                                          'Nombre del jugador 2',
+                                          hint: 'Jugador 2',
+                                          icon: Icons.person_outline_rounded,
+                                        ).copyWith(counterText: ''),
+                                      ),
+                                    ],
+                                  ),
+                                ),
+                              ),
+                            ),
+                    ),
                   ],
                 ),
               ),
@@ -401,7 +458,7 @@ class _CategoryWheelState extends State<_CategoryWheel>
     with SingleTickerProviderStateMixin {
   late final _controller = AnimationController(
     vsync: this,
-    duration: const Duration(milliseconds: 1250),
+    duration: const Duration(milliseconds: 950),
   );
   double _from = 0, _to = 0;
 
@@ -409,7 +466,7 @@ class _CategoryWheelState extends State<_CategoryWheel>
     _from = _rotation;
     final landing = -index * 2 * math.pi / widget.categories.length;
     final distance = (landing - _from) % (2 * math.pi);
-    _to = _from + 6 * math.pi + distance;
+    _to = _from + 4 * math.pi + distance;
     if (MediaQuery.disableAnimationsOf(context)) {
       _controller.value = 1;
       return;
@@ -449,8 +506,27 @@ class _CategoryWheelState extends State<_CategoryWheel>
             ),
             const Icon(
               Icons.arrow_drop_down_rounded,
-              color: PillaraTokens.ink,
-              size: 35,
+              color: PillaraTokens.peach,
+              size: 38,
+            ),
+            Center(
+              child: Container(
+                width: 36,
+                height: 36,
+                decoration: BoxDecoration(
+                  shape: BoxShape.circle,
+                  color: PillaraTokens.pink,
+                  border: Border.all(color: PillaraTokens.ink, width: 1.5),
+                  boxShadow: const [
+                    BoxShadow(color: Color(0x88e9a9c7), blurRadius: 14),
+                  ],
+                ),
+                child: const Icon(
+                  Icons.favorite_rounded,
+                  size: 19,
+                  color: PillaraTokens.background,
+                ),
+              ),
             ),
           ],
         ),
@@ -465,12 +541,12 @@ class _WheelPainter extends CustomPainter {
   final List<GameCategory> categories;
 
   static const _colors = [
-    Color(0xff573044),
-    Color(0xff4a365e),
-    Color(0xff673e39),
-    Color(0xff4b2b45),
-    Color(0xff653849),
-    Color(0xff3b3157),
+    Color(0xff8a4a63),
+    Color(0xff6b4a8f),
+    Color(0xffa05a3f),
+    Color(0xff4d4a8f),
+    Color(0xff8f4a6e),
+    Color(0xff5a3f7a),
   ];
 
   @override
@@ -521,8 +597,23 @@ class _WheelPainter extends CustomPainter {
       text.paint(canvas, position - Offset(text.width / 2, text.height / 2));
       text.dispose();
     }
-    canvas.drawCircle(center, 11, Paint()..color = PillaraTokens.pink);
-    canvas.drawCircle(center, 5, Paint()..color = PillaraTokens.elevated);
+    canvas.drawCircle(
+      center,
+      radius,
+      Paint()
+        ..shader = const RadialGradient(
+          colors: [Color(0x008d578e), Color(0x00eda6cc), Color(0x66eda6cc)],
+          stops: [.4, .78, 1],
+        ).createShader(disk),
+    );
+    canvas.drawCircle(
+      center,
+      radius - .5,
+      Paint()
+        ..color = PillaraTokens.glassEdge
+        ..strokeWidth = 1.5
+        ..style = PaintingStyle.stroke,
+    );
   }
 
   @override

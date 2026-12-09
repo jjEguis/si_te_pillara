@@ -9,13 +9,11 @@ import 'category_card.dart';
 class CategoriesPage extends StatefulWidget {
   const CategoriesPage({
     required this.repository,
-    required this.onBack,
     required this.onPlay,
     super.key,
   });
 
   final CatalogRepository repository;
-  final VoidCallback onBack;
   final ValueChanged<CategoryId> onPlay;
 
   @override
@@ -31,92 +29,137 @@ class _CategoriesPageState extends State<CategoriesPage> {
   @override
   Widget build(BuildContext context) {
     final inset = PillaraTokens.of(context).pageInset;
-    return ListView(
-      padding: EdgeInsets.fromLTRB(inset, 73, inset, 18),
-      children: [
-        Stack(
-          alignment: Alignment.center,
+    return Align(
+      alignment: Alignment.topCenter,
+      child: ConstrainedBox(
+        constraints: const BoxConstraints(maxWidth: 560),
+        child: ListView(
+          padding: EdgeInsets.fromLTRB(inset, 48, inset, 18),
           children: [
-            Align(
-              alignment: Alignment.centerLeft,
-              child: IconButton(
-                onPressed: widget.onBack,
-                icon: const Icon(Icons.arrow_back_rounded),
-                tooltip: 'Volver a Inicio',
+            Semantics(
+              header: true,
+              child: Text(
+                'Categorías',
+                textAlign: TextAlign.center,
+                style: Theme.of(context).textTheme.displaySmall
+                    ?.copyWith(fontSize: 36),
               ),
             ),
-            Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 48),
-              child: Semantics(
-                header: true,
-                child: Text(
-                  'Categorías',
-                  textAlign: TextAlign.center,
-                  style: Theme.of(context).textTheme.titleLarge,
-                ),
-              ),
+            const SizedBox(height: 6),
+            Text(
+              'Elige un tema y descubre cuánto se conocen.',
+              textAlign: TextAlign.center,
+              style: Theme.of(context).textTheme.bodyMedium
+                  ?.copyWith(color: PillaraTokens.muted),
             ),
-          ],
-        ),
-        const SizedBox(height: 13),
-        SlidingSegments<CategoryFilter>(
-          options: [
-            for (final filter in CategoryFilter.values)
-              (value: filter, label: filter.label),
-          ],
-          selected: _filter,
-          onSelect: (filter) => setState(() => _filter = filter),
-          gradient: PillaraTokens.action,
-        ),
-        const SizedBox(height: 29),
-        FutureBuilder<List<GameCategory>>(
-          future: _categories,
-          builder: (context, snapshot) {
-            if (snapshot.hasError) {
-              return Center(
-                child: TextButton(
-                  onPressed: () => setState(
-                    () => _categories = widget.repository.loadCategories(),
-                  ),
-                  child: const Text(
-                    'No pudimos cargar el catálogo. Reintentar',
-                  ),
-                ),
-              );
-            }
-            if (!snapshot.hasData) {
-              return const Center(
-                child: CircularProgressIndicator(
-                  semanticsLabel: 'Cargando categorías',
-                ),
-              );
-            }
-            final categories = snapshot.data!
-                .where(
-                  (category) =>
-                      _filter == CategoryFilter.all ||
-                      category.filters.contains(_filter),
-                )
-                .toList();
-            if (categories.isEmpty) {
-              return const Text('Todavía no hay categorías para este filtro.');
-            }
-            return Column(
-              children: [
-                for (final category in categories)
-                  Padding(
-                    key: ValueKey(category.id),
-                    padding: const EdgeInsets.only(bottom: 11),
-                    child: CategoryCard(
-                      category: category,
-                      onTap: () => _showPreview(context, category),
-                    ),
-                  ),
+            const SizedBox(height: 20),
+            SlidingSegments<CategoryFilter>(
+              options: [
+                for (final filter in CategoryFilter.values)
+                  (value: filter, label: filter.label),
               ],
-            );
-          },
+              selected: _filter,
+              onSelect: (filter) => setState(() => _filter = filter),
+              gradient: PillaraTokens.action,
+            ),
+            const SizedBox(height: 21),
+            FutureBuilder<List<GameCategory>>(
+              future: _categories,
+              builder: (context, snapshot) {
+                if (snapshot.hasError) {
+                  return Center(
+                    child: TextButton(
+                      onPressed: () {
+                        final categories = widget.repository.loadCategories();
+                        setState(() {
+                          _categories = categories;
+                        });
+                      },
+                      child: const Text(
+                        'No pudimos cargar el catálogo. Reintentar',
+                      ),
+                    ),
+                  );
+                }
+                if (!snapshot.hasData) {
+                  return const Center(
+                    child: CircularProgressIndicator(
+                      semanticsLabel: 'Cargando categorías',
+                    ),
+                  );
+                }
+                final categories = snapshot.data!
+                    .where(
+                      (category) =>
+                          _filter == CategoryFilter.all ||
+                          category.filters.contains(_filter),
+                    )
+                    .toList();
+                if (categories.isEmpty) {
+                  return const Text(
+                    'Todavía no hay categorías para este filtro.',
+                  );
+                }
+                return LayoutBuilder(
+                  builder: (context, constraints) {
+                    const gap = 12.0;
+                    const minTileWidth = 148.0;
+                    final labelScale =
+                        MediaQuery.textScalerOf(context).scale(16) / 16;
+                    final useTiles =
+                        constraints.maxWidth >=
+                        2 * minTileWidth * labelScale + gap;
+
+                    Widget card(GameCategory category) => CategoryCard(
+                      key: ValueKey(category.id),
+                      category: category,
+                      tile: useTiles,
+                      onTap: () => _showPreview(context, category),
+                    );
+
+                    return Column(
+                      children: [
+                        if (useTiles)
+                          for (
+                            var index = 0;
+                            index < categories.length;
+                            index += 2
+                          )
+                            Padding(
+                              key: ValueKey(categories[index].id),
+                              padding: const EdgeInsets.only(bottom: gap),
+                              child: IntrinsicHeight(
+                                child: Row(
+                                  crossAxisAlignment:
+                                      CrossAxisAlignment.stretch,
+                                  children: [
+                                    Expanded(child: card(categories[index])),
+                                    const SizedBox(width: gap),
+                                    Expanded(
+                                      child: index + 1 < categories.length
+                                          ? card(categories[index + 1])
+                                          : const SizedBox.shrink(),
+                                    ),
+                                  ],
+                                ),
+                              ),
+                            )
+                        else
+                          for (final category in categories)
+                            Padding(
+                              key: ValueKey(category.id),
+                              padding: const EdgeInsets.only(bottom: gap),
+                              child: card(category),
+                            ),
+                      ],
+                    );
+                  },
+                );
+              },
+            ),
+          ],
         ),
-      ],
+      ),
     );
   }
 
@@ -131,6 +174,14 @@ class _CategoriesPageState extends State<CategoriesPage> {
         useSafeArea: true,
         showDragHandle: true,
         backgroundColor: PillaraTokens.surface,
+        sheetAnimationStyle: MediaQuery.disableAnimationsOf(context)
+            ? AnimationStyle.noAnimation
+            : const AnimationStyle(
+                duration: PillaraTokens.navigationMotion,
+                reverseDuration: PillaraTokens.navigationMotion,
+                curve: Curves.easeOutCubic,
+                reverseCurve: Curves.easeInCubic,
+              ),
         builder: (context) => _CategoryPreview(
           category: category,
           questions: questions,

@@ -5,6 +5,8 @@ import '../../../shared/widgets/design_widgets.dart';
 import '../../catalog/domain/catalog.dart';
 import '../domain/local_game.dart';
 import 'game_frame.dart';
+import 'game_question.dart';
+import 'game_reveal.dart';
 
 class LocalGamePage extends StatefulWidget {
   const LocalGamePage({
@@ -58,9 +60,17 @@ class _LocalGamePageState extends State<LocalGamePage> {
         TurnStage.completed || TurnStage.abandoned => 'Partida',
       },
       onBack: widget.onExit,
+      subtitle: switch (stage) {
+        TurnStage.answer ||
+        TurnStage.guess ||
+        TurnStage.reveal => game.categoryTitle,
+        _ => null,
+      },
       progress: stage == TurnStage.answer || stage == TurnStage.guess
           ? game.round / game.total
           : null,
+      steps: game.total,
+      progressGroup: stage,
       footer: switch (stage) {
         TurnStage.answer || TurnStage.guess => _answerActions(),
         TurnStage.handoff => PillButton(
@@ -72,7 +82,10 @@ class _LocalGamePageState extends State<LocalGamePage> {
         TurnStage.completed || TurnStage.abandoned => null,
       },
       child: switch (stage) {
-        TurnStage.answer || TurnStage.guess => _question(game.question!),
+        TurnStage.answer || TurnStage.guess => QuestionEntrance(
+          identity: (stage, game.round, game.question!.id),
+          child: _question(game.question!),
+        ),
         TurnStage.handoff => _handoff(),
         TurnStage.reveal => _reveal(game.reveal!),
         TurnStage.completed || TurnStage.abandoned => const SizedBox.shrink(),
@@ -81,7 +94,8 @@ class _LocalGamePageState extends State<LocalGamePage> {
   }
 
   Widget _answerActions() {
-    final answering = game.stage == TurnStage.answer;
+    final turn = (game.stage, game.round);
+    final answering = turn.$1 == TurnStage.answer;
     final input = game.question is OpenQuestion ? _text.text : _choice;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -92,15 +106,21 @@ class _LocalGamePageState extends State<LocalGamePage> {
           primary: true,
           onPressed: input == null || input.trim().isEmpty
               ? null
-              : () => _change(() {
-                  if (game.submit(input)) _clearDraft();
-                }),
+              : () {
+                  if (turn != (game.stage, game.round)) return;
+                  _change(() {
+                    if (game.submit(input)) _clearDraft();
+                  });
+                },
         ),
         TextButton(
-          onPressed: () => _change(() {
-            _clearDraft();
-            game.skip();
-          }),
+          onPressed: () {
+            if (turn != (game.stage, game.round)) return;
+            _change(() {
+              _clearDraft();
+              game.skip();
+            });
+          },
           child: const Text('Omitir pregunta'),
         ),
       ],
@@ -113,15 +133,8 @@ class _LocalGamePageState extends State<LocalGamePage> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        const SizedBox(height: 24),
-        Semantics(
-          header: true,
-          child: Text(
-            question.prompt,
-            textAlign: TextAlign.center,
-            style: Theme.of(context).textTheme.titleLarge,
-          ),
-        ),
+        const SizedBox(height: 20),
+        QuestionPrompt(question.prompt),
         const SizedBox(height: 12),
         Text(
           answering
@@ -132,24 +145,17 @@ class _LocalGamePageState extends State<LocalGamePage> {
         ),
         const SizedBox(height: 24),
         if (question case MultipleChoiceQuestion(:final options))
-          for (final (index, option) in options.indexed)
-            Padding(
-              padding: const EdgeInsets.only(bottom: 10),
-              child: Semantics(
-                selected: _choice == option.id,
-                child: PillButton(
-                  label: option.label,
-                  leadingLabel: index < 26
-                      ? String.fromCharCode(65 + index)
-                      : '${index + 1}',
-                  primary: _choice == option.id,
-                  onPressed: () => setState(() => _choice = option.id),
-                ),
-              ),
-            )
+          QuestionOptions(
+            options: options.map(
+              (option) => (id: option.id, label: option.label),
+            ),
+            selected: _choice,
+            onSelect: (choice) => setState(() => _choice = choice),
+          )
         else
           TextField(
             controller: _text,
+            autofillHints: null,
             minLines: 4,
             maxLines: 7,
             maxLength: answerLimit,
@@ -175,7 +181,7 @@ class _LocalGamePageState extends State<LocalGamePage> {
     child: Column(
       children: [
         const Icon(
-          Icons.swap_horiz_rounded,
+          Icons.lock_outline_rounded,
           size: 48,
           color: PillaraTokens.pink,
         ),
@@ -183,7 +189,8 @@ class _LocalGamePageState extends State<LocalGamePage> {
         Text(
           'Pásale el teléfono a ${game.player}',
           textAlign: TextAlign.center,
-          style: Theme.of(context).textTheme.titleLarge,
+          style: Theme.of(context).textTheme.displaySmall
+              ?.copyWith(fontSize: 32),
         ),
         const SizedBox(height: 12),
         Text(
@@ -199,64 +206,19 @@ class _LocalGamePageState extends State<LocalGamePage> {
     ),
   );
 
-  Widget _reveal(LocalReveal result) {
-    final title = switch (result.correct) {
-      true => '¡Coincidieron!',
-      false => 'Esta vez no coincidieron',
-      null => '¿Coincidieron?',
-    };
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        const SizedBox(height: 24),
-        Text(
-          title,
-          textAlign: TextAlign.center,
-          style: Theme.of(context).textTheme.displaySmall
-              ?.copyWith(fontSize: 35),
-        ),
-        const SizedBox(height: 12),
-        Text(
-          game.question!.prompt,
-          textAlign: TextAlign.center,
-          style: const TextStyle(color: PillaraTokens.muted),
-        ),
-        const SizedBox(height: 28),
-        Row(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Expanded(
-              child: _response('Respuesta de ${game.subject}', result.answer),
-            ),
-            const SizedBox(width: 10),
-            Expanded(
-              child: _response('Predicción de ${game.predictor}', result.guess),
-            ),
-          ],
-        ),
-        const SizedBox(height: 28),
-        if (result.correct case final bool correct) ...[
-          Icon(
-            correct ? Icons.favorite_rounded : Icons.heart_broken_outlined,
-            size: 43,
-            color: PillaraTokens.pink,
-          ),
-          const SizedBox(height: 10),
-          Text(
-            correct
-                ? '+1 punto para ${game.predictor}'
-                : '0 puntos en este turno',
-            textAlign: TextAlign.center,
-          ),
-        ] else
-          Text(
-            '${game.subject}, confirma si la predicción cuenta como acierto.',
-            textAlign: TextAlign.center,
-            style: const TextStyle(color: PillaraTokens.muted),
-          ),
-      ],
-    );
-  }
+  Widget _reveal(LocalReveal result) => GameReveal(
+    key: ValueKey((game.round, game.player)),
+    prompt: game.question!.prompt,
+    prediction: (label: 'Predicción de ${game.predictor}', value: result.guess),
+    answer: (label: 'Respuesta de ${game.subject}', value: result.answer),
+    correct: result.correct,
+    points: result.correct == true ? '+1 punto para ${game.predictor}' : null,
+    message: switch (result.correct) {
+      true => null,
+      false => '0 puntos en este turno',
+      null => '${game.subject}, confirma si la predicción cuenta como acierto.',
+    },
+  );
 
   Widget _revealActions(LocalReveal result) {
     if (result.correct == null) {
@@ -283,19 +245,4 @@ class _LocalGamePageState extends State<LocalGamePage> {
       onPressed: () => _change(game.advance),
     );
   }
-
-  Widget _response(String title, String value) => GlassCard(
-    radius: 16,
-    child: Padding(
-      padding: const EdgeInsets.all(14),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Text(title, style: const TextStyle(color: PillaraTokens.muted)),
-          const SizedBox(height: 10),
-          Text(value),
-        ],
-      ),
-    ),
-  );
 }

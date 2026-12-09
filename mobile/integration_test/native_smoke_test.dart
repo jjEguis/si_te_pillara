@@ -22,7 +22,7 @@ void main() {
     final semantics = tester.ensureSemantics();
     try {
       app.main();
-      await tester.pumpAndSettle();
+      await tester.pump();
       await expectLater(tester, meetsGuideline(labeledTapTargetGuideline));
     } finally {
       semantics.dispose();

@@ -9,15 +9,21 @@ class GameFrame extends StatelessWidget {
     required this.title,
     required this.onBack,
     required this.child,
+    this.subtitle,
     this.progress,
+    this.steps,
+    this.progressGroup,
     this.footer,
     super.key,
   });
 
   final String title;
+  final String? subtitle;
   final VoidCallback onBack;
   final Widget child;
   final double? progress;
+  final int? steps;
+  final Object? progressGroup;
   final Widget? footer;
 
   @override
@@ -45,6 +51,10 @@ class GameFrame extends StatelessWidget {
                           child: IconButton(
                             onPressed: onBack,
                             tooltip: 'Volver',
+                            style: IconButton.styleFrom(
+                              minimumSize: const Size.square(48),
+                              visualDensity: VisualDensity.standard,
+                            ),
                             icon: const Icon(Icons.arrow_back_rounded),
                           ),
                         ),
@@ -52,10 +62,32 @@ class GameFrame extends StatelessWidget {
                           padding: const EdgeInsets.symmetric(horizontal: 48),
                           child: Semantics(
                             header: true,
-                            child: Text(
-                              title,
-                              textAlign: TextAlign.center,
-                              style: Theme.of(context).textTheme.titleMedium,
+                            child: Column(
+                              children: [
+                                Text(
+                                  title,
+                                  textAlign: TextAlign.center,
+                                  style: Theme.of(context)
+                                      .textTheme
+                                      .displaySmall
+                                      ?.copyWith(
+                                        fontSize: 27,
+                                        letterSpacing: -.8,
+                                      ),
+                                ),
+                                if (subtitle case final String value)
+                                  Padding(
+                                    padding: const EdgeInsets.only(top: 2),
+                                    child: Text(
+                                      value,
+                                      textAlign: TextAlign.center,
+                                      style: const TextStyle(
+                                        color: PillaraTokens.muted,
+                                        fontSize: 12,
+                                      ),
+                                    ),
+                                  ),
+                              ],
                             ),
                           ),
                         ),
@@ -64,25 +96,10 @@ class GameFrame extends StatelessWidget {
                     if (progress case final double value)
                       Padding(
                         padding: const EdgeInsets.only(top: 10),
-                        child: Semantics(
-                          label: 'Progreso de la partida',
-                          value: '${(value * 100).round()} %',
-                          child: ClipRRect(
-                            borderRadius: BorderRadius.circular(12),
-                            child: ColoredBox(
-                              color: PillaraTokens.elevated,
-                              child: FractionallySizedBox(
-                                widthFactor: value,
-                                alignment: AlignmentDirectional.centerStart,
-                                child: const DecoratedBox(
-                                  decoration: BoxDecoration(
-                                    gradient: PillaraTokens.action,
-                                  ),
-                                  child: SizedBox(height: 10),
-                                ),
-                              ),
-                            ),
-                          ),
+                        child: _GameProgress(
+                          key: ValueKey(progressGroup),
+                          value: value.clamp(0, 1),
+                          steps: (steps ?? 1).clamp(1, 15),
                         ),
                       ),
                     Expanded(
@@ -107,7 +124,55 @@ class GameFrame extends StatelessWidget {
   );
 }
 
-InputDecoration gameField(String label, {String? hint}) {
+class _GameProgress extends StatelessWidget {
+  const _GameProgress({required this.value, required this.steps, super.key});
+
+  final double value;
+  final int steps;
+
+  @override
+  Widget build(BuildContext context) {
+    final reduceMotion = MediaQuery.disableAnimationsOf(context);
+    return Semantics(
+      label: 'Progreso de la partida',
+      value: '${(value * 100).round()} %',
+      child: TweenAnimationBuilder<double>(
+        tween: Tween(end: value),
+        duration: reduceMotion ? Duration.zero : PillaraTokens.progressMotion,
+        curve: Curves.easeOutCubic,
+        builder: (context, progress, _) => Row(
+          children: [
+            for (var index = 0; index < steps; index++) ...[
+              if (index != 0) const SizedBox(width: 4),
+              Expanded(
+                child: ClipRRect(
+                  borderRadius: BorderRadius.circular(6),
+                  child: ColoredBox(
+                    color: PillaraTokens.elevated,
+                    child: FractionallySizedBox(
+                      widthFactor:
+                          ((reduceMotion ? value : progress) * steps - index)
+                              .clamp(0, 1),
+                      alignment: AlignmentDirectional.centerStart,
+                      child: const DecoratedBox(
+                        decoration: BoxDecoration(
+                          gradient: PillaraTokens.action,
+                        ),
+                        child: SizedBox(height: 6),
+                      ),
+                    ),
+                  ),
+                ),
+              ),
+            ],
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+InputDecoration gameField(String label, {String? hint, IconData? icon}) {
   final outline = OutlineInputBorder(
     borderRadius: BorderRadius.circular(16),
     borderSide: const BorderSide(color: Color(0xff68505e)),
@@ -116,6 +181,9 @@ InputDecoration gameField(String label, {String? hint}) {
     labelText: label,
     hintText: hint,
     hintStyle: const TextStyle(color: PillaraTokens.muted),
+    prefixIcon: icon == null
+        ? null
+        : Icon(icon, size: 20, color: PillaraTokens.muted),
     filled: true,
     fillColor: PillaraTokens.surface,
     border: outline,

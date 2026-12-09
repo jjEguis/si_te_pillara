@@ -14,20 +14,34 @@ class AmbientBackground extends StatelessWidget {
     decoration: const BoxDecoration(
       color: PillaraTokens.background,
       gradient: RadialGradient(
-        center: Alignment(-1.08, 0.4),
-        radius: 1.38,
-        colors: [Color(0xff2a1822), PillaraTokens.background],
+        center: Alignment(-.92, -.86),
+        radius: 1.55,
+        colors: [
+          Color(0xff54263f),
+          Color(0xff2c1626),
+          PillaraTokens.background,
+        ],
+        stops: [0, .46, 1],
       ),
     ),
     child: DecoratedBox(
       decoration: const BoxDecoration(
         gradient: RadialGradient(
-          center: Alignment(1.03, 0.96),
-          radius: .82,
-          colors: [Color(0x70582c49), Color(0x00582c49)],
+          center: Alignment(1.03, .96),
+          radius: .92,
+          colors: [Color(0x9a74356f), Color(0x0074356f)],
         ),
       ),
-      child: child,
+      child: DecoratedBox(
+        decoration: const BoxDecoration(
+          gradient: RadialGradient(
+            center: Alignment(.1, .2),
+            radius: .9,
+            colors: [Color(0x554d1f3d), Color(0x004d1f3d)],
+          ),
+        ),
+        child: child,
+      ),
     ),
   );
 }
@@ -37,6 +51,7 @@ class GlassCard extends StatelessWidget {
     required this.child,
     required this.radius,
     this.blur = false,
+    this.elevated = false,
     this.gradient,
     super.key,
   });
@@ -44,30 +59,36 @@ class GlassCard extends StatelessWidget {
   final Widget child;
   final double radius;
   final bool blur;
+  final bool elevated;
   final Gradient? gradient;
 
   @override
   Widget build(BuildContext context) {
     final shape = BorderRadius.circular(radius);
+    final sigma = elevated ? 18.0 : 12.0;
     final surface = DecoratedBox(
       decoration: BoxDecoration(
         borderRadius: shape,
-        border: Border.all(color: PillaraTokens.border),
+        border: Border.all(
+          color: elevated ? PillaraTokens.glassEdge : PillaraTokens.border,
+        ),
         gradient:
             gradient ??
-            const LinearGradient(
-              begin: Alignment.topLeft,
-              end: Alignment.bottomRight,
-              colors: [Color(0xb5352432), Color(0xc2211822)],
-            ),
+            (elevated
+                ? PillaraTokens.glassElevated
+                : const LinearGradient(
+                    begin: Alignment.topLeft,
+                    end: Alignment.bottomRight,
+                    colors: [Color(0xb5352432), Color(0xc2211822)],
+                  )),
       ),
       child: child,
     );
     return ClipRRect(
       borderRadius: shape,
-      child: blur
+      child: blur && !MediaQuery.disableAnimationsOf(context)
           ? BackdropFilter(
-              filter: ImageFilter.blur(sigmaX: 12, sigmaY: 12),
+              filter: ImageFilter.blur(sigmaX: sigma, sigmaY: sigma),
               child: surface,
             )
           : surface,
@@ -76,12 +97,14 @@ class GlassCard extends StatelessWidget {
 }
 
 class BrandWordmark extends StatelessWidget {
-  const BrandWordmark({super.key});
+  const BrandWordmark({this.textAlign, super.key});
+
+  final TextAlign? textAlign;
 
   @override
   Widget build(BuildContext context) => Text.rich(
     const TextSpan(
-      text: 'si te pillara',
+      text: 'Si te pillara',
       children: [
         TextSpan(
           text: '.',
@@ -89,23 +112,24 @@ class BrandWordmark extends StatelessWidget {
         ),
       ],
     ),
-    maxLines: 1,
-    overflow: TextOverflow.ellipsis,
+    textAlign: textAlign,
     style: Theme.of(context).textTheme.displaySmall!.copyWith(
-      fontSize: 44,
-      letterSpacing: -1.7,
+      fontSize: 40,
+      letterSpacing: -1.4,
       shadows: const [Shadow(color: Color(0x99592252), blurRadius: 18)],
     ),
   );
 }
 
-class PillButton extends StatelessWidget {
+class PillButton extends StatefulWidget {
   const PillButton({
     required this.label,
     required this.onPressed,
     this.icon,
     this.leadingLabel,
     this.primary = false,
+    this.reactive = false,
+    this.glass = false,
     super.key,
   });
 
@@ -114,23 +138,76 @@ class PillButton extends StatelessWidget {
   final IconData? icon;
   final String? leadingLabel;
   final bool primary;
+  final bool reactive;
+  final bool glass;
+
+  @override
+  State<PillButton> createState() => _PillButtonState();
+}
+
+class _PillButtonState extends State<PillButton> {
+  WidgetStatesController? _states;
+
+  @override
+  void dispose() {
+    _states?.dispose();
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {
+    final PillButton(
+      :label,
+      :onPressed,
+      :icon,
+      :leadingLabel,
+      :primary,
+      :reactive,
+      :glass,
+    ) = widget;
+    final motion = MediaQuery.disableAnimationsOf(context)
+        ? Duration.zero
+        : PillaraTokens.microMotion;
+    final states = reactive ? _states ??= WidgetStatesController() : null;
     final radius = BorderRadius.circular(
       PillaraTokens.of(context).controlRadius,
     );
-    return DecoratedBox(
+    final glassPrimary = primary && glass && onPressed != null;
+    final button = DecoratedBox(
       decoration: BoxDecoration(
         borderRadius: radius,
-        gradient: primary && onPressed != null ? PillaraTokens.action : null,
+        gradient: primary && onPressed != null
+            ? (glassPrimary
+                  ? const LinearGradient(
+                      begin: Alignment.topLeft,
+                      end: Alignment.bottomRight,
+                      colors: [
+                        Color(0x8ae9a9c7),
+                        Color(0x664a2438),
+                        Color(0x7ae9a9c7),
+                      ],
+                    )
+                  : (reactive
+                        ? PillaraTokens.heroAction
+                        : PillaraTokens.action))
+            : null,
         color: primary && onPressed != null ? null : const Color(0x7731242e),
         border: Border.all(
-          color: primary && onPressed != null
+          color: glassPrimary
+              ? const Color(0xccf3bcd4)
+              : primary && onPressed != null
               ? const Color(0x80ffc0d2)
               : const Color(0xff68505e),
         ),
-        boxShadow: primary && onPressed != null
+        boxShadow: glassPrimary
+            ? const [
+                BoxShadow(
+                  color: Color(0x66e9a9c7),
+                  blurRadius: 26,
+                  offset: Offset(0, 4),
+                ),
+              ]
+            : primary && onPressed != null
             ? const [
                 BoxShadow(
                   color: Color(0x46dc6e9b),
@@ -142,21 +219,36 @@ class PillButton extends StatelessWidget {
       ),
       child: TextButton(
         onPressed: onPressed,
-        style: TextButton.styleFrom(
-          foregroundColor: primary
-              ? const Color(0xff22101a)
-              : PillaraTokens.ink,
-          disabledForegroundColor: PillaraTokens.muted,
-          minimumSize: Size(double.infinity, primary ? 58 : 48),
-          visualDensity: VisualDensity.standard,
-          padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 9),
-          shape: RoundedRectangleBorder(borderRadius: radius),
-          textStyle: TextStyle(
-            fontFamily: 'Manrope',
-            fontWeight: primary ? FontWeight.w700 : FontWeight.w500,
-            fontSize: primary ? 17 : 15,
-          ),
-        ),
+        statesController: states,
+        style:
+            TextButton.styleFrom(
+              foregroundColor: primary
+                  ? (glass ? const Color(0xffffeef5) : const Color(0xff22101a))
+                  : PillaraTokens.ink,
+              disabledForegroundColor: PillaraTokens.muted,
+              minimumSize: Size(double.infinity, primary ? 58 : 48),
+              visualDensity: VisualDensity.standard,
+              padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 9),
+              shape: RoundedRectangleBorder(borderRadius: radius),
+              textStyle: TextStyle(
+                fontFamily: 'Manrope',
+                fontWeight: primary ? FontWeight.w700 : FontWeight.w500,
+                fontSize: primary ? 17 : 15,
+              ),
+            ).copyWith(
+              side: reactive
+                  ? WidgetStateProperty.resolveWith((states) {
+                      if (states.contains(WidgetState.focused)) {
+                        return const BorderSide(
+                          color: PillaraTokens.background,
+                          width: 2,
+                        );
+                      }
+                      return BorderSide.none;
+                    })
+                  : null,
+              animationDuration: reactive ? motion : null,
+            ),
         child: Row(
           mainAxisAlignment: leadingLabel == null
               ? MainAxisAlignment.center
@@ -179,7 +271,7 @@ class PillButton extends StatelessWidget {
               ),
               const SizedBox(width: 14),
             ],
-            if (!primary && icon != null) ...[
+            if ((!primary || reactive || glass) && icon != null) ...[
               Icon(icon, size: 21),
               const SizedBox(width: 8),
             ],
@@ -191,12 +283,24 @@ class PillButton extends StatelessWidget {
                     : TextAlign.start,
               ),
             ),
-            if (primary && icon != null) ...[
+            if (primary && !reactive && icon != null) ...[
               const SizedBox(width: 12),
               Icon(icon, size: 20),
             ],
           ],
         ),
+      ),
+    );
+    if (states == null || motion == Duration.zero) return button;
+
+    return ValueListenableBuilder(
+      valueListenable: states,
+      child: button,
+      builder: (context, value, child) => AnimatedScale(
+        scale: value.contains(WidgetState.pressed) ? .97 : 1,
+        duration: motion,
+        curve: Curves.easeOutCubic,
+        child: child,
       ),
     );
   }

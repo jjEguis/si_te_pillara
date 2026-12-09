@@ -4,10 +4,16 @@ import '../../../app/theme/pillara_theme.dart';
 import '../domain/catalog.dart';
 
 class CategoryCard extends StatefulWidget {
-  const CategoryCard({required this.category, required this.onTap, super.key});
+  const CategoryCard({
+    required this.category,
+    required this.onTap,
+    required this.tile,
+    super.key,
+  });
 
   final GameCategory category;
   final VoidCallback onTap;
+  final bool tile;
 
   @override
   State<CategoryCard> createState() => _CategoryCardState();
@@ -17,8 +23,19 @@ class _CategoryCardState extends State<CategoryCard>
     with SingleTickerProviderStateMixin {
   late final _selection = AnimationController(
     vsync: this,
-    duration: const Duration(milliseconds: 260),
+    duration: PillaraTokens.cardMotion,
   );
+
+  bool _focused = false;
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    if (MediaQuery.disableAnimationsOf(context) && _selection.isAnimating) {
+      _selection.stop(canceled: false);
+      _selection.value = 0;
+    }
+  }
 
   Future<void> _activate() async {
     if (_selection.isAnimating) return;
@@ -41,113 +58,125 @@ class _CategoryCardState extends State<CategoryCard>
   @override
   Widget build(BuildContext context) {
     final category = widget.category;
-    final (icon, low, high, light) = switch (category.id) {
+    final (icon, accent, light) = switch (category.id) {
       CategoryId.history => (
         Icons.favorite_border_rounded,
-        const Color(0xff3c1e2d),
-        const Color(0xffad567a),
-        const Color(0xffffc8dd),
+        const Color(0xffa64d76),
+        const Color(0xffffbed8),
       ),
       CategoryId.knowledge => (
         Icons.psychology_outlined,
-        const Color(0xff3b264a),
-        const Color(0xff8e559b),
-        const Color(0xffefd2ff),
+        const Color(0xff8056ac),
+        const Color(0xffe9cbff),
       ),
       CategoryId.trick => (
         Icons.local_fire_department_outlined,
-        const Color(0xff3d242a),
-        const Color(0xffab5267),
-        const Color(0xffffba96),
+        const Color(0xffa85c44),
+        const Color(0xffffc7a6),
       ),
       CategoryId.future => (
         Icons.nightlight_outlined,
-        const Color(0xff34233e),
-        const Color(0xff8f5390),
-        const Color(0xfff0cbf9),
+        const Color(0xff6257a1),
+        const Color(0xffd8d0ff),
       ),
       CategoryId.unfiltered => (
         Icons.visibility_outlined,
-        const Color(0xff42232e),
-        const Color(0xffa95f6a),
-        const Color(0xffffd3dc),
+        const Color(0xffa04d65),
+        const Color(0xffffc5cb),
       ),
       CategoryId.connection => (
         Icons.auto_awesome_outlined,
-        const Color(0xff302439),
-        const Color(0xff775583),
-        const Color(0xffead1ff),
+        const Color(0xff925892),
+        const Color(0xfff6d1f5),
       ),
     };
     final radius = BorderRadius.circular(PillaraTokens.of(context).cardRadius);
     final theme = Theme.of(context).textTheme;
 
+    final emblem = AnimatedBuilder(
+      animation: _selection,
+      builder: (context, child) {
+        final lift = _selectionPulse(_selection.value);
+        return Transform.translate(
+          offset: Offset(0, -5 * lift),
+          child: Transform.scale(scale: 1 + .15 * lift, child: child),
+        );
+      },
+      child: SizedBox.square(
+        dimension: 42,
+        child: Center(
+          child: Icon(
+            icon,
+            color: light,
+            size: 28,
+            shadows: [
+              Shadow(color: accent, blurRadius: 16),
+              Shadow(color: light.withValues(alpha: .45), blurRadius: 4),
+            ],
+          ),
+        ),
+      ),
+    );
+    final text = Column(
+      mainAxisSize: MainAxisSize.min,
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(
+          category.title,
+          style: theme.titleMedium!.copyWith(fontWeight: FontWeight.w700),
+        ),
+        const SizedBox(height: 4),
+        Text(
+          category.description,
+          style: theme.bodyMedium!.copyWith(
+            color: PillaraTokens.muted,
+            fontSize: 13,
+          ),
+        ),
+      ],
+    );
+    final chevron = Icon(Icons.chevron_right_rounded, size: 20, color: light);
+
     return ClipRRect(
       borderRadius: radius,
       child: CustomPaint(
-        painter: _CardGlow(low, high, radius, _selection),
+        painter: _CardGlass(accent, light, radius, _selection, _focused),
         child: Material(
           type: MaterialType.transparency,
           child: InkWell(
             onTap: _activate,
             splashFactory: NoSplash.splashFactory,
             highlightColor: Colors.transparent,
-            focusColor: const Color(0x30ff92ba),
+            focusColor: Colors.transparent,
+            hoverColor: light.withValues(alpha: .08),
+            onFocusChange: (focused) => setState(() => _focused = focused),
             child: ConstrainedBox(
-              constraints: const BoxConstraints(minHeight: 90),
+              constraints: BoxConstraints(minHeight: widget.tile ? 168 : 88),
               child: Padding(
-                padding: const EdgeInsets.symmetric(
-                  horizontal: 20,
-                  vertical: 13,
-                ),
-                child: Row(
-                  children: [
-                    AnimatedBuilder(
-                      animation: _selection,
-                      builder: (context, child) {
-                        final lift = _selectionPulse(_selection.value);
-                        return Transform.translate(
-                          offset: Offset(0, -5 * lift),
-                          child: Transform.scale(
-                            scale: 1 + .15 * lift,
-                            child: child,
-                          ),
-                        );
-                      },
-                      child: Icon(
-                        icon,
-                        color: light,
-                        size: 31,
-                        shadows: [
-                          Shadow(color: light.withAlpha(100), blurRadius: 13),
-                        ],
-                      ),
-                    ),
-                    const SizedBox(width: 18),
-                    Expanded(
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
+                padding: const EdgeInsets.all(16),
+                child: widget.tile
+                    ? Column(
+                        crossAxisAlignment: CrossAxisAlignment.stretch,
                         children: [
-                          Text(category.title, style: theme.titleMedium),
-                          const SizedBox(height: 3),
-                          Text(
-                            category.description,
-                            style: theme.bodyMedium!.copyWith(
-                              color: const Color(0xffebdce8),
-                              fontSize: 13,
-                            ),
+                          Row(
+                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                            children: [emblem, chevron],
+                          ),
+                          Padding(
+                            padding: const EdgeInsets.only(top: 18),
+                            child: text,
                           ),
                         ],
+                      )
+                    : Row(
+                        children: [
+                          emblem,
+                          const SizedBox(width: 14),
+                          Expanded(child: text),
+                          const SizedBox(width: 8),
+                          chevron,
+                        ],
                       ),
-                    ),
-                    const SizedBox(width: 8),
-                    const Icon(
-                      Icons.chevron_right_rounded,
-                      size: 24,
-                      color: Color(0xfff9dce9),
-                    ),
-                  ],
-                ),
               ),
             ),
           ),
@@ -160,88 +189,74 @@ class _CategoryCardState extends State<CategoryCard>
 double _selectionPulse(double progress) =>
     Curves.easeOutCubic.transform(1 - (2 * progress - 1).abs());
 
-class _CardGlow extends CustomPainter {
-  _CardGlow(this.base, this.glow, this.radius, this.selection)
+class _CardGlass extends CustomPainter {
+  _CardGlass(this.accent, this.light, this.radius, this.selection, this.focused)
     : super(repaint: selection);
 
-  final Color base;
-  final Color glow;
+  final Color accent;
+  final Color light;
   final BorderRadius radius;
   final Animation<double> selection;
+  final bool focused;
 
   @override
   void paint(Canvas canvas, Size size) {
     final bounds = Offset.zero & size;
     final shape = radius.toRRect(bounds.deflate(.5));
     final pulse = _selectionPulse(selection.value);
-    final lift = size.height * .34 * pulse;
-    canvas.drawRRect(shape, Paint()..color = base);
     canvas.drawRRect(
       shape,
-      Paint()
-        ..shader = RadialGradient(
-          center: Alignment(.91, -1.32 - .68 * pulse),
-          radius: 1.20,
-          colors: [glow, glow.withAlpha(58), glow.withAlpha(0)],
-          stops: const [0, .52, 1],
-        ).createShader(bounds),
-    );
-    final crest = Path()
-      ..moveTo(size.width * .72, -lift)
-      ..cubicTo(
-        size.width * .7,
-        size.height * .54 - lift,
-        size.width * .91,
-        size.height * .34 - lift,
-        size.width * .87,
-        size.height - lift,
-      );
-    final sweep = Path.from(crest)
-      ..lineTo(size.width * .87, size.height)
-      ..lineTo(size.width, size.height)
-      ..lineTo(size.width, -lift)
-      ..close();
-    canvas.save();
-    canvas.clipRRect(shape);
-    canvas.drawPath(
-      sweep,
       Paint()
         ..shader = LinearGradient(
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
+          stops: const [0, .45, 1],
           colors: [
-            glow.withAlpha(0),
-            glow.withAlpha((35 + 75 * pulse).round()),
+            Color.lerp(PillaraTokens.elevated, accent, .36)!,
+            PillaraTokens.surface.withValues(alpha: .85),
+            Color.lerp(PillaraTokens.elevated, accent, .26 + .25 * pulse)!,
           ],
         ).createShader(bounds),
     );
-    if (pulse > 0) {
-      canvas.drawPath(
-        crest,
-        Paint()
-          ..color = Color.lerp(
-            glow,
-            Colors.white,
-            .35,
-          )!.withValues(alpha: .66 * pulse)
-          ..style = PaintingStyle.stroke
-          ..strokeWidth = 2
-          ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 4),
-      );
-    }
-    canvas.restore();
+
     canvas.drawRRect(
       shape,
       Paint()
-        ..color = PillaraTokens.border
+        ..shader = RadialGradient(
+          center: const Alignment(.15, -1.26),
+          radius: 1.35,
+          colors: [
+            light.withValues(alpha: .22 + .20 * pulse),
+            light.withValues(alpha: .04),
+            light.withValues(alpha: 0),
+          ],
+          stops: const [0, .48, 1],
+        ).createShader(bounds),
+    );
+
+    canvas.drawRRect(
+      radius.toRRect(bounds.deflate(focused ? 1 : .5)),
+      Paint()
+        ..shader = LinearGradient(
+          begin: Alignment.topLeft,
+          end: Alignment.bottomRight,
+          stops: const [0, .48, 1],
+          colors: [
+            light.withValues(alpha: focused ? .98 : .42 + .38 * pulse),
+            light.withValues(alpha: focused ? .92 : .10 + .32 * pulse),
+            light.withValues(alpha: focused ? .98 : .38 + .36 * pulse),
+          ],
+        ).createShader(bounds)
+        ..strokeWidth = focused ? 2 : 1
         ..style = PaintingStyle.stroke,
     );
   }
 
   @override
-  bool shouldRepaint(covariant _CardGlow oldDelegate) =>
-      oldDelegate.base != base ||
-      oldDelegate.glow != glow ||
+  bool shouldRepaint(covariant _CardGlass oldDelegate) =>
+      oldDelegate.accent != accent ||
+      oldDelegate.light != light ||
       oldDelegate.radius != radius ||
-      oldDelegate.selection != selection;
+      oldDelegate.selection != selection ||
+      oldDelegate.focused != focused;
 }

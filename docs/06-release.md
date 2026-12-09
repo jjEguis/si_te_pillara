@@ -39,6 +39,25 @@ La prueba usa un esquema aislado, credenciales sintéticas y clientes en
 loopback. El tiempo de WSS incluye el procesamiento del comando y la
 entrega del aviso a cada uno de los dos jugadores.
 
+## Revalidación de Romantic Liquid Glass
+
+El 8 de diciembre de 2026 se repitió `TestReleaseLoad` con `-race`
+sobre la rama visual después de `298e436`. PostgreSQL 17 se ejecutó
+en un contenedor desechable. Las 50 parejas completaron la prueba
+y se cumplieron los objetivos locales.
+
+| Medición | Muestras | p95 | Objetivo local |
+| --- | ---: | ---: | ---: |
+| REST | 2300 | 216,467 ms | < 300 ms |
+| WSS | 4000 | 387,712 ms | < 500 ms |
+
+La ventana medida duró 3,284 s. El simulacro de respaldo en el mismo
+entorno restauró 60 037 bytes. La huella de origen y destino coincidió
+en la migración 5, seis categorías, 180 preguntas, dos usuarios de
+prueba, una pareja activa, una partida en versión 3 y una respuesta.
+El contrato OpenAPI pasó Redocly 2.86.0 con la configuración `spec`.
+Las mediciones corresponden al entorno local.
+
 ## Métricas y proxy
 
 `METRICS_ADDR` activa un listener privado separado de la API. Compose
