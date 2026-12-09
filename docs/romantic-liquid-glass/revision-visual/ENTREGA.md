@@ -55,9 +55,11 @@ Variantes interactivas a 390 × 844: filtro `Nuevas`, vista previa de categoría
 `categorias-filtro-nuevas-390x844.png`, `categorias-vista-previa-390x844.png` y
 `estadisticas-historial-390x844.png`.
 
-Las vistas de juego (responde, adivina, entrega privada, revelación con acierto y resultados) se
-verificaron con un arnés temporal de capturas golden en `flutter test`, con fuentes reales cargadas.
-El arnés no se conserva: sus iconos se dibujan como cajas porque el test no carga MaterialIcons.
+Las vistas de juego se recorrieron en el navegador con una partida local completa automatizada sobre el
+árbol de accesibilidad de Flutter Web. Se capturaron `responde`, `adivina`, `entrega privada`,
+`revelación` y `resultados`, tanto con preguntas de selección múltiple como abiertas
+(`juego-local-*-390x844.png` y `juego-local-abierta-*-390x844.png`). La entrega no muestra la pregunta
+ni la respuesta anterior.
 
 ## Skills consultadas
 
@@ -69,8 +71,6 @@ ponytail (reutilizar tokens y widgets) y el ciclo de TDD/verificación.
 
 ## Pendiente
 
-- La referencia de Categorías no tiene flecha de volver; se conservó la navegación existente por la regla
-  de no cambiar navegación sin autorización. El propietario decide si se retira.
 - Ruleta, espera remota, conexión online y partidas de dos sesiones requieren el backend en ejecución;
   no se capturaron en esta pasada.
 - Android/iOS físicos, lector de pantalla y perfilado siguen pendientes: este entorno solo detecta Linux.
