@@ -51,6 +51,10 @@ sintéticos de historial. Guardadas en `docs/romantic-liquid-glass/review/revisi
 | Pareja | `pareja-390x844.png` | — | — |
 | Acceso | `acceso-390x844.png` | — | — |
 
+Variantes interactivas a 390 × 844: filtro `Nuevas`, vista previa de categoría y pestaña `Historial` en
+`categorias-filtro-nuevas-390x844.png`, `categorias-vista-previa-390x844.png` y
+`estadisticas-historial-390x844.png`.
+
 Las vistas de juego (responde, adivina, entrega privada, revelación con acierto y resultados) se
 verificaron con un arnés temporal de capturas golden en `flutter test`, con fuentes reales cargadas.
 El arnés no se conserva: sus iconos se dibujan como cajas porque el test no carga MaterialIcons.
