@@ -119,7 +119,8 @@ func getTurn(ctx context.Context, tx *sql.Tx, game uuid.UUID, ordinal int) (turn
 func getPlayers(ctx context.Context, tx *sql.Tx, g gameRow) ([]Player, error) {
 	rows, err := tx.QueryContext(ctx, `SELECT p.user_id,u.display_name,CASE WHEN $3 THEN COALESCE((
 SELECT sum(e.delta) FROM score_events e JOIN turns t ON t.id=e.turn_id
-	WHERE t.game_id=p.game_id AND e.user_id=p.user_id),0) ELSE 0 END
+	WHERE t.game_id=p.game_id AND e.user_id=p.user_id),0) ELSE 0 END,
+EXISTS (SELECT 1 FROM user_avatars a WHERE a.user_id=p.user_id)
 FROM game_players p JOIN users u ON u.id=p.user_id WHERE p.game_id=$1
 ORDER BY (p.user_id=$2) DESC`, g.GameID, g.CreatedBy, g.Phase == "" || g.Status == completed)
 	if err != nil {
@@ -129,7 +130,7 @@ ORDER BY (p.user_id=$2) DESC`, g.GameID, g.CreatedBy, g.Phase == "" || g.Status 
 	next := make([]Player, 0, 2)
 	for rows.Next() {
 		var p Player
-		if err := rows.Scan(&p.UserID, &p.DisplayName, &p.Score); err != nil {
+		if err := rows.Scan(&p.UserID, &p.DisplayName, &p.Score, &p.HasAvatar); err != nil {
 			return nil, err
 		}
 		next = append(next, p)

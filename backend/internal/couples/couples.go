@@ -23,9 +23,11 @@ type Handler struct {
 }
 
 type link struct {
-	ID        uuid.UUID `json:"id"`
-	PartnerID uuid.UUID `json:"partnerId"`
-	CreatedAt time.Time `json:"createdAt"`
+	ID               uuid.UUID `json:"id"`
+	PartnerID        uuid.UUID `json:"partnerId"`
+	PartnerName      string    `json:"partnerName"`
+	PartnerHasAvatar bool      `json:"partnerHasAvatar,omitempty"`
+	CreatedAt        time.Time `json:"createdAt"`
 }
 
 func notLinked(w http.ResponseWriter, r *http.Request) {
@@ -174,6 +176,11 @@ func (h Handler) Join(w http.ResponseWriter, r *http.Request) {
 		httpapi.Internal(w, r, err)
 		return
 	}
+	partner, err := q.FindActiveCouple(ctx, member)
+	if err != nil {
+		httpapi.Internal(w, r, err)
+		return
+	}
 	if err := tx.Commit(); err != nil {
 		httpapi.Internal(w, r, err)
 		return
@@ -181,7 +188,7 @@ func (h Handler) Join(w http.ResponseWriter, r *http.Request) {
 	if h.OnChange != nil {
 		h.OnChange([]uuid.UUID{creator, member})
 	}
-	httpapi.JSON(w, http.StatusOK, link{ID: couple.ID, PartnerID: creator, CreatedAt: couple.CreatedAt.UTC()})
+	httpapi.JSON(w, http.StatusOK, coupleLink(partner))
 }
 
 func (h Handler) Get(w http.ResponseWriter, r *http.Request) {
@@ -194,7 +201,7 @@ func (h Handler) Get(w http.ResponseWriter, r *http.Request) {
 		httpapi.Internal(w, r, err)
 		return
 	}
-	httpapi.JSON(w, http.StatusOK, link{ID: couple.ID, PartnerID: couple.PartnerID, CreatedAt: couple.CreatedAt.UTC()})
+	httpapi.JSON(w, http.StatusOK, coupleLink(couple))
 }
 
 func (h Handler) Delete(w http.ResponseWriter, r *http.Request) {
@@ -244,4 +251,11 @@ func (h Handler) Delete(w http.ResponseWriter, r *http.Request) {
 		h.OnChange([]uuid.UUID{userID, peer.PartnerID})
 	}
 	w.WriteHeader(http.StatusNoContent)
+}
+
+func coupleLink(row dbgen.FindActiveCoupleRow) link {
+	return link{
+		ID: row.ID, PartnerID: row.PartnerID, CreatedAt: row.CreatedAt.UTC(),
+		PartnerName: row.PartnerName, PartnerHasAvatar: row.PartnerHasAvatar,
+	}
 }

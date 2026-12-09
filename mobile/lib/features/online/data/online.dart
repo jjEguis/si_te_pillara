@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'dart:convert';
 import 'dart:math';
+import 'dart:typed_data';
 
 import 'package:dio/dio.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
@@ -34,6 +35,14 @@ typedef OnlineStatistics = ({
   int opportunities,
 });
 
+typedef OnlineProfile = ({
+  String id,
+  String name,
+  bool hasAvatar,
+  bool hasUploadedAvatar,
+});
+typedef PartnerProfile = ({String id, String name, bool hasAvatar});
+
 class OnlineRepository {
   OnlineRepository()
     : _http = Dio(
@@ -50,6 +59,7 @@ class OnlineRepository {
   Map<String, dynamic>? _session;
   Future<void>? _restore;
   Future<void>? _renew;
+  final _avatars = <String, ({DateTime expires, Future<Uint8List?> bytes})>{};
 
   Future<void> _load() async {
     final saved = await _storage.read(key: _sessionKey);
@@ -58,12 +68,14 @@ class OnlineRepository {
 
   Future<void> _save(Map<String, dynamic> value) async {
     _session = value;
+    _avatars.clear();
     _restore ??= Future<void>.value();
     await _storage.write(key: _sessionKey, value: jsonEncode(value));
   }
 
   Future<void> _forget() async {
     _session = null;
+    _avatars.clear();
     _restore ??= Future<void>.value();
     await _storage.delete(key: _sessionKey);
   }
@@ -127,12 +139,16 @@ class OnlineRepository {
     String path, {
     Map<String, Object?>? data,
     String? key,
-  }) async {
+  }) => _authorized(
+    (token) => _request(method, path, data: data, key: key, token: token),
+  );
+
+  Future<T> _authorized<T>(Future<T> Function(String token) request) async {
     await (_restore ??= _load());
     final access = _session?['accessToken'] as String?;
     if (access == null) throw _sessionRequired;
     try {
-      return await _request(method, path, data: data, key: key, token: access);
+      return await request(access);
     } on OnlineError catch (error) {
       if (error.code != 'UNAUTHORIZED') rethrow;
       if (_session?['accessToken'] == access) {
@@ -140,7 +156,7 @@ class OnlineRepository {
       }
       final updated = _session?['accessToken'] as String?;
       if (updated == null) throw _sessionRequired;
-      return _request(method, path, data: data, key: key, token: updated);
+      return request(updated);
     }
   }
 
@@ -171,19 +187,106 @@ class OnlineRepository {
     }
   }
 
-  Future<({String id, String name})> profile() async {
+  Future<OnlineProfile> profile() async {
     final value = await _send('GET', '/v1/me');
-    return (id: value['id'] as String, name: value['displayName'] as String);
+    return (
+      id: value['id'] as String,
+      name: value['displayName'] as String,
+      hasAvatar: value['hasAvatar'] == true,
+      hasUploadedAvatar: value['hasUploadedAvatar'] == true,
+    );
   }
 
-  Future<bool> paired() async {
+  Future<PartnerProfile?> partner() async {
     try {
-      await _send('GET', '/v1/couples/me');
-      return true;
+      final value = await _send('GET', '/v1/couples/me');
+      return (
+        id: value['partnerId'] as String,
+        name: value['partnerName'] as String? ?? 'Tu pareja',
+        hasAvatar: value['partnerHasAvatar'] == true,
+      );
     } on OnlineError catch (e) {
-      if (e.code == 'NO_ACTIVE_COUPLE') return false;
+      if (e.code == 'NO_ACTIVE_COUPLE') return null;
       rethrow;
     }
+  }
+
+  Future<bool> paired() async => await partner() != null;
+
+  Future<Uint8List?> avatar(String userId) {
+    final now = DateTime.now();
+    final previous = _avatars[userId];
+    if (previous != null && previous.expires.isAfter(now)) {
+      return previous.bytes;
+    }
+    _avatars.removeWhere((_, cached) => !cached.expires.isAfter(now));
+    final request = _fetchAvatar(userId);
+    _avatars[userId] = (
+      expires: now.add(const Duration(minutes: 1)),
+      bytes: request,
+    );
+    unawaited(
+      request.then((bytes) {
+        if (bytes == null && identical(_avatars[userId]?.bytes, request)) {
+          _avatars.remove(userId);
+        }
+      }),
+    );
+    return request;
+  }
+
+  Future<Uint8List?> _fetchAvatar(String userId) async {
+    try {
+      return await _authorized((token) async {
+        try {
+          final response = await _http.get<List<int>>(
+            '/v1/users/${Uri.encodeComponent(userId)}/avatar',
+            options: Options(
+              responseType: ResponseType.bytes,
+              headers: {'Authorization': 'Bearer $token'},
+            ),
+          );
+          final bytes = response.data;
+          return bytes == null ? null : Uint8List.fromList(bytes);
+        } on DioException catch (error) {
+          if (error.response?.statusCode == 401) throw _sessionRequired;
+          rethrow;
+        }
+      });
+    } catch (_) {
+      return null;
+    }
+  }
+
+  Future<void> uploadAvatar(Uint8List bytes, String name) => _authorized((
+    token,
+  ) async {
+    try {
+      await _http.post<void>(
+        '/v1/me/avatar',
+        data: FormData.fromMap({
+          'photo': MultipartFile.fromBytes(bytes, filename: name),
+        }),
+        options: Options(headers: {'Authorization': 'Bearer $token'}),
+      );
+      _avatars.clear();
+    } on DioException catch (e) {
+      if (e.response?.statusCode == 401) throw _sessionRequired;
+      if (e.response?.data case {
+        'error': {'code': final String code, 'message': final String message},
+      }) {
+        throw OnlineError(code, message);
+      }
+      throw const OnlineError(
+        'CONNECTION',
+        'No pudimos guardar la foto. Inténtalo de nuevo.',
+      );
+    }
+  });
+
+  Future<void> removeAvatar() async {
+    await _send('DELETE', '/v1/me/avatar');
+    _avatars.clear();
   }
 
   Future<String> invite() async =>
@@ -194,9 +297,10 @@ class OnlineRepository {
 
   Future<void> unlink() async {
     await _send('DELETE', '/v1/couples/me');
+    _avatars.clear();
   }
 
-  Future<List<({CategoryId id, String title})>> categories(
+  Future<List<({CategoryId id, String title, String serverId})>> categories(
     QuestionKind kind,
   ) async {
     final catalog = await _request('GET', '/v1/categories', auth: false);
@@ -218,7 +322,11 @@ class OnlineRepository {
                           (entry['multipleCount'] as int) >=
                       roundCount,
           })
-            (id: id, title: entry['title'] as String),
+            (
+              id: id,
+              title: entry['title'] as String,
+              serverId: entry['id'] as String,
+            ),
     ];
   }
 
@@ -372,6 +480,7 @@ class OnlineGame {
               id: p['userId'] as String,
               name: p['displayName'] as String,
               score: p['score'] as int,
+              hasAvatar: p['hasAvatar'] == true,
             ),
           )
           .toList();
@@ -414,7 +523,7 @@ class OnlineGame {
 
   final int? played, skipped;
   final OnlineTurn? turn;
-  final List<({String id, String name, int score})> players;
+  final List<({String id, String name, int score, bool hasAvatar})> players;
 }
 
 class OnlineResultDetail {

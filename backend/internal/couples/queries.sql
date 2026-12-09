@@ -1,8 +1,10 @@
 -- name: FindActiveCouple :one
-SELECT c.id, c.created_at, other.user_id AS partner_id
+SELECT c.id, c.created_at, other.user_id AS partner_id, u.display_name AS partner_name,
+       EXISTS (SELECT 1 FROM user_avatars WHERE user_id = u.id)::boolean AS partner_has_avatar
 FROM couple_members mine
 JOIN couples c ON c.id = mine.couple_id AND c.status = 'active'
 JOIN couple_members other ON other.couple_id = c.id AND other.user_id <> mine.user_id AND other.active
+JOIN users u ON u.id = other.user_id
 WHERE mine.user_id = $1 AND mine.active;
 
 -- name: HasActiveMembership :one

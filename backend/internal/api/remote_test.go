@@ -3,6 +3,7 @@ package api_test
 import (
 	"bytes"
 	"encoding/json"
+	"image/color"
 	"net/http"
 	"net/http/httptest"
 	"strings"
@@ -34,6 +35,7 @@ func TestRemoteGameWithPostgreSQL(t *testing.T) {
 	a := register(t, h, "play-a@example.test").AccessToken
 	b := register(t, h, "play-b@example.test").AccessToken
 	outsider := register(t, h, "play-c@example.test").AccessToken
+	status(t, uploadAvatar(t, h, a, avatarPNG(t, 5, color.RGBA{R: 214, A: 255})), http.StatusNoContent)
 	code := invite(t, h, a)
 	status(t, request(h, "POST", "/v1/couples/join", b, map[string]string{"code": code}), 200)
 	srv := httptest.NewServer(h)
@@ -84,6 +86,10 @@ func TestRemoteGameWithPostgreSQL(t *testing.T) {
 	newGame := makeGame(a, "creation-key")
 	status(t, newGame, 201)
 	waiting := read[games.Snapshot](t, newGame)
+	if players := read[struct{ Players []map[string]any }](t, newGame).Players; len(players) != 2 ||
+		players[0]["hasAvatar"] != true || players[1]["hasAvatar"] == true {
+		t.Fatalf("invalid participant avatars: %v", players)
+	}
 	if waiting.Status != "WAITING" || waiting.Turn != nil {
 		t.Fatal("waiting game exposed a turn")
 	}

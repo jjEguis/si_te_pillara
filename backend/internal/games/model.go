@@ -40,6 +40,7 @@ type Player struct {
 	UserID      uuid.UUID `json:"userId"`
 	DisplayName string    `json:"displayName"`
 	Score       int       `json:"score"`
+	HasAvatar   bool      `json:"hasAvatar,omitempty"`
 }
 
 type Summary struct {
