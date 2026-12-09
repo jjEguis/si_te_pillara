@@ -140,6 +140,10 @@ GoRouter buildRouter(CatalogRepository catalog) {
               );
             }
           },
+          onStatistics: () => context.goNamed(
+            'statistics',
+            queryParameters: {'view': 'history'},
+          ),
           onRematch: (id) =>
               context.goNamed('game-remote', pathParameters: {'id': id}),
           onRoulette: (kind) => context.goNamed(
@@ -205,6 +209,10 @@ GoRouter buildRouter(CatalogRepository catalog) {
             game: game,
             saved: finished.saved,
             onExit: () => context.goNamed('home'),
+            onStatistics: () => context.goNamed(
+              'statistics',
+              queryParameters: {'view': 'history'},
+            ),
             onRematch: () =>
                 context.goNamed('game-local', extra: game.rematch()),
           );

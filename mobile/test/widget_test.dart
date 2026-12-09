@@ -298,7 +298,7 @@ void main() {
     expect(find.byType(QuestionOptions), findsNothing);
     await tap('Ver detalle');
     expect(find.textContaining(initialOption), findsWidgets);
-    await tap('Revancha');
+    await tap('Jugar de nuevo');
     expect(find.text('Responde 1 de 10'), findsOneWidget);
     await tester.tap(find.byTooltip('Volver'));
     await tester.pumpAndSettle();

@@ -10,6 +10,7 @@ class GameFrame extends StatelessWidget {
     required this.onBack,
     required this.child,
     this.subtitle,
+    this.adaptiveHeader = false,
     this.progress,
     this.steps,
     this.progressGroup,
@@ -19,6 +20,7 @@ class GameFrame extends StatelessWidget {
 
   final String title;
   final String? subtitle;
+  final bool adaptiveHeader;
   final VoidCallback onBack;
   final Widget child;
   final double? progress;
@@ -59,7 +61,15 @@ class GameFrame extends StatelessWidget {
                           ),
                         ),
                         Padding(
-                          padding: const EdgeInsets.symmetric(horizontal: 48),
+                          padding: EdgeInsetsDirectional.only(
+                            start: 48,
+                            end:
+                                adaptiveHeader &&
+                                    MediaQuery.textScalerOf(context).scale(27) >
+                                        40
+                                ? 0
+                                : 48,
+                          ),
                           child: Semantics(
                             header: true,
                             child: Column(
