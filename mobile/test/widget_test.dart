@@ -581,7 +581,7 @@ void main() {
     expect(find.text('Ana'), findsOneWidget);
     expect(find.text('Luis'), findsOneWidget);
     expect(find.text('Nuestra historia'), findsOneWidget);
-    expect(find.text('78%'), findsOneWidget);
+    expect(find.text('78%'), findsNWidgets(2));
     expect(find.text('Partida competitiva'), findsOneWidget);
 
     await tester.tap(find.text('Partida competitiva'));
