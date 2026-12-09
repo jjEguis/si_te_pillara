@@ -254,7 +254,10 @@ class _GameSetupPageState extends State<GameSetupPage> {
             DropdownButtonFormField<QuestionKind>(
               initialValue: _kind,
               isExpanded: true,
-              decoration: gameField('Tipo de preguntas'),
+              decoration: gameField(
+                'Tipo de preguntas',
+                icon: Icons.layers_outlined,
+              ),
               items: [
                 for (final kind in QuestionKind.values)
                   DropdownMenuItem(value: kind, child: Text(kind.label)),
@@ -332,7 +335,10 @@ class _GameSetupPageState extends State<GameSetupPage> {
                         key: ValueKey((selected!.id, _online)),
                         initialValue: selected.id,
                         isExpanded: true,
-                        decoration: gameField('Categoría'),
+                        decoration: gameField(
+                          'Categoría',
+                          icon: Icons.favorite_border_rounded,
+                        ),
                         items: [
                           for (final category in categories)
                             DropdownMenuItem(
@@ -348,9 +354,22 @@ class _GameSetupPageState extends State<GameSetupPage> {
                               }),
                       ),
                     const SizedBox(height: 18),
-                    const Text(
-                      '10 rondas · Responde y luego adivina',
-                      style: TextStyle(color: PillaraTokens.muted),
+                    Row(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        const Icon(
+                          Icons.info_outline_rounded,
+                          size: 17,
+                          color: PillaraTokens.muted,
+                        ),
+                        const SizedBox(width: 7),
+                        Expanded(
+                          child: Text(
+                            '10 rondas · Responde y luego adivina',
+                            style: TextStyle(color: PillaraTokens.muted),
+                          ),
+                        ),
+                      ],
                     ),
                     AnimatedSize(
                       duration: MediaQuery.disableAnimationsOf(context)
@@ -371,11 +390,23 @@ class _GameSetupPageState extends State<GameSetupPage> {
                                     crossAxisAlignment:
                                         CrossAxisAlignment.stretch,
                                     children: [
-                                      Text(
-                                        '¿Quiénes juegan?',
-                                        style: Theme.of(context)
-                                            .textTheme
-                                            .titleMedium,
+                                      Row(
+                                        children: [
+                                          const Icon(
+                                            Icons.group_outlined,
+                                            size: 20,
+                                            color: PillaraTokens.pink,
+                                          ),
+                                          const SizedBox(width: 8),
+                                          Expanded(
+                                            child: Text(
+                                              '¿Quiénes juegan?',
+                                              style: Theme.of(context)
+                                                  .textTheme
+                                                  .titleMedium,
+                                            ),
+                                          ),
+                                        ],
                                       ),
                                       const SizedBox(height: 9),
                                       TextField(
@@ -384,6 +415,7 @@ class _GameSetupPageState extends State<GameSetupPage> {
                                         decoration: gameField(
                                           'Nombre del jugador 1',
                                           hint: 'Jugador 1',
+                                          icon: Icons.person_outline_rounded,
                                         ).copyWith(counterText: ''),
                                         textInputAction: TextInputAction.next,
                                       ),
@@ -394,6 +426,7 @@ class _GameSetupPageState extends State<GameSetupPage> {
                                         decoration: gameField(
                                           'Nombre del jugador 2',
                                           hint: 'Jugador 2',
+                                          icon: Icons.person_outline_rounded,
                                         ).copyWith(counterText: ''),
                                       ),
                                     ],

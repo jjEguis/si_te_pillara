@@ -63,7 +63,8 @@ class GameFrame extends StatelessWidget {
                             child: Text(
                               title,
                               textAlign: TextAlign.center,
-                              style: Theme.of(context).textTheme.titleMedium,
+                              style: Theme.of(context).textTheme.displaySmall
+                                  ?.copyWith(fontSize: 27, letterSpacing: -.8),
                             ),
                           ),
                         ),
@@ -148,7 +149,7 @@ class _GameProgress extends StatelessWidget {
   }
 }
 
-InputDecoration gameField(String label, {String? hint}) {
+InputDecoration gameField(String label, {String? hint, IconData? icon}) {
   final outline = OutlineInputBorder(
     borderRadius: BorderRadius.circular(16),
     borderSide: const BorderSide(color: Color(0xff68505e)),
@@ -157,6 +158,9 @@ InputDecoration gameField(String label, {String? hint}) {
     labelText: label,
     hintText: hint,
     hintStyle: const TextStyle(color: PillaraTokens.muted),
+    prefixIcon: icon == null
+        ? null
+        : Icon(icon, size: 20, color: PillaraTokens.muted),
     filled: true,
     fillColor: PillaraTokens.surface,
     border: outline,

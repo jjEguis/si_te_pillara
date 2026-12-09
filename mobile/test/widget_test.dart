@@ -551,6 +551,51 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
+  testWidgets('statistics summarize the latest match and keep older ones', (
+    tester,
+  ) async {
+    SharedPreferences.setMockInitialValues({
+      'local_match_history_v1': [
+        '{"finishedAt":"2026-12-08T12:00:00Z","mode":"competitive",'
+            '"firstScore":8,"secondScore":7,"rounds":10,"skipped":0,'
+            '"firstName":"Ana","secondName":"Luis",'
+            '"categoryTitle":"Nuestra historia","questionKind":"mixed"}',
+        '{"finishedAt":"2026-12-06T12:00:00Z","mode":"competitive",'
+            '"firstScore":10,"secondScore":6,"rounds":10,"skipped":1}',
+      ],
+    });
+    await tester.binding.setSurfaceSize(const Size(390, 844));
+    addTearDown(() => tester.binding.setSurfaceSize(null));
+    await tester.pumpWidget(PillaraApp(repository: widgetRepository));
+    await tester.pump();
+    await tester.tap(
+      find.descendant(
+        of: find.byType(FloatingTabBar),
+        matching: find.text('Estadísticas'),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    expect(find.text('Última partida'), findsOneWidget);
+    expect(find.text('8 · 7'), findsNWidgets(2));
+    expect(find.text('Ana'), findsOneWidget);
+    expect(find.text('Luis'), findsOneWidget);
+    expect(find.text('Nuestra historia'), findsOneWidget);
+    expect(find.text('78%'), findsOneWidget);
+    expect(find.text('Partida competitiva'), findsOneWidget);
+
+    await tester.tap(find.text('Partida competitiva'));
+    await tester.pumpAndSettle();
+    expect(find.text('Partida competitiva'), findsNWidgets(2));
+    await tester.tap(find.text('Partida competitiva').last);
+    await tester.pumpAndSettle();
+    expect(
+      find.text('Esta partida no tiene nombres guardados.'),
+      findsOneWidget,
+    );
+    expect(tester.takeException(), isNull);
+  });
+
   testWidgets('the primary actions remain reachable with large text', (
     tester,
   ) async {
