@@ -70,6 +70,18 @@ backend al publicar una versión con un catálogo actualizado.
 Playfair Display y Manrope se sirven como fuentes locales con sus licencias
 OFL. La foto de Inicio es un recurso generado para este prototipo.
 
+Las opciones usan una fuente de emoji incluida en la app, derivada de
+[Noto Emoji COLRv1](https://github.com/googlefonts/noto-emoji/tree/e20cbc2bbec1926686be9f9bee7d1d2cfa1fea0e/2D/fonts)
+bajo licencia SIL OFL. El primer turno de selección múltiple espera a
+que Flutter registre la fuente. Se reutiliza en las rondas siguientes.
+
+Si añades un emoji al catálogo, descarga `Noto-COLRv1.ttf` de la revisión
+enlazada y vuelve a generar el subconjunto con Python y FontTools 4.69.1.
+
+```sh
+python3 mobile/tool/subset_question_emojis.py /ruta/a/Noto-COLRv1.ttf
+```
+
 Los iconos de categoría son PNG RGBA 512×512 del pack Romantic Chrome,
 en `assets/categories/`. Se muestran con `BoxFit.contain`, sin glow
 añadido, y el título de la categoría siempre los acompaña como

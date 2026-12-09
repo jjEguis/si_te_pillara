@@ -5,6 +5,7 @@ import '../../../shared/widgets/design_widgets.dart';
 import '../../catalog/domain/catalog.dart';
 import '../domain/local_game.dart';
 import 'game_frame.dart';
+import 'game_preparation.dart';
 import 'game_question.dart';
 import 'game_reveal.dart';
 
@@ -51,7 +52,7 @@ class _LocalGamePageState extends State<LocalGamePage> {
   Widget build(BuildContext context) {
     final count = '${game.round} de ${game.total}';
     final stage = game.stage;
-    return GameFrame(
+    final frame = GameFrame(
       title: switch (stage) {
         TurnStage.answer => 'Responde $count',
         TurnStage.guess => 'Adivina $count',
@@ -91,6 +92,10 @@ class _LocalGamePageState extends State<LocalGamePage> {
         TurnStage.completed || TurnStage.abandoned => const SizedBox.shrink(),
       },
     );
+    if (game.question is MultipleChoiceQuestion) {
+      return GamePreparation(onBack: widget.onExit, child: frame);
+    }
+    return frame;
   }
 
   Widget _answerActions() {

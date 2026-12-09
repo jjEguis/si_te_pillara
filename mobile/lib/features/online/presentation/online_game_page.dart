@@ -6,6 +6,7 @@ import '../../../app/theme/pillara_theme.dart';
 import '../../../shared/widgets/design_widgets.dart';
 import '../../game/domain/local_game.dart';
 import '../../game/presentation/game_frame.dart';
+import '../../game/presentation/game_preparation.dart';
 import '../../game/presentation/game_question.dart';
 import '../../game/presentation/game_reveal.dart';
 import '../../game/presentation/game_scoreboard.dart';
@@ -256,7 +257,7 @@ class _OnlineGamePageState extends State<OnlineGamePage> {
       _ => 'Partida en línea',
     };
     final finished = game?.status == 'COMPLETED' || game?.status == 'CANCELLED';
-    return GameFrame(
+    final frame = GameFrame(
       title: finished
           ? 'Resultados'
           : waiting
@@ -334,6 +335,10 @@ class _OnlineGamePageState extends State<OnlineGamePage> {
         ],
       ),
     );
+    if (turn != null && turn.options.isNotEmpty) {
+      return GamePreparation(onBack: widget.onBack, child: frame);
+    }
+    return frame;
   }
 
   Widget _actions(OnlineGame game) {

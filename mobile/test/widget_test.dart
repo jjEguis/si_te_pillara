@@ -29,6 +29,7 @@ import 'package:si_te_pillara/features/game/domain/local_game.dart';
 import 'package:si_te_pillara/features/game/data/local_game_history.dart';
 import 'package:si_te_pillara/features/game/presentation/local_statistics_page.dart';
 import 'package:si_te_pillara/features/online/data/online.dart';
+import 'package:si_te_pillara/features/game/presentation/game_preparation.dart';
 import 'package:si_te_pillara/features/game/presentation/game_question.dart';
 import 'package:si_te_pillara/features/game/presentation/local_game_page.dart';
 import 'package:si_te_pillara/features/game/presentation/game_scoreboard.dart';
@@ -62,6 +63,7 @@ void main() {
         family,
       )..addFont(rootBundle.load('assets/fonts/$file'))).load();
     }
+    expect(await QuestionEmojiFont.shared.prepare(), isTrue);
   });
 
   test('all six categories load independent multiple-choice data', () async {
