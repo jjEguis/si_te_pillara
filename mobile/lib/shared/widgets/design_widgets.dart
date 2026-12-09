@@ -104,7 +104,7 @@ class BrandWordmark extends StatelessWidget {
   @override
   Widget build(BuildContext context) => Text.rich(
     const TextSpan(
-      text: 'si te pillara',
+      text: 'Si te pillara',
       children: [
         TextSpan(
           text: '.',
@@ -114,8 +114,8 @@ class BrandWordmark extends StatelessWidget {
     ),
     textAlign: textAlign,
     style: Theme.of(context).textTheme.displaySmall!.copyWith(
-      fontSize: 44,
-      letterSpacing: -1.7,
+      fontSize: 40,
+      letterSpacing: -1.4,
       shadows: const [Shadow(color: Color(0x99592252), blurRadius: 18)],
     ),
   );
@@ -129,6 +129,7 @@ class PillButton extends StatefulWidget {
     this.leadingLabel,
     this.primary = false,
     this.reactive = false,
+    this.glass = false,
     super.key,
   });
 
@@ -138,6 +139,7 @@ class PillButton extends StatefulWidget {
   final String? leadingLabel;
   final bool primary;
   final bool reactive;
+  final bool glass;
 
   @override
   State<PillButton> createState() => _PillButtonState();
@@ -161,6 +163,7 @@ class _PillButtonState extends State<PillButton> {
       :leadingLabel,
       :primary,
       :reactive,
+      :glass,
     ) = widget;
     final motion = MediaQuery.disableAnimationsOf(context)
         ? Duration.zero
@@ -169,19 +172,42 @@ class _PillButtonState extends State<PillButton> {
     final radius = BorderRadius.circular(
       PillaraTokens.of(context).controlRadius,
     );
+    final glassPrimary = primary && glass && onPressed != null;
     final button = DecoratedBox(
       decoration: BoxDecoration(
         borderRadius: radius,
         gradient: primary && onPressed != null
-            ? (reactive ? PillaraTokens.heroAction : PillaraTokens.action)
+            ? (glassPrimary
+                  ? const LinearGradient(
+                      begin: Alignment.topLeft,
+                      end: Alignment.bottomRight,
+                      colors: [
+                        Color(0x8ae9a9c7),
+                        Color(0x664a2438),
+                        Color(0x7ae9a9c7),
+                      ],
+                    )
+                  : (reactive
+                        ? PillaraTokens.heroAction
+                        : PillaraTokens.action))
             : null,
         color: primary && onPressed != null ? null : const Color(0x7731242e),
         border: Border.all(
-          color: primary && onPressed != null
+          color: glassPrimary
+              ? const Color(0xccf3bcd4)
+              : primary && onPressed != null
               ? const Color(0x80ffc0d2)
               : const Color(0xff68505e),
         ),
-        boxShadow: primary && onPressed != null
+        boxShadow: glassPrimary
+            ? const [
+                BoxShadow(
+                  color: Color(0x66e9a9c7),
+                  blurRadius: 26,
+                  offset: Offset(0, 4),
+                ),
+              ]
+            : primary && onPressed != null
             ? const [
                 BoxShadow(
                   color: Color(0x46dc6e9b),
@@ -197,7 +223,7 @@ class _PillButtonState extends State<PillButton> {
         style:
             TextButton.styleFrom(
               foregroundColor: primary
-                  ? const Color(0xff22101a)
+                  ? (glass ? const Color(0xffffeef5) : const Color(0xff22101a))
                   : PillaraTokens.ink,
               disabledForegroundColor: PillaraTokens.muted,
               minimumSize: Size(double.infinity, primary ? 58 : 48),
@@ -245,7 +271,7 @@ class _PillButtonState extends State<PillButton> {
               ),
               const SizedBox(width: 14),
             ],
-            if ((!primary || reactive) && icon != null) ...[
+            if ((!primary || reactive || glass) && icon != null) ...[
               Icon(icon, size: 21),
               const SizedBox(width: 8),
             ],

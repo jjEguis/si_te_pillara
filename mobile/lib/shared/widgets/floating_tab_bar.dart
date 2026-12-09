@@ -140,56 +140,34 @@ class _TabButtonState extends State<_TabButton>
                               0.82,
                               curve: Curves.easeInOutCubic,
                             ).transform(_glow.value);
-                      return DecoratedBox(
-                        decoration: BoxDecoration(
-                          borderRadius: BorderRadius.circular(16),
-                          border: selected
-                              ? Border.all(color: PillaraTokens.border)
-                              : null,
-                          gradient: selected || pulse > 0
-                              ? LinearGradient(
-                                  begin: Alignment.topCenter,
-                                  end: Alignment.bottomCenter,
-                                  colors: [
-                                    Color.lerp(
-                                      const Color(0xff754253),
-                                      const Color(0xffd15f93),
-                                      pulse,
-                                    )!,
-                                    const Color(0x30754253),
-                                  ],
-                                )
-                              : null,
+                      return Padding(
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: 10,
+                          vertical: 1,
                         ),
-                        child: Padding(
-                          padding: const EdgeInsets.symmetric(
-                            horizontal: 10,
-                            vertical: 1,
+                        child: Icon(
+                          widget.tab.icon,
+                          size: 24,
+                          color: Color.lerp(
+                            color,
+                            const Color(0xffffd8e8),
+                            pulse,
                           ),
-                          child: Icon(
-                            widget.tab.icon,
-                            size: 24,
-                            color: Color.lerp(
-                              color,
-                              const Color(0xffffd8e8),
-                              pulse,
-                            ),
-                            shadows: selected || pulse > 0
-                                ? [
+                          shadows: selected || pulse > 0
+                              ? [
+                                  Shadow(
+                                    color: const Color(0xffff92ba),
+                                    blurRadius: 12 + 12 * pulse,
+                                  ),
+                                  if (pulse > 0)
                                     Shadow(
-                                      color: const Color(0xffff92ba),
-                                      blurRadius: 12 + 12 * pulse,
-                                    ),
-                                    if (pulse > 0)
-                                      Shadow(
-                                        color: PillaraTokens.pink.withValues(
-                                          alpha: pulse,
-                                        ),
-                                        blurRadius: 5,
+                                      color: PillaraTokens.pink.withValues(
+                                        alpha: pulse,
                                       ),
-                                  ]
-                                : null,
-                          ),
+                                      blurRadius: 5,
+                                    ),
+                                ]
+                              : null,
                         ),
                       );
                     },

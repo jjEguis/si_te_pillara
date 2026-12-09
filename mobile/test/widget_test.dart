@@ -112,7 +112,7 @@ void main() {
       );
       expect(title.center.dy, lessThan(photo.center.dy));
       expect(wordmark.center.dy, lessThan(photo.center.dy));
-      expect(heart.center.dy, closeTo(wordmark.center.dy, 8));
+      expect(heart.center.dy, lessThan(photo.center.dy));
       expect(heart.center.dx, lessThan(wordmark.center.dx));
       expect(play.center.dy, greaterThan(photo.center.dy));
       expect(play.center.dx, closeTo(photo.center.dx, 1));

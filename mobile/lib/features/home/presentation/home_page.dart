@@ -20,100 +20,78 @@ class HomePage extends StatelessWidget {
       child: ConstrainedBox(
         constraints: const BoxConstraints(maxWidth: 560),
         child: LayoutBuilder(
-          builder: (context, viewport) {
-            final portraitSpace = (viewport.maxHeight * .40).clamp(
-              158.0,
-              310.0,
-            );
-            return SingleChildScrollView(
-              child: ConstrainedBox(
-                constraints: BoxConstraints(minHeight: viewport.maxHeight),
-                child: Column(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
+          builder: (context, viewport) => SingleChildScrollView(
+            child: ConstrainedBox(
+              constraints: BoxConstraints(minHeight: viewport.maxHeight),
+              child: IntrinsicHeight(
+                child: Stack(
                   children: [
-                    Stack(
-                      children: [
-                        Positioned.fill(
-                          child: _HeroPhoto(
-                            softEdges: viewport.maxWidth >= 500,
-                          ),
-                        ),
-                        const Positioned.fill(child: _HomeAurora()),
-                        Padding(
-                          padding: EdgeInsets.fromLTRB(inset, 24, inset, 18),
-                          child: Column(
-                            children: [
-                              Semantics(
-                                header: true,
-                                child: const _BrandLockup(),
-                              ),
-                              const SizedBox(height: 22),
-                              ConstrainedBox(
-                                constraints: const BoxConstraints(
-                                  maxWidth: 300,
-                                ),
-                                child: Column(
-                                  children: [
-                                    Text(
-                                      '¿Cuánto nos conocemos?',
-                                      textAlign: TextAlign.center,
-                                      style: TextStyle(
-                                        fontFamily: 'Playfair Display',
-                                        fontSize: 26,
-                                        fontWeight: FontWeight.w500,
-                                        height: 1.12,
-                                        letterSpacing: -.5,
-                                        color: PillaraTokens.ink,
-                                      ),
-                                    ),
-                                    const SizedBox(height: 8),
-                                    Text(
-                                      'Responde, adivina y compite con tu pareja.',
-                                      textAlign: TextAlign.center,
-                                      style: type.bodyMedium!.copyWith(
-                                        color: PillaraTokens.muted,
-                                      ),
-                                    ),
-                                  ],
-                                ),
-                              ),
-                              SizedBox(height: portraitSpace),
-                              ConstrainedBox(
-                                constraints: const BoxConstraints(
-                                  maxWidth: 320,
-                                ),
-                                child: PillButton(
-                                  label: 'Jugar ahora',
-                                  icon: Icons.play_arrow_rounded,
-                                  primary: true,
-                                  reactive: true,
-                                  onPressed: onPlay,
-                                ),
-                              ),
-                            ],
-                          ),
-                        ),
-                      ],
+                    Positioned.fill(
+                      child: _HeroPhoto(softEdges: viewport.maxWidth >= 500),
                     ),
+                    const Positioned.fill(child: _HomeAurora()),
                     Padding(
-                      padding: EdgeInsets.fromLTRB(inset, 4, inset, 14),
-                      child: Center(
-                        child: ConstrainedBox(
-                          constraints: const BoxConstraints(maxWidth: 224),
-                          child: PillButton(
-                            label: 'Vincular pareja',
-                            icon: Icons.link_rounded,
-                            onPressed: onLink,
+                      padding: EdgeInsets.fromLTRB(inset, 20, inset, 14),
+                      child: Column(
+                        children: [
+                          Semantics(header: true, child: const _BrandLockup()),
+                          const SizedBox(height: 16),
+                          ConstrainedBox(
+                            constraints: const BoxConstraints(maxWidth: 300),
+                            child: Column(
+                              children: [
+                                Text(
+                                  '¿Cuánto nos conocemos?',
+                                  textAlign: TextAlign.center,
+                                  style: TextStyle(
+                                    fontFamily: 'Playfair Display',
+                                    fontSize: 26,
+                                    fontWeight: FontWeight.w500,
+                                    height: 1.12,
+                                    letterSpacing: -.5,
+                                    color: PillaraTokens.ink,
+                                  ),
+                                ),
+                                const SizedBox(height: 8),
+                                Text(
+                                  'Responde, adivina y compite con tu pareja.',
+                                  textAlign: TextAlign.center,
+                                  style: type.bodyMedium!.copyWith(
+                                    color: PillaraTokens.muted,
+                                  ),
+                                ),
+                              ],
+                            ),
                           ),
-                        ),
+                          const Spacer(),
+                          ConstrainedBox(
+                            constraints: const BoxConstraints(maxWidth: 340),
+                            child: PillButton(
+                              label: 'Jugar ahora',
+                              icon: Icons.play_arrow_rounded,
+                              primary: true,
+                              glass: true,
+                              reactive: true,
+                              onPressed: onPlay,
+                            ),
+                          ),
+                          const SizedBox(height: 12),
+                          ConstrainedBox(
+                            constraints: const BoxConstraints(maxWidth: 224),
+                            child: PillButton(
+                              label: 'Vincular pareja',
+                              icon: Icons.link_rounded,
+                              onPressed: onLink,
+                            ),
+                          ),
+                        ],
                       ),
                     ),
                   ],
                 ),
               ),
-            );
-          },
+            ),
+          ),
         ),
       ),
     );
