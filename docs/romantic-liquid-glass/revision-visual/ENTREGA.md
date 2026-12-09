@@ -28,6 +28,13 @@ tableros: fondo ambiental con halos rosa/malva más presentes, vidrio de opción
 selección más luminosa, aurora de Inicio más intensa y velo fotográfico más amplio. En las pantallas de
 partida se añadió la categoría bajo el contador de fase. Capturas regeneradas con el mismo entorno.
 
+## Inicio según la referencia del propietario
+
+Se recompuso Inicio para parecerse a la captura de referencia: marca en minúscula inicial mayúscula y
+mayor tamaño, pregunta serif centrada, retrato dominante a sangre, acciones ancladas al pie sobre el
+retrato (CTA principal en vidrio rosa con texto claro y secundario más estrecho) y barra flotante sin
+pastilla de fondo en el destino activo. La foto se conserva; no se añadieron recursos nuevos.
+
 ## Verificación técnica
 
 Ejecutada con Flutter 3.50.1 / Dart 3.14.0 (`/tmp/pillara-romantic-sdk/flutter`).
