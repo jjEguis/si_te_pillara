@@ -21,6 +21,13 @@ Cambios de presentación (sin tocar rutas, catálogo, API, DB ni reglas):
 - **Nueva partida.** Título serif, nota informativa con icono, iconos en tipo/categoría y en los nombres,
   panel de jugadores glass. Se mantienen las selecciones y borradores del flujo.
 
+## Ajuste de brillo y material
+
+Tras la revisión del propietario se elevó la luminosidad del material manteniendo la composición de los
+tableros: fondo ambiental con halos rosa/malva más presentes, vidrio de opción y elevado más claro,
+selección más luminosa, aurora de Inicio más intensa y velo fotográfico más amplio. En las pantallas de
+partida se añadió la categoría bajo el contador de fase. Capturas regeneradas con el mismo entorno.
+
 ## Verificación técnica
 
 Ejecutada con Flutter 3.50.1 / Dart 3.14.0 (`/tmp/pillara-romantic-sdk/flutter`).
