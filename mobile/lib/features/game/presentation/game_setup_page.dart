@@ -211,6 +211,19 @@ class _GameSetupPageState extends State<GameSetupPage> {
     }
   }
 
+  /// La ruleta ya eligió: arranca la partida sin volver a la selección.
+  Future<void> _useLandedCategory(List<_SetupCategory> sectors) async {
+    final selected = sectors
+        .where((sector) => sector.id == _category)
+        .firstOrNull;
+    if (selected == null) return;
+    setState(() {
+      _roulette = false;
+      _error = null;
+    });
+    await _start(selected);
+  }
+
   void _closeRoulette() {
     if (_starting) return;
     setState(() {
@@ -999,12 +1012,10 @@ class _GameSetupPageState extends State<GameSetupPage> {
                     ),
                   SizedBox(height: wheelSpacing),
                   if (_landed case final String title) ...[
-                    const Center(
-                      child: RomanticChromeArtView(
-                        RomanticChromeArt.sparkles,
-                        height: 54,
+                    if (_category case final CategoryId landedId)
+                      Center(
+                        child: CategoryEmblem(category: landedId, size: 54),
                       ),
-                    ),
                     Semantics(
                       liveRegion: true,
                       child: Text(
@@ -1018,7 +1029,7 @@ class _GameSetupPageState extends State<GameSetupPage> {
                       PillButton(
                         label: 'Usar esta categoría',
                         primary: true,
-                        onPressed: _closeRoulette,
+                        onPressed: () => _useLandedCategory(sectors),
                       ),
                     ],
                   ] else
@@ -1462,7 +1473,7 @@ class _CategoryWheelState extends State<_CategoryWheel>
           final diameter = constraints.maxWidth;
           final hubSize = diameter * .245;
           final iconRadius = (diameter / 2 - _WheelPainter.inset) * .65;
-          final iconSize = diameter * .105;
+          final iconSize = diameter * .12;
           return Stack(
             alignment: Alignment.center,
             children: [
@@ -1498,9 +1509,8 @@ class _CategoryWheelState extends State<_CategoryWheel>
                                 _rotation,
                             iconRadius,
                           ),
-                          child: Icon(
-                            _faces[category.id.index].icon,
-                            color: _faces[category.id.index].light,
+                          child: CategoryEmblem(
+                            category: category.id,
                             size: iconSize,
                           ),
                         ),
@@ -1549,37 +1559,13 @@ class _CategoryWheelState extends State<_CategoryWheel>
   );
 }
 
-const _faces = [
-  (
-    icon: PillaraIcons.heartStraight,
-    shade: Color(0xff8d4567),
-    light: Color(0xffffc5dd),
-  ),
-  (
-    icon: PillaraIcons.brain,
-    shade: Color(0xff5f5698),
-    light: Color(0xffeee0ff),
-  ),
-  (
-    icon: PillaraIcons.fire,
-    shade: Color(0xff83427d),
-    light: Color(0xffffc2ef),
-  ),
-  (
-    icon: PillaraIcons.moonStars,
-    shade: Color(0xff815348),
-    light: Color(0xffffd2b3),
-  ),
-  (
-    icon: PillaraIcons.eye,
-    shade: Color(0xffa36950),
-    light: Color(0xffffdac0),
-  ),
-  (
-    icon: PillaraIcons.sparkle,
-    shade: Color(0xff7b4376),
-    light: Color(0xffffc9ed),
-  ),
+const _sectorShades = [
+  Color(0xff8d4567),
+  Color(0xff5f5698),
+  Color(0xff83427d),
+  Color(0xff815348),
+  Color(0xffa36950),
+  Color(0xff7b4376),
 ];
 
 class _WheelPainter extends CustomPainter {
@@ -1601,7 +1587,7 @@ class _WheelPainter extends CustomPainter {
       ..style = PaintingStyle.stroke;
     for (final (index, category) in categories.indexed) {
       final start = -math.pi / 2 + (index - .5) * sweep;
-      final face = _faces[category.id.index];
+      final shade = _sectorShades[category.id.index];
       final wedge = Path()
         ..moveTo(center.dx, center.dy)
         ..arcTo(disk, start, sweep, false)
@@ -1612,8 +1598,8 @@ class _WheelPainter extends CustomPainter {
           ..shader = RadialGradient(
             colors: [
               PillaraTokens.elevated,
-              Color.lerp(face.shade, PillaraTokens.background, .26)!,
-              face.shade,
+              Color.lerp(shade, PillaraTokens.background, .26)!,
+              shade,
             ],
             stops: const [.05, .68, 1],
           ).createShader(disk),

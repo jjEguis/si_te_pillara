@@ -5,20 +5,13 @@ import 'package:material_ui/material_ui.dart';
 import 'package:si_te_pillara/app/theme/pillara_theme.dart';
 import 'package:si_te_pillara/features/catalog/data/asset_catalog_repository.dart';
 import 'package:si_te_pillara/features/catalog/domain/catalog.dart';
+import 'package:si_te_pillara/features/catalog/presentation/category_art.dart';
 import 'package:si_te_pillara/features/game/domain/local_game.dart';
 import 'package:si_te_pillara/features/game/presentation/game_setup_page.dart';
 import 'package:si_te_pillara/features/online/data/online.dart';
 import 'package:si_te_pillara/shared/widgets/pillara_icons.dart';
 
 const _title = 'Categoría confirmada por el servidor';
-const _icons = {
-  CategoryId.history: PillaraIcons.heartStraight,
-  CategoryId.knowledge: PillaraIcons.brain,
-  CategoryId.trick: PillaraIcons.fire,
-  CategoryId.future: PillaraIcons.moonStars,
-  CategoryId.unfiltered: PillaraIcons.eye,
-  CategoryId.connection: PillaraIcons.sparkle,
-};
 
 OnlineGame _game(CategoryId id) => OnlineGame({
   'gameId': 'remote-game',
@@ -99,7 +92,7 @@ Future<void> _open(
 }
 
 void main() {
-  for (final (id, icon) in _icons.entries.map((e) => (e.key, e.value))) {
+  for (final id in CategoryId.values) {
     testWidgets('lands on the sector for the server ID of ${id.name}', (
       tester,
     ) async {
@@ -115,7 +108,11 @@ void main() {
       await tester.pump();
 
       final hub = tester.getCenter(find.byIcon(PillaraIcons.heart));
-      final winner = tester.getCenter(find.byIcon(icon));
+      final winner = tester.getCenter(
+        find.byWidgetPredicate(
+          (widget) => widget is CategoryEmblem && widget.category == id,
+        ),
+      );
       expect(winner.dx, closeTo(hub.dx, .01));
       expect(winner.dy, lessThan(hub.dy));
       expect(find.text(_title), findsOneWidget);
@@ -213,16 +210,6 @@ void main() {
     await tester.ensureVisible(find.text('Usar esta categoría'));
     await tester.pumpAndSettle();
     await tester.tap(find.text('Usar esta categoría'));
-    await tester.pumpAndSettle();
-    expect(find.text('¿Qué quieren descubrir?'), findsOneWidget);
-
-    await tester.ensureVisible(find.text('Continuar'));
-    await tester.tap(find.text('Continuar'));
-    await tester.pumpAndSettle();
-    expect(find.text('Todo listo para jugar.'), findsOneWidget);
-
-    await tester.ensureVisible(find.text('Comenzar'));
-    await tester.tap(find.text('Comenzar'));
     await tester.pumpAndSettle();
     expect(started.single.categoryTitle, landed);
     expect(tester.takeException(), isNull);
