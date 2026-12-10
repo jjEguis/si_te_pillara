@@ -32,6 +32,6 @@ void main() {
     await tester.ensureVisible(play);
     await tester.tap(play);
     await tester.pumpAndSettle();
-    expect(find.text('Nueva partida'), findsOneWidget);
+    expect(find.text('¿Cómo quieren jugar?'), findsOneWidget);
   });
 }

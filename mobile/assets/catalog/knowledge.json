@@ -3,7 +3,8 @@
     {
       "id": "cmc_001",
       "type": "multiple",
-      "prompt": "¿Qué comida rápida prefiero?",
+      "prompt": "¿Qué comida rápida prefieres?",
+      "predictionPrompt": "¿Qué comida rápida prefiere {partnerName}?",
       "options": [
         {
           "id": "1",
@@ -26,7 +27,8 @@
     {
       "id": "cmc_002",
       "type": "multiple",
-      "prompt": "¿Qué sabor de helado elegiría?",
+      "prompt": "¿Qué sabor de helado elegirías?",
+      "predictionPrompt": "¿Qué sabor de helado elegiría {partnerName}?",
       "options": [
         {
           "id": "1",
@@ -49,7 +51,8 @@
     {
       "id": "cmc_003",
       "type": "multiple",
-      "prompt": "¿Qué bebida prefiero?",
+      "prompt": "¿Qué bebida prefieres?",
+      "predictionPrompt": "¿Qué bebida prefiere {partnerName}?",
       "options": [
         {
           "id": "1",
@@ -72,7 +75,8 @@
     {
       "id": "cmc_004",
       "type": "multiple",
-      "prompt": "¿Qué tipo de comida disfruto más?",
+      "prompt": "¿Qué tipo de comida disfrutas más?",
+      "predictionPrompt": "¿Qué tipo de comida disfruta más {partnerName}?",
       "options": [
         {
           "id": "1",
@@ -95,7 +99,8 @@
     {
       "id": "cmc_005",
       "type": "multiple",
-      "prompt": "¿Cómo prefiero los huevos?",
+      "prompt": "¿Cómo prefieres los huevos?",
+      "predictionPrompt": "¿Cómo prefiere los huevos {partnerName}?",
       "options": [
         {
           "id": "1",
@@ -118,7 +123,8 @@
     {
       "id": "cmc_006",
       "type": "multiple",
-      "prompt": "¿Qué elegiría de postre?",
+      "prompt": "¿Qué elegirías de postre?",
+      "predictionPrompt": "¿Qué elegiría de postre {partnerName}?",
       "options": [
         {
           "id": "1",
@@ -141,7 +147,8 @@
     {
       "id": "cmc_007",
       "type": "multiple",
-      "prompt": "¿Qué prefiero desayunar?",
+      "prompt": "¿Qué prefieres desayunar?",
+      "predictionPrompt": "¿Qué prefiere desayunar {partnerName}?",
       "options": [
         {
           "id": "1",
@@ -164,7 +171,8 @@
     {
       "id": "cmc_008",
       "type": "multiple",
-      "prompt": "¿Qué fruta prefiero?",
+      "prompt": "¿Qué fruta prefieres?",
+      "predictionPrompt": "¿Qué fruta prefiere {partnerName}?",
       "options": [
         {
           "id": "1",
@@ -187,7 +195,8 @@
     {
       "id": "cmc_009",
       "type": "multiple",
-      "prompt": "¿Qué salsa elegiría?",
+      "prompt": "¿Qué salsa elegirías?",
+      "predictionPrompt": "¿Qué salsa elegiría {partnerName}?",
       "options": [
         {
           "id": "1",
@@ -210,7 +219,8 @@
     {
       "id": "cmc_010",
       "type": "multiple",
-      "prompt": "¿Qué proteína prefiero comer?",
+      "prompt": "¿Qué proteína prefieres comer?",
+      "predictionPrompt": "¿Qué proteína prefiere comer {partnerName}?",
       "options": [
         {
           "id": "1",
@@ -233,7 +243,8 @@
     {
       "id": "cmc_011",
       "type": "multiple",
-      "prompt": "¿Qué tipo de chocolate prefiero?",
+      "prompt": "¿Qué tipo de chocolate prefieres?",
+      "predictionPrompt": "¿Qué tipo de chocolate prefiere {partnerName}?",
       "options": [
         {
           "id": "1",
@@ -256,7 +267,8 @@
     {
       "id": "cmc_012",
       "type": "multiple",
-      "prompt": "¿Qué comería durante una película?",
+      "prompt": "¿Qué comerías durante una película?",
+      "predictionPrompt": "¿Qué comería {partnerName} durante una película?",
       "options": [
         {
           "id": "1",
@@ -279,19 +291,20 @@
     {
       "id": "cmc_013",
       "type": "multiple",
-      "prompt": "¿Qué nivel de picante prefiero?",
+      "prompt": "¿Qué nivel de picante prefieres?",
+      "predictionPrompt": "¿Qué nivel de picante prefiere {partnerName}?",
       "options": [
         {
           "id": "1",
-          "label": "🍚 Sin ají"
+          "label": "🍚 Nada"
         },
         {
           "id": "2",
-          "label": "🌱 Un toque de ají"
+          "label": "🌱 Suave"
         },
         {
           "id": "3",
-          "label": "🌶️ Picante medio"
+          "label": "🌶️ Medio"
         },
         {
           "id": "4",
@@ -302,7 +315,8 @@
     {
       "id": "cmc_014",
       "type": "multiple",
-      "prompt": "¿Qué bebida caliente elegiría?",
+      "prompt": "¿Qué bebida caliente elegirías?",
+      "predictionPrompt": "¿Qué bebida caliente elegiría {partnerName}?",
       "options": [
         {
           "id": "1",
@@ -310,22 +324,23 @@
         },
         {
           "id": "2",
-          "label": "🍫 Chocolate caliente"
+          "label": "🍫 Chocolate"
         },
         {
           "id": "3",
-          "label": "🫖 Té negro"
+          "label": "🫖 Té"
         },
         {
           "id": "4",
-          "label": "🌿 Aromática de hierbas"
+          "label": "🌿 Aromática"
         }
       ]
     },
     {
       "id": "cmc_015",
       "type": "multiple",
-      "prompt": "¿Qué sabor disfruto más?",
+      "prompt": "¿Qué sabor disfrutas más?",
+      "predictionPrompt": "¿Qué sabor disfruta más {partnerName}?",
       "options": [
         {
           "id": "1",
@@ -348,7 +363,8 @@
     {
       "id": "cmc_016",
       "type": "multiple",
-      "prompt": "¿Qué género musical prefiero?",
+      "prompt": "¿Qué género musical prefieres?",
+      "predictionPrompt": "¿Qué género musical prefiere {partnerName}?",
       "options": [
         {
           "id": "1",
@@ -371,7 +387,8 @@
     {
       "id": "cmc_017",
       "type": "multiple",
-      "prompt": "¿Qué género de películas disfruto más?",
+      "prompt": "¿Qué género de películas disfrutas más?",
+      "predictionPrompt": "¿Qué género de películas disfruta más {partnerName}?",
       "options": [
         {
           "id": "1",
@@ -394,7 +411,8 @@
     {
       "id": "cmc_018",
       "type": "multiple",
-      "prompt": "¿Qué prefiero ver en mi tiempo libre?",
+      "prompt": "¿Qué prefieres ver en tu tiempo libre?",
+      "predictionPrompt": "¿Qué prefiere ver {partnerName} en su tiempo libre?",
       "options": [
         {
           "id": "1",
@@ -417,7 +435,8 @@
     {
       "id": "cmc_019",
       "type": "multiple",
-      "prompt": "¿Qué instrumento me gustaría tocar?",
+      "prompt": "¿Qué instrumento te gustaría tocar?",
+      "predictionPrompt": "¿Qué instrumento le gustaría tocar a {partnerName}?",
       "options": [
         {
           "id": "1",
@@ -440,7 +459,8 @@
     {
       "id": "cmc_020",
       "type": "multiple",
-      "prompt": "¿Qué aplicación de entretenimiento prefiero?",
+      "prompt": "¿Qué aplicación de entretenimiento prefieres?",
+      "predictionPrompt": "¿Qué aplicación de entretenimiento prefiere {partnerName}?",
       "options": [
         {
           "id": "1",
@@ -463,7 +483,8 @@
     {
       "id": "cmc_021",
       "type": "multiple",
-      "prompt": "¿Qué tipo de videojuegos prefiero?",
+      "prompt": "¿Qué tipo de videojuegos prefieres?",
+      "predictionPrompt": "¿Qué tipo de videojuegos prefiere {partnerName}?",
       "options": [
         {
           "id": "1",
@@ -486,30 +507,32 @@
     {
       "id": "cmc_022",
       "type": "multiple",
-      "prompt": "¿Qué tipo de concierto disfrutaría más?",
+      "prompt": "¿Qué tipo de concierto disfrutarías más?",
+      "predictionPrompt": "¿Qué tipo de concierto disfrutaría más {partnerName}?",
       "options": [
         {
           "id": "1",
-          "label": "🎸 Un acústico en un teatro"
+          "label": "🎸 Acústico"
         },
         {
           "id": "2",
-          "label": "🎪 Un festival con varias bandas"
+          "label": "🎪 Festival"
         },
         {
           "id": "3",
-          "label": "🏟️ Un show en un estadio"
+          "label": "🏟️ Estadio"
         },
         {
           "id": "4",
-          "label": "🍻 Música en vivo en un bar"
+          "label": "🍻 Íntimo"
         }
       ]
     },
     {
       "id": "cmc_023",
       "type": "multiple",
-      "prompt": "¿Qué música pondría para relajarme?",
+      "prompt": "¿Qué música pondrías para relajarte?",
+      "predictionPrompt": "¿Qué música pondría {partnerName} para relajarse?",
       "options": [
         {
           "id": "1",
@@ -532,11 +555,12 @@
     {
       "id": "cmc_024",
       "type": "multiple",
-      "prompt": "¿Qué tipo de contenido me hace reír más?",
+      "prompt": "¿Qué tipo de contenido te hace reír más?",
+      "predictionPrompt": "¿Qué tipo de contenido hace reír más a {partnerName}?",
       "options": [
         {
           "id": "1",
-          "label": "😏 Chistes de doble sentido"
+          "label": "😏 Memes"
         },
         {
           "id": "2",
@@ -555,7 +579,8 @@
     {
       "id": "cmc_025",
       "type": "multiple",
-      "prompt": "¿Qué prefiero hacer durante un viaje largo?",
+      "prompt": "¿Qué prefieres hacer durante un viaje largo?",
+      "predictionPrompt": "¿Qué prefiere hacer {partnerName} durante un viaje largo?",
       "options": [
         {
           "id": "1",
@@ -578,7 +603,8 @@
     {
       "id": "cmc_026",
       "type": "multiple",
-      "prompt": "¿Qué color prefiero para vestir?",
+      "prompt": "¿Qué color prefieres para vestir?",
+      "predictionPrompt": "¿Qué color prefiere {partnerName} para vestir?",
       "options": [
         {
           "id": "1",
@@ -601,7 +627,8 @@
     {
       "id": "cmc_027",
       "type": "multiple",
-      "prompt": "¿Qué estilo de ropa prefiero?",
+      "prompt": "¿Qué estilo de ropa prefieres?",
+      "predictionPrompt": "¿Qué estilo de ropa prefiere {partnerName}?",
       "options": [
         {
           "id": "1",
@@ -617,14 +644,15 @@
         },
         {
           "id": "4",
-          "label": "🧥 Ropa ancha de estilo urbano"
+          "label": "🧥 Oversize"
         }
       ]
     },
     {
       "id": "cmc_028",
       "type": "multiple",
-      "prompt": "¿Qué tipo de calzado prefiero?",
+      "prompt": "¿Qué tipo de calzado prefieres?",
+      "predictionPrompt": "¿Qué tipo de calzado prefiere {partnerName}?",
       "options": [
         {
           "id": "1",
@@ -647,7 +675,8 @@
     {
       "id": "cmc_029",
       "type": "multiple",
-      "prompt": "¿Qué aroma prefiero?",
+      "prompt": "¿Qué aroma prefieres?",
+      "predictionPrompt": "¿Qué aroma prefiere {partnerName}?",
       "options": [
         {
           "id": "1",
@@ -670,7 +699,8 @@
     {
       "id": "cmc_030",
       "type": "multiple",
-      "prompt": "¿Qué accesorio elegiría?",
+      "prompt": "¿Qué accesorio elegirías?",
+      "predictionPrompt": "¿Qué accesorio elegiría {partnerName}?",
       "options": [
         {
           "id": "1",
@@ -693,7 +723,8 @@
     {
       "id": "cmc_031",
       "type": "multiple",
-      "prompt": "¿Qué tipo de decoración prefiero?",
+      "prompt": "¿Qué tipo de decoración prefieres?",
+      "predictionPrompt": "¿Qué tipo de decoración prefiere {partnerName}?",
       "options": [
         {
           "id": "1",
@@ -701,7 +732,7 @@
         },
         {
           "id": "2",
-          "label": "🧱 Industrial"
+          "label": "🧱 Moderna"
         },
         {
           "id": "3",
@@ -716,7 +747,8 @@
     {
       "id": "cmc_032",
       "type": "multiple",
-      "prompt": "¿Qué mascota tendría?",
+      "prompt": "¿Qué mascota tendrías?",
+      "predictionPrompt": "¿Qué mascota tendría {partnerName}?",
       "options": [
         {
           "id": "1",
@@ -732,22 +764,23 @@
         },
         {
           "id": "4",
-          "label": "🏠 Prefiero vivir sin mascotas"
+          "label": "🏠 Ninguna"
         }
       ]
     },
     {
       "id": "cmc_033",
       "type": "multiple",
-      "prompt": "¿Qué tipo de fotografías prefiero?",
+      "prompt": "¿Qué tipo de fotografías prefieres?",
+      "predictionPrompt": "¿Qué tipo de fotografías prefiere {partnerName}?",
       "options": [
         {
           "id": "1",
-          "label": "📸 Fotos espontáneas"
+          "label": "📸 Espontáneas"
         },
         {
           "id": "2",
-          "label": "🖼️ Retratos de estudio"
+          "label": "🖼️ Posadas"
         },
         {
           "id": "3",
@@ -762,7 +795,8 @@
     {
       "id": "cmc_034",
       "type": "multiple",
-      "prompt": "¿Qué tipo de regalo me gustaría recibir?",
+      "prompt": "¿Qué tipo de regalo te gustaría recibir?",
+      "predictionPrompt": "¿Qué tipo de regalo le gustaría recibir a {partnerName}?",
       "options": [
         {
           "id": "1",
@@ -785,7 +819,8 @@
     {
       "id": "cmc_035",
       "type": "multiple",
-      "prompt": "¿Qué iluminación prefiero en mi habitación?",
+      "prompt": "¿Qué iluminación prefieres en tu habitación?",
+      "predictionPrompt": "¿Qué iluminación prefiere {partnerName} en su habitación?",
       "options": [
         {
           "id": "1",
@@ -808,7 +843,8 @@
     {
       "id": "cmc_036",
       "type": "multiple",
-      "prompt": "¿Qué plan elegiría un viernes por la noche?",
+      "prompt": "¿Qué plan elegirías un viernes por la noche?",
+      "predictionPrompt": "¿Qué plan elegiría {partnerName} un viernes por la noche?",
       "options": [
         {
           "id": "1",
@@ -824,14 +860,15 @@
         },
         {
           "id": "4",
-          "label": "🛋️ Quedarme en casa"
+          "label": "🛋️ Quedarse en casa"
         }
       ]
     },
     {
       "id": "cmc_037",
       "type": "multiple",
-      "prompt": "¿Dónde preferiría pasar mis vacaciones?",
+      "prompt": "¿Dónde preferirías pasar tus vacaciones?",
+      "predictionPrompt": "¿Dónde preferiría pasar sus vacaciones {partnerName}?",
       "options": [
         {
           "id": "1",
@@ -854,7 +891,8 @@
     {
       "id": "cmc_038",
       "type": "multiple",
-      "prompt": "¿Qué actividad prefiero al aire libre?",
+      "prompt": "¿Qué actividad prefieres al aire libre?",
+      "predictionPrompt": "¿Qué actividad prefiere {partnerName} al aire libre?",
       "options": [
         {
           "id": "1",
@@ -877,7 +915,8 @@
     {
       "id": "cmc_039",
       "type": "multiple",
-      "prompt": "¿Qué deporte disfruto más?",
+      "prompt": "¿Qué deporte disfrutas más?",
+      "predictionPrompt": "¿Qué deporte disfruta más {partnerName}?",
       "options": [
         {
           "id": "1",
@@ -900,7 +939,8 @@
     {
       "id": "cmc_040",
       "type": "multiple",
-      "prompt": "¿Qué habilidad me gustaría aprender?",
+      "prompt": "¿Qué habilidad te gustaría aprender?",
+      "predictionPrompt": "¿Qué habilidad le gustaría aprender a {partnerName}?",
       "options": [
         {
           "id": "1",
@@ -923,7 +963,8 @@
     {
       "id": "cmc_041",
       "type": "multiple",
-      "prompt": "¿En qué preferiría gastar dinero?",
+      "prompt": "¿En qué preferirías gastar dinero?",
+      "predictionPrompt": "¿En qué preferiría gastar dinero {partnerName}?",
       "options": [
         {
           "id": "1",
@@ -946,7 +987,8 @@
     {
       "id": "cmc_042",
       "type": "multiple",
-      "prompt": "¿Qué plan de cumpleaños preferiría?",
+      "prompt": "¿Qué plan de cumpleaños preferirías?",
+      "predictionPrompt": "¿Qué plan de cumpleaños preferiría {partnerName}?",
       "options": [
         {
           "id": "1",
@@ -962,14 +1004,15 @@
         },
         {
           "id": "4",
-          "label": "🎲 Tarde de juegos en casa"
+          "label": "🎲 Plan tranquilo"
         }
       ]
     },
     {
       "id": "cmc_043",
       "type": "multiple",
-      "prompt": "¿Qué actividad elegiría en un parque de diversiones?",
+      "prompt": "¿Qué actividad elegirías en un parque de diversiones?",
+      "predictionPrompt": "¿Qué actividad elegiría {partnerName} en un parque de diversiones?",
       "options": [
         {
           "id": "1",
@@ -992,7 +1035,8 @@
     {
       "id": "cmc_044",
       "type": "multiple",
-      "prompt": "¿Qué tipo de viaje prefiero?",
+      "prompt": "¿Qué tipo de viaje prefieres?",
+      "predictionPrompt": "¿Qué tipo de viaje prefiere {partnerName}?",
       "options": [
         {
           "id": "1",
@@ -1015,7 +1059,8 @@
     {
       "id": "cmc_045",
       "type": "multiple",
-      "prompt": "¿Qué haría en una tarde lluviosa?",
+      "prompt": "¿Qué harías en una tarde lluviosa?",
+      "predictionPrompt": "¿Qué haría {partnerName} en una tarde lluviosa?",
       "options": [
         {
           "id": "1",
@@ -1031,14 +1076,15 @@
         },
         {
           "id": "4",
-          "label": "🧩 Armar un rompecabezas"
+          "label": "🧩 Jugar"
         }
       ]
     },
     {
       "id": "cmc_046",
       "type": "multiple",
-      "prompt": "¿Qué lugar elegiría para una cita?",
+      "prompt": "¿Qué lugar elegirías para una cita?",
+      "predictionPrompt": "¿Qué lugar elegiría {partnerName} para una cita?",
       "options": [
         {
           "id": "1",
@@ -1061,7 +1107,8 @@
     {
       "id": "cmc_047",
       "type": "multiple",
-      "prompt": "¿Qué experiencia me gustaría vivir?",
+      "prompt": "¿Qué experiencia te gustaría vivir?",
+      "predictionPrompt": "¿Qué experiencia le gustaría vivir a {partnerName}?",
       "options": [
         {
           "id": "1",
@@ -1084,7 +1131,8 @@
     {
       "id": "cmc_048",
       "type": "multiple",
-      "prompt": "¿Qué haría con un día completamente libre?",
+      "prompt": "¿Qué harías con un día completamente libre?",
+      "predictionPrompt": "¿Qué haría {partnerName} con un día completamente libre?",
       "options": [
         {
           "id": "1",
@@ -1096,7 +1144,7 @@
         },
         {
           "id": "3",
-          "label": "🎨 Dedicarle tiempo a mi pasatiempo"
+          "label": "🎨 Practicar un hobby"
         },
         {
           "id": "4",
@@ -1107,7 +1155,8 @@
     {
       "id": "cmc_049",
       "type": "multiple",
-      "prompt": "¿Qué tipo de alojamiento prefiero?",
+      "prompt": "¿Qué tipo de alojamiento prefieres?",
+      "predictionPrompt": "¿Qué tipo de alojamiento prefiere {partnerName}?",
       "options": [
         {
           "id": "1",
@@ -1123,14 +1172,15 @@
         },
         {
           "id": "4",
-          "label": "⛺ Carpa"
+          "label": "⛺ Camping"
         }
       ]
     },
     {
       "id": "cmc_050",
       "type": "multiple",
-      "prompt": "¿Qué actividad elegiría para aprender algo nuevo?",
+      "prompt": "¿Qué actividad elegirías para aprender algo nuevo?",
+      "predictionPrompt": "¿Qué actividad elegiría {partnerName} para aprender algo nuevo?",
       "options": [
         {
           "id": "1",
@@ -1142,18 +1192,19 @@
         },
         {
           "id": "3",
-          "label": "📷 Taller de fotografía"
+          "label": "📷 Fotografía"
         },
         {
           "id": "4",
-          "label": "🗣️ Clases de idiomas"
+          "label": "🗣️ Idiomas"
         }
       ]
     },
     {
       "id": "cmc_051",
       "type": "multiple",
-      "prompt": "¿Qué hago primero al despertar?",
+      "prompt": "¿Qué haces primero al despertar?",
+      "predictionPrompt": "¿Qué hace primero {partnerName} al despertar?",
       "options": [
         {
           "id": "1",
@@ -1176,7 +1227,8 @@
     {
       "id": "cmc_052",
       "type": "multiple",
-      "prompt": "¿Qué momento del día disfruto más?",
+      "prompt": "¿Qué momento del día disfrutas más?",
+      "predictionPrompt": "¿Qué momento del día disfruta más {partnerName}?",
       "options": [
         {
           "id": "1",
@@ -1199,7 +1251,8 @@
     {
       "id": "cmc_053",
       "type": "multiple",
-      "prompt": "¿Qué suelo olvidar con más frecuencia?",
+      "prompt": "¿Qué sueles olvidar con más frecuencia?",
+      "predictionPrompt": "¿Qué suele olvidar {partnerName} con más frecuencia?",
       "options": [
         {
           "id": "1",
@@ -1222,7 +1275,8 @@
     {
       "id": "cmc_054",
       "type": "multiple",
-      "prompt": "¿Qué tarea doméstica me gusta menos?",
+      "prompt": "¿Qué tarea doméstica te gusta menos?",
+      "predictionPrompt": "¿Qué tarea doméstica le gusta menos a {partnerName}?",
       "options": [
         {
           "id": "1",
@@ -1245,7 +1299,8 @@
     {
       "id": "cmc_055",
       "type": "multiple",
-      "prompt": "¿Qué hago cuando estoy aburrido?",
+      "prompt": "¿Qué haces cuando estás aburrido/a?",
+      "predictionPrompt": "¿Qué hace {partnerName} cuando está aburrido/a?",
       "options": [
         {
           "id": "1",
@@ -1253,7 +1308,7 @@
         },
         {
           "id": "2",
-          "label": "🍪 Buscar algo para picar"
+          "label": "🍪 Comer"
         },
         {
           "id": "3",
@@ -1261,14 +1316,15 @@
         },
         {
           "id": "4",
-          "label": "📺 Poner una serie"
+          "label": "📺 Buscar algo que ver"
         }
       ]
     },
     {
       "id": "cmc_056",
       "type": "multiple",
-      "prompt": "¿Qué me molesta más?",
+      "prompt": "¿Qué te molesta más?",
+      "predictionPrompt": "¿Qué le molesta más a {partnerName}?",
       "options": [
         {
           "id": "1",
@@ -1291,11 +1347,12 @@
     {
       "id": "cmc_057",
       "type": "multiple",
-      "prompt": "¿Qué clima disfruto más?",
+      "prompt": "¿Qué clima disfrutas más?",
+      "predictionPrompt": "¿Qué clima disfruta más {partnerName}?",
       "options": [
         {
           "id": "1",
-          "label": "☀️ Soleado y cálido"
+          "label": "☀️ Soleado"
         },
         {
           "id": "2",
@@ -1303,22 +1360,23 @@
         },
         {
           "id": "3",
-          "label": "☁️ Nublado y fresco"
+          "label": "☁️ Nublado"
         },
         {
           "id": "4",
-          "label": "🥶 Frío y despejado"
+          "label": "🥶 Frío"
         }
       ]
     },
     {
       "id": "cmc_058",
       "type": "multiple",
-      "prompt": "¿Cómo prefiero comunicarme?",
+      "prompt": "¿Cómo prefieres comunicarte?",
+      "predictionPrompt": "¿Cómo prefiere comunicarse {partnerName}?",
       "options": [
         {
           "id": "1",
-          "label": "💬 Mensajes de texto"
+          "label": "💬 Mensajes"
         },
         {
           "id": "2",
@@ -1337,7 +1395,8 @@
     {
       "id": "cmc_059",
       "type": "multiple",
-      "prompt": "¿Cuánto suelo tardar en arreglarme?",
+      "prompt": "¿Cuánto sueles tardar en arreglarte?",
+      "predictionPrompt": "¿Cuánto suele tardar {partnerName} en arreglarse?",
       "options": [
         {
           "id": "1",
@@ -1345,11 +1404,11 @@
         },
         {
           "id": "2",
-          "label": "⏱️ De 15 a menos de 30 min"
+          "label": "⏱️ 15-30 min"
         },
         {
           "id": "3",
-          "label": "🕒 De 30 min a una hora"
+          "label": "🕒 30-60 min"
         },
         {
           "id": "4",
@@ -1360,7 +1419,8 @@
     {
       "id": "cmc_060",
       "type": "multiple",
-      "prompt": "¿Qué hago normalmente antes de dormir?",
+      "prompt": "¿Qué haces normalmente antes de dormir?",
+      "predictionPrompt": "¿Qué hace normalmente {partnerName} antes de dormir?",
       "options": [
         {
           "id": "1",

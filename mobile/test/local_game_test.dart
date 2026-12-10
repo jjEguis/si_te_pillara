@@ -25,7 +25,7 @@ void main() {
 
   test('the official catalog supports ten multiple-choice rounds', () async {
     final repo = AssetCatalogRepository();
-    const counts = [19, 60, 32, 60, 18, 15];
+    const counts = [19, 60, 32, 60, 18, 50];
     final categories = await repo.loadCategories();
     expect(categories.map((category) => category.id), CategoryId.values);
     for (final (index, category) in categories.indexed) {

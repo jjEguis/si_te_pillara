@@ -3,72 +3,72 @@
     {
       "id": "sf_001",
       "type": "multiple",
-      "prompt": "Si pudiéramos escaparnos una noche, ¿adónde me llevarías y qué haríamos?",
+      "prompt": "Si pudieran escaparse una noche, ¿adónde llevarías a {partnerName} y qué harían?",
       "predictionPrompt": "Si pudieran escaparse una noche, ¿adónde te llevaría {partnerName} y qué harían?",
       "options": [
         {
           "id": "1",
-          "label": "🌊 Besarnos en la playa hasta que amanezca"
+          "label": "🌊 Playa y paseo nocturno"
         },
         {
           "id": "2",
-          "label": "🔥 Quitarnos la ropa junto a la chimenea de una cabaña"
+          "label": "🔥 Cabaña y cena"
         },
         {
           "id": "3",
-          "label": "🛎️ Pedir desayuno al cuarto tras una noche de hotel"
+          "label": "🛎️ Hotel y noche íntima"
         },
         {
           "id": "4",
-          "label": "🚗 Alquilar una casa con jacuzzi donde nos coja la noche"
+          "label": "🚗 Viaje improvisado"
         }
       ]
     },
     {
       "id": "sf_002",
       "type": "multiple",
-      "prompt": "¿Dónde te gustaría que fuera nuestra primera vez?",
+      "prompt": "¿Dónde te gustaría que fuera su primera vez con {partnerName}?",
       "predictionPrompt": "¿Dónde le gustaría a {partnerName} que fuera su primera vez contigo?",
       "options": [
         {
           "id": "1",
-          "label": "🛏️ En mi cama, con tiempo para descubrirnos"
+          "label": "🛏️ En casa"
         },
         {
           "id": "2",
-          "label": "🛎️ En un hotel, con toda la noche por delante"
+          "label": "🛎️ En un hotel"
         },
         {
           "id": "3",
-          "label": "🪵 En una cabaña, entre cobijas y con la chimenea prendida"
+          "label": "🪵 En una cabaña"
         },
         {
           "id": "4",
-          "label": "🫧 En un apartamento con jacuzzi, para empezar en el agua"
+          "label": "🫧 En otro lugar privado"
         }
       ]
     },
     {
       "id": "sf_003",
       "type": "multiple",
-      "prompt": "¿Qué parte de mi cuerpo te excita más?",
+      "prompt": "¿Qué parte del cuerpo de {partnerName} te excita más?",
       "predictionPrompt": "¿Qué parte de tu cuerpo excita más a {partnerName}?",
       "options": [
         {
           "id": "1",
-          "label": "💋 Los labios cuando me besas despacio"
+          "label": "💋 Labios"
         },
         {
           "id": "2",
-          "label": "🫦 El cuello cuando lo dejas al descubierto"
+          "label": "🖐️ Espalda"
         },
         {
           "id": "3",
-          "label": "🍑 Las caderas cuando te acercas a mí"
+          "label": "🍑 Piernas"
         },
         {
           "id": "4",
-          "label": "🖐️ Las manos cuando me recorres la espalda"
+          "label": "🫦 Otra parte"
         }
       ]
     },
@@ -80,39 +80,39 @@
       "options": [
         {
           "id": "1",
-          "label": "🕯️ Con aceite tibio y besos en la espalda"
+          "label": "🕯️ Con aceite"
         },
         {
           "id": "2",
-          "label": "🪶 Con una pluma para tentarnos sin tocar demasiado"
+          "label": "🎶 Con música"
         },
         {
           "id": "3",
-          "label": "🔥 Con las manos firmes y cambiando de turno"
+          "label": "🔥 Con luz tenue"
         },
         {
           "id": "4",
-          "label": "🎶 Con música lenta y caricias por debajo de la sábana"
+          "label": "🪶 Espontáneo"
         }
       ]
     },
     {
       "id": "sf_005",
       "type": "multiple",
-      "prompt": "¿En qué parte de la casa te gustaría hacerlo?",
+      "prompt": "¿En qué parte de la casa te gustaría hacerlo con {partnerName}?",
       "predictionPrompt": "¿En qué parte de la casa le gustaría hacerlo a {partnerName}?",
       "options": [
         {
           "id": "1",
-          "label": "🛏️ En la cama, con espacio para cambiar de posición"
+          "label": "🛏️ Habitación"
         },
         {
           "id": "2",
-          "label": "🛋️ En el sofá, a mitad de una película"
+          "label": "🛋️ Sala"
         },
         {
           "id": "3",
-          "label": "🚿 En la ducha, con el agua tibia"
+          "label": "🚿 Baño"
         },
         {
           "id": "4",
@@ -123,16 +123,16 @@
     {
       "id": "sf_006",
       "type": "multiple",
-      "prompt": "¿Te has masturbado pensando en mí?",
+      "prompt": "¿Te has masturbado pensando en {partnerName}?",
       "predictionPrompt": "¿Se ha masturbado {partnerName} pensando en ti?",
       "options": [
         {
           "id": "1",
-          "label": "🔥 Varias veces imaginando cómo nos quitamos la ropa"
+          "label": "🔥 Sí, varias veces"
         },
         {
           "id": "2",
-          "label": "🌙 Una noche recordando la última vez que estuvimos juntos"
+          "label": "🌙 Sí, una vez"
         },
         {
           "id": "3",
@@ -147,20 +147,20 @@
     {
       "id": "sf_007",
       "type": "multiple",
-      "prompt": "¿Qué juguetes sexuales utilizarías conmigo?",
+      "prompt": "¿Qué juguetes sexuales utilizarías con {partnerName}?",
       "predictionPrompt": "¿Qué juguetes sexuales utilizaría {partnerName} contigo?",
       "options": [
         {
           "id": "1",
-          "label": "🎛️ Un vibrador con mando para turnarnos el control"
+          "label": "🎛️ Vibrador"
         },
         {
           "id": "2",
-          "label": "🪶 Una pluma para recorrer la piel con los ojos vendados"
+          "label": "🪶 Otro accesorio"
         },
         {
           "id": "3",
-          "label": "🔔 Un anillo vibrador para usarlo juntos"
+          "label": "🔔 Ninguno"
         },
         {
           "id": "4",
@@ -171,7 +171,7 @@
     {
       "id": "sf_008",
       "type": "multiple",
-      "prompt": "¿Dejarías que te metiera un dedo por el ano?",
+      "prompt": "¿Dejarías que {partnerName} te metiera un dedo por el ano?",
       "predictionPrompt": "¿Dejaría {partnerName} que le metieras un dedo por el ano?",
       "options": [
         {
@@ -195,20 +195,20 @@
     {
       "id": "sf_009",
       "type": "multiple",
-      "prompt": "¿Qué te gustaría que te echara en tus partes íntimas?",
+      "prompt": "¿Qué te gustaría que {partnerName} te echara en tus partes íntimas?",
       "predictionPrompt": "¿Qué le gustaría a {partnerName} que le echaras en sus partes íntimas?",
       "options": [
         {
           "id": "1",
-          "label": "💧 Lubricante a base de agua para que tus dedos se deslicen"
+          "label": "💧 Lubricante adecuado"
         },
         {
           "id": "2",
-          "label": "🍒 Lubricante comestible para que sigas con la lengua"
+          "label": "🍒 Nada"
         },
         {
           "id": "3",
-          "label": "🔥 Gel íntimo de efecto cálido para cambiar la sensación"
+          "label": "🔥 Depende del producto"
         },
         {
           "id": "4",
@@ -224,74 +224,74 @@
       "options": [
         {
           "id": "1",
-          "label": "👀 Cara a cara, para mirarnos mientras cogemos ritmo"
+          "label": "👀 Una clásica"
         },
         {
           "id": "2",
-          "label": "🔥 De espaldas, con tus manos en mis caderas"
+          "label": "🥄 Una de lado"
         },
         {
           "id": "3",
-          "label": "🐎 Encima de ti, para decidir la profundidad y el ritmo"
+          "label": "🐎 Otra posición"
         },
         {
           "id": "4",
-          "label": "🥄 De lado, pegados y con las manos libres para tocarnos"
+          "label": "🔥 No tengo favorita"
         }
       ]
     },
     {
       "id": "sf_011",
       "type": "multiple",
-      "prompt": "¿Qué te gustaría que hiciera si entraras desnudo/a a la habitación?",
+      "prompt": "¿Qué te gustaría que hiciera {partnerName} si entrara desnudo/a a la habitación?",
       "predictionPrompt": "¿Qué le gustaría a {partnerName} que hicieras si entrara desnudo/a a la habitación?",
       "options": [
         {
           "id": "1",
-          "label": "💋 Que me beses contra la puerta"
+          "label": "💋 Darle un beso"
         },
         {
           "id": "2",
-          "label": "🫦 Que empieces por el cuello y bajes despacio"
+          "label": "🫦 Abrazarle"
         },
         {
           "id": "3",
-          "label": "😏 Que me digas bajito qué parte de mí te provoca más"
+          "label": "😏 Hacerle un cumplido"
         },
         {
           "id": "4",
-          "label": "🖐️ Que me ofrezcas la mano para llevarte a la cama"
+          "label": "🖐️ Dejar que tome la iniciativa"
         }
       ]
     },
     {
       "id": "sf_012",
       "type": "multiple",
-      "prompt": "¿Cómo te gustaría que te tratara en la cama?",
+      "prompt": "¿Cómo te gustaría que {partnerName} te tratara en la cama?",
       "predictionPrompt": "¿Cómo le gustaría a {partnerName} que le trataras en la cama?",
       "options": [
         {
           "id": "1",
-          "label": "💕 Con caricias lentas y besos largos"
+          "label": "💕 Con ternura"
         },
         {
           "id": "2",
-          "label": "🔥 Con fuerza y con una señal acordada para parar"
+          "label": "🔥 Con pasión"
         },
         {
           "id": "3",
-          "label": "😏 Con palabras sucias al oído"
+          "label": "😏 Con espontaneidad"
         },
         {
           "id": "4",
-          "label": "🎭 Jugando a que nos acabamos de conocer"
+          "label": "🎭 Depende del momento"
         }
       ]
     },
     {
       "id": "sf_013",
       "type": "multiple",
-      "prompt": "¿Dejarías que me viniera dentro de ti?",
+      "prompt": "¿Dejarías que {partnerName} se viniera dentro de ti?",
       "predictionPrompt": "¿Dejaría {partnerName} que te vinieras dentro de su cuerpo?",
       "options": [
         {
@@ -304,7 +304,7 @@
         },
         {
           "id": "3",
-          "label": "💋 En tu mano, mientras me sigues besando"
+          "label": "💋 Depende de la protección y el acuerdo"
         },
         {
           "id": "4",
@@ -315,20 +315,20 @@
     {
       "id": "sf_014",
       "type": "multiple",
-      "prompt": "¿En qué parte de tu cuerpo dejarías que terminara?",
+      "prompt": "¿En qué parte de tu cuerpo dejarías que terminara {partnerName}?",
       "predictionPrompt": "¿En qué parte de su cuerpo dejaría {partnerName} que terminaras?",
       "options": [
         {
           "id": "1",
-          "label": "🔥 En el abdomen, para verte terminar"
+          "label": "🔥 En una zona acordada"
         },
         {
           "id": "2",
-          "label": "🍑 En las nalgas, mientras me agarras de las caderas"
+          "label": "🍑 Depende del momento"
         },
         {
           "id": "3",
-          "label": "🫦 En el pecho, después de besarnos"
+          "label": "🫦 En ninguna"
         },
         {
           "id": "4",
@@ -339,20 +339,20 @@
     {
       "id": "sf_015",
       "type": "multiple",
-      "prompt": "¿Qué posición extraña intentarías conmigo?",
+      "prompt": "¿Qué posición extraña intentarías con {partnerName}?",
       "predictionPrompt": "¿Qué posición extraña intentaría {partnerName} contigo?",
       "options": [
         {
           "id": "1",
-          "label": "🪑 A horcajadas sobre ti, sentados en una silla firme"
+          "label": "🪑 Una que no hayamos probado"
         },
         {
           "id": "2",
-          "label": "🥄 De lado, con una pierna levantada y tocándonos"
+          "label": "🥄 Una que elijamos juntos"
         },
         {
           "id": "3",
-          "label": "🛏️ En el borde de la cama, mientras tú estás de pie"
+          "label": "🛏️ Ninguna"
         },
         {
           "id": "4",
@@ -363,44 +363,44 @@
     {
       "id": "sf_016",
       "type": "multiple",
-      "prompt": "¿De qué te gustaría que me disfrazara al momento de tener intimidad?",
+      "prompt": "¿De qué te gustaría que se disfrazara {partnerName} al momento de tener intimidad?",
       "predictionPrompt": "¿De qué le gustaría a {partnerName} que te disfrazaras al momento de tener intimidad?",
       "options": [
         {
           "id": "1",
-          "label": "🕶️ De espía, para que me interrogues al oído"
+          "label": "🕶️ Personaje de película"
         },
         {
           "id": "2",
-          "label": "🧛 De vampiro, para que me muerdas el cuello"
+          "label": "🧛 Profesión ficticia"
         },
         {
           "id": "3",
-          "label": "🎸 De estrella de rock, para desvestirnos al ritmo de una canción"
+          "label": "🎸 Personaje de fantasía"
         },
         {
           "id": "4",
-          "label": "🎭 Con una máscara, para coquetear como si fuéramos extraños"
+          "label": "🎭 Ningún disfraz"
         }
       ]
     },
     {
       "id": "sf_017",
       "type": "multiple",
-      "prompt": "¿Te tatuarías algo relacionado conmigo?",
+      "prompt": "¿Te tatuarías algo relacionado con {partnerName}?",
       "predictionPrompt": "¿Se tatuaría {partnerName} algo relacionado contigo?",
       "options": [
         {
           "id": "1",
-          "label": "🖋️ Un símbolo secreto en una zona que solo tú veas"
+          "label": "🖋️ Sí, un símbolo"
         },
         {
           "id": "2",
-          "label": "🗓️ La fecha de una noche que nos marcó"
+          "label": "🗓️ Sí, una fecha"
         },
         {
           "id": "3",
-          "label": "🧩 Un dibujo que se complete con el tuyo"
+          "label": "🧩 Quizá más adelante"
         },
         {
           "id": "4",
@@ -411,7 +411,7 @@
     {
       "id": "sf_018",
       "type": "multiple",
-      "prompt": "¿Has imaginado que estás con otra persona mientras estás conmigo?",
+      "prompt": "¿Has imaginado que estás con otra persona mientras estás con {partnerName}?",
       "predictionPrompt": "¿Ha imaginado {partnerName} estar con otra persona mientras está contigo?",
       "options": [
         {
@@ -424,7 +424,7 @@
         },
         {
           "id": "3",
-          "label": "💭 Me he imaginado que alguien nos mira, con los dos juntos"
+          "label": "💭 No lo recuerdo"
         },
         {
           "id": "4",

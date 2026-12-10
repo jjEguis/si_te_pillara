@@ -3,11 +3,12 @@
     {
       "id": "connection-multiple-01",
       "type": "multiple",
-      "prompt": "¿Qué gesto valoras más en un día difícil?",
+      "prompt": "¿Qué gesto valoras más de {partnerName} en un día difícil?",
+      "predictionPrompt": "¿Qué gesto valora más {partnerName} en un día difícil?",
       "options": [
         {
           "id": "1",
-          "label": "💌 Un mensaje que me haga sentir pensado/a"
+          "label": "💌 Un mensaje que demuestre atención"
         },
         {
           "id": "2",
@@ -15,18 +16,19 @@
         },
         {
           "id": "3",
-          "label": "🛋️ Que se quede conmigo un rato"
+          "label": "🛋️ Que le acompañe en silencio un rato"
         },
         {
           "id": "4",
-          "label": "🍲 Que me prepare algo de comer"
+          "label": "🍲 Que le prepare algo de comer"
         }
       ]
     },
     {
       "id": "connection-multiple-02",
       "type": "multiple",
-      "prompt": "¿Con qué opción te quedas si hablamos de una buena noticia?",
+      "prompt": "¿Cómo prefieres compartir una buena noticia con {partnerName}?",
+      "predictionPrompt": "¿Cómo prefiere {partnerName} compartir una buena noticia contigo?",
       "options": [
         {
           "id": "1",
@@ -49,7 +51,8 @@
     {
       "id": "connection-multiple-03",
       "type": "multiple",
-      "prompt": "¿Con qué opción te quedas si hablamos de una visita a alguien querido?",
+      "prompt": "¿Qué plan prefieres si van a visitar juntos a alguien querido?",
+      "predictionPrompt": "¿Qué plan prefiere {partnerName} si van a visitar juntos a alguien querido?",
       "options": [
         {
           "id": "1",
@@ -72,11 +75,12 @@
     {
       "id": "connection-multiple-04",
       "type": "multiple",
-      "prompt": "¿Con qué opción te quedas si hablamos de una tarde de conexión?",
+      "prompt": "¿Cómo prefieres pasar una tarde de conexión con {partnerName}?",
+      "predictionPrompt": "¿Cómo prefiere {partnerName} pasar una tarde de conexión contigo?",
       "options": [
         {
           "id": "1",
-          "label": "💬 Conversar de algo que nos importe"
+          "label": "💬 Conversar de algo profundo"
         },
         {
           "id": "2",
@@ -84,22 +88,23 @@
         },
         {
           "id": "3",
-          "label": "🎧 Compartir nuestras canciones favoritas"
+          "label": "🎧 Compartir canciones favoritas"
         },
         {
           "id": "4",
-          "label": "🚲 Salir a recorrer el barrio en bici"
+          "label": "🚲 Salir a recorrer el barrio"
         }
       ]
     },
     {
       "id": "connection-multiple-05",
       "type": "multiple",
-      "prompt": "¿Con qué opción te quedas si hablamos de un día importante?",
+      "prompt": "¿Qué apoyo valoras más de {partnerName} en un día importante?",
+      "predictionPrompt": "¿Qué apoyo valora más {partnerName} en un día importante?",
       "options": [
         {
           "id": "1",
-          "label": "🤝 Ir acompañado/a"
+          "label": "🤝 Ir en compañía"
         },
         {
           "id": "2",
@@ -111,41 +116,43 @@
         },
         {
           "id": "4",
-          "label": "🎒 Que alguien me ayude a prepararlo"
+          "label": "🎒 Recibir ayuda para prepararlo"
         }
       ]
     },
     {
       "id": "connection-multiple-06",
       "type": "multiple",
-      "prompt": "¿Con qué opción te quedas si hablamos de un momento de estrés?",
+      "prompt": "¿Qué necesitas de {partnerName} en un momento de estrés?",
+      "predictionPrompt": "¿Qué necesita {partnerName} de ti en un momento de estrés?",
       "options": [
         {
           "id": "1",
-          "label": "👂 Que me escuchen mientras me desahogo"
+          "label": "👂 Que le escuchen mientras se desahoga"
         },
         {
           "id": "2",
-          "label": "🧰 Que me ayuden con una tarea concreta"
+          "label": "🧰 Ayuda con una tarea concreta"
         },
         {
           "id": "3",
-          "label": "🌿 Que me den un rato de espacio"
+          "label": "🌿 Un rato de espacio y calma"
         },
         {
           "id": "4",
-          "label": "😂 Que me ayuden a reírme un poco"
+          "label": "😂 Que le ayuden a reírme un poco"
         }
       ]
     },
     {
       "id": "connection-multiple-07",
       "type": "multiple",
-      "prompt": "¿Con qué opción te quedas si hablamos de un detalle de gratitud?",
+      "prompt": "¿Cómo prefieres expresar un detalle de gratitud hacia {partnerName}?",
+      "predictionPrompt": "¿Cómo prefiere {partnerName} expresar un detalle de gratitud contigo?",
       "options": [
         {
           "id": "1",
-          "label": "🗣️ Decir en voz alta qué agradezco"
+          "label": "🗣️ Decir en voz alta qué agradece"
         },
         {
           "id": "2",
@@ -157,14 +164,15 @@
         },
         {
           "id": "4",
-          "label": "🎁 Sorprender con algo que le haga ilusión"
+          "label": "🎁 Sorprender con algo especial"
         }
       ]
     },
     {
       "id": "connection-multiple-08",
       "type": "multiple",
-      "prompt": "¿Con qué opción te quedas si hablamos de un recuerdo familiar?",
+      "prompt": "¿Cómo te gusta revivir un recuerdo familiar junto a {partnerName}?",
+      "predictionPrompt": "¿Cómo le gusta a {partnerName} revivir un recuerdo familiar contigo?",
       "options": [
         {
           "id": "1",
@@ -180,14 +188,15 @@
         },
         {
           "id": "4",
-          "label": "🎶 Escuchar una canción que sonaba en esas reuniones"
+          "label": "🎶 Escuchar una canción de esas reuniones"
         }
       ]
     },
     {
       "id": "connection-multiple-09",
       "type": "multiple",
-      "prompt": "¿Con qué opción te quedas si hablamos de un silencio cómodo?",
+      "prompt": "¿Cómo disfrutas más un silencio cómodo al lado de {partnerName}?",
+      "predictionPrompt": "¿Cómo disfruta más {partnerName} un silencio cómodo a tu lado?",
       "options": [
         {
           "id": "1",
@@ -210,7 +219,8 @@
     {
       "id": "connection-multiple-10",
       "type": "multiple",
-      "prompt": "¿Con qué opción te quedas si hablamos de una conversación larga?",
+      "prompt": "¿Dónde prefieres tener una conversación larga con {partnerName}?",
+      "predictionPrompt": "¿Dónde prefiere {partnerName} tener una conversación larga contigo?",
       "options": [
         {
           "id": "1",
@@ -233,11 +243,12 @@
     {
       "id": "connection-multiple-11",
       "type": "multiple",
-      "prompt": "¿Con qué opción te quedas si hablamos de un cambio importante?",
+      "prompt": "¿Cómo prefieres manejar un cambio importante junto a {partnerName}?",
+      "predictionPrompt": "¿Cómo prefiere {partnerName} manejar un cambio importante contigo?",
       "options": [
         {
           "id": "1",
-          "label": "💬 Hablar desde el principio"
+          "label": "💬 Hablarlo desde el principio"
         },
         {
           "id": "2",
@@ -249,14 +260,15 @@
         },
         {
           "id": "4",
-          "label": "👂 Escuchar primero cómo lo está viviendo mi pareja"
+          "label": "👂 Escuchar primero cómo lo vive la otra persona"
         }
       ]
     },
     {
       "id": "connection-multiple-12",
       "type": "multiple",
-      "prompt": "¿Con qué opción te quedas si hablamos de una rutina de cuidado?",
+      "prompt": "¿Qué rutina de cuidado valoras más en tu día a día con {partnerName}?",
+      "predictionPrompt": "¿Qué rutina de cuidado valora más {partnerName} en su día a día contigo?",
       "options": [
         {
           "id": "1",
@@ -272,14 +284,15 @@
         },
         {
           "id": "4",
-          "label": "🧺 Repartir las tareas para que ambos podamos descansar"
+          "label": "🧺 Repartir las tareas para poder descansar"
         }
       ]
     },
     {
       "id": "connection-multiple-13",
       "type": "multiple",
-      "prompt": "¿Con qué opción te quedas si hablamos de un gesto de confianza?",
+      "prompt": "¿Qué gesto consideras la mayor muestra de confianza con {partnerName}?",
+      "predictionPrompt": "¿Qué gesto considera {partnerName} la mayor muestra de confianza contigo?",
       "options": [
         {
           "id": "1",
@@ -287,22 +300,23 @@
         },
         {
           "id": "2",
-          "label": "🤝 Cumplir un acuerdo aunque nadie lo recuerde"
+          "label": "🤝 Cumplir un acuerdo en silencio"
         },
         {
           "id": "3",
-          "label": "📖 Compartir una historia personal"
+          "label": "📖 Compartir una historia muy personal"
         },
         {
           "id": "4",
-          "label": "🔒 Guardar algo que me contaron en privado"
+          "label": "🔒 Guardar un secreto confiado en privado"
         }
       ]
     },
     {
       "id": "connection-multiple-14",
       "type": "multiple",
-      "prompt": "¿Con qué opción te quedas si hablamos de un tiempo libre compartido?",
+      "prompt": "¿Cómo prefieres disfrutar un rato libre sin prisas con {partnerName}?",
+      "predictionPrompt": "¿Cómo prefiere {partnerName} disfrutar un rato libre sin prisas contigo?",
       "options": [
         {
           "id": "1",
@@ -314,7 +328,7 @@
         },
         {
           "id": "3",
-          "label": "🎲 Jugar algo que nos haga reír"
+          "label": "🎲 Jugar algo que haga reír"
         },
         {
           "id": "4",
@@ -325,23 +339,864 @@
     {
       "id": "connection-multiple-15",
       "type": "multiple",
-      "prompt": "¿Con qué opción te quedas si hablamos de un logro reciente?",
+      "prompt": "¿Cómo te gusta celebrar un logro reciente junto a {partnerName}?",
+      "predictionPrompt": "¿Cómo le gusta a {partnerName} celebrar un logro reciente contigo?",
       "options": [
         {
           "id": "1",
-          "label": "💬 Una felicitación que reconozca el esfuerzo"
+          "label": "💬 Con palabras que reconozcan el esfuerzo"
         },
         {
           "id": "2",
-          "label": "🍽️ Ir a comer a mi lugar favorito"
+          "label": "🍽️ Yendo a comer a su lugar favorito"
         },
         {
           "id": "3",
-          "label": "🌆 Pasear por algún sitio que me guste"
+          "label": "🌆 Paseando por un sitio especial"
         },
         {
           "id": "4",
-          "label": "📸 Guardar una foto del momento con la fecha"
+          "label": "📸 Guardando una foto del momento"
+        }
+      ]
+    },
+    {
+      "id": "connection-multiple-16",
+      "type": "multiple",
+      "prompt": "¿Qué haces cuando notas que {partnerName} está distante o pensativo/a?",
+      "predictionPrompt": "¿Qué hace {partnerName} cuando nota que estás distante o pensativo/a?",
+      "options": [
+        {
+          "id": "1",
+          "label": "💬 Preguntar con suavidad qué pasa"
+        },
+        {
+          "id": "2",
+          "label": "🫂 Dar un abrazo sin presionar"
+        },
+        {
+          "id": "3",
+          "label": "⏳ Dar espacio hasta que quiera hablar"
+        },
+        {
+          "id": "4",
+          "label": "☕ Preparar algo rico para acompañar"
+        }
+      ]
+    },
+    {
+      "id": "connection-multiple-17",
+      "type": "multiple",
+      "prompt": "¿Cómo prefieres resolver un malentendido con {partnerName}?",
+      "predictionPrompt": "¿Cómo prefiere {partnerName} resolver un malentendido contigo?",
+      "options": [
+        {
+          "id": "1",
+          "label": "🗣️ Hablarlo en el momento con calma"
+        },
+        {
+          "id": "2",
+          "label": "🌿 Tomar unos minutos antes de conversar"
+        },
+        {
+          "id": "3",
+          "label": "✍️ Escribir lo que se siente primero"
+        },
+        {
+          "id": "4",
+          "label": "🤝 Buscar un punto medio rápidamente"
+        }
+      ]
+    },
+    {
+      "id": "connection-multiple-18",
+      "type": "multiple",
+      "prompt": "¿Qué momento del día te parece ideal para conectar de verdad con {partnerName}?",
+      "predictionPrompt": "¿Qué momento del día le parece ideal a {partnerName} para conectar de verdad contigo?",
+      "options": [
+        {
+          "id": "1",
+          "label": "🌅 Al despertar, antes de empezar la rutina"
+        },
+        {
+          "id": "2",
+          "label": "☕ A media tarde, haciendo una pausa"
+        },
+        {
+          "id": "3",
+          "label": "🌇 Al atardecer, cerrando el día"
+        },
+        {
+          "id": "4",
+          "label": "🌙 En la noche, antes de dormir"
+        }
+      ]
+    },
+    {
+      "id": "connection-multiple-19",
+      "type": "multiple",
+      "prompt": "¿Qué tipo de conversación te hace sentir más cerca de {partnerName}?",
+      "predictionPrompt": "¿Qué tipo de conversación hace sentir a {partnerName} más cerca de ti?",
+      "options": [
+        {
+          "id": "1",
+          "label": "💭 Hablar de miedos e inseguridades"
+        },
+        {
+          "id": "2",
+          "label": "✨ Soñar sobre planes futuros"
+        },
+        {
+          "id": "3",
+          "label": "😂 Recordar anécdotas graciosas"
+        },
+        {
+          "id": "4",
+          "label": "🧠 Debatir ideas o puntos de vista"
+        }
+      ]
+    },
+    {
+      "id": "connection-multiple-20",
+      "type": "multiple",
+      "prompt": "¿Qué te hace sentir más escuchado/a cuando hablas con {partnerName}?",
+      "predictionPrompt": "¿Qué hace sentir más escuchado/a a {partnerName} cuando habla contigo?",
+      "options": [
+        {
+          "id": "1",
+          "label": "👀 Que mantenga el contacto visual sin distracciones"
+        },
+        {
+          "id": "2",
+          "label": "💬 Que haga preguntas sobre lo que cuenta"
+        },
+        {
+          "id": "3",
+          "label": "🤝 Que valide sus emociones sin minimizar"
+        },
+        {
+          "id": "4",
+          "label": "🫂 Que responda con un gesto de cariño"
+        }
+      ]
+    },
+    {
+      "id": "connection-multiple-21",
+      "type": "multiple",
+      "prompt": "¿Cómo te gusta pedir disculpas cuando sientes que fallaste con {partnerName}?",
+      "predictionPrompt": "¿Cómo le gusta a {partnerName} pedir disculpas cuando siente que falló contigo?",
+      "options": [
+        {
+          "id": "1",
+          "label": "🗣️ Reconocer el error directamente y hablarlo"
+        },
+        {
+          "id": "2",
+          "label": "🫂 Acercarse con un abrazo sincero"
+        },
+        {
+          "id": "3",
+          "label": "📝 Escribir un mensaje o nota explicándolo"
+        },
+        {
+          "id": "4",
+          "label": "🛠️ Demostrarlo cambiando la actitud"
+        }
+      ]
+    },
+    {
+      "id": "connection-multiple-22",
+      "type": "multiple",
+      "prompt": "¿Qué detalle inesperado de {partnerName} te alegra el día al instante?",
+      "predictionPrompt": "¿Qué detalle inesperado tuyo le alegra el día al instante a {partnerName}?",
+      "options": [
+        {
+          "id": "1",
+          "label": "🎶 Compartir una canción que le recuerda a la pareja"
+        },
+        {
+          "id": "2",
+          "label": "🍫 Aparecer con su antojo favorito"
+        },
+        {
+          "id": "3",
+          "label": "💌 Dejar una nota escondida"
+        },
+        {
+          "id": "4",
+          "label": "📞 Llamar solo para escuchar su voz"
+        }
+      ]
+    },
+    {
+      "id": "connection-multiple-23",
+      "type": "multiple",
+      "prompt": "¿Qué tema te gustaría explorar más en sus conversaciones con {partnerName}?",
+      "predictionPrompt": "¿Qué tema le gustaría explorar más a {partnerName} en sus conversaciones contigo?",
+      "options": [
+        {
+          "id": "1",
+          "label": "🌱 Infancia y recuerdos de crecimiento"
+        },
+        {
+          "id": "2",
+          "label": "🚀 Sueños personales por cumplir"
+        },
+        {
+          "id": "3",
+          "label": "❤️ Qué necesita cada uno para sentirse amado"
+        },
+        {
+          "id": "4",
+          "label": "🌍 Lugares y experiencias por vivir juntos"
+        }
+      ]
+    },
+    {
+      "id": "connection-multiple-24",
+      "type": "multiple",
+      "prompt": "¿Cómo prefieres recargar energías cuando ambos están agotados?",
+      "predictionPrompt": "¿Cómo prefiere {partnerName} recargar energías cuando ambos están agotados?",
+      "options": [
+        {
+          "id": "1",
+          "label": "🎬 Ver una película abrazados en casa"
+        },
+        {
+          "id": "2",
+          "label": "😴 Dormir una siesta juntos"
+        },
+        {
+          "id": "3",
+          "label": "🛁 Tomar un descanso tranquilo sin planes"
+        },
+        {
+          "id": "4",
+          "label": "🍕 Pedir comida y desconectarse del mundo"
+        }
+      ]
+    },
+    {
+      "id": "connection-multiple-25",
+      "type": "multiple",
+      "prompt": "¿Qué significa para ti sentir complicidad con {partnerName}?",
+      "predictionPrompt": "¿Qué significa para {partnerName} sentir complicidad contigo?",
+      "options": [
+        {
+          "id": "1",
+          "label": "👀 Entenderse con una sola mirada"
+        },
+        {
+          "id": "2",
+          "label": "😂 Tener bromas internas que solo ambos entienden"
+        },
+        {
+          "id": "3",
+          "label": "🛡️ Apoyarse mutuamente frente a cualquier situación"
+        },
+        {
+          "id": "4",
+          "label": "💬 Poder hablar de absolutamente todo sin miedo"
+        }
+      ]
+    },
+    {
+      "id": "connection-multiple-26",
+      "type": "multiple",
+      "prompt": "¿Qué cualidad admiras más en la forma de ser de {partnerName}?",
+      "predictionPrompt": "¿Qué cualidad admira más {partnerName} en tu forma de ser?",
+      "options": [
+        {
+          "id": "1",
+          "label": "💛 Su empatía y calidez"
+        },
+        {
+          "id": "2",
+          "label": "🧠 Su inteligencia y criterio"
+        },
+        {
+          "id": "3",
+          "label": "💪 Su resiliencia ante los retos"
+        },
+        {
+          "id": "4",
+          "label": "😄 Su sentido del humor y alegría"
+        }
+      ]
+    },
+    {
+      "id": "connection-multiple-27",
+      "type": "multiple",
+      "prompt": "¿Cómo te sientes más querido/a por {partnerName} en los pequeños momentos?",
+      "predictionPrompt": "¿Cómo se siente más querido/a {partnerName} por ti en los pequeños momentos?",
+      "options": [
+        {
+          "id": "1",
+          "label": "🤲 Cuando toma su mano sin motivo"
+        },
+        {
+          "id": "2",
+          "label": "🗣️ Cuando le dice lo orgulloso/a que está"
+        },
+        {
+          "id": "3",
+          "label": "🍵 Cuando cuida de su bienestar físico"
+        },
+        {
+          "id": "4",
+          "label": "🕰️ Cuando le dedica tiempo sin apuros"
+        }
+      ]
+    },
+    {
+      "id": "connection-multiple-28",
+      "type": "multiple",
+      "prompt": "¿Qué papel juega el humor en tu relación con {partnerName}?",
+      "predictionPrompt": "¿Qué papel juega el humor en la relación para {partnerName}?",
+      "options": [
+        {
+          "id": "1",
+          "label": "😂 Es la mejor medicina para bajar tensiones"
+        },
+        {
+          "id": "2",
+          "label": "🎭 Sirve para romper el hielo en momentos incómodos"
+        },
+        {
+          "id": "3",
+          "label": "🎈 Hace que cualquier plan cotidiano sea divertido"
+        },
+        {
+          "id": "4",
+          "label": "🤝 Crea un lenguaje propio entre ambos"
+        }
+      ]
+    },
+    {
+      "id": "connection-multiple-29",
+      "type": "multiple",
+      "prompt": "¿Qué actividad cotidiana disfrutas más compartir con {partnerName}?",
+      "predictionPrompt": "¿Qué actividad cotidiana disfruta más compartir {partnerName} contigo?",
+      "options": [
+        {
+          "id": "1",
+          "label": "🛒 Hacer las compras juntos"
+        },
+        {
+          "id": "2",
+          "label": "🍳 Cocinar y probar recetas"
+        },
+        {
+          "id": "3",
+          "label": "🚗 Ir en carro escuchando música"
+        },
+        {
+          "id": "4",
+          "label": "🧹 Ordenar la casa en equipo"
+        }
+      ]
+    },
+    {
+      "id": "connection-multiple-30",
+      "type": "multiple",
+      "prompt": "¿Qué te da más seguridad emocional dentro de la relación con {partnerName}?",
+      "predictionPrompt": "¿Qué le da más seguridad emocional a {partnerName} dentro de la relación contigo?",
+      "options": [
+        {
+          "id": "1",
+          "label": "🧭 La coherencia entre palabras y acciones"
+        },
+        {
+          "id": "2",
+          "label": "🕊️ La calma al hablar de temas difíciles"
+        },
+        {
+          "id": "3",
+          "label": "🤍 La certeza de poder ser uno mismo"
+        },
+        {
+          "id": "4",
+          "label": "🔒 La lealtad y el compromiso mutuo"
+        }
+      ]
+    },
+    {
+      "id": "connection-multiple-31",
+      "type": "multiple",
+      "prompt": "¿Cómo reaccionas cuando {partnerName} te da un consejo sincero pero difícil de escuchar?",
+      "predictionPrompt": "¿Cómo reacciona {partnerName} cuando le das un consejo sincero pero difícil de escuchar?",
+      "options": [
+        {
+          "id": "1",
+          "label": "🤔 Lo reflexiona en silencio antes de responder"
+        },
+        {
+          "id": "2",
+          "label": "💬 Agradece la honestidad de inmediato"
+        },
+        {
+          "id": "3",
+          "label": "🌦️ Puede costarle al principio, pero lo valora después"
+        },
+        {
+          "id": "4",
+          "label": "🗣️ Pide que le expliquen mejor el punto de vista"
+        }
+      ]
+    },
+    {
+      "id": "connection-multiple-32",
+      "type": "multiple",
+      "prompt": "¿Qué ritual o costumbre te gustaría mantener siempre con {partnerName}?",
+      "predictionPrompt": "¿Qué ritual o costumbre le gustaría mantener siempre a {partnerName} contigo?",
+      "options": [
+        {
+          "id": "1",
+          "label": "💋 Despedirse y saludarse siempre con un beso"
+        },
+        {
+          "id": "2",
+          "label": "🌙 Contarse cómo estuvo el día antes de dormir"
+        },
+        {
+          "id": "3",
+          "label": "📅 Tener una cita fija cada semana"
+        },
+        {
+          "id": "4",
+          "label": "✈️ Hacer al menos un viaje nuevo al año"
+        }
+      ]
+    },
+    {
+      "id": "connection-multiple-33",
+      "type": "multiple",
+      "prompt": "¿Qué te hace sentir más orgulloso/a de {partnerName}?",
+      "predictionPrompt": "¿Qué hace sentir más orgulloso/a a {partnerName} de ti?",
+      "options": [
+        {
+          "id": "1",
+          "label": "🏆 Su esfuerzo por alcanzar sus metas"
+        },
+        {
+          "id": "2",
+          "label": "❤️ La forma en que trata a las personas"
+        },
+        {
+          "id": "3",
+          "label": "🌱 Su crecimiento personal constante"
+        },
+        {
+          "id": "4",
+          "label": "🦁 Su valentía para enfrentar miedos"
+        }
+      ]
+    },
+    {
+      "id": "connection-multiple-34",
+      "type": "multiple",
+      "prompt": "¿Cómo prefieres acompañar a {partnerName} cuando tiene que tomar una decisión difícil?",
+      "predictionPrompt": "¿Cómo prefiere {partnerName} acompañarte cuando tienes que tomar una decisión difícil?",
+      "options": [
+        {
+          "id": "1",
+          "label": "📋 Ayudando a analizar pros y contras"
+        },
+        {
+          "id": "2",
+          "label": "👂 Escuchando sin intentar resolverlo todo"
+        },
+        {
+          "id": "3",
+          "label": "🌟 Recordándole sus capacidades y fortalezas"
+        },
+        {
+          "id": "4",
+          "label": "🤝 Apoyando la decisión que tome al final"
+        }
+      ]
+    },
+    {
+      "id": "connection-multiple-35",
+      "type": "multiple",
+      "prompt": "¿Qué tipo de recuerdos prefieres construir junto a {partnerName}?",
+      "predictionPrompt": "¿Qué tipo de recuerdos prefiere construir {partnerName} junto a ti?",
+      "options": [
+        {
+          "id": "1",
+          "label": "🏔️ Aventuras y lugares nuevos"
+        },
+        {
+          "id": "2",
+          "label": "🏡 Momentos simples y cálidos en casa"
+        },
+        {
+          "id": "3",
+          "label": "🎉 Celebraciones con amigos y familia"
+        },
+        {
+          "id": "4",
+          "label": "🌌 Conversaciones inolvidables bajo las estrellas"
+        }
+      ]
+    },
+    {
+      "id": "connection-multiple-36",
+      "type": "multiple",
+      "prompt": "¿Cómo sabes que realmente estás en paz al lado de {partnerName}?",
+      "predictionPrompt": "¿Cómo sabe {partnerName} que realmente está en paz a tu lado?",
+      "options": [
+        {
+          "id": "1",
+          "label": "😮‍💨 Porque puede bajar la guardia por completo"
+        },
+        {
+          "id": "2",
+          "label": "🤫 Porque el silencio nunca se siente incómodo"
+        },
+        {
+          "id": "3",
+          "label": "😊 Porque sonríe sin darse cuenta"
+        },
+        {
+          "id": "4",
+          "label": "🛌 Porque descansa mejor cuando están juntos"
+        }
+      ]
+    },
+    {
+      "id": "connection-multiple-37",
+      "type": "multiple",
+      "prompt": "¿Qué aprendizaje valioso te ha dejado compartir tu vida con {partnerName}?",
+      "predictionPrompt": "¿Qué aprendizaje valioso le ha dejado a {partnerName} compartir su vida contigo?",
+      "options": [
+        {
+          "id": "1",
+          "label": "⏳ Tener más paciencia y empatía"
+        },
+        {
+          "id": "2",
+          "label": "🗣️ Comunicar mejor lo que siente"
+        },
+        {
+          "id": "3",
+          "label": "🌈 Disfrutar más el presente"
+        },
+        {
+          "id": "4",
+          "label": "💪 Confiar más en el trabajo en equipo"
+        }
+      ]
+    },
+    {
+      "id": "connection-multiple-38",
+      "type": "multiple",
+      "prompt": "¿Qué te gustaría que {partnerName} supiera incluso cuando no lo dices con palabras?",
+      "predictionPrompt": "¿Qué le gustaría a {partnerName} que supieras incluso cuando no lo dice con palabras?",
+      "options": [
+        {
+          "id": "1",
+          "label": "❤️ Cuánto valora su presencia en su vida"
+        },
+        {
+          "id": "2",
+          "label": "🫂 Cuándo necesita un abrazo urgente"
+        },
+        {
+          "id": "3",
+          "label": "🙏 Que agradece todo lo que hace por ambos"
+        },
+        {
+          "id": "4",
+          "label": "🔋 Cuándo está saturado/a y necesita calma"
+        }
+      ]
+    },
+    {
+      "id": "connection-multiple-39",
+      "type": "multiple",
+      "prompt": "¿Cómo prefieres celebrar un aniversario o fecha especial con {partnerName}?",
+      "predictionPrompt": "¿Cómo prefiere {partnerName} celebrar un aniversario o fecha especial contigo?",
+      "options": [
+        {
+          "id": "1",
+          "label": "🕯️ Una cena íntima y significativa"
+        },
+        {
+          "id": "2",
+          "label": "🧳 Una escapada de fin de semana"
+        },
+        {
+          "id": "3",
+          "label": "💌 Intercambiando cartas o palabras sinceras"
+        },
+        {
+          "id": "4",
+          "label": "🎞️ Reviviendo la primera cita o un momento clave"
+        }
+      ]
+    },
+    {
+      "id": "connection-multiple-40",
+      "type": "multiple",
+      "prompt": "¿Qué gesto de {partnerName} te devuelve la calma en medio del caos?",
+      "predictionPrompt": "¿Qué gesto tuyo le devuelve la calma a {partnerName} en medio del caos?",
+      "options": [
+        {
+          "id": "1",
+          "label": "🫂 Un abrazo firme y sin prisa"
+        },
+        {
+          "id": "2",
+          "label": "🗣️ Escuchar su voz con tono tranquilo"
+        },
+        {
+          "id": "3",
+          "label": "🤲 Tomarle las manos y respirar juntos"
+        },
+        {
+          "id": "4",
+          "label": "💬 Decirle que todo estará bien y que están juntos"
+        }
+      ]
+    },
+    {
+      "id": "connection-multiple-41",
+      "type": "multiple",
+      "prompt": "¿Qué es lo que más valoras de la forma en que {partnerName} te cuida?",
+      "predictionPrompt": "¿Qué es lo que más valora {partnerName} de la forma en que le cuidas?",
+      "options": [
+        {
+          "id": "1",
+          "label": "🧠 Que recuerda los pequeños detalles"
+        },
+        {
+          "id": "2",
+          "label": "🛡️ Que siempre busca proteger su bienestar"
+        },
+        {
+          "id": "3",
+          "label": "🌷 Que lo hace con ternura y sin exigir nada"
+        },
+        {
+          "id": "4",
+          "label": "⚡ Que está presente cuando más hace falta"
+        }
+      ]
+    },
+    {
+      "id": "connection-multiple-42",
+      "type": "multiple",
+      "prompt": "¿Cómo te gusta reconectar con {partnerName} después de una semana muy ocupada?",
+      "predictionPrompt": "¿Cómo le gusta a {partnerName} reconectar contigo después de una semana muy ocupada?",
+      "options": [
+        {
+          "id": "1",
+          "label": "🍽️ Saliendo a cenar sin mirar el reloj"
+        },
+        {
+          "id": "2",
+          "label": "🛋️ Quedándose en casa sin compromisos"
+        },
+        {
+          "id": "3",
+          "label": "🚶 Dando un paseo largo para ponerse al día"
+        },
+        {
+          "id": "4",
+          "label": "🎶 Escuchando música y conversando hasta tarde"
+        }
+      ]
+    },
+    {
+      "id": "connection-multiple-43",
+      "type": "multiple",
+      "prompt": "¿Qué significa para ti crecer como pareja junto a {partnerName}?",
+      "predictionPrompt": "¿Qué significa para {partnerName} crecer como pareja contigo?",
+      "options": [
+        {
+          "id": "1",
+          "label": "🌱 Apoyar los sueños individuales de cada uno"
+        },
+        {
+          "id": "2",
+          "label": "🧱 Superar los obstáculos saliendo más unidos"
+        },
+        {
+          "id": "3",
+          "label": "🗣️ Aprender a comunicarse cada vez mejor"
+        },
+        {
+          "id": "4",
+          "label": "✨ Mantener viva la curiosidad y el cariño"
+        }
+      ]
+    },
+    {
+      "id": "connection-multiple-44",
+      "type": "multiple",
+      "prompt": "¿Qué tipo de sorpresa emocional valorarías más de {partnerName}?",
+      "predictionPrompt": "¿Qué tipo de sorpresa emocional valoraría más {partnerName} de ti?",
+      "options": [
+        {
+          "id": "1",
+          "label": "📜 Una carta expresando sentimientos profundos"
+        },
+        {
+          "id": "2",
+          "label": "🎬 Un video o álbum con recuerdos juntos"
+        },
+        {
+          "id": "3",
+          "label": "🌅 Un plan improvisado pensado solo en sus gustos"
+        },
+        {
+          "id": "4",
+          "label": "💐 Un detalle inesperado en un día cualquiera"
+        }
+      ]
+    },
+    {
+      "id": "connection-multiple-45",
+      "type": "multiple",
+      "prompt": "¿Cómo manejas los momentos en los que tú y {partnerName} piensan distinto?",
+      "predictionPrompt": "¿Cómo maneja {partnerName} los momentos en los que ambos piensan distinto?",
+      "options": [
+        {
+          "id": "1",
+          "label": "👂 Escucha con apertura para entender el otro lado"
+        },
+        {
+          "id": "2",
+          "label": "🤝 Busca qué tienen en común primero"
+        },
+        {
+          "id": "3",
+          "label": "🕊️ Respeta la diferencia sin intentar imponer"
+        },
+        {
+          "id": "4",
+          "label": "💬 Conversa hasta llegar a un acuerdo justo"
+        }
+      ]
+    },
+    {
+      "id": "connection-multiple-46",
+      "type": "multiple",
+      "prompt": "¿Qué te hace sentir que tú y {partnerName} son un verdadero equipo?",
+      "predictionPrompt": "¿Qué hace sentir a {partnerName} que ambos son un verdadero equipo?",
+      "options": [
+        {
+          "id": "1",
+          "label": "🧩 Cómo se complementan en lo cotidiano"
+        },
+        {
+          "id": "2",
+          "label": "⛈️ Cómo se respaldan en momentos difíciles"
+        },
+        {
+          "id": "3",
+          "label": "🎯 Cómo planean y trabajan por metas comunes"
+        },
+        {
+          "id": "4",
+          "label": "😄 Cómo disfrutan cada pequeño logro juntos"
+        }
+      ]
+    },
+    {
+      "id": "connection-multiple-47",
+      "type": "multiple",
+      "prompt": "¿Qué recuerdo con {partnerName} te saca una sonrisa cada vez que vuelve a tu mente?",
+      "predictionPrompt": "¿Qué recuerdo contigo le saca una sonrisa a {partnerName} cada vez que vuelve a su mente?",
+      "options": [
+        {
+          "id": "1",
+          "label": "💫 El día en que sintieron una conexión especial"
+        },
+        {
+          "id": "2",
+          "label": "😂 Una anécdota improvisada que salió genial"
+        },
+        {
+          "id": "3",
+          "label": "🌧️ Un momento difícil que superaron juntos"
+        },
+        {
+          "id": "4",
+          "label": "🌙 Una conversación profunda que duró horas"
+        }
+      ]
+    },
+    {
+      "id": "connection-multiple-48",
+      "type": "multiple",
+      "prompt": "¿Qué importancia tiene para ti la vulnerabilidad en tu relación con {partnerName}?",
+      "predictionPrompt": "¿Qué importancia tiene para {partnerName} la vulnerabilidad en su relación contigo?",
+      "options": [
+        {
+          "id": "1",
+          "label": "🔑 Es la clave para una intimidad real"
+        },
+        {
+          "id": "2",
+          "label": "🛡️ Requiere mucha confianza para abrirse"
+        },
+        {
+          "id": "3",
+          "label": "🤍 Hace que el vínculo sea más humano y auténtico"
+        },
+        {
+          "id": "4",
+          "label": "🌱 Es algo que se construye poco a poco"
+        }
+      ]
+    },
+    {
+      "id": "connection-multiple-49",
+      "type": "multiple",
+      "prompt": "¿Cómo prefieres demostrarle a {partnerName} que es una prioridad en tu vida?",
+      "predictionPrompt": "¿Cómo prefiere {partnerName} demostrarte que eres una prioridad en su vida?",
+      "options": [
+        {
+          "id": "1",
+          "label": "⏰ Haciendo espacio en su agenda sin excusas"
+        },
+        {
+          "id": "2",
+          "label": "👂 Escuchando con atención plena cuando hablan"
+        },
+        {
+          "id": "3",
+          "label": "🧭 Incluyéndole en sus decisiones importantes"
+        },
+        {
+          "id": "4",
+          "label": "❤️ Teniendo detalles constantes de afecto"
+        }
+      ]
+    },
+    {
+      "id": "connection-multiple-50",
+      "type": "multiple",
+      "prompt": "¿Qué deseo profundo tienes para el vínculo que construyes con {partnerName}?",
+      "predictionPrompt": "¿Qué deseo profundo tiene {partnerName} para el vínculo que construye contigo?",
+      "options": [
+        {
+          "id": "1",
+          "label": "🏡 Construir un hogar lleno de paz y confianza"
+        },
+        {
+          "id": "2",
+          "label": "🌍 Seguir explorando la vida siempre de la mano"
+        },
+        {
+          "id": "3",
+          "label": "💬 Nunca perder la capacidad de hablar con honestidad"
+        },
+        {
+          "id": "4",
+          "label": "❤️ Seguir eligiéndose todos los días con alegría"
         }
       ]
     }
