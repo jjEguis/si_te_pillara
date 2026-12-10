@@ -3,40 +3,40 @@
     {
       "id": "pt_001",
       "type": "multiple",
-      "prompt": "¿Si tuvieras que serme infiel para seguir conmigo, lo harías?",
+      "prompt": "¿Si tuvieras que serle infiel a {partnerName} para seguir juntos, lo harías?",
       "predictionPrompt": "¿{partnerName} te sería infiel para seguir contigo?",
       "options": [
         {
           "id": "1",
-          "label": "❤️ Lo haría para seguir contigo"
+          "label": "❤️ Sí, sin dudarlo"
         },
         {
           "id": "2",
-          "label": "🧭 Preferiría terminar antes que serte infiel"
+          "label": "🧭 No, nunca"
         },
         {
           "id": "3",
-          "label": "🛠️ Buscaría otra manera de seguir juntos"
+          "label": "🛠️ Buscaría otra solución"
         },
         {
           "id": "4",
-          "label": "💬 Te contaría lo que pasa para decidirlo juntos"
+          "label": "💬 Depende de la situación"
         }
       ]
     },
     {
       "id": "pt_002",
       "type": "multiple",
-      "prompt": "¿Si estuvieras en una habitación con diez personas, reconocerías mi voz?",
+      "prompt": "¿Si estuvieras en una habitación con diez personas, reconocerías la voz de {partnerName}?",
       "predictionPrompt": "¿Reconocería {partnerName} tu voz en una habitación con diez personas?",
       "options": [
         {
           "id": "1",
-          "label": "⚡ Reconocería tu voz de inmediato"
+          "label": "⚡ Sí, inmediatamente"
         },
         {
           "id": "2",
-          "label": "👂 La reconocería después de escuchar un rato"
+          "label": "👂 Sí, después de escuchar un poco"
         },
         {
           "id": "3",
@@ -44,79 +44,79 @@
         },
         {
           "id": "4",
-          "label": "🔊 Con tantas voces, confundiría la tuya"
+          "label": "🔊 Probablemente no"
         }
       ]
     },
     {
       "id": "pt_003",
       "type": "multiple",
-      "prompt": "¿Estás conmigo porque soy una persona linda o soy linda porque estoy contigo?",
+      "prompt": "¿Estás con {partnerName} porque te parece una persona linda o le pareces linda porque está contigo?",
       "predictionPrompt": "¿Está {partnerName} contigo porque le pareces una persona linda o le pareces linda porque está contigo?",
       "options": [
         {
           "id": "1",
-          "label": "😍 Me atrajo tu belleza desde el principio"
+          "label": "😍 Por su belleza"
         },
         {
           "id": "2",
-          "label": "🫶 Porque te veo más linda cuando estamos juntos"
+          "label": "💞 Por cómo me hace sentir"
         },
         {
           "id": "3",
-          "label": "💞 Me atrajiste desde el principio y estar juntos me hace verte más linda"
+          "label": "🫶 Por ambas cosas"
         },
         {
           "id": "4",
-          "label": "🌟 Me enamoré de cómo eres, más allá de tu belleza"
+          "label": "🌟 Por algo más que la belleza"
         }
       ]
     },
     {
       "id": "pt_004",
       "type": "multiple",
-      "prompt": "¿Prefieres recibir mil millones de dólares por besar a la persona más linda del mundo o besarme a mí?",
+      "prompt": "¿Prefieres recibir mil millones de dólares por besar a la persona más linda del mundo o besar a {partnerName}?",
       "predictionPrompt": "¿Preferiría {partnerName} recibir mil millones de dólares por besar a la persona más linda del mundo o besarte a ti?",
       "options": [
         {
           "id": "1",
-          "label": "💰 Aceptaría el dinero por ese beso"
+          "label": "💰 El dinero"
         },
         {
           "id": "2",
-          "label": "💋 Besaría a mi pareja"
+          "label": "💋 Besar a mi pareja"
         },
         {
           "id": "3",
-          "label": "🤝 Aceptaría el trato si mi pareja también estuviera de acuerdo"
+          "label": "🤝 Buscar una tercera opción"
         },
         {
           "id": "4",
-          "label": "🧩 Intentaría negociar el premio por un beso con mi pareja"
+          "label": "🧩 No sabría decidir"
         }
       ]
     },
     {
       "id": "pt_005",
       "type": "multiple",
-      "prompt": "En una situación de vida o muerte, si tuvieras que besar a tu ex para salvarme, ¿lo harías o me dejarías morir?",
+      "prompt": "En una situación de vida o muerte, si tuvieras que besar a tu ex para salvar a {partnerName}, ¿lo harías o le dejarías morir?",
       "predictionPrompt": "¿{partnerName} besaría a su ex para salvarte en una situación de vida o muerte o te dejaría morir?",
       "options": [
         {
           "id": "1",
-          "label": "🚑 Besaría a mi ex de inmediato para salvarte"
+          "label": "🚑 Sí, para salvar a mi pareja"
         },
         {
           "id": "2",
-          "label": "🧱 Me costaría tanto besar a mi ex que no podría hacerlo"
+          "label": "🧱 No podría hacerlo"
         },
         {
           "id": "3",
-          "label": "🛟 Buscaría otra forma de salvarte"
+          "label": "🛟 Buscaría otra forma de salvarla"
         },
         {
           "id": "4",
-          "label": "🔍 Primero confirmaría que ese beso te salvaría"
+          "label": "🔍 No sé cómo reaccionaría"
         }
       ]
     },
@@ -128,26 +128,26 @@
       "options": [
         {
           "id": "1",
-          "label": "💸 La cambiaría por el millón de inmediato"
+          "label": "💸 Sí, sin pensarlo"
         },
         {
           "id": "2",
-          "label": "🫶 La conservaría por lo que significa para mí"
+          "label": "🫶 No, tiene demasiado valor sentimental"
         },
         {
           "id": "3",
-          "label": "🔁 La vendería solo si puedo conseguir otra igual"
+          "label": "🔁 Depende de qué objeto sea"
         },
         {
           "id": "4",
-          "label": "🤝 Intentaría negociar un precio más alto"
+          "label": "🤝 Intentaría negociar"
         }
       ]
     },
     {
       "id": "pt_007",
       "type": "multiple",
-      "prompt": "¿Qué prefieres: serme infiel o nunca haberme conocido?",
+      "prompt": "¿Qué prefieres: serle infiel a {partnerName} o nunca haberle conocido?",
       "predictionPrompt": "¿Qué preferiría {partnerName}: serte infiel o nunca haberte conocido?",
       "options": [
         {
@@ -160,31 +160,31 @@
         },
         {
           "id": "3",
-          "label": "💬 Preguntaría si podemos cambiar nuestros acuerdos antes de actuar"
+          "label": "💬 Buscar otra alternativa"
         },
         {
           "id": "4",
-          "label": "🚪 Preferiría terminar la relación antes de ser infiel"
+          "label": "🚪 No podría elegir"
         }
       ]
     },
     {
       "id": "pt_008",
       "type": "multiple",
-      "prompt": "Si encontraras a una persona igual a mí, ¿te parecería linda?",
+      "prompt": "Si encontraras a una persona igual a {partnerName}, ¿te parecería linda?",
       "predictionPrompt": "¿Le parecería linda a {partnerName} una persona igual a ti?",
       "options": [
         {
           "id": "1",
-          "label": "😍 Me parecería linda apenas la viera"
+          "label": "😍 Sí, físicamente"
         },
         {
           "id": "2",
-          "label": "😄 Solo si también tiene tu personalidad"
+          "label": "😄 Solo si también tiene su personalidad"
         },
         {
           "id": "3",
-          "label": "🧲 Vería el parecido, pero no sentiría atracción"
+          "label": "🧲 No necesariamente"
         },
         {
           "id": "4",
@@ -195,7 +195,7 @@
     {
       "id": "pt_009",
       "type": "multiple",
-      "prompt": "Si tuvieras otra pareja, ¿la engañarías conmigo?",
+      "prompt": "Si tuvieras otra pareja, ¿la engañarías con {partnerName}?",
       "predictionPrompt": "Si tuviera otra pareja, ¿la engañaría {partnerName} contigo?",
       "options": [
         {
@@ -208,7 +208,7 @@
         },
         {
           "id": "3",
-          "label": "💬 Solo estaría contigo si mi pareja y yo acordamos abrir la relación"
+          "label": "💬 Dependería de la situación"
         },
         {
           "id": "4",
@@ -219,7 +219,7 @@
     {
       "id": "pt_010",
       "type": "multiple",
-      "prompt": "Si mañana me convirtiera exactamente en la persona que siempre has querido, ¿seguirías enamorándote de mí o sentirías que ya no soy yo?",
+      "prompt": "Si mañana {partnerName} se convirtiera exactamente en la persona que siempre has querido, ¿seguirías enamorándote de {partnerName} o sentirías que ya no es quien conociste?",
       "predictionPrompt": "Si mañana te convirtieras en la persona que siempre ha querido, ¿seguiría enamorándose de ti {partnerName} o sentiría que ya no eres tú?",
       "options": [
         {
@@ -228,22 +228,22 @@
         },
         {
           "id": "2",
-          "label": "🪞 Sentiría que ya no eres tú"
+          "label": "🪞 Sentiría que ya no es la misma persona"
         },
         {
           "id": "3",
-          "label": "🌱 Necesitaría tiempo para volver a conocerte"
+          "label": "🌱 Necesitaría tiempo"
         },
         {
           "id": "4",
-          "label": "🫶 Solo si todavía reconozco lo que nos une"
+          "label": "🫶 Dependería de los cambios"
         }
       ]
     },
     {
       "id": "pt_011",
       "type": "multiple",
-      "prompt": "¿Me perdonarías una infidelidad si supieras que nunca volvería a pasar?",
+      "prompt": "¿Le perdonarías a {partnerName} una infidelidad si supieras que nunca volvería a pasar?",
       "predictionPrompt": "¿Te perdonaría {partnerName} una infidelidad si supiera que nunca volvería a pasar?",
       "options": [
         {
@@ -256,18 +256,18 @@
         },
         {
           "id": "3",
-          "label": "⏳ Me tomaría un tiempo aparte antes de decidir"
+          "label": "⏳ Necesitaría tiempo"
         },
         {
           "id": "4",
-          "label": "🕊️ Te perdonaría y seguiría mi camino por mi cuenta"
+          "label": "🕊️ Dependería de las circunstancias"
         }
       ]
     },
     {
       "id": "pt_012",
       "type": "multiple",
-      "prompt": "Si pudieras leer mis pensamientos durante un día, ¿aceptarías hacerlo aunque pudieras descubrir algo que no te guste?",
+      "prompt": "Si pudieras leer los pensamientos de {partnerName} durante un día, ¿aceptarías hacerlo aunque pudieras descubrir algo que no te guste?",
       "predictionPrompt": "¿Aceptaría {partnerName} leer tus pensamientos durante un día aunque descubriera algo que no le guste?",
       "options": [
         {
@@ -280,7 +280,7 @@
         },
         {
           "id": "3",
-          "label": "🤝 Lo haría todo el día solo con tu permiso"
+          "label": "🤝 Solo con permiso"
         },
         {
           "id": "4",
@@ -291,7 +291,7 @@
     {
       "id": "pt_013",
       "type": "multiple",
-      "prompt": "¿Qué sería peor: que yo te fuera infiel una vez por amor o muchas veces sin sentir nada?",
+      "prompt": "¿Qué sería peor: que {partnerName} te fuera infiel una vez por amor o muchas veces sin sentir nada?",
       "predictionPrompt": "¿Qué sería peor para {partnerName}: que le fueras infiel una vez por amor o muchas veces sin sentir nada?",
       "options": [
         {
@@ -304,31 +304,31 @@
         },
         {
           "id": "3",
-          "label": "⚖️ Las dos me dolerían igual"
+          "label": "⚖️ Ambas por igual"
         },
         {
           "id": "4",
-          "label": "🤥 Me dolería más que lo ocultaras que el motivo o las veces"
+          "label": "🤥 Depende de las circunstancias"
         }
       ]
     },
     {
       "id": "pt_014",
       "type": "multiple",
-      "prompt": "Si tu mamá y yo tuviéramos un conflicto y ambas tuviéramos razón, ¿de qué lado estarías?",
+      "prompt": "Si tu mamá y {partnerName} tuvieran un conflicto y ambas partes tuvieran razón, ¿de qué lado estarías?",
       "predictionPrompt": "Si su mamá y tú tuvieran un conflicto y ambas partes tuvieran razón, ¿de qué lado estaría {partnerName}?",
       "options": [
         {
           "id": "1",
-          "label": "👩 Estaría del lado de mi mamá"
+          "label": "👩 De mi mamá"
         },
         {
           "id": "2",
-          "label": "❤️ Estaría del lado de mi pareja"
+          "label": "❤️ De mi pareja"
         },
         {
           "id": "3",
-          "label": "🚪 Dejaría que lo resolvieran entre ellas"
+          "label": "🚪 De ninguna parte"
         },
         {
           "id": "4",
@@ -339,20 +339,20 @@
     {
       "id": "pt_015",
       "type": "multiple",
-      "prompt": "Si descubrieras que antes de conocerte tuve una historia con alguien que todavía está en mi vida, ¿te molestaría mi pasado o mi presente?",
+      "prompt": "Si descubrieras que antes de conocerte {partnerName} tuvo una historia con alguien que todavía está en su vida, ¿te molestaría su pasado o su presente?",
       "predictionPrompt": "Si descubriera que antes de conocerle tuviste una historia con alguien que sigue en tu vida, ¿le molestaría a {partnerName} tu pasado o tu presente?",
       "options": [
         {
           "id": "1",
-          "label": "🕰️ El pasado, me costaría imaginarte con esa persona"
+          "label": "🕰️ El pasado"
         },
         {
           "id": "2",
-          "label": "👀 El presente, me incomodaría que siguiera tan cerca"
+          "label": "👀 El presente"
         },
         {
           "id": "3",
-          "label": "⚡ Ambos, el pasado y el contacto de ahora"
+          "label": "⚡ Ambos"
         },
         {
           "id": "4",
@@ -368,26 +368,26 @@
       "options": [
         {
           "id": "1",
-          "label": "🔒 Cada quien tiene derecho a guardarse cosas personales"
+          "label": "🔒 Sí, la privacidad importa"
         },
         {
           "id": "2",
-          "label": "🗣️ Prefiero que en pareja se hable de todo"
+          "label": "🗣️ No, todo debe hablarse"
         },
         {
           "id": "3",
-          "label": "🤫 Guardaría una confidencia que me hizo otra persona"
+          "label": "🎁 Solo asuntos personales"
         },
         {
           "id": "4",
-          "label": "🎁 Guardaría secretos solo para preparar una sorpresa"
+          "label": "🤫 Depende de lo que se oculte"
         }
       ]
     },
     {
       "id": "pt_017",
       "type": "multiple",
-      "prompt": "Si yo fuera exactamente igual físicamente, pero cambiara completamente mi personalidad, ¿seguirías conmigo?",
+      "prompt": "Si {partnerName} conservara su físico pero cambiara completamente su personalidad, ¿seguirías con {partnerName}?",
       "predictionPrompt": "Si conservaras tu físico pero cambiaras completamente tu personalidad, ¿seguiría contigo {partnerName}?",
       "options": [
         {
@@ -400,11 +400,11 @@
         },
         {
           "id": "3",
-          "label": "🌱 Querría volver a conocerte desde cero"
+          "label": "🌱 Necesitaría conocerle de nuevo"
         },
         {
           "id": "4",
-          "label": "🧭 Me quedaría si todavía compartimos los mismos valores"
+          "label": "🧭 Dependería de la nueva personalidad"
         }
       ]
     },
@@ -424,7 +424,7 @@
         },
         {
           "id": "3",
-          "label": "🧠 Puedo quererte y saber que tenemos proyectos de vida distintos"
+          "label": "🧠 Solo en algunas circunstancias"
         },
         {
           "id": "4",
@@ -435,7 +435,7 @@
     {
       "id": "pt_019",
       "type": "multiple",
-      "prompt": "Si me eliges todos los días, ¿por qué necesitarías que te lo recuerde?",
+      "prompt": "Si eliges a {partnerName} todos los días, ¿por qué necesitarías que te lo recuerde?",
       "predictionPrompt": "Si {partnerName} te elige todos los días, ¿por qué necesitaría que se lo recordaras?",
       "options": [
         {
@@ -448,18 +448,18 @@
         },
         {
           "id": "3",
-          "label": "💬 Porque me gusta oírlo en tus propias palabras"
+          "label": "💬 Porque las palabras importan"
         },
         {
           "id": "4",
-          "label": "👀 Me basta con verlo en lo que haces"
+          "label": "👀 No necesitaría recordatorios"
         }
       ]
     },
     {
       "id": "pt_020",
       "type": "multiple",
-      "prompt": "Si pudieras conocer a tu alma gemela, pero eso significara dejarme, ¿querrías conocerla?",
+      "prompt": "Si pudieras conocer a tu alma gemela, pero eso significara dejar a {partnerName}, ¿querrías conocerla?",
       "predictionPrompt": "¿Querría {partnerName} conocer a su alma gemela si eso significara dejarte?",
       "options": [
         {
@@ -472,7 +472,7 @@
         },
         {
           "id": "3",
-          "label": "👀 La conocería por curiosidad, pero seguiría contigo"
+          "label": "👀 Solo por curiosidad sin dejar la relación"
         },
         {
           "id": "4",
@@ -483,7 +483,7 @@
     {
       "id": "pt_021",
       "type": "multiple",
-      "prompt": "Si tuvieras la oportunidad de volver al pasado y evitar conocerme, pero eso significara no sufrir nunca por amor, ¿lo harías?",
+      "prompt": "Si tuvieras la oportunidad de volver al pasado y evitar conocer a {partnerName}, pero eso significara no sufrir nunca por amor, ¿lo harías?",
       "predictionPrompt": "¿Volvería {partnerName} al pasado para evitar conocerte si eso significara no sufrir nunca por amor?",
       "options": [
         {
@@ -496,18 +496,18 @@
         },
         {
           "id": "3",
-          "label": "🌱 Me quedaría con todo lo que aprendí al amar"
+          "label": "🌱 Lo consideraría"
         },
         {
           "id": "4",
-          "label": "🛠️ Volvería para hacer las cosas distinto y aun así conocerte"
+          "label": "🛠️ No sabría decidir"
         }
       ]
     },
     {
       "id": "pt_022",
       "type": "multiple",
-      "prompt": "¿Prefieres que te ame demasiado y te dé celos o que te ame tranquilamente y nunca sientas que me puedes perder?",
+      "prompt": "¿Prefieres que {partnerName} te ame demasiado y te dé celos o que te ame tranquilamente y nunca sientas que puedes perderle?",
       "predictionPrompt": "¿Preferiría {partnerName} que le amaras demasiado y le dieras celos o que le amaras tranquilamente sin sentir que puede perderte?",
       "options": [
         {
@@ -524,14 +524,14 @@
         },
         {
           "id": "4",
-          "label": "🦋 Cariño con libertad, aunque exista el riesgo de perderte"
+          "label": "🦋 Ninguna de esas opciones"
         }
       ]
     },
     {
       "id": "pt_023",
       "type": "multiple",
-      "prompt": "Si me dices que soy la persona más bonita del mundo, ¿es porque realmente lo piensas o porque me amas?",
+      "prompt": "Si {partnerName} te dice que eres la persona más bonita del mundo, ¿es porque realmente lo piensa o porque te ama?",
       "predictionPrompt": "Si {partnerName} te dice que eres la persona más bonita del mundo, ¿es porque lo piensa o porque te ama?",
       "options": [
         {
@@ -548,14 +548,14 @@
         },
         {
           "id": "4",
-          "label": "💬 Es mi forma de coquetear, como cuando te digo un piropo"
+          "label": "💬 Es una expresión de cariño"
         }
       ]
     },
     {
       "id": "pt_024",
       "type": "multiple",
-      "prompt": "Si te pregunto si soy tu prioridad y dices que sí, ¿eso significa que dejarías todo por mí?",
+      "prompt": "Si {partnerName} te pregunta si es tu prioridad y dices que sí, ¿eso significa que dejarías todo por {partnerName}?",
       "predictionPrompt": "Si {partnerName} dice que eres su prioridad, ¿significa que dejaría todo por ti?",
       "options": [
         {
@@ -564,87 +564,87 @@
         },
         {
           "id": "2",
-          "label": "📅 Cumpliría mis compromisos y reservaría tiempo para ti"
+          "label": "📅 No, hay otros compromisos"
         },
         {
           "id": "3",
-          "label": "🚑 Solo dejaría todo si me necesitas en una emergencia"
+          "label": "🚑 Depende de lo que deba dejar"
         },
         {
           "id": "4",
-          "label": "🤝 Acordaríamos qué cosas puedo aplazar sin descuidar el resto"
+          "label": "🤝 Buscaría un equilibrio"
         }
       ]
     },
     {
       "id": "pt_025",
       "type": "multiple",
-      "prompt": "¿Qué harías si descubrieras que la persona que más te conoce es alguien que no soy yo?",
+      "prompt": "¿Qué harías si descubrieras que la persona que más te conoce no es {partnerName}?",
       "predictionPrompt": "¿Qué haría {partnerName} si descubriera que la persona que más le conoce no eres tú?",
       "options": [
         {
           "id": "1",
-          "label": "💬 Le contaría a mi pareja cómo me hace sentir"
+          "label": "💬 Hablaría con mi pareja"
         },
         {
           "id": "2",
-          "label": "🕯️ Buscaría más ratos a solas para contarnos nuestras cosas"
+          "label": "🕯️ Intentaría fortalecer nuestra conexión"
         },
         {
           "id": "3",
-          "label": "🌿 Lo aceptaría, cada persona me conoce de una manera distinta"
+          "label": "🌿 Lo aceptaría sin problema"
         },
         {
           "id": "4",
-          "label": "🔍 Revisaría qué cosas cuento por fuera y me guardo en pareja"
+          "label": "🔍 Me tomaría tiempo para reflexionar"
         }
       ]
     },
     {
       "id": "pt_026",
       "type": "multiple",
-      "prompt": "Si yo te pidiera que nunca volvieras a hablar con alguien que te gusta, ¿sería una prueba de amor o una falta de confianza?",
+      "prompt": "Si le pidieras a {partnerName} que nunca volviera a hablar con alguien que le gusta, ¿sería una prueba de amor o una falta de confianza?",
       "predictionPrompt": "Si le pidieras que nunca volviera a hablar con alguien que le gusta, ¿lo consideraría {partnerName} una prueba de amor o una falta de confianza?",
       "options": [
         {
           "id": "1",
-          "label": "🫶 Una prueba de amor si nace de cuidar lo nuestro"
+          "label": "🫶 Una prueba de amor"
         },
         {
           "id": "2",
-          "label": "🔒 Una falta de confianza en que puedo poner mis propios límites"
+          "label": "🔒 Una falta de confianza"
         },
         {
           "id": "3",
-          "label": "👀 Una reacción comprensible si entre esa persona y yo hubo coqueteo"
+          "label": "👀 Depende del contexto"
         },
         {
           "id": "4",
-          "label": "💬 Una oportunidad para acordar límites que sirvan a los dos"
+          "label": "💬 Una oportunidad para hablar de límites"
         }
       ]
     },
     {
       "id": "pt_027",
       "type": "multiple",
-      "prompt": "Si tuvieras que demostrarme que me amas sin decir «te amo», ¿cómo lo harías?",
+      "prompt": "Si tuvieras que demostrarle a {partnerName} que le amas sin decir «te amo», ¿cómo lo harías?",
       "predictionPrompt": "¿Cómo demostraría {partnerName} que te ama sin decir «te amo»?",
       "options": [
         {
           "id": "1",
-          "label": "🎁 Con pequeños detalles, como traerte tu antojo favorito"
+          "label": "🎁 Con pequeños detalles"
         },
         {
           "id": "2",
-          "label": "🕰️ Haciéndote espacio en mi día"
+          "label": "🕰️ Con tiempo de calidad"
         },
         {
           "id": "3",
-          "label": "🫂 Acompañándote en momentos difíciles"
+          "label": "🫂 Con apoyo en momentos difíciles"
         },
         {
           "id": "4",
-          "label": "🤗 Con abrazos y besos"
+          "label": "🤗 Con muestras de cariño"
         }
       ]
     },
@@ -656,11 +656,11 @@
       "options": [
         {
           "id": "1",
-          "label": "🧭 Tener razón, aunque toque decir algo incómodo"
+          "label": "🧭 Tener razón"
         },
         {
           "id": "2",
-          "label": "🫶 Hacer feliz a mi pareja, aunque me toque ceder"
+          "label": "🫶 Hacer feliz a mi pareja"
         },
         {
           "id": "3",
@@ -668,7 +668,7 @@
         },
         {
           "id": "4",
-          "label": "🎈 Quitarle peso a la discusión si es por algo pequeño"
+          "label": "🎈 Depende del asunto"
         }
       ]
     },
@@ -688,11 +688,11 @@
         },
         {
           "id": "3",
-          "label": "🔁 Lo volvería a reclamar si la conducta se repite"
+          "label": "🔁 Solo si sigue afectando la relación"
         },
         {
           "id": "4",
-          "label": "🛠️ Lo mencionaría para pedir un cambio concreto"
+          "label": "🛠️ Depende de cómo se hable"
         }
       ]
     },
@@ -712,7 +712,7 @@
         },
         {
           "id": "3",
-          "label": "🫶 Puedo sentir una conexión con alguien más y decidir no alimentarla"
+          "label": "🫶 Depende de cómo se defina la fidelidad"
         },
         {
           "id": "4",
@@ -732,39 +732,39 @@
         },
         {
           "id": "2",
-          "label": "🪞 Descubrir que nunca fui su gran amor"
+          "label": "🪞 Descubrir que nunca fue su gran amor"
         },
         {
           "id": "3",
-          "label": "⚖️ Las dos me dolerían igual"
+          "label": "⚖️ Ambas por igual"
         },
         {
           "id": "4",
-          "label": "🌫️ Lo peor sería que se fuera sin poder despedirnos"
+          "label": "🌫️ No sabría elegir"
         }
       ]
     },
     {
       "id": "pt_032",
       "type": "multiple",
-      "prompt": "¿Si tu pareja te pide libertad, pero esa libertad puede hacerte daño, se la das?",
+      "prompt": "¿Si {partnerName} te pide libertad, pero esa libertad puede hacerte daño, se la das?",
       "predictionPrompt": "Si le pidieras libertad, pero esa libertad pudiera hacerle daño, ¿te la daría {partnerName}?",
       "options": [
         {
           "id": "1",
-          "label": "🕊️ Respetaría su libertad aunque yo pudiera salir lastimado/a"
+          "label": "🕊️ Sí, respetando su autonomía"
         },
         {
           "id": "2",
-          "label": "🚪 Terminaría si lo que pide supera mis límites"
+          "label": "🗓️ No aceptaría ese acuerdo"
         },
         {
           "id": "3",
-          "label": "🤝 Hablaría para acordar límites que nos cuiden a ambos"
+          "label": "🤝 Hablaría para establecer límites"
         },
         {
           "id": "4",
-          "label": "🗓️ Probaría el acuerdo por un tiempo y revisaríamos cómo nos sentimos"
+          "label": "🚪 Dependería de la situación"
         }
       ]
     }
