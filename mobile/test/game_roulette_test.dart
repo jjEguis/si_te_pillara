@@ -5,19 +5,13 @@ import 'package:material_ui/material_ui.dart';
 import 'package:si_te_pillara/app/theme/pillara_theme.dart';
 import 'package:si_te_pillara/features/catalog/data/asset_catalog_repository.dart';
 import 'package:si_te_pillara/features/catalog/domain/catalog.dart';
+import 'package:si_te_pillara/features/catalog/presentation/category_art.dart';
 import 'package:si_te_pillara/features/game/domain/local_game.dart';
 import 'package:si_te_pillara/features/game/presentation/game_setup_page.dart';
 import 'package:si_te_pillara/features/online/data/online.dart';
+import 'package:si_te_pillara/shared/widgets/pillara_icons.dart';
 
 const _title = 'Categoría confirmada por el servidor';
-const _icons = {
-  CategoryId.history: Icons.favorite_border_rounded,
-  CategoryId.knowledge: Icons.psychology_outlined,
-  CategoryId.trick: Icons.local_fire_department_outlined,
-  CategoryId.future: Icons.nightlight_outlined,
-  CategoryId.unfiltered: Icons.visibility_outlined,
-  CategoryId.connection: Icons.auto_awesome_outlined,
-};
 
 OnlineGame _game(CategoryId id) => OnlineGame({
   'gameId': 'remote-game',
@@ -34,6 +28,14 @@ OnlineGame _game(CategoryId id) => OnlineGame({
 class _Remote extends OnlineRepository {
   final keys = <String>[];
   var response = Completer<OnlineGame>();
+
+  @override
+  Future<OnlineProfile> profile() async =>
+      (id: 'user-1', name: 'Ana', hasAvatar: false, hasUploadedAvatar: false);
+
+  @override
+  Future<PartnerProfile?> partner() async =>
+      (id: 'user-2', name: 'Luis', hasAvatar: false);
 
   @override
   Future<List<({CategoryId id, String title, String serverId})>> categories(
@@ -90,7 +92,7 @@ Future<void> _open(
 }
 
 void main() {
-  for (final (id, icon) in _icons.entries.map((e) => (e.key, e.value))) {
+  for (final id in CategoryId.values) {
     testWidgets('lands on the sector for the server ID of ${id.name}', (
       tester,
     ) async {
@@ -105,8 +107,12 @@ void main() {
       await tester.pump(const Duration(milliseconds: 16));
       await tester.pump();
 
-      final hub = tester.getCenter(find.byIcon(Icons.favorite_rounded));
-      final winner = tester.getCenter(find.byIcon(icon));
+      final hub = tester.getCenter(find.byIcon(PillaraIcons.heart));
+      final winner = tester.getCenter(
+        find.byWidgetPredicate(
+          (widget) => widget is CategoryEmblem && widget.category == id,
+        ),
+      );
       expect(winner.dx, closeTo(hub.dx, .01));
       expect(winner.dy, lessThan(hub.dy));
       expect(find.text(_title), findsOneWidget);
@@ -132,7 +138,8 @@ void main() {
     expect(find.text('Sin red'), findsOneWidget);
     await tester.tap(find.byTooltip('Volver'));
     await tester.pump();
-    await tester.tap(find.text('Ruleta'));
+    await tester.ensureVisible(find.text('Girar la ruleta'));
+    await tester.tap(find.text('Girar la ruleta'));
     await tester.pump();
 
     remote.response = Completer<OnlineGame>();
@@ -180,8 +187,15 @@ void main() {
     );
     await tester.pumpAndSettle();
 
-    await tester.ensureVisible(find.text('Ruleta'));
-    await tester.tap(find.text('Ruleta'));
+    await tester.ensureVisible(find.text('Continuar'));
+    await tester.tap(find.text('Continuar'));
+    await tester.pumpAndSettle();
+    await tester.ensureVisible(find.text('Continuar'));
+    await tester.tap(find.text('Continuar'));
+    await tester.pumpAndSettle();
+
+    await tester.ensureVisible(find.text('Girar la ruleta'));
+    await tester.tap(find.text('Girar la ruleta'));
     await tester.pumpAndSettle();
     expect(find.text('Ruleta de categorías'), findsOneWidget);
 
@@ -193,12 +207,9 @@ void main() {
     );
     expect(find.text('Usar esta categoría'), findsOneWidget);
 
-    await tester.tap(find.text('Usar esta categoría'));
+    await tester.ensureVisible(find.text('Usar esta categoría'));
     await tester.pumpAndSettle();
-    expect(find.text('Nueva partida'), findsOneWidget);
-
-    await tester.ensureVisible(find.text('Comenzar'));
-    await tester.tap(find.text('Comenzar'));
+    await tester.tap(find.text('Usar esta categoría'));
     await tester.pumpAndSettle();
     expect(started.single.categoryTitle, landed);
     expect(tester.takeException(), isNull);
@@ -213,8 +224,14 @@ void main() {
 
     await _open(tester, _Remote(), (_) {}, startRoulette: false, textScale: 2);
 
-    await tester.ensureVisible(find.text('Ruleta'));
-    await tester.tap(find.text('Ruleta'));
+    await tester.ensureVisible(find.text('Continuar'));
+    await tester.tap(find.text('Continuar'));
+    await tester.pump(const Duration(milliseconds: 250));
+    await tester.ensureVisible(find.text('Continuar'));
+    await tester.tap(find.text('Continuar'));
+    await tester.pump(const Duration(milliseconds: 250));
+    await tester.ensureVisible(find.text('Girar la ruleta'));
+    await tester.tap(find.text('Girar la ruleta'));
     await tester.pump(const Duration(milliseconds: 250));
     expect(find.text('Ruleta de categorías'), findsOneWidget);
     await tester.ensureVisible(find.text('Girar ruleta'));
@@ -222,8 +239,7 @@ void main() {
 
     await tester.tap(find.byTooltip('Volver'));
     await tester.pump();
-    expect(find.text('Nueva partida'), findsOneWidget);
-    expect(find.text('En línea'), findsOneWidget);
+    expect(find.text('¿Qué quieren descubrir?'), findsOneWidget);
     expect(tester.takeException(), isNull);
   });
 }

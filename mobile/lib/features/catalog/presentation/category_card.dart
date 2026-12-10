@@ -4,6 +4,8 @@ import '../../../app/theme/pillara_theme.dart';
 import '../domain/catalog.dart';
 import 'category_art.dart';
 
+import 'package:si_te_pillara/shared/widgets/pillara_icons.dart';
+
 class CategoryCard extends StatefulWidget {
   const CategoryCard({
     required this.category,
@@ -112,7 +114,7 @@ class _CategoryCardState extends State<CategoryCard>
         ),
       ],
     );
-    final chevron = Icon(Icons.chevron_right_rounded, size: 20, color: light);
+    final chevron = Icon(PillaraIcons.caretRight, size: 20, color: light);
 
     return ClipRRect(
       borderRadius: radius,

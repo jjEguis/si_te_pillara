@@ -167,9 +167,11 @@ GoRouter buildRouter(CatalogRepository catalog) {
         name: 'game-setup',
         builder: (context, state) {
           final category = state.uri.queryParameters['category'];
+          final step = int.tryParse(state.uri.queryParameters['step'] ?? '');
           return GameSetupPage(
             repository: catalog,
             categoryId: category,
+            initialStep: step ?? 0,
             online: online,
             startOnline: state.uri.queryParameters['online'] == '1',
             startRoulette: state.uri.queryParameters['roulette'] == '1',
@@ -224,7 +226,7 @@ GoRouter buildRouter(CatalogRepository catalog) {
               queryParameters: {'view': 'history'},
             ),
             onRematch: () =>
-                context.goNamed('game-local', extra: game.rematch()),
+                context.goNamed('game-setup', queryParameters: {'step': '2'}),
           );
         },
       ),

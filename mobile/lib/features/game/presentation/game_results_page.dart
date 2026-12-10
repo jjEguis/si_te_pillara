@@ -2,10 +2,13 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../../app/theme/pillara_theme.dart';
 import '../../../shared/widgets/design_widgets.dart';
+import '../../../shared/widgets/romantic_chrome_art.dart';
 import '../domain/local_game.dart';
 import 'game_frame.dart';
 import 'game_reveal.dart';
 import 'game_scoreboard.dart';
+
+import 'package:si_te_pillara/shared/widgets/pillara_icons.dart';
 
 class GameResultsPage extends StatefulWidget {
   const GameResultsPage({
@@ -46,14 +49,14 @@ class _GameResultsPageState extends State<GameResultsPage> {
         children: [
           PillButton(
             label: 'Jugar de nuevo',
-            icon: Icons.arrow_forward_rounded,
+            icon: PillaraIcons.arrowRight,
             primary: true,
             onPressed: widget.onRematch,
           ),
           const SizedBox(height: 10),
           PillButton(
             label: 'Ver estadísticas',
-            icon: Icons.bar_chart_rounded,
+            icon: PillaraIcons.chartBar,
             onPressed: widget.onStatistics,
           ),
         ],
@@ -61,6 +64,8 @@ class _GameResultsPageState extends State<GameResultsPage> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
+          _ResultsArt(winner: winner),
+          const SizedBox(height: 10),
           GameScoreboard(
             players: [
               (name: game.first, score: first),
@@ -160,4 +165,27 @@ class _GameResultsPageState extends State<GameResultsPage> {
       ),
     ),
   );
+}
+
+class _ResultsArt extends StatelessWidget {
+  const _ResultsArt({required this.winner});
+
+  final int? winner;
+
+  @override
+  Widget build(BuildContext context) {
+    final reduced = MediaQuery.disableAnimationsOf(context);
+    if (winner == null) {
+      return const Center(
+        child: RomanticChromeArtView(
+          RomanticChromeArt.successHearts,
+          height: 96,
+        ),
+      );
+    }
+    if (reduced) return const SizedBox.shrink();
+    return const Center(
+      child: RomanticChromeArtView(RomanticChromeArt.confetti, height: 58),
+    );
+  }
 }

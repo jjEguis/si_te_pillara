@@ -4,6 +4,8 @@ import '../../../app/theme/pillara_theme.dart';
 import '../../../shared/widgets/design_widgets.dart';
 import 'game_question.dart';
 
+import 'package:si_te_pillara/shared/widgets/pillara_icons.dart';
+
 class GameReveal extends StatelessWidget {
   const GameReveal({
     required this.prompt,
@@ -62,9 +64,7 @@ class GameReveal extends StatelessWidget {
               if (correct case final bool matched) ...[
                 const SizedBox(height: 24),
                 Icon(
-                  matched
-                      ? Icons.favorite_rounded
-                      : Icons.favorite_border_rounded,
+                  matched ? PillaraIcons.heart : PillaraIcons.heart,
                   size: 40,
                   color: matched ? PillaraTokens.pink : PillaraTokens.purple,
                   shadows: matched
@@ -217,7 +217,7 @@ class GameWaitPanel extends StatelessWidget {
                 builder: (context, progress, _) {
                   final pulse = 4 * progress * (1 - progress);
                   return Icon(
-                    Icons.hourglass_empty_rounded,
+                    PillaraIcons.hourglass,
                     size: 38,
                     color: PillaraTokens.pink,
                     shadows: [

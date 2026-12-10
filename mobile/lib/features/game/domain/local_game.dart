@@ -117,6 +117,10 @@ class LocalGame {
 
   TurnStage get stage => _stage;
   TurnStage get nextStage => _block.stage;
+
+  /// True al entrar al bloque de adivinanzas: ambos ya respondieron.
+  bool get startsGuessing =>
+      _stage == TurnStage.handoff && _block.stage == TurnStage.guess;
   int get round => _index + 1;
   int get total => _rounds.length;
   int get opportunities => total;
