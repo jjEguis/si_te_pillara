@@ -1,6 +1,7 @@
 import 'dart:typed_data';
 
 import 'package:material_ui/material_ui.dart';
+import 'package:si_te_pillara/shared/widgets/pillara_icons.dart';
 
 import '../../../app/theme/pillara_theme.dart';
 import '../data/online.dart';
@@ -61,7 +62,7 @@ class _ProfileAvatarState extends State<ProfileAvatar> {
         .map((word) => word.characters.first.toUpperCase())
         .join();
     final fallback = initials.isEmpty
-        ? const Icon(Icons.person_outline_rounded)
+        ? const Icon(PillaraIcons.user)
         : Padding(
             padding: const EdgeInsets.all(6),
             child: FittedBox(

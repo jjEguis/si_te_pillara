@@ -2,6 +2,7 @@ import 'dart:math' as math;
 
 import 'package:flutter/rendering.dart' show RenderAbstractViewport, RenderBox;
 import 'package:material_ui/material_ui.dart';
+import 'package:si_te_pillara/shared/widgets/pillara_icons.dart';
 
 import '../../../app/theme/pillara_theme.dart';
 import '../../../shared/widgets/design_widgets.dart';
@@ -27,7 +28,7 @@ class HomePage extends StatelessWidget {
       onPressed: onSettings,
       tooltip: 'Ajustes',
       style: IconButton.styleFrom(minimumSize: const Size.square(48)),
-      icon: const Icon(Icons.settings_outlined, color: PillaraTokens.muted),
+      icon: const Icon(PillaraIcons.gear, color: PillaraTokens.muted),
     );
     return Center(
       child: ConstrainedBox(
@@ -110,7 +111,7 @@ class HomePage extends StatelessWidget {
                             constraints: const BoxConstraints(maxWidth: 340),
                             child: PillButton(
                               label: 'Jugar ahora',
-                              icon: Icons.play_arrow_rounded,
+                              icon: PillaraIcons.play,
                               primary: true,
                               glass: true,
                               reactive: true,
@@ -122,7 +123,7 @@ class HomePage extends StatelessWidget {
                             constraints: const BoxConstraints(maxWidth: 224),
                             child: PillButton(
                               label: 'Vincular pareja',
-                              icon: Icons.link_rounded,
+                              icon: PillaraIcons.link,
                               onPressed: onLink,
                             ),
                           ),
@@ -150,7 +151,7 @@ class _BrandLockup extends StatelessWidget {
     children: [
       ExcludeSemantics(
         child: Icon(
-          Icons.favorite_border_rounded,
+          PillaraIcons.heart,
           size: 42,
           color: const Color(0xffffc4d5),
           shadows: const [

@@ -1,9 +1,11 @@
 import 'dart:math' as math;
 
 import 'package:material_ui/material_ui.dart';
+import 'package:si_te_pillara/shared/widgets/pillara_icons.dart';
 
 import '../../../app/theme/pillara_theme.dart';
 import '../../../shared/widgets/design_widgets.dart';
+import '../../../shared/widgets/romantic_chrome_art.dart';
 import '../../online/presentation/profile_avatar.dart';
 
 class GameScoreboard extends StatelessWidget {
@@ -150,7 +152,7 @@ class GameScoreboard extends StatelessWidget {
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
               Icon(
-                Icons.favorite_rounded,
+                PillaraIcons.heart,
                 size: 14,
                 color: accent.withValues(alpha: .45),
               ),
@@ -158,7 +160,7 @@ class GameScoreboard extends StatelessWidget {
               Text('$value %', style: type.titleLarge?.copyWith(color: accent)),
               const SizedBox(width: 8),
               Icon(
-                Icons.favorite_rounded,
+                PillaraIcons.heart,
                 size: 14,
                 color: accent.withValues(alpha: .45),
               ),
@@ -216,34 +218,23 @@ class _ResultEmblem extends StatelessWidget {
               ),
             Transform.scale(
               scale: .86 + .14 * entrance,
-              child: Stack(
-                alignment: Alignment.center,
-                children: [
-                  Icon(
-                    won
-                        ? Icons.emoji_events_outlined
-                        : Icons.favorite_border_rounded,
-                    size: 74,
-                    color: accent,
-                    shadows: [
-                      Shadow(
-                        offset: const Offset(0, 2),
-                        blurRadius: 14,
-                        color: accent.withValues(alpha: won ? .18 : .1),
-                      ),
-                    ],
-                  ),
-                  if (won)
-                    Transform.translate(
-                      offset: const Offset(0, -9),
-                      child: Icon(
-                        Icons.favorite_rounded,
-                        size: 18,
-                        color: accent.withValues(alpha: .85),
-                      ),
+              child: won
+                  ? const RomanticChromeArtView(
+                      RomanticChromeArt.trophy,
+                      height: 100,
+                    )
+                  : Icon(
+                      PillaraIcons.heartStraight,
+                      size: 74,
+                      color: accent,
+                      shadows: [
+                        Shadow(
+                          offset: const Offset(0, 2),
+                          blurRadius: 14,
+                          color: accent.withValues(alpha: .1),
+                        ),
+                      ],
                     ),
-                ],
-              ),
             ),
             if (tied && flash > 0)
               for (final (x, y, size) in const [
@@ -255,7 +246,7 @@ class _ResultEmblem extends StatelessWidget {
                 Transform.translate(
                   offset: Offset(x * (.48 + .52 * entrance), y * entrance),
                   child: Icon(
-                    Icons.favorite_rounded,
+                    PillaraIcons.heart,
                     size: size,
                     color: accent.withValues(alpha: .45 * flash),
                   ),

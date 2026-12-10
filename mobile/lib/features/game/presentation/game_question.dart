@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../../app/theme/pillara_theme.dart';
 import 'game_preparation.dart';
+import 'package:si_te_pillara/shared/widgets/pillara_icons.dart';
 
 class QuestionEntrance extends StatelessWidget {
   const QuestionEntrance({
@@ -211,7 +212,7 @@ class _QuestionOption extends StatelessWidget {
               const SizedBox(width: 8),
               ExcludeSemantics(
                 child: Icon(
-                  Icons.check_circle_rounded,
+                  PillaraIcons.checkCircle,
                   size: 20,
                   color: selected ? PillaraTokens.pink : Colors.transparent,
                 ),

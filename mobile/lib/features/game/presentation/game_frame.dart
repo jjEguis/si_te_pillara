@@ -1,5 +1,6 @@
 import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:si_te_pillara/shared/widgets/pillara_icons.dart';
 
 import '../../../app/theme/pillara_theme.dart';
 import '../../../shared/widgets/design_widgets.dart';
@@ -57,7 +58,7 @@ class GameFrame extends StatelessWidget {
                               minimumSize: const Size.square(48),
                               visualDensity: VisualDensity.standard,
                             ),
-                            icon: const Icon(Icons.arrow_back_rounded),
+                            icon: const Icon(PillaraIcons.arrowLeft),
                           ),
                         ),
                         Padding(

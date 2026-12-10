@@ -11,7 +11,6 @@ import 'package:material_ui/material_ui.dart'
         FractionallySizedBox,
         Icon,
         Image,
-        Icons,
         MaterialApp,
         Scaffold,
         MediaQuery,
@@ -37,6 +36,7 @@ import 'package:si_te_pillara/main.dart';
 import 'package:si_te_pillara/shared/widgets/design_widgets.dart';
 import 'package:si_te_pillara/shared/widgets/floating_tab_bar.dart';
 import 'package:si_te_pillara/shared/widgets/sliding_segments.dart';
+import 'package:si_te_pillara/shared/widgets/pillara_icons.dart';
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
@@ -130,7 +130,7 @@ void main() {
       final photo = tester.getRect(find.byType(Image));
       final title = tester.getRect(find.text('¿Cuánto nos conocemos?'));
       final wordmark = tester.getRect(find.byType(BrandWordmark));
-      final heart = tester.getRect(find.byIcon(Icons.favorite_border_rounded));
+      final heart = tester.getRect(find.byIcon(PillaraIcons.heart));
       final play = tester.getRect(
         find.ancestor(
           of: find.text('Jugar ahora'),
@@ -275,13 +275,16 @@ void main() {
         .label;
 
     await tap('Jugar ahora');
-    expect(find.text('Nueva partida'), findsOneWidget);
-    expect(find.text('Selección múltiple'), findsOneWidget);
+    expect(find.text('¿Cómo quieren jugar?'), findsOneWidget);
+    await tap('Continuar');
+    expect(find.text('¿Quiénes van a jugar?'), findsOneWidget);
     final names = find.byType(TextField);
     await tester.ensureVisible(names.first);
     await tester.enterText(names.first, 'Ana');
     await tester.ensureVisible(names.last);
     await tester.enterText(names.last, 'Luis');
+    await tap('Continuar');
+    await tap('Continuar');
     await tap('Comenzar');
     expect(find.text('Responde 1 de 10'), findsOneWidget);
     final initialOption = firstOption();
@@ -320,7 +323,7 @@ void main() {
     // Cada jugador predice las respuestas del otro.
     for (var player = 0; player < 2; player++) {
       expect(find.byType(QuestionOptions), findsNothing);
-      await tap('Estoy listo');
+      await tap('Vamos a adivinar');
       for (var round = 1; round <= 10; round++) {
         expect(find.text('Adivina $round de 10'), findsOneWidget);
         await tap(firstOption());
@@ -389,9 +392,9 @@ void main() {
     await showScoreboard(reduceMotion: false);
     expect(find.text('0 / 10'), findsNWidgets(2));
     await tester.pump(const Duration(milliseconds: 320));
-    final hearts = find.byIcon(Icons.favorite_rounded);
-    // Corazón del trofeo y los dos que acompañan al porcentaje.
-    expect(hearts, findsNWidgets(3));
+    final hearts = find.byIcon(PillaraIcons.heart);
+    // Los dos corazones que acompañan al porcentaje; el trofeo ahora es PNG.
+    expect(hearts, findsNWidgets(2));
     expect(find.text('0 / 10'), findsNothing);
     expect(find.text('8 / 10'), findsNothing);
     await tester.pumpAndSettle();
@@ -450,12 +453,12 @@ void main() {
       await tester.pumpAndSettle();
     }
 
-    for (final (input, action) in [
+    for (final (index, (input, action)) in [
       (privateAnswer, 'Enviar respuesta'),
       ('Tomar un café', 'Enviar respuesta'),
       ('Tomar un café', 'Confirmar predicción'),
       (privateAnswer, 'Confirmar predicción'),
-    ]) {
+    ].indexed) {
       final field = find.byType(TextField);
       expect(tester.widget<TextField>(field).autofillHints, isNull);
       await tester.ensureVisible(field);
@@ -465,7 +468,9 @@ void main() {
       await tap(action);
       expect(find.byType(TextField), findsNothing);
       expect(find.text(privateAnswer), findsNothing);
-      await tap('Estoy listo');
+      await tap(
+        index == 1 || index == 2 ? 'Vamos a adivinar' : 'Estoy listo',
+      );
     }
 
     expect(find.text(privateAnswer), findsWidgets);
@@ -492,7 +497,7 @@ void main() {
       expect(find.text('8 / 10'), findsNWidgets(2));
       await tester.pump(const Duration(milliseconds: 350));
       // Solo quedan los corazones que acompañan al porcentaje, sin celebración.
-      expect(find.byIcon(Icons.favorite_rounded), findsNWidgets(2));
+      expect(find.byIcon(PillaraIcons.heart), findsNWidgets(2));
     },
   );
 
@@ -721,7 +726,7 @@ void main() {
     await tester.ensureVisible(find.text('Jugar ahora'));
     await tester.tap(find.text('Jugar ahora'));
     await tester.pumpAndSettle();
-    expect(find.text('Comenzar'), findsOneWidget);
+    expect(find.text('Continuar'), findsOneWidget);
     expect(tester.takeException(), isNull);
   });
 
@@ -740,7 +745,7 @@ void main() {
     await tester.pump();
     await tester.sendKeyEvent(LogicalKeyboardKey.enter);
     await tester.pumpAndSettle();
-    expect(find.text('Comenzar'), findsOneWidget);
+    expect(find.text('Continuar'), findsOneWidget);
     expect(tester.takeException(), isNull);
   });
 }

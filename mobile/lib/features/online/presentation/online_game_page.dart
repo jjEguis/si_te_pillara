@@ -1,6 +1,8 @@
 import 'dart:async';
 
 import 'package:material_ui/material_ui.dart';
+import 'package:si_te_pillara/shared/widgets/pillara_icons.dart';
+import 'package:si_te_pillara/shared/widgets/romantic_chrome_art.dart';
 
 import '../../../app/theme/pillara_theme.dart';
 import '../../../shared/widgets/design_widgets.dart';
@@ -38,6 +40,7 @@ class _OnlineGamePageState extends State<OnlineGamePage> {
   final _text = TextEditingController();
   final _keys = <String, String>{};
   final _seenReveals = <(String, bool?)>{};
+  final _predictIntroSeen = <String>{};
   (String, bool?)? _visibleReveal;
   bool _animateReveal = false;
   bool _resultSeen = false;
@@ -257,6 +260,11 @@ class _OnlineGamePageState extends State<OnlineGamePage> {
       _ => 'Partida en línea',
     };
     final finished = game?.status == 'COMPLETED' || game?.status == 'CANCELLED';
+    final predictIntro =
+        game != null &&
+        phase == 'PREDICT' &&
+        game.ownProgress == 0 &&
+        !_predictIntroSeen.contains(game.id);
     final frame = GameFrame(
       title: finished
           ? 'Resultados'
@@ -281,7 +289,7 @@ class _OnlineGamePageState extends State<OnlineGamePage> {
           : round / game!.count,
       steps: phase == null ? game?.count : game?.phaseTotal,
       progressGroup: phase,
-      footer: game == null ? null : _actions(game),
+      footer: game == null || predictIntro ? null : _actions(game),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
@@ -322,6 +330,8 @@ class _OnlineGamePageState extends State<OnlineGamePage> {
                     ? 'Esperando a que tu pareja acepte la invitación.'
                     : 'Tu pareja te invitó a jugar.',
               )
+            else if (predictIntro)
+              _predictIntro(game)
             else if (turn != null)
               turn.reveal == null && !turn.ownAnswered
                   ? QuestionEntrance(
@@ -355,14 +365,14 @@ class _OnlineGamePageState extends State<OnlineGamePage> {
         children: [
           PillButton(
             label: 'Jugar de nuevo',
-            icon: Icons.arrow_forward_rounded,
+            icon: PillaraIcons.arrowRight,
             primary: true,
             onPressed: _busy ? null : () => _rematch(game),
           ),
           const SizedBox(height: 10),
           PillButton(
             label: 'Ver estadísticas',
-            icon: Icons.bar_chart_rounded,
+            icon: PillaraIcons.chartBar,
             onPressed: _busy ? null : widget.onStatistics,
           ),
           TextButton(
@@ -566,6 +576,44 @@ class _OnlineGamePageState extends State<OnlineGamePage> {
     );
   }
 
+  Widget _predictIntro(OnlineGame game) {
+    final partner =
+        game.players.where((player) => player.id != _viewer).firstOrNull?.name ??
+        'tu pareja';
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        const Center(
+          child: RomanticChromeArtView(
+            RomanticChromeArt.successHearts,
+            height: 150,
+          ),
+        ),
+        const SizedBox(height: 18),
+        Text(
+          'Ahora adivina qué respondió $partner',
+          textAlign: TextAlign.center,
+          style: Theme.of(
+            context,
+          ).textTheme.displaySmall?.copyWith(fontSize: 31),
+        ),
+        const SizedBox(height: 12),
+        const Text(
+          'Hora de descubrir qué tan conectados están.',
+          textAlign: TextAlign.center,
+          style: TextStyle(color: PillaraTokens.muted),
+        ),
+        const SizedBox(height: 22),
+        PillButton(
+          label: 'Vamos a adivinar',
+          icon: PillaraIcons.arrowRight,
+          primary: true,
+          onPressed: () => setState(() => _predictIntroSeen.add(game.id)),
+        ),
+      ],
+    );
+  }
+
   Widget _results(OnlineGame game) {
     if (game.status == 'CANCELLED') {
       return Text(
@@ -590,6 +638,18 @@ class _OnlineGamePageState extends State<OnlineGamePage> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
+        if (winner < 0)
+          const Center(
+            child: RomanticChromeArtView(
+              RomanticChromeArt.successHearts,
+              height: 92,
+            ),
+          )
+        else if (!MediaQuery.disableAnimationsOf(context))
+          const Center(
+            child: RomanticChromeArtView(RomanticChromeArt.confetti, height: 54),
+          ),
+        const SizedBox(height: 10),
         GameScoreboard(
           players: [
             for (final player in players)

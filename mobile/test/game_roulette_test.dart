@@ -8,15 +8,16 @@ import 'package:si_te_pillara/features/catalog/domain/catalog.dart';
 import 'package:si_te_pillara/features/game/domain/local_game.dart';
 import 'package:si_te_pillara/features/game/presentation/game_setup_page.dart';
 import 'package:si_te_pillara/features/online/data/online.dart';
+import 'package:si_te_pillara/shared/widgets/pillara_icons.dart';
 
 const _title = 'Categoría confirmada por el servidor';
 const _icons = {
-  CategoryId.history: Icons.favorite_border_rounded,
-  CategoryId.knowledge: Icons.psychology_outlined,
-  CategoryId.trick: Icons.local_fire_department_outlined,
-  CategoryId.future: Icons.nightlight_outlined,
-  CategoryId.unfiltered: Icons.visibility_outlined,
-  CategoryId.connection: Icons.auto_awesome_outlined,
+  CategoryId.history: PillaraIcons.heartStraight,
+  CategoryId.knowledge: PillaraIcons.brain,
+  CategoryId.trick: PillaraIcons.fire,
+  CategoryId.future: PillaraIcons.moonStars,
+  CategoryId.unfiltered: PillaraIcons.eye,
+  CategoryId.connection: PillaraIcons.sparkle,
 };
 
 OnlineGame _game(CategoryId id) => OnlineGame({
@@ -34,6 +35,14 @@ OnlineGame _game(CategoryId id) => OnlineGame({
 class _Remote extends OnlineRepository {
   final keys = <String>[];
   var response = Completer<OnlineGame>();
+
+  @override
+  Future<OnlineProfile> profile() async =>
+      (id: 'user-1', name: 'Ana', hasAvatar: false, hasUploadedAvatar: false);
+
+  @override
+  Future<PartnerProfile?> partner() async =>
+      (id: 'user-2', name: 'Luis', hasAvatar: false);
 
   @override
   Future<List<({CategoryId id, String title, String serverId})>> categories(
@@ -105,7 +114,7 @@ void main() {
       await tester.pump(const Duration(milliseconds: 16));
       await tester.pump();
 
-      final hub = tester.getCenter(find.byIcon(Icons.favorite_rounded));
+      final hub = tester.getCenter(find.byIcon(PillaraIcons.heart));
       final winner = tester.getCenter(find.byIcon(icon));
       expect(winner.dx, closeTo(hub.dx, .01));
       expect(winner.dy, lessThan(hub.dy));
@@ -132,7 +141,8 @@ void main() {
     expect(find.text('Sin red'), findsOneWidget);
     await tester.tap(find.byTooltip('Volver'));
     await tester.pump();
-    await tester.tap(find.text('Ruleta'));
+    await tester.ensureVisible(find.text('Girar la ruleta'));
+    await tester.tap(find.text('Girar la ruleta'));
     await tester.pump();
 
     remote.response = Completer<OnlineGame>();
@@ -180,8 +190,15 @@ void main() {
     );
     await tester.pumpAndSettle();
 
-    await tester.ensureVisible(find.text('Ruleta'));
-    await tester.tap(find.text('Ruleta'));
+    await tester.ensureVisible(find.text('Continuar'));
+    await tester.tap(find.text('Continuar'));
+    await tester.pumpAndSettle();
+    await tester.ensureVisible(find.text('Continuar'));
+    await tester.tap(find.text('Continuar'));
+    await tester.pumpAndSettle();
+
+    await tester.ensureVisible(find.text('Girar la ruleta'));
+    await tester.tap(find.text('Girar la ruleta'));
     await tester.pumpAndSettle();
     expect(find.text('Ruleta de categorías'), findsOneWidget);
 
@@ -193,9 +210,16 @@ void main() {
     );
     expect(find.text('Usar esta categoría'), findsOneWidget);
 
+    await tester.ensureVisible(find.text('Usar esta categoría'));
+    await tester.pumpAndSettle();
     await tester.tap(find.text('Usar esta categoría'));
     await tester.pumpAndSettle();
-    expect(find.text('Nueva partida'), findsOneWidget);
+    expect(find.text('¿Qué quieren descubrir?'), findsOneWidget);
+
+    await tester.ensureVisible(find.text('Continuar'));
+    await tester.tap(find.text('Continuar'));
+    await tester.pumpAndSettle();
+    expect(find.text('Todo listo para jugar.'), findsOneWidget);
 
     await tester.ensureVisible(find.text('Comenzar'));
     await tester.tap(find.text('Comenzar'));
@@ -213,8 +237,14 @@ void main() {
 
     await _open(tester, _Remote(), (_) {}, startRoulette: false, textScale: 2);
 
-    await tester.ensureVisible(find.text('Ruleta'));
-    await tester.tap(find.text('Ruleta'));
+    await tester.ensureVisible(find.text('Continuar'));
+    await tester.tap(find.text('Continuar'));
+    await tester.pump(const Duration(milliseconds: 250));
+    await tester.ensureVisible(find.text('Continuar'));
+    await tester.tap(find.text('Continuar'));
+    await tester.pump(const Duration(milliseconds: 250));
+    await tester.ensureVisible(find.text('Girar la ruleta'));
+    await tester.tap(find.text('Girar la ruleta'));
     await tester.pump(const Duration(milliseconds: 250));
     expect(find.text('Ruleta de categorías'), findsOneWidget);
     await tester.ensureVisible(find.text('Girar ruleta'));
@@ -222,8 +252,7 @@ void main() {
 
     await tester.tap(find.byTooltip('Volver'));
     await tester.pump();
-    expect(find.text('Nueva partida'), findsOneWidget);
-    expect(find.text('En línea'), findsOneWidget);
+    expect(find.text('¿Qué quieren descubrir?'), findsOneWidget);
     expect(tester.takeException(), isNull);
   });
 }

@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../../app/theme/pillara_theme.dart';
 import '../../../shared/widgets/design_widgets.dart';
 import '../../game/presentation/game_frame.dart';
+import 'package:si_te_pillara/shared/widgets/pillara_icons.dart';
 
 /// Keep in sync with the version in pubspec.yaml.
 const appVersion = '0.1.0';
@@ -22,69 +23,69 @@ class SettingsPage extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         _SettingsRow(
-          icon: Icons.people_outline_rounded,
+          icon: PillaraIcons.users,
           label: 'Cuenta y pareja',
           onTap: onCouple,
           trailing: const _Chevron(),
         ),
         const SizedBox(height: 10),
         const _SettingsRow(
-          icon: Icons.notifications_none_rounded,
+          icon: PillaraIcons.bell,
           label: 'Notificaciones',
           upcoming: true,
         ),
         const SizedBox(height: 10),
         const _SettingsRow(
-          icon: Icons.volume_up_outlined,
+          icon: PillaraIcons.speakerHigh,
           label: 'Sonidos',
           upcoming: true,
         ),
         const SizedBox(height: 10),
         const _SettingsRow(
-          icon: Icons.vibration_rounded,
+          icon: PillaraIcons.vibrate,
           label: 'Vibración',
           upcoming: true,
         ),
         const SizedBox(height: 10),
         _SettingsRow(
-          icon: Icons.dark_mode_outlined,
+          icon: PillaraIcons.moon,
           label: 'Tema',
           onTap: () => _showOptions(
             context,
             title: 'Tema',
             options: const [
-              _Option('Oscuro', Icons.dark_mode_outlined, selected: true),
-              _Option('Sistema', Icons.brightness_auto_outlined),
-              _Option('Claro', Icons.light_mode_outlined),
+              _Option('Oscuro', PillaraIcons.moon, selected: true),
+              _Option('Sistema', PillaraIcons.circleHalf),
+              _Option('Claro', PillaraIcons.sun),
             ],
           ),
           trailing: const _Value('Oscuro'),
         ),
         const SizedBox(height: 10),
         _SettingsRow(
-          icon: Icons.language_rounded,
+          icon: PillaraIcons.globe,
           label: 'Idioma',
           onTap: () => _showOptions(
             context,
             title: 'Idioma',
             options: const [
-              _Option('Español', Icons.check_rounded, selected: true),
-              _Option('Inglés', Icons.translate_rounded),
-              _Option('Portugués', Icons.translate_rounded),
+              _Option('Español', PillaraIcons.check, selected: true),
+              _Option('Inglés', PillaraIcons.translate),
+              _Option('Portugués', PillaraIcons.translate),
             ],
           ),
           trailing: const _Value('Español'),
         ),
         const SizedBox(height: 10),
         _SettingsRow(
-          icon: Icons.favorite_border_rounded,
+          icon: PillaraIcons.heart,
           label: 'Privacidad',
           onTap: () => _showPrivacy(context),
           trailing: const _Chevron(),
         ),
         const SizedBox(height: 10),
         _SettingsRow(
-          icon: Icons.info_outline_rounded,
+          icon: PillaraIcons.info,
           label: 'Acerca de',
           onTap: () => _showAbout(context),
           trailing: const _Chevron(),
@@ -139,7 +140,7 @@ class SettingsPage extends StatelessWidget {
                   subtitle: option.selected ? null : const Text('Próximamente'),
                   trailing: option.selected
                       ? const Icon(
-                          Icons.check_rounded,
+                          PillaraIcons.check,
                           color: PillaraTokens.pink,
                         )
                       : null,
@@ -319,7 +320,7 @@ class _Chevron extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Icon(
-    Icons.chevron_right_rounded,
+    PillaraIcons.caretRight,
     color: PillaraTokens.muted.withValues(alpha: .6),
   );
 }

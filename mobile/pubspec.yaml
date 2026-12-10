@@ -33,11 +33,16 @@ flutter:
     - assets/catalog/
     - assets/categories/
     - assets/images/
+    - assets/images/romantic_chrome/
     - assets/fonts/OFL-Manrope.txt
     - assets/fonts/OFL-PlayfairDisplay.txt
     - assets/fonts/OFL-PillaraEmoji.txt
     - assets/fonts/PillaraEmoji.ttf
+    - assets/fonts/Phosphor.ttf
   fonts:
+    - family: PhosphorRegular
+      fonts:
+        - asset: assets/fonts/Phosphor.ttf
     - family: Playfair Display
       fonts:
         - asset: assets/fonts/PlayfairDisplay.ttf

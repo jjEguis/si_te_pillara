@@ -8,6 +8,8 @@ import 'game_frame.dart';
 import 'game_preparation.dart';
 import 'game_question.dart';
 import 'game_reveal.dart';
+import 'package:si_te_pillara/shared/widgets/pillara_icons.dart';
+import 'package:si_te_pillara/shared/widgets/romantic_chrome_art.dart';
 
 class LocalGamePage extends StatefulWidget {
   const LocalGamePage({
@@ -75,7 +77,7 @@ class _LocalGamePageState extends State<LocalGamePage> {
       footer: switch (stage) {
         TurnStage.answer || TurnStage.guess => _answerActions(),
         TurnStage.handoff => PillButton(
-          label: 'Estoy listo',
+          label: game.startsGuessing ? 'Vamos a adivinar' : 'Estoy listo',
           primary: true,
           onPressed: () => _change(game.acceptHandoff),
         ),
@@ -107,7 +109,7 @@ class _LocalGamePageState extends State<LocalGamePage> {
       children: [
         PillButton(
           label: answering ? 'Enviar respuesta' : 'Confirmar predicción',
-          icon: Icons.arrow_forward_rounded,
+          icon: PillaraIcons.arrowRight,
           primary: true,
           onPressed: input == null || input.trim().isEmpty
               ? null
@@ -124,20 +126,11 @@ class _LocalGamePageState extends State<LocalGamePage> {
 
   Widget _question(CatalogQuestion question) {
     final answering = game.stage == TurnStage.answer;
-    final player = answering ? game.subject : game.predictor;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         const SizedBox(height: 20),
         QuestionPrompt(game.prompt!),
-        const SizedBox(height: 12),
-        Text(
-          answering
-              ? '$player, responde por ti.'
-              : '$player, ¿qué crees que respondió ${game.subject}?',
-          textAlign: TextAlign.center,
-          style: const TextStyle(color: PillaraTokens.muted),
-        ),
         const SizedBox(height: 24),
         if (question case MultipleChoiceQuestion(:final options))
           QuestionOptions(
@@ -171,35 +164,69 @@ class _LocalGamePageState extends State<LocalGamePage> {
     );
   }
 
-  Widget _handoff() => Padding(
-    padding: const EdgeInsets.only(top: 84),
-    child: Column(
-      children: [
-        const Icon(
-          Icons.lock_outline_rounded,
-          size: 48,
-          color: PillaraTokens.pink,
+  Widget _handoff() {
+    if (game.startsGuessing) {
+      return Padding(
+        padding: const EdgeInsets.only(top: 24),
+        child: Column(
+          children: [
+            const RomanticChromeArtView(
+              RomanticChromeArt.successHearts,
+              height: 150,
+            ),
+            const SizedBox(height: 18),
+            Text(
+              'Pásale el teléfono a ${game.player}',
+              textAlign: TextAlign.center,
+              style: const TextStyle(color: PillaraTokens.muted),
+            ),
+            const SizedBox(height: 8),
+            Text(
+              'Ahora adivina qué respondió ${game.subject}',
+              textAlign: TextAlign.center,
+              style: Theme.of(context).textTheme.displaySmall
+                  ?.copyWith(fontSize: 31),
+            ),
+            const SizedBox(height: 12),
+            const Text(
+              'Hora de descubrir qué tan conectados están.',
+              textAlign: TextAlign.center,
+              style: TextStyle(color: PillaraTokens.muted),
+            ),
+          ],
         ),
-        const SizedBox(height: 20),
-        Text(
-          'Pásale el teléfono a ${game.player}',
-          textAlign: TextAlign.center,
-          style: Theme.of(context).textTheme.displaySmall
-              ?.copyWith(fontSize: 32),
-        ),
-        const SizedBox(height: 12),
-        Text(
-          switch (game.nextStage) {
-            TurnStage.answer => 'Te toca responder sobre ti.',
-            TurnStage.guess => 'Te toca adivinar qué respondió tu pareja.',
-            _ => 'Te toca revisar lo que adivinó tu pareja.',
-          },
-          textAlign: TextAlign.center,
-          style: const TextStyle(color: PillaraTokens.muted),
-        ),
-      ],
-    ),
-  );
+      );
+    }
+    return Padding(
+      padding: const EdgeInsets.only(top: 84),
+      child: Column(
+        children: [
+          const Icon(
+            PillaraIcons.lock,
+            size: 48,
+            color: PillaraTokens.pink,
+          ),
+          const SizedBox(height: 20),
+          Text(
+            'Pásale el teléfono a ${game.player}',
+            textAlign: TextAlign.center,
+            style: Theme.of(context).textTheme.displaySmall
+                ?.copyWith(fontSize: 32),
+          ),
+          const SizedBox(height: 12),
+          Text(
+            switch (game.nextStage) {
+              TurnStage.answer => 'Te toca responder sobre ti.',
+              TurnStage.guess => 'Te toca adivinar qué respondió tu pareja.',
+              _ => 'Te toca revisar lo que adivinó tu pareja.',
+            },
+            textAlign: TextAlign.center,
+            style: const TextStyle(color: PillaraTokens.muted),
+          ),
+        ],
+      ),
+    );
+  }
 
   Widget _reveal(LocalReveal result) => GameReveal(
     key: ValueKey((game.round, game.player)),
@@ -236,7 +263,7 @@ class _LocalGamePageState extends State<LocalGamePage> {
     return PillButton(
       label: 'Continuar',
       primary: true,
-      icon: Icons.arrow_forward_rounded,
+      icon: PillaraIcons.arrowRight,
       onPressed: () => _change(game.advance),
     );
   }

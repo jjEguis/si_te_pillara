@@ -2,12 +2,13 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../app/theme/pillara_theme.dart';
 import 'design_widgets.dart';
+import 'package:si_te_pillara/shared/widgets/pillara_icons.dart';
 
 enum PillaraTab {
-  home('Inicio', Icons.home_outlined),
-  statistics('Estadísticas', Icons.bar_chart_outlined),
-  categories('Categorías', Icons.grid_view_outlined),
-  couple('Pareja', Icons.person_outline_rounded);
+  home('Inicio', PillaraIcons.house),
+  statistics('Estadísticas', PillaraIcons.chartBar),
+  categories('Categorías', PillaraIcons.squaresFour),
+  couple('Pareja', PillaraIcons.user);
 
   const PillaraTab(this.label, this.icon);
   final String label;

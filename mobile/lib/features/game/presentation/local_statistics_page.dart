@@ -2,10 +2,12 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../../app/theme/pillara_theme.dart';
 import '../../../shared/widgets/design_widgets.dart';
+import '../../../shared/widgets/romantic_chrome_art.dart';
 import '../../../shared/widgets/sliding_segments.dart';
 import '../../online/data/online.dart';
 import '../data/local_game_history.dart';
 import '../domain/local_game.dart';
+import 'package:si_te_pillara/shared/widgets/pillara_icons.dart';
 
 class LocalStatisticsPage extends StatefulWidget {
   const LocalStatisticsPage({
@@ -159,7 +161,14 @@ class _LocalStatisticsPageState extends State<LocalStatisticsPage> {
                 style: text.displaySmall?.copyWith(fontSize: 35),
               ),
             ),
-            const SizedBox(height: 20),
+            const SizedBox(height: 8),
+            const Center(
+              child: RomanticChromeArtView(
+                RomanticChromeArt.statistics,
+                height: 76,
+              ),
+            ),
+            const SizedBox(height: 16),
             SlidingSegments<bool>(
               options: const [
                 (value: false, label: 'Resumen'),
@@ -204,7 +213,7 @@ class _LocalStatisticsPageState extends State<LocalStatisticsPage> {
                     children: [
                       if (!_loadingOnline) ...[
                         const Icon(
-                          Icons.sports_esports_outlined,
+                          PillaraIcons.gameController,
                           size: 38,
                           color: PillaraTokens.pink,
                         ),
@@ -300,7 +309,7 @@ class _LocalStatisticsPageState extends State<LocalStatisticsPage> {
                         child: Row(
                           children: [
                             const Icon(
-                              Icons.favorite_border_rounded,
+                              PillaraIcons.heart,
                               color: PillaraTokens.pink,
                               size: 26,
                             ),
@@ -346,7 +355,7 @@ class _LocalStatisticsPageState extends State<LocalStatisticsPage> {
                     Row(
                       children: [
                         const Icon(
-                          Icons.schedule_rounded,
+                          PillaraIcons.clock,
                           size: 19,
                           color: PillaraTokens.muted,
                         ),
@@ -441,7 +450,7 @@ class _LatestMatchPanel extends StatelessWidget {
           children: [
             ExcludeSemantics(
               child: Icon(
-                Icons.favorite_rounded,
+                PillaraIcons.heart,
                 size: 30,
                 color: const Color(0xffffc4d5),
                 shadows: const [
@@ -526,7 +535,7 @@ class _PlayerBadge extends StatelessWidget {
             ),
             child: initials.isEmpty
                 ? const Icon(
-                    Icons.person_outline_rounded,
+                    PillaraIcons.user,
                     color: PillaraTokens.ink,
                     size: 22,
                   )
@@ -586,7 +595,7 @@ class _RecentMatch extends StatelessWidget {
           child: Row(
             children: [
               const Icon(
-                Icons.favorite_border_rounded,
+                PillaraIcons.heart,
                 size: 22,
                 color: PillaraTokens.pink,
               ),
@@ -620,7 +629,7 @@ class _RecentMatch extends StatelessWidget {
                 ),
               const SizedBox(width: 4),
               const Icon(
-                Icons.chevron_right_rounded,
+                PillaraIcons.caretRight,
                 size: 20,
                 color: PillaraTokens.muted,
               ),

@@ -3,9 +3,11 @@ import 'dart:async';
 import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:image_picker/image_picker.dart';
+import 'package:si_te_pillara/shared/widgets/pillara_icons.dart';
 
 import '../../../app/theme/pillara_theme.dart';
 import '../../../shared/widgets/design_widgets.dart';
+import '../../../shared/widgets/romantic_chrome_art.dart';
 import '../../game/presentation/game_frame.dart';
 import '../data/online.dart';
 import '../data/online_feed.dart';
@@ -164,7 +166,7 @@ class _OnlinePairPageState extends State<OnlinePairPage> {
                 bytes,
                 fit: BoxFit.cover,
                 errorBuilder: (_, _, _) =>
-                    const Icon(Icons.person_outline_rounded),
+                    const Icon(PillaraIcons.user),
               ),
             ),
           ),
@@ -230,7 +232,7 @@ class _OnlinePairPageState extends State<OnlinePairPage> {
                   const Padding(
                     padding: EdgeInsets.fromLTRB(10, 22, 10, 0),
                     child: Icon(
-                      Icons.favorite_border_rounded,
+                      PillaraIcons.heart,
                       color: PillaraTokens.pink,
                     ),
                   ),
@@ -238,6 +240,13 @@ class _OnlinePairPageState extends State<OnlinePairPage> {
                 ],
               ],
             ),
+            if (_paired) ...[
+              const SizedBox(height: 6),
+              const RomanticChromeArtView(
+                RomanticChromeArt.successHearts,
+                height: 78,
+              ),
+            ],
             const SizedBox(height: 10),
             Text(
               _paired
@@ -315,10 +324,9 @@ class _OnlinePairPageState extends State<OnlinePairPage> {
                   padding: const EdgeInsets.all(20),
                   child: Column(
                     children: [
-                      const Icon(
-                        Icons.favorite_border_rounded,
-                        size: 36,
-                        color: PillaraTokens.pink,
+                      const RomanticChromeArtView(
+                        RomanticChromeArt.partnerLock,
+                        height: 96,
                       ),
                       const SizedBox(height: 12),
                       const Text(
@@ -365,7 +373,7 @@ class _OnlinePairPageState extends State<OnlinePairPage> {
                               _ => 'Retomar partida',
                             },
                             primary: true,
-                            icon: Icons.arrow_forward_rounded,
+                            icon: PillaraIcons.arrowRight,
                             onPressed: () => widget.onGame(suggested.id),
                           ),
                         ],
@@ -393,7 +401,7 @@ class _OnlinePairPageState extends State<OnlinePairPage> {
                     ListTile(
                       title: Text(game.title),
                       subtitle: Text(game.nextStep(_viewer)),
-                      trailing: const Icon(Icons.chevron_right_rounded),
+                      trailing: const Icon(PillaraIcons.caretRight),
                       onTap: () => widget.onGame(game.id),
                     ),
                 ],
@@ -421,8 +429,16 @@ class _OnlinePairPageState extends State<OnlinePairPage> {
                   child: const Text('Desvincular pareja'),
                 ),
               ] else ...[
+                const Center(
+                  child: RomanticChromeArtView(
+                    RomanticChromeArt.onlineHearts,
+                    height: 96,
+                  ),
+                ),
+                const SizedBox(height: 10),
                 const Text(
                   'Comparte un código con tu pareja o usa el que te envió.',
+                  textAlign: TextAlign.center,
                 ),
                 const SizedBox(height: 16),
                 PillButton(
