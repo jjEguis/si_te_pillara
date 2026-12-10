@@ -27,6 +27,7 @@ class GameSetupPage extends StatefulWidget {
     this.startOnline = false,
     this.startRoulette = false,
     this.categoryId,
+    this.initialStep = 0,
     super.key,
   });
 
@@ -34,6 +35,7 @@ class GameSetupPage extends StatefulWidget {
   final VoidCallback onBack;
   final ValueChanged<LocalGame> onStart;
   final String? categoryId;
+  final int initialStep;
   final OnlineRepository online;
   final ValueChanged<OnlineGame> onRemote;
   final VoidCallback onPair;
@@ -47,8 +49,7 @@ class _GameSetupPageState extends State<GameSetupPage> {
   static const _kind = QuestionKind.multiple;
   static const _lastStep = 3;
 
-  late Future<List<GameCategory>> _catalog = widget.repository
-      .loadCategories();
+  late Future<List<GameCategory>> _catalog = widget.repository.loadCategories();
   final _first = TextEditingController();
   final _second = TextEditingController();
   final _code = TextEditingController();
@@ -73,7 +74,12 @@ class _GameSetupPageState extends State<GameSetupPage> {
   @override
   void initState() {
     super.initState();
-    if (widget.categoryId != null) _step = 2;
+    if (widget.categoryId != null) {
+      _step = 2;
+    } else if (widget.initialStep > 0) {
+      _step = widget.initialStep.clamp(0, 3);
+      if (_step == 1 && _online) unawaited(_loadPairing());
+    }
   }
 
   @override
@@ -336,8 +342,7 @@ class _GameSetupPageState extends State<GameSetupPage> {
       );
       if (questions.length != roundCount) {
         setState(
-          () => _error =
-              'Esta categoría no tiene suficientes preguntas. Elige otra categoría.',
+          () => _error = 'Esta categoría no tiene suficientes preguntas. Elige otra categoría.',
         );
         return;
       }
@@ -406,9 +411,9 @@ class _GameSetupPageState extends State<GameSetupPage> {
                                   child: Text(
                                     error,
                                     style: TextStyle(
-                                      color: Theme.of(
-                                        context,
-                                      ).colorScheme.error,
+                                      color: Theme.of(context)
+                                          .colorScheme
+                                          .error,
                                     ),
                                   ),
                                 ),
@@ -497,10 +502,8 @@ class _GameSetupPageState extends State<GameSetupPage> {
         child: Text(
           title,
           textAlign: TextAlign.center,
-          style: Theme.of(context).textTheme.displaySmall?.copyWith(
-            fontSize: 34,
-            height: 1.08,
-          ),
+          style: Theme.of(context).textTheme.displaySmall
+              ?.copyWith(fontSize: 34, height: 1.08),
         ),
       ),
       const SizedBox(height: 8),
@@ -523,10 +526,7 @@ class _GameSetupPageState extends State<GameSetupPage> {
   Widget _modalityStep() => Column(
     crossAxisAlignment: CrossAxisAlignment.stretch,
     children: [
-      _intro(
-        '¿Cómo quieren jugar?',
-        'Elijan cómo compartir esta partida.',
-      ),
+      _intro('¿Cómo quieren jugar?', 'Elijan cómo compartir esta partida.'),
       _ModalityCard(
         art: RomanticChromeArt.onlineHearts,
         title: 'Online',
@@ -657,9 +657,8 @@ class _GameSetupPageState extends State<GameSetupPage> {
                           style: Theme.of(context).textTheme.titleMedium,
                         ),
                         TextButton(
-                          onPressed: () => Clipboard.setData(
-                            ClipboardData(text: value),
-                          ),
+                          onPressed: () =>
+                              Clipboard.setData(ClipboardData(text: value)),
                           child: const Text('Copiar código'),
                         ),
                         const Text(
@@ -797,10 +796,8 @@ class _GameSetupPageState extends State<GameSetupPage> {
         Text(
           'O ELIJAN MANUALMENTE',
           textAlign: TextAlign.center,
-          style: Theme.of(context).textTheme.labelSmall?.copyWith(
-            color: PillaraTokens.muted,
-            letterSpacing: 1.4,
-          ),
+          style: Theme.of(context).textTheme.labelSmall
+              ?.copyWith(color: PillaraTokens.muted, letterSpacing: 1.4),
         ),
         const SizedBox(height: 10),
         for (var index = 0; index < categories.length; index += 2) ...[
@@ -913,7 +910,9 @@ class _GameSetupPageState extends State<GameSetupPage> {
               ? null
               : () {
                   if (_step < _lastStep) {
-                    if (_step == 2 && selected != null) _category ??= selected.id;
+                    if (_step == 2 && selected != null) {
+                      _category ??= selected.id;
+                    }
                     _go(_step + 1);
                   } else if (selected != null) {
                     _start(selected);
@@ -922,7 +921,11 @@ class _GameSetupPageState extends State<GameSetupPage> {
         ),
         if (_step > 0) ...[
           const SizedBox(height: 8),
-          PillButton(label: 'Volver', onPressed: _starting ? null : _back, glass: true),
+          PillButton(
+            label: 'Volver',
+            onPressed: _starting ? null : _back,
+            glass: true,
+          ),
         ],
       ],
     );

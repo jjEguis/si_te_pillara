@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../../app/theme/pillara_theme.dart';
 import '../domain/catalog.dart';
 import 'category_art.dart';
+
 import 'package:si_te_pillara/shared/widgets/pillara_icons.dart';
 
 class CategoryCard extends StatefulWidget {

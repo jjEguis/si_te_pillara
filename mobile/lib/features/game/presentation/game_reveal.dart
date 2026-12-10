@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../../app/theme/pillara_theme.dart';
 import '../../../shared/widgets/design_widgets.dart';
 import 'game_question.dart';
+
 import 'package:si_te_pillara/shared/widgets/pillara_icons.dart';
 
 class GameReveal extends StatelessWidget {
@@ -63,9 +64,7 @@ class GameReveal extends StatelessWidget {
               if (correct case final bool matched) ...[
                 const SizedBox(height: 24),
                 Icon(
-                  matched
-                      ? PillaraIcons.heart
-                      : PillaraIcons.heart,
+                  matched ? PillaraIcons.heart : PillaraIcons.heart,
                   size: 40,
                   color: matched ? PillaraTokens.pink : PillaraTokens.purple,
                   shadows: matched

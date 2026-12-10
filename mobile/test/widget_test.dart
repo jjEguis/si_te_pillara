@@ -337,6 +337,9 @@ void main() {
     await tap('Ver detalle');
     expect(find.textContaining(initialOption), findsWidgets);
     await tap('Jugar de nuevo');
+    expect(find.text('¿Qué quieren descubrir?'), findsOneWidget);
+    await tap('Continuar');
+    await tap('Comenzar');
     expect(find.text('Responde 1 de 10'), findsOneWidget);
     await tester.tap(find.byTooltip('Volver'));
     await tester.pumpAndSettle();
@@ -468,9 +471,7 @@ void main() {
       await tap(action);
       expect(find.byType(TextField), findsNothing);
       expect(find.text(privateAnswer), findsNothing);
-      await tap(
-        index == 1 || index == 2 ? 'Vamos a adivinar' : 'Estoy listo',
-      );
+      await tap(index == 1 || index == 2 ? 'Vamos a adivinar' : 'Estoy listo');
     }
 
     expect(find.text(privateAnswer), findsWidgets);

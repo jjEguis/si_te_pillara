@@ -8,6 +8,7 @@ import 'game_frame.dart';
 import 'game_preparation.dart';
 import 'game_question.dart';
 import 'game_reveal.dart';
+
 import 'package:si_te_pillara/shared/widgets/pillara_icons.dart';
 import 'package:si_te_pillara/shared/widgets/romantic_chrome_art.dart';
 
@@ -201,11 +202,7 @@ class _LocalGamePageState extends State<LocalGamePage> {
       padding: const EdgeInsets.only(top: 84),
       child: Column(
         children: [
-          const Icon(
-            PillaraIcons.lock,
-            size: 48,
-            color: PillaraTokens.pink,
-          ),
+          const Icon(PillaraIcons.lock, size: 48, color: PillaraTokens.pink),
           const SizedBox(height: 20),
           Text(
             'Pásale el teléfono a ${game.player}',

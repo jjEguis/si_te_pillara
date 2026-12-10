@@ -62,9 +62,6 @@ void main() {
 
     final image = tester.widget<Image>(find.byType(Image));
     expect(image.fit, BoxFit.contain);
-    expect(
-      tester.getSize(find.byType(Image)).height,
-      lessThanOrEqualTo(100),
-    );
+    expect(tester.getSize(find.byType(Image)).height, lessThanOrEqualTo(100));
   });
 }

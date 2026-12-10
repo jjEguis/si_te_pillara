@@ -578,7 +578,10 @@ class _OnlineGamePageState extends State<OnlineGamePage> {
 
   Widget _predictIntro(OnlineGame game) {
     final partner =
-        game.players.where((player) => player.id != _viewer).firstOrNull?.name ??
+        game.players
+            .where((player) => player.id != _viewer)
+            .firstOrNull
+            ?.name ??
         'tu pareja';
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -593,9 +596,8 @@ class _OnlineGamePageState extends State<OnlineGamePage> {
         Text(
           'Ahora adivina qué respondió $partner',
           textAlign: TextAlign.center,
-          style: Theme.of(
-            context,
-          ).textTheme.displaySmall?.copyWith(fontSize: 31),
+          style: Theme.of(context).textTheme.displaySmall
+              ?.copyWith(fontSize: 31),
         ),
         const SizedBox(height: 12),
         const Text(
@@ -647,7 +649,10 @@ class _OnlineGamePageState extends State<OnlineGamePage> {
           )
         else if (!MediaQuery.disableAnimationsOf(context))
           const Center(
-            child: RomanticChromeArtView(RomanticChromeArt.confetti, height: 54),
+            child: RomanticChromeArtView(
+              RomanticChromeArt.confetti,
+              height: 54,
+            ),
           ),
         const SizedBox(height: 10),
         GameScoreboard(

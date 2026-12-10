@@ -165,8 +165,7 @@ class _OnlinePairPageState extends State<OnlinePairPage> {
               child: Image.memory(
                 bytes,
                 fit: BoxFit.cover,
-                errorBuilder: (_, _, _) =>
-                    const Icon(PillaraIcons.user),
+                errorBuilder: (_, _, _) => const Icon(PillaraIcons.user),
               ),
             ),
           ),
@@ -231,10 +230,7 @@ class _OnlinePairPageState extends State<OnlinePairPage> {
                 if (_partner case final partner?) ...[
                   const Padding(
                     padding: EdgeInsets.fromLTRB(10, 22, 10, 0),
-                    child: Icon(
-                      PillaraIcons.heart,
-                      color: PillaraTokens.pink,
-                    ),
+                    child: Icon(PillaraIcons.heart, color: PillaraTokens.pink),
                   ),
                   portrait(partner.id, partner.name, partner.hasAvatar),
                 ],

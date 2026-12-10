@@ -27,8 +27,7 @@ class _Catalog implements CatalogRepository {
   Future<List<GameCategory>> loadCategories() async => categories;
 
   @override
-  Future<List<CatalogQuestion>> loadQuestions(CategoryId category) async =>
-      [];
+  Future<List<CatalogQuestion>> loadQuestions(CategoryId category) async => [];
 }
 
 class _Remote extends OnlineRepository {
@@ -64,9 +63,8 @@ Future<void> _open(
     MaterialApp(
       theme: pillaraTheme(),
       builder: (context, child) => MediaQuery(
-        data: MediaQuery.of(
-          context,
-        ).copyWith(textScaler: TextScaler.linear(textScale)),
+        data: MediaQuery.of(context)
+            .copyWith(textScaler: TextScaler.linear(textScale)),
         child: child!,
       ),
       home: GameSetupPage(
@@ -154,7 +152,9 @@ void main() {
 
       await _tap(tester, 'Continuar', settle: false);
       expect(
-        find.text(online ? 'Una partida, dos corazones.' : '¿Quiénes van a jugar?'),
+        find.text(
+          online ? 'Una partida, dos corazones.' : '¿Quiénes van a jugar?',
+        ),
         findsOneWidget,
       );
       expect(find.text('Continuar').hitTestable(), findsOneWidget);
