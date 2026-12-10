@@ -16,12 +16,13 @@ class LocalStatisticsPage extends StatefulWidget {
     required this.online,
     required this.onPlay,
     required this.onOnlineGame,
+    required this.onBack,
     this.showHistory = false,
     super.key,
   });
   final LocalGameHistory history;
   final OnlineRepository online;
-  final VoidCallback onPlay;
+  final VoidCallback onPlay, onBack;
   final ValueChanged<String> onOnlineGame;
   final bool showHistory;
 
@@ -142,255 +143,271 @@ class _LocalStatisticsPageState extends State<LocalStatisticsPage> {
   @override
   Widget build(BuildContext context) {
     final text = Theme.of(context).textTheme;
-    return Align(
-      alignment: Alignment.topCenter,
-      child: ConstrainedBox(
-        constraints: const BoxConstraints(maxWidth: 540),
-        child: ListView(
-          padding: EdgeInsets.fromLTRB(
-            PillaraTokens.of(context).pageInset,
-            60,
-            PillaraTokens.of(context).pageInset,
-            16,
-          ),
-          children: [
-            Semantics(
-              header: true,
-              child: Text(
-                'Estadísticas',
-                textAlign: TextAlign.center,
-                style: text.displaySmall?.copyWith(fontSize: 35),
+    return Stack(
+      children: [
+        Align(
+          alignment: Alignment.topCenter,
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(maxWidth: 540),
+            child: ListView(
+              padding: EdgeInsets.fromLTRB(
+                PillaraTokens.of(context).pageInset,
+                60,
+                PillaraTokens.of(context).pageInset,
+                16,
               ),
-            ),
-            const SizedBox(height: 8),
-            const Center(
-              child: RomanticChromeArtView(
-                RomanticChromeArt.statistics,
-                height: 76,
-              ),
-            ),
-            const SizedBox(height: 16),
-            SlidingSegments<bool>(
-              options: const [
-                (value: false, label: 'Resumen'),
-                (value: true, label: 'Historial'),
-              ],
-              selected: _showHistory,
-              onSelect: (showHistory) =>
-                  setState(() => _showHistory = showHistory),
-            ),
-            const SizedBox(height: 22),
-            FutureBuilder<List<MatchSummary>>(
-              future: _history,
-              builder: (context, snapshot) {
-                if (snapshot.hasError) {
-                  return TextButton(
-                    onPressed: () {
-                      final history = widget.history.read();
-                      setState(() {
-                        _history = history;
-                      });
-                    },
-                    child: const Text(
-                      'No pudimos abrir el historial. Reintentar',
-                    ),
-                  );
-                }
-                if (!snapshot.hasData) {
-                  return const Center(
-                    child: CircularProgressIndicator(
-                      semanticsLabel: 'Cargando historial',
-                    ),
-                  );
-                }
-                final local = snapshot.data!;
-                final matches = [
-                  for (final match in local) _StatisticsMatch.local(match),
-                  for (final entry in _onlineGames.values)
-                    _StatisticsMatch.online(entry),
-                ]..sort((a, b) => b.finishedAt.compareTo(a.finishedAt));
-                if (matches.isEmpty) {
-                  return Column(
-                    children: [
-                      if (!_loadingOnline) ...[
-                        const Icon(
-                          PillaraIcons.gameController,
-                          size: 38,
-                          color: PillaraTokens.pink,
+              children: [
+                Semantics(
+                  header: true,
+                  child: Text(
+                    'Estadísticas',
+                    textAlign: TextAlign.center,
+                    style: text.displaySmall?.copyWith(fontSize: 35),
+                  ),
+                ),
+                const SizedBox(height: 8),
+                const Center(
+                  child: RomanticChromeArtView(
+                    RomanticChromeArt.statistics,
+                    height: 76,
+                  ),
+                ),
+                const SizedBox(height: 16),
+                SlidingSegments<bool>(
+                  options: const [
+                    (value: false, label: 'Resumen'),
+                    (value: true, label: 'Historial'),
+                  ],
+                  selected: _showHistory,
+                  onSelect: (showHistory) =>
+                      setState(() => _showHistory = showHistory),
+                ),
+                const SizedBox(height: 22),
+                FutureBuilder<List<MatchSummary>>(
+                  future: _history,
+                  builder: (context, snapshot) {
+                    if (snapshot.hasError) {
+                      return TextButton(
+                        onPressed: () {
+                          final history = widget.history.read();
+                          setState(() {
+                            _history = history;
+                          });
+                        },
+                        child: const Text(
+                          'No pudimos abrir el historial. Reintentar',
                         ),
-                        const SizedBox(height: 12),
-                        const Text(
-                          'Aquí aparecerán tus partidas terminadas.',
-                          textAlign: TextAlign.center,
+                      );
+                    }
+                    if (!snapshot.hasData) {
+                      return const Center(
+                        child: CircularProgressIndicator(
+                          semanticsLabel: 'Cargando historial',
                         ),
-                        const SizedBox(height: 20),
-                        PillButton(
-                          label: 'Jugar ahora',
-                          primary: true,
-                          onPressed: widget.onPlay,
-                        ),
-                      ],
-                      _onlineStatus(),
-                    ],
-                  );
-                }
-                if (_showHistory) {
-                  final format = MaterialLocalizations.of(context);
-                  return Column(
-                    children: [
-                      for (final match in matches)
-                        Padding(
-                          padding: const EdgeInsets.only(bottom: 10),
-                          child: GlassCard(
-                            radius: PillaraTokens.of(context).cardRadius,
-                            gradient: PillaraTokens.optionGlass,
-                            child: ExpansionTile(
-                              key: match.online == null
-                                  ? ObjectKey(match.local)
-                                  : ValueKey(match.online!.id),
-                              shape: const Border(),
-                              collapsedShape: const Border(),
-                              expandedCrossAxisAlignment:
-                                  CrossAxisAlignment.stretch,
-                              childrenPadding: const EdgeInsets.fromLTRB(
-                                16,
-                                0,
-                                16,
-                                12,
-                              ),
-                              title: Text(
-                                match.online?.title ?? match.modeTitle,
-                              ),
-                              subtitle: Text(
-                                '${match.type} · ${format.formatMediumDate(match.finishedAt.toLocal())}',
-                              ),
-                              children: [
-                                if (match.summary case final summary?)
-                                  _HistoryDetails(match: summary),
-                                if (match.online case final game?)
-                                  TextButton(
-                                    onPressed: () =>
-                                        widget.onOnlineGame(game.id),
-                                    child: const Text('Ver resultado'),
+                      );
+                    }
+                    final local = snapshot.data!;
+                    final matches = [
+                      for (final match in local) _StatisticsMatch.local(match),
+                      for (final entry in _onlineGames.values)
+                        _StatisticsMatch.online(entry),
+                    ]..sort((a, b) => b.finishedAt.compareTo(a.finishedAt));
+                    if (matches.isEmpty) {
+                      return Column(
+                        children: [
+                          if (!_loadingOnline) ...[
+                            const Icon(
+                              PillaraIcons.gameController,
+                              size: 38,
+                              color: PillaraTokens.pink,
+                            ),
+                            const SizedBox(height: 12),
+                            const Text(
+                              'Aquí aparecerán tus partidas terminadas.',
+                              textAlign: TextAlign.center,
+                            ),
+                            const SizedBox(height: 20),
+                            PillButton(
+                              label: 'Jugar ahora',
+                              primary: true,
+                              onPressed: widget.onPlay,
+                            ),
+                          ],
+                          _onlineStatus(),
+                        ],
+                      );
+                    }
+                    if (_showHistory) {
+                      final format = MaterialLocalizations.of(context);
+                      return Column(
+                        children: [
+                          for (final match in matches)
+                            Padding(
+                              padding: const EdgeInsets.only(bottom: 10),
+                              child: GlassCard(
+                                radius: PillaraTokens.of(context).cardRadius,
+                                gradient: PillaraTokens.optionGlass,
+                                child: ExpansionTile(
+                                  key: match.online == null
+                                      ? ObjectKey(match.local)
+                                      : ValueKey(match.online!.id),
+                                  shape: const Border(),
+                                  collapsedShape: const Border(),
+                                  expandedCrossAxisAlignment:
+                                      CrossAxisAlignment.stretch,
+                                  childrenPadding: const EdgeInsets.fromLTRB(
+                                    16,
+                                    0,
+                                    16,
+                                    12,
                                   ),
+                                  title: Text(
+                                    match.online?.title ?? match.modeTitle,
+                                  ),
+                                  subtitle: Text(
+                                    '${match.type} · ${format.formatMediumDate(match.finishedAt.toLocal())}',
+                                  ),
+                                  children: [
+                                    if (match.summary case final summary?)
+                                      _HistoryDetails(match: summary),
+                                    if (match.online case final game?)
+                                      TextButton(
+                                        onPressed: () =>
+                                            widget.onOnlineGame(game.id),
+                                        child: const Text('Ver resultado'),
+                                      ),
+                                  ],
+                                ),
+                              ),
+                            ),
+                          _onlineStatus(),
+                        ],
+                      );
+                    }
+                    final competitive = local.where(
+                      (match) => match.mode == GameMode.competitive,
+                    );
+                    final opportunities = competitive.fold(
+                      _onlineStats?.opportunities ?? 0,
+                      (total, match) => total + match.rounds * 2,
+                    );
+                    final hits = competitive.fold(
+                      _onlineStats?.correct ?? 0,
+                      (total, match) =>
+                          total + match.firstScore + match.secondScore,
+                    );
+                    final rate = opportunities == 0
+                        ? null
+                        : hits / opportunities;
+                    final count =
+                        local.length +
+                        (_onlineStats?.matches ?? _onlineGames.length);
+                    final format = MaterialLocalizations.of(context);
+                    return Column(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: [
+                        _LatestMatchPanel(match: matches.first),
+                        const SizedBox(height: 12),
+                        GlassCard(
+                          radius: PillaraTokens.of(context).cardRadius,
+                          child: Padding(
+                            padding: const EdgeInsets.all(16),
+                            child: Row(
+                              children: [
+                                const Icon(
+                                  PillaraIcons.heart,
+                                  color: PillaraTokens.pink,
+                                  size: 26,
+                                ),
+                                const SizedBox(width: 12),
+                                Expanded(
+                                  child: Column(
+                                    crossAxisAlignment:
+                                        CrossAxisAlignment.start,
+                                    children: [
+                                      Text(
+                                        rate == null
+                                            ? 'Sin datos'
+                                            : '${(rate * 100).round()}%',
+                                        style: text.displaySmall?.copyWith(
+                                          fontSize: 30,
+                                          letterSpacing: -.8,
+                                        ),
+                                      ),
+                                      Text(
+                                        rate == null
+                                            ? 'Aún no hay aciertos competitivos que medir.'
+                                            : 'Aciertos en competitivo',
+                                        style: text.bodyMedium?.copyWith(
+                                          color: PillaraTokens.muted,
+                                        ),
+                                      ),
+                                      if (_onlineStats case final online?
+                                          when online.matches > 0)
+                                        Text(
+                                          'En línea · ${online.wins} victorias · ${online.losses} derrotas · ${online.ties} empates',
+                                          style: text.bodySmall?.copyWith(
+                                            color: PillaraTokens.muted,
+                                          ),
+                                        ),
+                                    ],
+                                  ),
+                                ),
+                                if (rate != null) _HitRate(value: rate),
                               ],
                             ),
                           ),
                         ),
-                      _onlineStatus(),
-                    ],
-                  );
-                }
-                final competitive = local.where(
-                  (match) => match.mode == GameMode.competitive,
-                );
-                final opportunities = competitive.fold(
-                  _onlineStats?.opportunities ?? 0,
-                  (total, match) => total + match.rounds * 2,
-                );
-                final hits = competitive.fold(
-                  _onlineStats?.correct ?? 0,
-                  (total, match) =>
-                      total + match.firstScore + match.secondScore,
-                );
-                final rate = opportunities == 0 ? null : hits / opportunities;
-                final count =
-                    local.length +
-                    (_onlineStats?.matches ?? _onlineGames.length);
-                final format = MaterialLocalizations.of(context);
-                return Column(
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  children: [
-                    _LatestMatchPanel(match: matches.first),
-                    const SizedBox(height: 12),
-                    GlassCard(
-                      radius: PillaraTokens.of(context).cardRadius,
-                      child: Padding(
-                        padding: const EdgeInsets.all(16),
-                        child: Row(
+                        const SizedBox(height: 22),
+                        Row(
                           children: [
                             const Icon(
-                              PillaraIcons.heart,
-                              color: PillaraTokens.pink,
-                              size: 26,
+                              PillaraIcons.clock,
+                              size: 19,
+                              color: PillaraTokens.muted,
                             ),
-                            const SizedBox(width: 12),
-                            Expanded(
-                              child: Column(
-                                crossAxisAlignment: CrossAxisAlignment.start,
-                                children: [
-                                  Text(
-                                    rate == null
-                                        ? 'Sin datos'
-                                        : '${(rate * 100).round()}%',
-                                    style: text.displaySmall?.copyWith(
-                                      fontSize: 30,
-                                      letterSpacing: -.8,
-                                    ),
-                                  ),
-                                  Text(
-                                    rate == null
-                                        ? 'Aún no hay aciertos competitivos que medir.'
-                                        : 'Aciertos en competitivo',
-                                    style: text.bodyMedium?.copyWith(
-                                      color: PillaraTokens.muted,
-                                    ),
-                                  ),
-                                  if (_onlineStats case final online?
-                                      when online.matches > 0)
-                                    Text(
-                                      'En línea · ${online.wins} victorias · ${online.losses} derrotas · ${online.ties} empates',
-                                      style: text.bodySmall?.copyWith(
-                                        color: PillaraTokens.muted,
-                                      ),
-                                    ),
-                                ],
+                            const SizedBox(width: 8),
+                            Text('Partidas recientes', style: text.titleMedium),
+                            const Spacer(),
+                            Text(
+                              '$count ${count == 1 ? 'partida' : 'partidas'}',
+                              style: text.bodyMedium?.copyWith(
+                                color: PillaraTokens.muted,
                               ),
                             ),
-                            if (rate != null) _HitRate(value: rate),
                           ],
                         ),
-                      ),
-                    ),
-                    const SizedBox(height: 22),
-                    Row(
-                      children: [
-                        const Icon(
-                          PillaraIcons.clock,
-                          size: 19,
-                          color: PillaraTokens.muted,
-                        ),
-                        const SizedBox(width: 8),
-                        Text('Partidas recientes', style: text.titleMedium),
-                        const Spacer(),
-                        Text(
-                          '$count ${count == 1 ? 'partida' : 'partidas'}',
-                          style: text.bodyMedium?.copyWith(
-                            color: PillaraTokens.muted,
+                        const SizedBox(height: 10),
+                        for (final match in matches.take(3))
+                          Padding(
+                            padding: const EdgeInsets.only(bottom: 8),
+                            child: _RecentMatch(
+                              match: match,
+                              date: format.formatMediumDate(
+                                match.finishedAt.toLocal(),
+                              ),
+                              onTap: () => setState(() => _showHistory = true),
+                            ),
                           ),
-                        ),
+                        _onlineStatus(),
                       ],
-                    ),
-                    const SizedBox(height: 10),
-                    for (final match in matches.take(3))
-                      Padding(
-                        padding: const EdgeInsets.only(bottom: 8),
-                        child: _RecentMatch(
-                          match: match,
-                          date: format.formatMediumDate(
-                            match.finishedAt.toLocal(),
-                          ),
-                          onTap: () => setState(() => _showHistory = true),
-                        ),
-                      ),
-                    _onlineStatus(),
-                  ],
-                );
-              },
+                    );
+                  },
+                ),
+              ],
             ),
-          ],
+          ),
         ),
-      ),
+        Positioned(
+          top: 8,
+          left: 8,
+          child: IconButton(
+            onPressed: widget.onBack,
+            tooltip: 'Volver',
+            icon: const Icon(PillaraIcons.arrowLeft),
+          ),
+        ),
+      ],
     );
   }
 }

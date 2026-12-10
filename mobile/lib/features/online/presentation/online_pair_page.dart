@@ -21,10 +21,11 @@ class OnlinePairPage extends StatefulWidget {
     required this.onGame,
     required this.onPlay,
     required this.onHistory,
+    required this.onBack,
     super.key,
   });
   final OnlineRepository repository;
-  final VoidCallback onLogin, onRegister, onPlay, onHistory;
+  final VoidCallback onLogin, onRegister, onPlay, onHistory, onBack;
   final ValueChanged<String> onGame;
 
   @override
@@ -277,247 +278,274 @@ class _OnlinePairPageState extends State<OnlinePairPage> {
             )
             .firstOrNull ??
         _games.firstOrNull;
-    return Align(
-      alignment: Alignment.topCenter,
-      child: ConstrainedBox(
-        constraints: const BoxConstraints(maxWidth: 540),
-        child: ListView(
-          padding: const EdgeInsets.fromLTRB(24, 60, 24, 20),
-          children: [
-            Semantics(
-              header: true,
-              child: Text(
-                'Pareja',
-                textAlign: TextAlign.center,
-                style: type.displaySmall?.copyWith(fontSize: 35),
-              ),
-            ),
-            const SizedBox(height: 22),
-            if (_error case final String error) ...[
-              Semantics(
-                liveRegion: true,
-                child: Text(
-                  error,
-                  style: TextStyle(color: Theme.of(context).colorScheme.error),
-                ),
-              ),
-              TextButton(
-                onPressed: _busy ? null : _load,
-                child: const Text('Actualizar'),
-              ),
-            ],
-            if (_loading)
-              const Center(
-                child: CircularProgressIndicator(
-                  semanticsLabel: 'Cargando cuenta',
-                ),
-              )
-            else if (_profile == null && _error == null) ...[
-              GlassCard(
-                radius: PillaraTokens.of(context).cardRadius,
-                elevated: true,
-                child: Padding(
-                  padding: const EdgeInsets.all(20),
-                  child: Column(
-                    children: [
-                      const RomanticChromeArtView(
-                        RomanticChromeArt.partnerLock,
-                        height: 96,
-                      ),
-                      const SizedBox(height: 12),
-                      const Text(
-                        'Crea tu cuenta o inicia sesión para vincular a tu pareja y jugar desde dos dispositivos.',
-                        textAlign: TextAlign.center,
-                      ),
-                    ],
+    return Stack(
+      children: [
+        Align(
+          alignment: Alignment.topCenter,
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(maxWidth: 540),
+            child: ListView(
+              padding: const EdgeInsets.fromLTRB(24, 60, 24, 20),
+              children: [
+                Semantics(
+                  header: true,
+                  child: Text(
+                    'Pareja',
+                    textAlign: TextAlign.center,
+                    style: type.displaySmall?.copyWith(fontSize: 35),
                   ),
                 ),
-              ),
-              const SizedBox(height: 18),
-              PillButton(
-                label: 'Iniciar sesión',
-                primary: true,
-                onPressed: widget.onLogin,
-              ),
-              const SizedBox(height: 10),
-              PillButton(label: 'Crear cuenta', onPressed: widget.onRegister),
-            ] else if (_profile case final profile?) ...[
-              _identity(profile),
-              const SizedBox(height: 12),
-              if (_paired) ...[
-                if (suggested != null) ...[
-                  const SizedBox(height: 18),
+                const SizedBox(height: 22),
+                if (_error case final String error) ...[
+                  Semantics(
+                    liveRegion: true,
+                    child: Text(
+                      error,
+                      style: TextStyle(
+                        color: Theme.of(context).colorScheme.error,
+                      ),
+                    ),
+                  ),
+                  TextButton(
+                    onPressed: _busy ? null : _load,
+                    child: const Text('Actualizar'),
+                  ),
+                ],
+                if (_loading)
+                  const Center(
+                    child: CircularProgressIndicator(
+                      semanticsLabel: 'Cargando cuenta',
+                    ),
+                  )
+                else if (_profile == null && _error == null) ...[
                   GlassCard(
                     radius: PillaraTokens.of(context).cardRadius,
                     elevated: true,
                     child: Padding(
-                      padding: const EdgeInsets.all(16),
+                      padding: const EdgeInsets.all(20),
                       child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.stretch,
                         children: [
-                          Text(suggested.title, style: type.titleMedium),
-                          const SizedBox(height: 5),
-                          Text(
-                            suggested.nextStep(_viewer),
-                            style: const TextStyle(color: PillaraTokens.muted),
+                          const RomanticChromeArtView(
+                            RomanticChromeArt.partnerLock,
+                            height: 96,
                           ),
                           const SizedBox(height: 12),
-                          PillButton(
-                            label: switch (suggested.status) {
-                              'WAITING' => 'Ver invitación',
-                              'COMPLETED' => 'Ver resultado',
-                              _ => 'Retomar partida',
-                            },
-                            primary: true,
-                            icon: PillaraIcons.arrowRight,
-                            onPressed: () => widget.onGame(suggested.id),
+                          const Text(
+                            'Crea tu cuenta o inicia sesión para vincular a tu pareja y jugar desde dos dispositivos.',
+                            textAlign: TextAlign.center,
                           ),
                         ],
                       ),
                     ),
                   ),
-                ],
-                const SizedBox(height: 18),
-                PillButton(
-                  label: 'Nueva partida en línea',
-                  primary: suggested == null,
-                  onPressed: widget.onPlay,
-                ),
-                if (_recentResult case final result?)
-                  TextButton(
-                    onPressed: () => widget.onGame(result.id),
-                    child: const Text('Ver último resultado'),
+                  const SizedBox(height: 18),
+                  PillButton(
+                    label: 'Iniciar sesión',
+                    primary: true,
+                    onPressed: widget.onLogin,
                   ),
-                const SizedBox(height: 18),
-                if (_games.length > 1) ...[
-                  Text('Otras partidas en línea', style: type.titleMedium),
-                  for (final game in _games.where(
-                    (game) => game.id != suggested?.id,
-                  ))
-                    ListTile(
-                      title: Text(game.title),
-                      subtitle: Text(game.nextStep(_viewer)),
-                      trailing: const Icon(PillaraIcons.caretRight),
-                      onTap: () => widget.onGame(game.id),
-                    ),
-                ],
-                TextButton(
-                  onPressed: widget.onHistory,
-                  child: const Text('Historial y estadísticas'),
-                ),
-                TextButton(
-                  onPressed: _busy
-                      ? null
-                      : () async {
-                          if (await confirmOnline(
-                                context,
-                                '¿Desvincular la pareja?',
-                                'Se cerrarán las partidas en curso para ambos.',
-                                'Desvincular',
-                              ) &&
-                              mounted) {
-                            await _do(() async {
-                              await widget.repository.unlink();
-                              await _load();
-                            });
-                          }
-                        },
-                  child: const Text('Desvincular pareja'),
-                ),
-              ] else ...[
-                const Center(
-                  child: RomanticChromeArtView(
-                    RomanticChromeArt.onlineHearts,
-                    height: 96,
+                  const SizedBox(height: 10),
+                  PillButton(
+                    label: 'Crear cuenta',
+                    onPressed: widget.onRegister,
                   ),
-                ),
-                const SizedBox(height: 10),
-                const Text(
-                  'Comparte un código con tu pareja o usa el que te envió.',
-                  textAlign: TextAlign.center,
-                ),
-                const SizedBox(height: 16),
-                PillButton(
-                  label: 'Generar código',
-                  onPressed: _busy
-                      ? null
-                      : () => _do(() async {
-                          final value = await widget.repository.invite();
-                          if (mounted) setState(() => _invite = value);
-                        }),
-                ),
-                if (_invite case final String value) ...[
+                ] else if (_profile case final profile?) ...[
+                  _identity(profile),
                   const SizedBox(height: 12),
-                  SelectableText(
-                    value,
-                    textAlign: TextAlign.center,
-                    style: type.titleMedium,
-                  ),
-                  TextButton(
-                    onPressed: () => _do(
-                      () => Clipboard.setData(ClipboardData(text: value)),
+                  if (_paired) ...[
+                    if (suggested != null) ...[
+                      const SizedBox(height: 18),
+                      GlassCard(
+                        radius: PillaraTokens.of(context).cardRadius,
+                        elevated: true,
+                        child: Padding(
+                          padding: const EdgeInsets.all(16),
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.stretch,
+                            children: [
+                              Text(suggested.title, style: type.titleMedium),
+                              const SizedBox(height: 5),
+                              Text(
+                                suggested.nextStep(_viewer),
+                                style: const TextStyle(
+                                  color: PillaraTokens.muted,
+                                ),
+                              ),
+                              const SizedBox(height: 12),
+                              PillButton(
+                                label: switch (suggested.status) {
+                                  'WAITING' => 'Ver invitación',
+                                  'COMPLETED' => 'Ver resultado',
+                                  _ => 'Retomar partida',
+                                },
+                                primary: true,
+                                icon: PillaraIcons.arrowRight,
+                                onPressed: () => widget.onGame(suggested.id),
+                              ),
+                            ],
+                          ),
+                        ),
+                      ),
+                    ],
+                    const SizedBox(height: 18),
+                    PillButton(
+                      label: 'Nueva partida en línea',
+                      primary: suggested == null,
+                      onPressed: widget.onPlay,
                     ),
-                    child: const Text('Copiar código'),
+                    if (_recentResult case final result?)
+                      TextButton(
+                        onPressed: () => widget.onGame(result.id),
+                        child: const Text('Ver último resultado'),
+                      ),
+                    const SizedBox(height: 18),
+                    if (_games.length > 1) ...[
+                      Text('Otras partidas en línea', style: type.titleMedium),
+                      for (final game in _games.where(
+                        (game) => game.id != suggested?.id,
+                      ))
+                        ListTile(
+                          title: Text(game.title),
+                          subtitle: Text(game.nextStep(_viewer)),
+                          trailing: const Icon(PillaraIcons.caretRight),
+                          onTap: () => widget.onGame(game.id),
+                        ),
+                    ],
+                    TextButton(
+                      onPressed: widget.onHistory,
+                      child: const Text('Historial y estadísticas'),
+                    ),
+                    TextButton(
+                      onPressed: _busy
+                          ? null
+                          : () async {
+                              if (await confirmOnline(
+                                    context,
+                                    '¿Desvincular la pareja?',
+                                    'Se cerrarán las partidas en curso para ambos.',
+                                    'Desvincular',
+                                  ) &&
+                                  mounted) {
+                                await _do(() async {
+                                  await widget.repository.unlink();
+                                  await _load();
+                                });
+                              }
+                            },
+                      child: const Text('Desvincular pareja'),
+                    ),
+                  ] else ...[
+                    const Center(
+                      child: RomanticChromeArtView(
+                        RomanticChromeArt.onlineHearts,
+                        height: 96,
+                      ),
+                    ),
+                    const SizedBox(height: 10),
+                    const Text(
+                      'Comparte un código con tu pareja o usa el que te envió.',
+                      textAlign: TextAlign.center,
+                    ),
+                    const SizedBox(height: 16),
+                    PillButton(
+                      label: 'Generar código',
+                      onPressed: _busy
+                          ? null
+                          : () => _do(() async {
+                              final value = await widget.repository.invite();
+                              if (mounted) setState(() => _invite = value);
+                            }),
+                    ),
+                    if (_invite case final String value) ...[
+                      const SizedBox(height: 12),
+                      SelectableText(
+                        value,
+                        textAlign: TextAlign.center,
+                        style: type.titleMedium,
+                      ),
+                      TextButton(
+                        onPressed: () => _do(
+                          () => Clipboard.setData(ClipboardData(text: value)),
+                        ),
+                        child: const Text('Copiar código'),
+                      ),
+                      const Text(
+                        'Disponible por 15 minutos.',
+                        textAlign: TextAlign.center,
+                      ),
+                    ],
+                    const SizedBox(height: 22),
+                    TextField(
+                      controller: _code,
+                      autocorrect: false,
+                      enableSuggestions: false,
+                      textCapitalization: TextCapitalization.characters,
+                      decoration: gameField(
+                        'Código de tu pareja',
+                        hint: 'K7M4XP',
+                      ),
+                    ),
+                    const SizedBox(height: 10),
+                    PillButton(
+                      label: 'Vincular pareja',
+                      primary: true,
+                      onPressed: _busy
+                          ? null
+                          : () => _do(() async {
+                              await widget.repository.joinCouple(
+                                _code.text.trim(),
+                              );
+                              _code.clear();
+                              await _load();
+                            }),
+                    ),
+                  ],
+                  const SizedBox(height: 12),
+                  TextButton(
+                    onPressed: _busy ? null : _chooseAvatar,
+                    child: Text(
+                      profile.hasAvatar ? 'Cambiar foto' : 'Añadir foto',
+                    ),
                   ),
-                  const Text(
-                    'Disponible por 15 minutos.',
-                    textAlign: TextAlign.center,
+                  if (profile.hasUploadedAvatar)
+                    TextButton(
+                      onPressed: _busy
+                          ? null
+                          : () => _do(() async {
+                              await widget.repository.removeAvatar();
+                              if (!mounted) return;
+                              _photoRevision++;
+                              await _load();
+                            }),
+                      child: const Text('Quitar foto subida'),
+                    ),
+                  TextButton(
+                    onPressed: _busy
+                        ? null
+                        : () => _do(() async {
+                            try {
+                              await widget.repository.logout();
+                            } finally {
+                              await _load();
+                            }
+                          }),
+                    child: const Text('Cerrar sesión'),
                   ),
                 ],
-                const SizedBox(height: 22),
-                TextField(
-                  controller: _code,
-                  autocorrect: false,
-                  enableSuggestions: false,
-                  textCapitalization: TextCapitalization.characters,
-                  decoration: gameField('Código de tu pareja', hint: 'K7M4XP'),
-                ),
-                const SizedBox(height: 10),
-                PillButton(
-                  label: 'Vincular pareja',
-                  primary: true,
-                  onPressed: _busy
-                      ? null
-                      : () => _do(() async {
-                          await widget.repository.joinCouple(_code.text.trim());
-                          _code.clear();
-                          await _load();
-                        }),
-                ),
               ],
-              const SizedBox(height: 12),
-              TextButton(
-                onPressed: _busy ? null : _chooseAvatar,
-                child: Text(profile.hasAvatar ? 'Cambiar foto' : 'Añadir foto'),
-              ),
-              if (profile.hasUploadedAvatar)
-                TextButton(
-                  onPressed: _busy
-                      ? null
-                      : () => _do(() async {
-                          await widget.repository.removeAvatar();
-                          if (!mounted) return;
-                          _photoRevision++;
-                          await _load();
-                        }),
-                  child: const Text('Quitar foto subida'),
-                ),
-              TextButton(
-                onPressed: _busy
-                    ? null
-                    : () => _do(() async {
-                        try {
-                          await widget.repository.logout();
-                        } finally {
-                          await _load();
-                        }
-                      }),
-                child: const Text('Cerrar sesión'),
-              ),
-            ],
-          ],
+            ),
+          ),
         ),
-      ),
+        Positioned(
+          top: 8,
+          left: 8,
+          child: IconButton(
+            onPressed: widget.onBack,
+            tooltip: 'Volver',
+            icon: const Icon(PillaraIcons.arrowLeft),
+          ),
+        ),
+      ],
     );
   }
 }

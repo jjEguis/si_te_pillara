@@ -71,6 +71,7 @@ void main() {
                 onGame: (_) {},
                 onPlay: () {},
                 onHistory: () {},
+                onBack: () {},
               ),
             ),
           ),

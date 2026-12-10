@@ -30,23 +30,18 @@ void main() {
       'Sonidos',
       'Vibración',
       'Tema',
-      'Idioma',
       'Privacidad',
-      'Acerca de',
     ]) {
       expect(find.text(label), findsOneWidget, reason: label);
     }
     expect(find.text('Próximamente'), findsNWidgets(3));
     expect(find.text('Oscuro'), findsOneWidget);
-    expect(find.text('Español'), findsOneWidget);
 
     await _tap(tester, find.text('Cuenta y pareja'));
     expect(couple, 1);
   });
 
-  testWidgets('theme and language sheets keep future options disabled', (
-    tester,
-  ) async {
+  testWidgets('theme sheet keeps future options disabled', (tester) async {
     await tester.pumpWidget(_page());
     await tester.pumpAndSettle();
 
@@ -64,11 +59,6 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('Claro'), findsOneWidget);
     await _tap(tester, find.text('Oscuro').last);
-
-    await _tap(tester, find.text('Idioma'));
-    expect(find.text('Español'), findsNWidgets(2));
-    expect(find.text('Inglés'), findsOneWidget);
-    expect(find.text('Portugués'), findsOneWidget);
   });
 
   testWidgets('privacy explains the data and leads to couple management', (
@@ -84,17 +74,6 @@ void main() {
     expect(couple, 1);
   });
 
-  testWidgets('about shows the version and the licenses entry', (tester) async {
-    await tester.pumpWidget(_page());
-    await tester.pumpAndSettle();
-
-    await _tap(tester, find.text('Acerca de'));
-    expect(find.text('Versión $appVersion'), findsOneWidget);
-    expect(find.text('Licencias'), findsOneWidget);
-    await _tap(tester, find.text('Cerrar'));
-    expect(find.text('Versión $appVersion'), findsNothing);
-  });
-
   testWidgets('settings fit at 360x800 with 200% text', (tester) async {
     await tester.binding.setSurfaceSize(const Size(360, 800));
     addTearDown(() => tester.binding.setSurfaceSize(null));
@@ -105,7 +84,7 @@ void main() {
     await tester.pumpAndSettle();
     expect(tester.takeException(), isNull);
 
-    await tester.ensureVisible(find.text('Acerca de'));
+    await tester.ensureVisible(find.text('Privacidad'));
     await tester.pumpAndSettle();
     expect(tester.takeException(), isNull);
   });

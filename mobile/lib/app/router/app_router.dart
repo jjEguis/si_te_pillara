@@ -3,7 +3,6 @@ import 'package:material_ui/material_ui.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../features/catalog/domain/catalog.dart';
-import '../../features/catalog/presentation/categories_page.dart';
 import '../../features/game/data/local_game_history.dart';
 import '../../features/game/domain/local_game.dart';
 import '../../features/game/presentation/game_results_page.dart';
@@ -17,7 +16,6 @@ import '../../features/online/presentation/online_game_page.dart';
 import '../../features/online/presentation/online_pair_page.dart';
 import '../../features/settings/presentation/settings_page.dart';
 import '../../shared/widgets/design_widgets.dart';
-import '../../shared/widgets/floating_tab_bar.dart';
 
 typedef _FinishedGame = ({LocalGame game, Future<bool> saved});
 
@@ -27,84 +25,60 @@ GoRouter buildRouter(CatalogRepository catalog) {
   return GoRouter(
     initialLocation: '/home',
     routes: [
-      ShellRoute(
-        builder: (context, state, child) => _AppShell(
-          active: switch (state.uri.path) {
-            '/home' => PillaraTab.home,
-            '/ranking' => PillaraTab.statistics,
-            '/couple' => PillaraTab.couple,
-            _ => PillaraTab.categories,
+      GoRoute(
+        path: '/home',
+        name: 'home',
+        builder: (context, state) => HomePage(
+          onPlay: () => context.goNamed('game-setup'),
+          onProfile: () => context.pushNamed('couple'),
+          onStatistics: () => context.pushNamed('statistics'),
+          onSettings: () => context.pushNamed('settings'),
+          onLogout: () async {
+            try {
+              await online.logout();
+            } catch (_) {
+              // La sesión local se limpia igual dentro de logout().
+            }
           },
-          child: child,
         ),
-        routes: [
-          GoRoute(
-            path: '/home',
-            name: 'home',
-            pageBuilder: (context, state) => NoTransitionPage(
-              key: state.pageKey,
-              child: HomePage(
-                onPlay: () => context.goNamed('game-setup'),
-                onLink: () => context.goNamed('couple'),
-                onSettings: () => context.pushNamed('settings'),
-              ),
+      ),
+      GoRoute(
+        path: '/ranking',
+        name: 'statistics',
+        builder: (context, state) => _PageChrome(
+          child: LocalStatisticsPage(
+            history: history,
+            online: online,
+            showHistory: state.uri.queryParameters['view'] == 'history',
+            onOnlineGame: (id) => context.pushNamed(
+              'game-remote',
+              pathParameters: {'id': id},
+              queryParameters: {'from': 'statistics'},
             ),
+            onPlay: () => context.goNamed('game-setup'),
+            onBack: () => _goBack(context),
           ),
-          GoRoute(
-            path: '/explore',
-            name: 'categories',
-            pageBuilder: (context, state) => NoTransitionPage(
-              key: state.pageKey,
-              child: CategoriesPage(
-                repository: catalog,
-                onPlay: (category) => context.goNamed(
-                  'game-setup',
-                  queryParameters: {'category': category.name},
-                ),
-              ),
+        ),
+      ),
+      GoRoute(
+        path: '/couple',
+        name: 'couple',
+        builder: (context, state) => _PageChrome(
+          child: OnlinePairPage(
+            repository: online,
+            onLogin: () => context.go('/auth/login'),
+            onRegister: () => context.go('/auth/register'),
+            onGame: (id) =>
+                context.goNamed('game-remote', pathParameters: {'id': id}),
+            onPlay: () =>
+                context.goNamed('game-setup', queryParameters: {'online': '1'}),
+            onHistory: () => context.goNamed(
+              'statistics',
+              queryParameters: {'view': 'history'},
             ),
+            onBack: () => _goBack(context),
           ),
-          GoRoute(
-            path: '/ranking',
-            name: 'statistics',
-            pageBuilder: (context, state) => NoTransitionPage(
-              key: state.pageKey,
-              child: LocalStatisticsPage(
-                history: history,
-                online: online,
-                showHistory: state.uri.queryParameters['view'] == 'history',
-                onOnlineGame: (id) => context.pushNamed(
-                  'game-remote',
-                  pathParameters: {'id': id},
-                  queryParameters: {'from': 'statistics'},
-                ),
-                onPlay: () => context.goNamed('game-setup'),
-              ),
-            ),
-          ),
-          GoRoute(
-            path: '/couple',
-            name: 'couple',
-            pageBuilder: (context, state) => NoTransitionPage(
-              key: state.pageKey,
-              child: OnlinePairPage(
-                repository: online,
-                onLogin: () => context.go('/auth/login'),
-                onRegister: () => context.go('/auth/register'),
-                onGame: (id) =>
-                    context.goNamed('game-remote', pathParameters: {'id': id}),
-                onPlay: () => context.goNamed(
-                  'game-setup',
-                  queryParameters: {'online': '1'},
-                ),
-                onHistory: () => context.goNamed(
-                  'statistics',
-                  queryParameters: {'view': 'history'},
-                ),
-              ),
-            ),
-          ),
-        ],
+        ),
       ),
       GoRoute(
         path: '/settings',
@@ -179,9 +153,7 @@ GoRouter buildRouter(CatalogRepository catalog) {
             onRemote: (game) =>
                 context.goNamed('game-remote', pathParameters: {'id': game.id}),
             onBack: () => context.goNamed(
-              state.uri.queryParameters['online'] == '1'
-                  ? 'couple'
-                  : (category == null ? 'home' : 'categories'),
+              state.uri.queryParameters['online'] == '1' ? 'couple' : 'home',
             ),
             onStart: (game) => context.goNamed('game-local', extra: game),
           );
@@ -257,10 +229,9 @@ Future<bool> _confirmExit(BuildContext context, Object? extra) async {
   return confirmed == true;
 }
 
-class _AppShell extends StatelessWidget {
-  const _AppShell({required this.active, required this.child});
+class _PageChrome extends StatelessWidget {
+  const _PageChrome({required this.child});
 
-  final PillaraTab active;
   final Widget child;
 
   @override
@@ -270,31 +241,12 @@ class _AppShell extends StatelessWidget {
       child: AmbientBackground(
         child: SafeArea(
           minimum: const EdgeInsets.only(top: 24, bottom: 14),
-          child: Column(
-            children: [
-              Expanded(child: child),
-              Padding(
-                padding: const EdgeInsets.fromLTRB(20, 6, 20, 0),
-                child: FloatingTabBar(
-                  active: active,
-                  onSelect: (tab) {
-                    switch (tab) {
-                      case PillaraTab.home:
-                        context.goNamed('home');
-                      case PillaraTab.categories:
-                        context.goNamed('categories');
-                      case PillaraTab.statistics:
-                        context.goNamed('statistics');
-                      case PillaraTab.couple:
-                        context.goNamed('couple');
-                    }
-                  },
-                ),
-              ),
-            ],
-          ),
+          child: child,
         ),
       ),
     ),
   );
 }
+
+void _goBack(BuildContext context) =>
+    context.canPop() ? context.pop() : context.goNamed('home');
