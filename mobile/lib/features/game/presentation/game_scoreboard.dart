@@ -211,11 +211,7 @@ class _ResultEmblem extends StatelessWidget {
                 ),
               ),
             ),
-            if (won)
-              _LaurelWreath(
-                color: accent.withValues(alpha: .5),
-                progress: progress,
-              ),
+            if (won) _LaurelWreath(progress: progress),
             Transform.scale(
               scale: .86 + .14 * entrance,
               child: won
@@ -259,23 +255,27 @@ class _ResultEmblem extends StatelessWidget {
 }
 
 class _LaurelWreath extends StatelessWidget {
-  const _LaurelWreath({required this.color, required this.progress});
+  const _LaurelWreath({required this.progress});
 
-  final Color color;
   final double progress;
 
   @override
   Widget build(BuildContext context) => CustomPaint(
     size: const Size(176, 124),
-    painter: _LaurelPainter(color: color, progress: progress),
+    painter: _LaurelPainter(progress: progress),
   );
 }
 
+/// Laurel metálico dorado, a juego con el acabado Romantic Chrome.
 class _LaurelPainter extends CustomPainter {
-  _LaurelPainter({required this.color, required this.progress});
+  _LaurelPainter({required this.progress});
 
-  final Color color;
   final double progress;
+
+  static const _light = Color(0xffffe9b0);
+  static const _gold = Color(0xffe3b75e);
+  static const _deep = Color(0xff9c6a24);
+  static const _shadow = Color(0xff4a2c0d);
 
   @override
   void paint(Canvas canvas, Size size) {
@@ -284,11 +284,12 @@ class _LaurelPainter extends CustomPainter {
     final ry = size.height * .44;
     final reveal = Curves.easeOutCubic.transform(progress.clamp(0, 1));
     if (reveal <= 0) return;
-    final stem = Paint()
-      ..color = color.withValues(alpha: .35)
-      ..style = PaintingStyle.stroke
-      ..strokeWidth = 1.2
-      ..strokeCap = StrokeCap.round;
+    final stemShader = const LinearGradient(
+      begin: Alignment.topLeft,
+      end: Alignment.bottomRight,
+      colors: [_light, _gold, _deep, _gold],
+      stops: [0, .38, .7, 1],
+    ).createShader(Offset.zero & size);
     for (final side in const [1.0, -1.0]) {
       Offset point(double t) {
         final angle = math.pi / 2 - side * t * 2.05;
@@ -301,22 +302,69 @@ class _LaurelPainter extends CustomPainter {
         final p = point(reveal * step / steps);
         path.lineTo(p.dx, p.dy);
       }
-      canvas.drawPath(path, stem);
-      const leaves = 8;
+      canvas.drawPath(
+        path,
+        Paint()
+          ..style = PaintingStyle.stroke
+          ..strokeWidth = 1.8
+          ..strokeCap = StrokeCap.round
+          ..shader = stemShader,
+      );
+
+      const leaves = 9;
       for (var leaf = 0; leaf < leaves; leaf++) {
-        final t = (leaf + .7) / (leaves + .3);
+        final t = (leaf + .65) / (leaves + .3);
         if (t > reveal) continue;
-        final fade = math.sin(math.pi * t).clamp(.2, 1.0);
+        final fade = math.sin(math.pi * t).clamp(.25, 1.0);
         final angle = math.pi / 2 - side * t * 2.05;
         final position = point(t);
         canvas.save();
         canvas.translate(position.dx, position.dy);
-        canvas.rotate(angle + side * .8);
-        final width = 5 + 3 * fade;
-        final height = 11 + 6 * fade;
-        canvas.drawOval(
-          Rect.fromCenter(center: Offset.zero, width: width, height: height),
-          Paint()..color = color.withValues(alpha: .6 * fade),
+        canvas.rotate(angle + side * .92);
+        final width = (6 + 4 * fade) * .9;
+        final height = (13 + 7 * fade) * .9;
+        final shape = Path()
+          ..moveTo(0, -height / 2)
+          ..quadraticBezierTo(width, 0, 0, height / 2)
+          ..quadraticBezierTo(-width, 0, 0, -height / 2)
+          ..close();
+        final bounds = Rect.fromCenter(
+          center: Offset.zero,
+          width: width * 2,
+          height: height,
+        );
+        canvas.drawPath(
+          shape.shift(const Offset(1.1, 1.4)),
+          Paint()..color = _shadow.withValues(alpha: .5 * fade),
+        );
+        canvas.drawPath(
+          shape,
+          Paint()
+            ..shader = LinearGradient(
+              begin: Alignment.topLeft,
+              end: Alignment.bottomRight,
+              colors: [
+                _light.withValues(alpha: fade),
+                _gold.withValues(alpha: fade),
+                _deep.withValues(alpha: fade),
+              ],
+              stops: const [0, .45, 1],
+            ).createShader(bounds),
+        );
+        canvas.drawPath(
+          shape,
+          Paint()
+            ..style = PaintingStyle.stroke
+            ..strokeWidth = .6
+            ..color = _shadow.withValues(alpha: .6 * fade),
+        );
+        canvas.drawLine(
+          Offset(-width * .25, -height * .18),
+          Offset(-width * .1, height * .2),
+          Paint()
+            ..color = _light.withValues(alpha: .75 * fade)
+            ..strokeWidth = .9
+            ..strokeCap = StrokeCap.round,
         );
         canvas.restore();
       }
@@ -325,5 +373,5 @@ class _LaurelPainter extends CustomPainter {
 
   @override
   bool shouldRepaint(covariant _LaurelPainter oldDelegate) =>
-      oldDelegate.color != color || oldDelegate.progress != progress;
+      oldDelegate.progress != progress;
 }
