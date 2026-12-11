@@ -71,8 +71,13 @@ final _playerPlaceholders = RegExp(
 String renderQuestionText(
   String template, {
   String respondent = 'quien responde',
+  String partner = 'su pareja',
   String otherPlayer = 'su pareja',
 }) => template.replaceAllMapped(
   _playerPlaceholders,
-  (match) => match[1] == 'otherPlayerName' ? otherPlayer : respondent,
+  (match) => switch (match[1]) {
+    'partnerName' => partner,
+    'otherPlayerName' => otherPlayer,
+    _ => respondent,
+  },
 );

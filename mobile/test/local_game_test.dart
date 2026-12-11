@@ -13,6 +13,13 @@ const choice = MultipleChoiceQuestion(
 );
 const open = OpenQuestion(id: 'open', prompt: '¿Tu recuerdo favorito?');
 
+const named = MultipleChoiceQuestion(
+  id: 'named',
+  prompt: '¿Le regalarías algo a {partnerName}?',
+  predictionPrompt: '¿Le regalaría {partnerName} algo?',
+  options: [QuestionOption(id: 'gift', label: 'Sí, a {otherPlayerName}')],
+);
+
 LocalGame start(List<CatalogQuestion> questions) => LocalGame(
   first: 'Ana',
   second: 'Luis',
@@ -72,6 +79,26 @@ void main() {
       expect([game.score(0), game.score(1)], [1, 1]);
     },
   );
+
+  test('partnerName names the other player, never the reader', () {
+    final game = start([named]);
+
+    expect(game.prompt, '¿Le regalarías algo a Luis?');
+    expect(game.optionLabel(named.options.first), 'Sí, a Luis');
+    expect(game.submit('gift'), isTrue);
+
+    game.acceptHandoff();
+    expect(game.prompt, '¿Le regalarías algo a Ana?');
+    expect(game.optionLabel(named.options.first), 'Sí, a Ana');
+    expect(game.submit('gift'), isTrue);
+
+    game.acceptHandoff();
+    expect(game.prompt, '¿Le regalaría Luis algo?');
+    expect(game.submit('gift'), isTrue);
+
+    game.acceptHandoff();
+    expect(game.prompt, '¿Le regalaría Ana algo?');
+  });
 
   test('each player completes a block of ten before passing the phone', () {
     final game = start(List.filled(10, choice));

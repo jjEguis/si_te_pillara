@@ -84,7 +84,7 @@ func scanTurn(row *sql.Row) (turnRow, error) {
 	return t, err
 }
 
-func (t turnRow) names(players []Player) *strings.Replacer {
+func (t turnRow) names(players []Player, asPredictor bool) *strings.Replacer {
 	respondent, other := "quien responde", "su pareja"
 	for _, player := range players {
 		switch player.UserID {
@@ -94,8 +94,12 @@ func (t turnRow) names(players []Player) *strings.Replacer {
 			other = player.DisplayName
 		}
 	}
+	partner := other
+	if asPredictor {
+		partner = respondent
+	}
 	return strings.NewReplacer(
-		"{partnerName}", respondent,
+		"{partnerName}", partner,
 		"{respondentName}", respondent,
 		"{otherPlayerName}", other,
 	)
@@ -210,8 +214,9 @@ func snapshot(ctx context.Context, tx *sql.Tx, g gameRow, viewer uuid.UUID) (Sna
 	if err != nil {
 		return result, err
 	}
-	names := t.names(players)
-	view := t.view(viewer != t.subject, names)
+	asPredictor := viewer != t.subject
+	names := t.names(players, asPredictor)
+	view := t.view(asPredictor, names)
 	partner := t.subject
 	if viewer == t.subject {
 		partner = t.predictor
