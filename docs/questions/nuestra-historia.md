@@ -1,6 +1,6 @@
 # Nuestra historia — Si te pillara
 
-`partnerName` identifica a quien respondió y cuyo nombre se muestra al adivinar. No hay respuestas correctas predefinidas.
+`partnerName` identifica a la pareja de quien lee: al responder, la otra persona; al adivinar, la persona sobre la que se adivina. No hay respuestas correctas predefinidas.
 
 Tipo: `multiple_choice`. Las opciones son compartidas; `{respondentName}` es quien responde y `{otherPlayerName}` es la otra persona, ambos permanecen fijos al adivinar. Los nombres deben resolverse antes de mostrar las opciones.
 

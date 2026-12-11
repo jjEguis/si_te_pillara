@@ -63,8 +63,10 @@ existentes. Añade las nuevas preguntas al JSON y a una migración de la API. Al
 una pregunta publicada, crea una nueva versión en la API para conservar los
 enunciados y opciones asociados a las partidas anteriores.
 `predictionPrompt` guarda el enunciado para adivinar cuando la fuente lo incluye.
-En los enunciados y las opciones, `{partnerName}` y `{respondentName}` identifican
-a quien responde, y `{otherPlayerName}` a su pareja. Aplica las migraciones del
+En los enunciados y las opciones, `{partnerName}` identifica a la pareja de
+quien lee (al responder, la otra persona; al adivinar, la persona sobre la que
+se adivina), `{respondentName}` a quien responde y `{otherPlayerName}` a la otra
+persona respecto de quien responde. Aplica las migraciones del
 backend al publicar una versión con un catálogo actualizado.
 
 Playfair Display y Manrope se sirven como fuentes locales con sus licencias

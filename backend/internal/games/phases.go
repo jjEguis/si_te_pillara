@@ -141,8 +141,9 @@ func phaseSnapshot(ctx context.Context, tx *sql.Tx, g gameRow, viewer uuid.UUID,
 	if err != nil {
 		return result, err
 	}
-	names := t.names(result.Players)
-	view := t.view(g.Phase == predictPhase, names)
+	asPredictor := g.Phase == predictPhase
+	names := t.names(result.Players, asPredictor)
+	view := t.view(asPredictor, names)
 	view.Options, err = loadOptions(ctx, tx, t.question, names)
 	if err != nil {
 		return result, err
@@ -180,7 +181,7 @@ WHERE t.game_id=$1 AND g.completed_at>statement_timestamp()-interval '24 hours' 
 			&detail.Answer, &detail.Prediction, &detail.Accepted, &answerOption, &predictionOption); err != nil {
 			return nil, err
 		}
-		names := (turnRow{subject: detail.SubjectID, predictor: detail.PredictorID}).names(players)
+		names := (turnRow{subject: detail.SubjectID, predictor: detail.PredictorID}).names(players, false)
 		detail.Prompt = names.Replace(detail.Prompt)
 		if answerOption {
 			detail.Answer = names.Replace(detail.Answer)
