@@ -169,7 +169,10 @@ class LocalGame {
       ? [
           for (final (index, item) in _rounds.indexed)
             (
-              prompt: item.question.prompt,
+              prompt: renderQuestionText(
+                item.question.prompt,
+                partner: 'tu pareja',
+              ),
               round: index + 1,
               first: item.reveal(0, (template) => _renderFor(template, 0)),
               second: item.reveal(1, (template) => _renderFor(template, 1)),

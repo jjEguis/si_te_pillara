@@ -80,6 +80,15 @@ void main() {
     },
   );
 
+  test('results render the round prompt without placeholders', () {
+    final game = start([named]);
+    for (var round = 0; round < 4; round++) {
+      expect(game.submit('gift'), isTrue);
+      if (round < 3) game.acceptHandoff();
+    }
+    expect(game.results.single.prompt, '¿Le regalarías algo a tu pareja?');
+  });
+
   test('partnerName names the other player, never the reader', () {
     final game = start([named]);
 
