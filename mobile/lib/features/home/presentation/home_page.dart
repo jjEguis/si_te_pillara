@@ -1,136 +1,337 @@
 import 'dart:math' as math;
 
 import 'package:flutter/rendering.dart' show RenderAbstractViewport, RenderBox;
+import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:si_te_pillara/shared/widgets/pillara_icons.dart';
 
 import '../../../app/theme/pillara_theme.dart';
+import '../../../shared/app_info.dart';
 import '../../../shared/widgets/design_widgets.dart';
+import 'home_drawer.dart';
 
-class HomePage extends StatelessWidget {
+class HomePage extends StatefulWidget {
   const HomePage({
     required this.onPlay,
-    required this.onLink,
+    required this.onProfile,
+    required this.onStatistics,
     required this.onSettings,
+    required this.onLogout,
     super.key,
   });
 
   final VoidCallback onPlay;
-  final VoidCallback onLink;
+  final VoidCallback onProfile;
+  final VoidCallback onStatistics;
   final VoidCallback onSettings;
+  final Future<void> Function() onLogout;
+
+  @override
+  State<HomePage> createState() => _HomePageState();
+}
+
+class _HomePageState extends State<HomePage> {
+  final _scaffold = GlobalKey<ScaffoldState>();
+
+  void _closeDrawer() => _scaffold.currentState?.closeDrawer();
+
+  void _openProfile() {
+    _closeDrawer();
+    widget.onProfile();
+  }
+
+  void _openStatistics() {
+    _closeDrawer();
+    widget.onStatistics();
+  }
+
+  void _openSettings() {
+    _closeDrawer();
+    widget.onSettings();
+  }
+
+  void _openLanguage() {
+    _closeDrawer();
+    showModalBottomSheet<void>(
+      context: context,
+      backgroundColor: PillaraTokens.surface,
+      shape: const RoundedRectangleBorder(
+        borderRadius: BorderRadius.vertical(top: Radius.circular(28)),
+      ),
+      builder: (sheet) => SafeArea(
+        child: Padding(
+          padding: const EdgeInsets.fromLTRB(20, 18, 20, 12),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Text(
+                'Idioma',
+                textAlign: TextAlign.center,
+                style: Theme.of(sheet).textTheme.titleLarge,
+              ),
+              const SizedBox(height: 12),
+              ListTile(
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(16),
+                ),
+                leading: const Icon(
+                  PillaraIcons.translate,
+                  color: PillaraTokens.pink,
+                ),
+                title: const Text('Español'),
+                trailing: const Icon(
+                  PillaraIcons.check,
+                  color: PillaraTokens.pink,
+                ),
+                onTap: () => Navigator.pop(sheet),
+              ),
+              for (final language in ['Inglés', 'Portugués'])
+                ListTile(
+                  enabled: false,
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(16),
+                  ),
+                  leading: const Icon(
+                    PillaraIcons.translate,
+                    color: PillaraTokens.muted,
+                  ),
+                  title: Text(language),
+                  subtitle: const Text('Próximamente'),
+                ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
+  void _openAbout() {
+    _closeDrawer();
+    showDialog<void>(
+      context: context,
+      builder: (dialog) => AlertDialog(
+        backgroundColor: PillaraTokens.surface,
+        title: const Text('Si te pillara'),
+        content: const Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text('Versión $appVersion'),
+            SizedBox(height: 8),
+            Text('Un juego para parejas que quieren conocerse mejor.'),
+          ],
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => showLicensePage(
+              context: dialog,
+              applicationName: 'Si te pillara',
+              applicationVersion: appVersion,
+            ),
+            child: const Text('Licencias'),
+          ),
+          TextButton(
+            onPressed: () => Navigator.pop(dialog),
+            child: const Text('Cerrar'),
+          ),
+        ],
+      ),
+    );
+  }
+
+  void _openPremium() {
+    _closeDrawer();
+    showDialog<void>(
+      context: context,
+      builder: (dialog) => AlertDialog(
+        backgroundColor: PillaraTokens.surface,
+        title: const Text('Premium'),
+        content: const Text(
+          'Muy pronto vas a poder quitar los anuncios con Premium.',
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(dialog),
+            child: const Text('Entendido'),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Future<void> _logout() async {
+    _closeDrawer();
+    final confirmed = await showDialog<bool>(
+      context: context,
+      builder: (dialog) => AlertDialog(
+        backgroundColor: PillaraTokens.surface,
+        title: const Text('¿Cerrar sesión?'),
+        content: const Text('Podrás volver a entrar cuando quieras.'),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(dialog, false),
+            child: const Text('Cancelar'),
+          ),
+          TextButton(
+            onPressed: () => Navigator.pop(dialog, true),
+            child: const Text('Cerrar sesión'),
+          ),
+        ],
+      ),
+    );
+    if (confirmed == true && mounted) await widget.onLogout();
+  }
 
   @override
   Widget build(BuildContext context) {
     final inset = PillaraTokens.of(context).pageInset;
     final type = Theme.of(context).textTheme;
     final largeText = MediaQuery.textScalerOf(context).scale(16) > 24;
-    final settings = IconButton(
-      onPressed: onSettings,
-      tooltip: 'Ajustes',
-      style: IconButton.styleFrom(minimumSize: const Size.square(48)),
-      icon: const Icon(PillaraIcons.gear, color: PillaraTokens.muted),
+    final menu = Builder(
+      builder: (context) => IconButton(
+        onPressed: () => Scaffold.of(context).openDrawer(),
+        tooltip: 'Menú',
+        style: IconButton.styleFrom(minimumSize: const Size.square(48)),
+        icon: const _MenuGlyph(),
+      ),
     );
-    return Center(
-      child: ConstrainedBox(
-        constraints: const BoxConstraints(maxWidth: 560),
-        child: LayoutBuilder(
-          builder: (context, viewport) => SingleChildScrollView(
-            child: ConstrainedBox(
-              constraints: BoxConstraints(minHeight: viewport.maxHeight),
-              child: IntrinsicHeight(
-                child: Stack(
-                  children: [
-                    Positioned.fill(
-                      child: _HeroPhoto(softEdges: viewport.maxWidth >= 500),
-                    ),
-                    const Positioned.fill(child: _HomeAurora()),
-                    Padding(
-                      padding: EdgeInsets.fromLTRB(inset, 20, inset, 14),
-                      child: Column(
-                        children: [
-                          // Con texto al 200 % la marca ocupa varias líneas;
-                          // reservar ancho para el engranaje desbordaría.
-                          Semantics(
-                            header: true,
-                            child: Stack(
-                              alignment: Alignment.center,
-                              children: [
-                                Padding(
-                                  padding: largeText
-                                      ? EdgeInsets.zero
-                                      : const EdgeInsets.symmetric(
-                                          horizontal: 48,
+    return Scaffold(
+      key: _scaffold,
+      drawer: HomeDrawer(
+        onProfile: _openProfile,
+        onStatistics: _openStatistics,
+        onSettings: _openSettings,
+        onLanguage: _openLanguage,
+        onAbout: _openAbout,
+        onPremium: _openPremium,
+        onLogout: _logout,
+      ),
+      body: AnnotatedRegion<SystemUiOverlayStyle>(
+        value: SystemUiOverlayStyle.light,
+        child: AmbientBackground(
+          child: SafeArea(
+            minimum: const EdgeInsets.only(top: 24, bottom: 14),
+            child: Center(
+              child: ConstrainedBox(
+                constraints: const BoxConstraints(maxWidth: 560),
+                child: LayoutBuilder(
+                  builder: (context, viewport) => SingleChildScrollView(
+                    child: ConstrainedBox(
+                      constraints: BoxConstraints(
+                        minHeight: viewport.maxHeight,
+                      ),
+                      child: IntrinsicHeight(
+                        child: Stack(
+                          children: [
+                            Positioned.fill(
+                              child: _HeroPhoto(
+                                softEdges: viewport.maxWidth >= 500,
+                              ),
+                            ),
+                            const Positioned.fill(child: _HomeAurora()),
+                            Padding(
+                              padding: EdgeInsets.fromLTRB(
+                                inset,
+                                20,
+                                inset,
+                                14,
+                              ),
+                              child: Column(
+                                children: [
+                                  // Con texto al 200 % la marca ocupa varias líneas;
+                                  // reservar ancho para el botón de menú desbordaría.
+                                  Semantics(
+                                    header: true,
+                                    child: Stack(
+                                      alignment: Alignment.center,
+                                      children: [
+                                        Padding(
+                                          padding: largeText
+                                              ? EdgeInsets.zero
+                                              : const EdgeInsets.symmetric(
+                                                  horizontal: 48,
+                                                ),
+                                          child: const _BrandLockup(),
                                         ),
-                                  child: const _BrandLockup(),
-                                ),
-                                Align(
-                                  alignment: Alignment.centerRight,
-                                  child: settings,
-                                ),
-                              ],
-                            ),
-                          ),
-                          const SizedBox(height: 16),
-                          ConstrainedBox(
-                            constraints: const BoxConstraints(maxWidth: 300),
-                            child: Column(
-                              children: [
-                                Text(
-                                  '¿Cuánto nos conocemos?',
-                                  textAlign: TextAlign.center,
-                                  style: TextStyle(
-                                    fontFamily: 'Playfair Display',
-                                    fontSize: 26,
-                                    fontWeight: FontWeight.w500,
-                                    height: 1.12,
-                                    letterSpacing: -.5,
-                                    color: PillaraTokens.ink,
+                                        Align(
+                                          alignment: Alignment.centerLeft,
+                                          child: menu,
+                                        ),
+                                      ],
+                                    ),
                                   ),
-                                ),
-                                const SizedBox(height: 8),
-                                Text(
-                                  'Responde, adivina y compite con tu pareja.',
-                                  textAlign: TextAlign.center,
-                                  style: type.bodyMedium!.copyWith(
-                                    color: PillaraTokens.muted,
+                                  const SizedBox(height: 16),
+                                  ConstrainedBox(
+                                    constraints: const BoxConstraints(
+                                      maxWidth: 300,
+                                    ),
+                                    child: Column(
+                                      children: [
+                                        Text(
+                                          '¿Cuánto nos conocemos?',
+                                          textAlign: TextAlign.center,
+                                          style: TextStyle(
+                                            fontFamily: 'Playfair Display',
+                                            fontSize: 26,
+                                            fontWeight: FontWeight.w500,
+                                            height: 1.12,
+                                            letterSpacing: -.5,
+                                            color: PillaraTokens.ink,
+                                          ),
+                                        ),
+                                        const SizedBox(height: 8),
+                                        Text(
+                                          'Responde, adivina y compite con tu pareja.',
+                                          textAlign: TextAlign.center,
+                                          style: type.bodyMedium!.copyWith(
+                                            color: PillaraTokens.muted,
+                                          ),
+                                        ),
+                                        const SizedBox(height: 2),
+                                        Text(
+                                          'Solo para mayores de 18 años',
+                                          textAlign: TextAlign.center,
+                                          style: type.bodySmall?.copyWith(
+                                            color: PillaraTokens.muted,
+                                          ),
+                                        ),
+                                      ],
+                                    ),
                                   ),
-                                ),
-                                const SizedBox(height: 2),
-                                Text(
-                                  'Solo para mayores de 18 años',
-                                  textAlign: TextAlign.center,
-                                  style: type.bodySmall?.copyWith(
-                                    color: PillaraTokens.muted,
+                                  const Spacer(),
+                                  ConstrainedBox(
+                                    constraints: const BoxConstraints(
+                                      maxWidth: 340,
+                                    ),
+                                    child: PillButton(
+                                      label: 'Jugar ahora',
+                                      icon: PillaraIcons.play,
+                                      primary: true,
+                                      glass: true,
+                                      reactive: true,
+                                      onPressed: widget.onPlay,
+                                    ),
                                   ),
-                                ),
-                              ],
+                                  const SizedBox(height: 12),
+                                  ConstrainedBox(
+                                    constraints: const BoxConstraints(
+                                      maxWidth: 224,
+                                    ),
+                                    child: PillButton(
+                                      label: 'Vincular pareja',
+                                      icon: PillaraIcons.link,
+                                      onPressed: widget.onProfile,
+                                    ),
+                                  ),
+                                ],
+                              ),
                             ),
-                          ),
-                          const Spacer(),
-                          ConstrainedBox(
-                            constraints: const BoxConstraints(maxWidth: 340),
-                            child: PillButton(
-                              label: 'Jugar ahora',
-                              icon: PillaraIcons.play,
-                              primary: true,
-                              glass: true,
-                              reactive: true,
-                              onPressed: onPlay,
-                            ),
-                          ),
-                          const SizedBox(height: 12),
-                          ConstrainedBox(
-                            constraints: const BoxConstraints(maxWidth: 224),
-                            child: PillButton(
-                              label: 'Vincular pareja',
-                              icon: PillaraIcons.link,
-                              onPressed: onLink,
-                            ),
-                          ),
-                        ],
+                          ],
+                        ),
                       ),
                     ),
-                  ],
+                  ),
                 ),
               ),
             ),
@@ -330,4 +531,26 @@ class _AuroraLight extends CustomPainter {
   @override
   bool shouldRepaint(covariant _AuroraLight oldDelegate) =>
       oldDelegate.cycle != cycle;
+}
+
+/// Tres líneas dibujadas: no hay glifo de menú en la fuente Phosphor vendorizada.
+class _MenuGlyph extends StatelessWidget {
+  const _MenuGlyph();
+
+  @override
+  Widget build(BuildContext context) => Column(
+    mainAxisSize: MainAxisSize.min,
+    children: [
+      for (var index = 0; index < 3; index++)
+        Container(
+          width: 20,
+          height: 2,
+          margin: EdgeInsets.only(top: index == 0 ? 0 : 4),
+          decoration: BoxDecoration(
+            color: PillaraTokens.muted,
+            borderRadius: BorderRadius.circular(2),
+          ),
+        ),
+    ],
+  );
 }

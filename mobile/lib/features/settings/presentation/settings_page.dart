@@ -1,13 +1,11 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../../../app/theme/pillara_theme.dart';
+import '../../../shared/app_info.dart';
 import '../../../shared/widgets/design_widgets.dart';
 import '../../game/presentation/game_frame.dart';
 
 import 'package:si_te_pillara/shared/widgets/pillara_icons.dart';
-
-/// Keep in sync with the version in pubspec.yaml.
-const appVersion = '0.1.0';
 
 class SettingsPage extends StatelessWidget {
   const SettingsPage({required this.onBack, required this.onCouple, super.key});
@@ -64,31 +62,9 @@ class SettingsPage extends StatelessWidget {
         ),
         const SizedBox(height: 10),
         _SettingsRow(
-          icon: PillaraIcons.globe,
-          label: 'Idioma',
-          onTap: () => _showOptions(
-            context,
-            title: 'Idioma',
-            options: const [
-              _Option('Español', PillaraIcons.check, selected: true),
-              _Option('Inglés', PillaraIcons.translate),
-              _Option('Portugués', PillaraIcons.translate),
-            ],
-          ),
-          trailing: const _Value('Español'),
-        ),
-        const SizedBox(height: 10),
-        _SettingsRow(
           icon: PillaraIcons.heart,
           label: 'Privacidad',
           onTap: () => _showPrivacy(context),
-          trailing: const _Chevron(),
-        ),
-        const SizedBox(height: 10),
-        _SettingsRow(
-          icon: PillaraIcons.info,
-          label: 'Acerca de',
-          onTap: () => _showAbout(context),
           trailing: const _Chevron(),
         ),
         const SizedBox(height: 24),
@@ -194,39 +170,6 @@ class SettingsPage extends StatelessWidget {
             ],
           ),
         ),
-      ),
-    );
-  }
-
-  void _showAbout(BuildContext context) {
-    showDialog<void>(
-      context: context,
-      builder: (dialog) => AlertDialog(
-        backgroundColor: PillaraTokens.surface,
-        title: const Text('Si te pillara'),
-        content: const Column(
-          mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Text('Versión $appVersion'),
-            SizedBox(height: 8),
-            Text('Un juego para parejas que quieren conocerse mejor.'),
-          ],
-        ),
-        actions: [
-          TextButton(
-            onPressed: () => showLicensePage(
-              context: dialog,
-              applicationName: 'Si te pillara',
-              applicationVersion: appVersion,
-            ),
-            child: const Text('Licencias'),
-          ),
-          TextButton(
-            onPressed: () => Navigator.pop(dialog),
-            child: const Text('Cerrar'),
-          ),
-        ],
       ),
     );
   }
