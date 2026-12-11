@@ -1,6 +1,6 @@
 # Sin filtros — Si te pillara
 
-Categoría para mayores de 18 años. Tipo: `multiple_choice`. Sin respuesta correcta predefinida. `{partnerName}` identifica a quien respondió. Las opciones son compartidas en ambas fases. Permitir omitir preguntas.
+Categoría para mayores de 18 años. Tipo: `multiple_choice`. Sin respuesta correcta predefinida. `{partnerName}` identifica a la pareja de quien lee: al responder, la otra persona; al adivinar, la persona sobre la que se adivina. Las opciones son compartidas en ambas fases. Permitir omitir preguntas.
 
 | ID | Pregunta personal | Pregunta para adivinar | A | B | C | D |
 |---|---|---|---|---|---|---|

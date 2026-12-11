@@ -155,6 +155,9 @@ class LocalGame {
   String _renderFor(String template, int respondent) => renderQuestionText(
     template,
     respondent: name(respondent),
+    partner: name(
+      _block.stage == TurnStage.guess ? respondent : 1 - respondent,
+    ),
     otherPlayer: name(1 - respondent),
   );
 
