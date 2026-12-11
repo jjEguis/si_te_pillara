@@ -13,6 +13,12 @@ const choice = MultipleChoiceQuestion(
 );
 const open = OpenQuestion(id: 'open', prompt: '¿Tu recuerdo favorito?');
 
+const paired = MultipleChoiceQuestion(
+  id: 'paired',
+  prompt: '¿Le regalarías algo a {partnerName}?',
+  options: [QuestionOption(id: 'gift', label: 'Sí, a {otherPlayerName}')],
+);
+
 LocalGame start(List<CatalogQuestion> questions) => LocalGame(
   first: 'Ana',
   second: 'Luis',
@@ -72,6 +78,15 @@ void main() {
       expect([game.score(0), game.score(1)], [1, 1]);
     },
   );
+
+  test('results render the round prompt without placeholders', () {
+    final game = start([paired]);
+    for (var round = 0; round < 4; round++) {
+      expect(game.submit('gift'), isTrue);
+      if (round < 3) game.acceptHandoff();
+    }
+    expect(game.results.single.prompt, '¿Le regalarías algo a tu pareja?');
+  });
 
   test('each player completes a block of ten before passing the phone', () {
     final game = start(List.filled(10, choice));
