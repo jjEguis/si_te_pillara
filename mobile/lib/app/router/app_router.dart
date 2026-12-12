@@ -19,9 +19,8 @@ import '../../shared/widgets/design_widgets.dart';
 
 typedef _FinishedGame = ({LocalGame game, Future<bool> saved});
 
-GoRouter buildRouter(CatalogRepository catalog) {
+GoRouter buildRouter(CatalogRepository catalog, OnlineRepository online) {
   const history = LocalGameHistory();
-  final online = OnlineRepository();
   return GoRouter(
     initialLocation: '/home',
     routes: [

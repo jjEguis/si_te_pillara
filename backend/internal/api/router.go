@@ -10,9 +10,11 @@ import (
 	"github.com/go-chi/chi/v5"
 	"github.com/google/uuid"
 	"github.com/jjEguis/si_te_pillara/backend/internal/auth"
+	"github.com/jjEguis/si_te_pillara/backend/internal/billing"
 	"github.com/jjEguis/si_te_pillara/backend/internal/catalog"
 	"github.com/jjEguis/si_te_pillara/backend/internal/couples"
 	"github.com/jjEguis/si_te_pillara/backend/internal/games"
+	"github.com/jjEguis/si_te_pillara/backend/internal/media"
 	"github.com/jjEguis/si_te_pillara/backend/internal/platform/database/dbgen"
 	"github.com/jjEguis/si_te_pillara/backend/internal/platform/httpapi"
 	"github.com/jjEguis/si_te_pillara/backend/internal/platform/metrics"
@@ -36,6 +38,12 @@ func NewObserved(db *sql.DB, recorder *metrics.Recorder) http.Handler {
 	pairs := couples.Handler{DB: db, Queries: q, EndGames: games.EndCouple, InviteCodeKey: []byte(os.Getenv("INVITE_CODE_KEY")),
 		OnChange: func(users []uuid.UUID) { hub.Publish(games.Event{Type: "couple.changed"}, users) }}
 	categories := catalog.Handler{Queries: q}
+	mediaFiles := media.Handler{}
+	premium := billing.Handler{
+		Store:     q,
+		Verifier:  billing.GoogleFromEnv(),
+		ProductID: os.Getenv("GOOGLE_PLAY_PREMIUM_PRODUCT_ID"),
+	}
 
 	router := chi.NewRouter()
 	router.Use(httpapi.RequestID)
@@ -66,8 +74,10 @@ func NewObserved(db *sql.DB, recorder *metrics.Recorder) http.Handler {
 		}
 		httpapi.JSON(w, http.StatusOK, map[string]string{"status": "ok"})
 	})
+	router.Get("/media/*", mediaFiles.Get)
 	router.Route("/v1", func(v1 chi.Router) {
 		v1.Get("/categories", categories.List)
+		v1.Get("/catalog/{slug}", categories.Get)
 		v1.With(httpapi.LimitIP(90, time.Minute)).Get("/realtime", hub.Connect)
 		v1.With(httpapi.LimitIP(10, time.Minute)).Post("/auth/register", accounts.Register)
 		v1.With(httpapi.LimitIP(20, time.Minute)).Post("/auth/login", accounts.Login)
@@ -80,6 +90,9 @@ func NewObserved(db *sql.DB, recorder *metrics.Recorder) http.Handler {
 			private.Post("/auth/logout", accounts.Logout)
 			private.Get("/me", profiles.Get)
 			private.Patch("/me", profiles.Patch)
+			private.Get("/entitlements/me", premium.Get)
+			private.Get("/me/catalog/{slug}", categories.Mine)
+			private.With(httpapi.LimitIP(10, time.Minute)).Post("/billing/google/verify", premium.VerifyGoogle)
 			private.Post("/me/avatar", profiles.UploadAvatar)
 			private.Delete("/me/avatar", profiles.DeleteAvatar)
 			private.Get("/users/{id}/avatar", profiles.Avatar)

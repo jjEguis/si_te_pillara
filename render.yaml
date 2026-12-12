@@ -20,3 +20,9 @@ services:
         sync: false
       - key: INVITE_CODE_KEY
         sync: false
+      - key: GOOGLE_PLAY_PACKAGE_NAME
+        value: com.jjeguis.si_te_pillara
+      - key: GOOGLE_PLAY_PREMIUM_PRODUCT_ID
+        value: premium_lifetime
+      - key: GOOGLE_PLAY_SERVICE_ACCOUNT_JSON
+        sync: false

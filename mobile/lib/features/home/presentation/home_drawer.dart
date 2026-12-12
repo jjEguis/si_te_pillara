@@ -102,8 +102,7 @@ class HomeDrawer extends StatelessWidget {
                 _MenuRow(
                   icon: PillaraIcons.sparkle,
                   label: 'Premium',
-                  subtitle: 'Quita los anuncios',
-                  trailing: 'Próximamente',
+                  subtitle: 'Sin anuncios y catálogo completo',
                   onTap: onPremium,
                 ),
               ],

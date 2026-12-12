@@ -19,6 +19,7 @@ import 'package:si_te_pillara/features/catalog/data/asset_catalog_repository.dar
 import 'package:si_te_pillara/features/catalog/domain/catalog.dart';
 import 'package:si_te_pillara/features/catalog/presentation/category_art.dart';
 import 'package:si_te_pillara/features/game/domain/local_game.dart';
+import 'package:si_te_pillara/features/monetization/domain/premium_categories.dart';
 import 'package:si_te_pillara/features/game/data/local_game_history.dart';
 import 'package:si_te_pillara/features/game/presentation/local_statistics_page.dart';
 import 'package:si_te_pillara/features/online/data/online.dart';
@@ -59,45 +60,50 @@ void main() {
     expect(await QuestionEmojiFont.shared.prepare(), isTrue);
   });
 
-  test('all six categories load independent multiple-choice data', () async {
-    final repository = AssetCatalogRepository();
-    final categories = await repository.loadCategories();
-    expect(categories.map((category) => category.id), CategoryId.values);
-    final questionIds = <String>{};
-    final emoji = RegExp(
-      r'^[\u2190-\u2bff\u{1f000}-\u{1faff}][^ ]* .+',
-      unicode: true,
-    );
-    final filler = RegExp(
-      r'^(sí|si|no|no lo sé|no sé|no estoy seguro/a|prefiero no responder|tal vez|depende|no aplica|otra opción|otro lugar)[.! ]*$',
-      caseSensitive: false,
-    );
+  test(
+    'all bundled categories load independent multiple-choice data',
+    () async {
+      final repository = AssetCatalogRepository();
+      final categories = await repository.loadCategories();
+      expect(categories.map((category) => category.id), CategoryId.values);
+      final questionIds = <String>{};
+      final emoji = RegExp(
+        r'^[\u2190-\u2bff\u{1f000}-\u{1faff}][^ ]* .+',
+        unicode: true,
+      );
+      final filler = RegExp(
+        r'^(sí|si|no|no lo sé|no sé|no estoy seguro/a|prefiero no responder|tal vez|depende|no aplica|otra opción|otro lugar)[.! ]*$',
+        caseSensitive: false,
+      );
 
-    for (final category in categories) {
-      final questions = await repository.loadQuestions(category.id);
-      expect(questions.whereType<OpenQuestion>(), isEmpty);
-      final multipleChoice = questions.whereType<MultipleChoiceQuestion>();
-      expect(multipleChoice, isNotEmpty);
-      for (final question in questions) {
-        expect(question.prompt.trim(), isNotEmpty);
-        expect(questionIds.add(question.id), isTrue);
-      }
-      for (final question in multipleChoice) {
-        expect(question.options, hasLength(4), reason: question.id);
-        expect(
-          question.options.map((option) => option.id).toSet(),
-          hasLength(question.options.length),
-        );
-        final labels = <String>{};
-        for (final option in question.options) {
-          expect(option.label, matches(emoji), reason: question.id);
-          final text = option.label.substring(option.label.indexOf(' ') + 1);
-          expect(text, isNot(matches(filler)), reason: question.id);
-          expect(labels.add(text.toLowerCase()), isTrue, reason: question.id);
+      for (final category in categories.where(
+        (category) => !category.id.requiresPremium,
+      )) {
+        final questions = await repository.loadQuestions(category.id);
+        expect(questions.whereType<OpenQuestion>(), isEmpty);
+        final multipleChoice = questions.whereType<MultipleChoiceQuestion>();
+        expect(multipleChoice, isNotEmpty);
+        for (final question in questions) {
+          expect(question.prompt.trim(), isNotEmpty);
+          expect(questionIds.add(question.id), isTrue);
+        }
+        for (final question in multipleChoice) {
+          expect(question.options, hasLength(4), reason: question.id);
+          expect(
+            question.options.map((option) => option.id).toSet(),
+            hasLength(question.options.length),
+          );
+          final labels = <String>{};
+          for (final option in question.options) {
+            expect(option.label, matches(emoji), reason: question.id);
+            final text = option.label.substring(option.label.indexOf(' ') + 1);
+            expect(text, isNot(matches(filler)), reason: question.id);
+            expect(labels.add(text.toLowerCase()), isTrue, reason: question.id);
+          }
         }
       }
-    }
-  });
+    },
+  );
 
   test('every category has its Romantic Chrome art', () async {
     for (final id in CategoryId.values) {
@@ -211,11 +217,8 @@ void main() {
     await openDrawer();
     await tester.tap(find.text('Premium'));
     await settle();
-    expect(
-      find.text('Muy pronto vas a poder quitar los anuncios con Premium.'),
-      findsOneWidget,
-    );
-    await tester.tap(find.text('Entendido'));
+    expect(find.text('Si te pillara Premium'), findsOneWidget);
+    await tester.tap(find.text('Volver a categorías gratis'));
     await settle();
     expect(tester.takeException(), isNull);
   });
