@@ -7,6 +7,7 @@ package dbgen
 
 import (
 	"context"
+	"database/sql"
 	"time"
 
 	"github.com/google/uuid"
@@ -260,6 +261,34 @@ func (q *Queries) GetAvatarFlags(ctx context.Context, userID uuid.UUID) (GetAvat
 	return i, err
 }
 
+const getCategory = `-- name: GetCategory :one
+SELECT id, slug, title, description, premium, preview_count
+FROM categories WHERE slug = $1 AND active
+`
+
+type GetCategoryRow struct {
+	ID           uuid.UUID
+	Slug         string
+	Title        string
+	Description  string
+	Premium      bool
+	PreviewCount int32
+}
+
+func (q *Queries) GetCategory(ctx context.Context, slug string) (GetCategoryRow, error) {
+	row := q.db.QueryRowContext(ctx, getCategory, slug)
+	var i GetCategoryRow
+	err := row.Scan(
+		&i.ID,
+		&i.Slug,
+		&i.Title,
+		&i.Description,
+		&i.Premium,
+		&i.PreviewCount,
+	)
+	return i, err
+}
+
 const getPasswordHash = `-- name: GetPasswordHash :one
 SELECT password_hash FROM credentials WHERE user_id = $1
 `
@@ -269,6 +298,34 @@ func (q *Queries) GetPasswordHash(ctx context.Context, userID uuid.UUID) ([]byte
 	var password_hash []byte
 	err := row.Scan(&password_hash)
 	return password_hash, err
+}
+
+const getPremiumEntitlement = `-- name: GetPremiumEntitlement :one
+SELECT product_id, status, verified_at FROM premium_entitlements WHERE user_id = $1
+`
+
+type GetPremiumEntitlementRow struct {
+	ProductID  string
+	Status     string
+	VerifiedAt time.Time
+}
+
+func (q *Queries) GetPremiumEntitlement(ctx context.Context, userID uuid.UUID) (GetPremiumEntitlementRow, error) {
+	row := q.db.QueryRowContext(ctx, getPremiumEntitlement, userID)
+	var i GetPremiumEntitlementRow
+	err := row.Scan(&i.ProductID, &i.Status, &i.VerifiedAt)
+	return i, err
+}
+
+const getPremiumOwner = `-- name: GetPremiumOwner :one
+SELECT user_id FROM premium_entitlements WHERE purchase_token = $1
+`
+
+func (q *Queries) GetPremiumOwner(ctx context.Context, purchaseToken string) (uuid.UUID, error) {
+	row := q.db.QueryRowContext(ctx, getPremiumOwner, purchaseToken)
+	var user_id uuid.UUID
+	err := row.Scan(&user_id)
+	return user_id, err
 }
 
 const getUser = `-- name: GetUser :one
@@ -341,6 +398,19 @@ func (q *Queries) HasActiveMembership(ctx context.Context, userID uuid.UUID) (bo
 	return linked, err
 }
 
+const hasActivePremium = `-- name: HasActivePremium :one
+SELECT EXISTS(
+    SELECT 1 FROM premium_entitlements WHERE user_id = $1 AND status = 'active'
+)
+`
+
+func (q *Queries) HasActivePremium(ctx context.Context, userID uuid.UUID) (bool, error) {
+	row := q.db.QueryRowContext(ctx, hasActivePremium, userID)
+	var exists bool
+	err := row.Scan(&exists)
+	return exists, err
+}
+
 const invitationCreator = `-- name: InvitationCreator :one
 SELECT created_by FROM invitations i JOIN couples c ON c.id = i.couple_id AND c.status = 'pending' WHERE code_hash = $1
   AND used_at IS NULL AND expires_at > statement_timestamp()
@@ -356,7 +426,8 @@ func (q *Queries) InvitationCreator(ctx context.Context, codeHash []byte) (uuid.
 const listCategories = `-- name: ListCategories :many
 SELECT c.id, c.slug, c.title, c.description,
        count(q.id) FILTER (WHERE q.type = 'open')::integer AS open_count,
-       count(q.id) FILTER (WHERE q.type = 'multiple')::integer AS multiple_count
+       count(q.id) FILTER (WHERE q.type = 'multiple')::integer AS multiple_count,
+       c.premium, c.preview_count
 FROM categories c
 LEFT JOIN questions q ON q.category_id = c.id AND q.active
 WHERE c.active
@@ -371,6 +442,8 @@ type ListCategoriesRow struct {
 	Description   string
 	OpenCount     int32
 	MultipleCount int32
+	Premium       bool
+	PreviewCount  int32
 }
 
 func (q *Queries) ListCategories(ctx context.Context) ([]ListCategoriesRow, error) {
@@ -389,6 +462,91 @@ func (q *Queries) ListCategories(ctx context.Context) ([]ListCategoriesRow, erro
 			&i.Description,
 			&i.OpenCount,
 			&i.MultipleCount,
+			&i.Premium,
+			&i.PreviewCount,
+		); err != nil {
+			return nil, err
+		}
+		items = append(items, i)
+	}
+	if err := rows.Close(); err != nil {
+		return nil, err
+	}
+	if err := rows.Err(); err != nil {
+		return nil, err
+	}
+	return items, nil
+}
+
+const listQuestionOptions = `-- name: ListQuestionOptions :many
+SELECT o.question_id, o.id, o.label
+FROM question_options o
+JOIN questions q ON q.id = o.question_id
+JOIN categories c ON c.id = q.category_id
+WHERE c.slug = $1 AND c.active AND q.active
+ORDER BY o.question_id, o.position
+`
+
+type ListQuestionOptionsRow struct {
+	QuestionID uuid.UUID
+	ID         uuid.UUID
+	Label      string
+}
+
+func (q *Queries) ListQuestionOptions(ctx context.Context, slug string) ([]ListQuestionOptionsRow, error) {
+	rows, err := q.db.QueryContext(ctx, listQuestionOptions, slug)
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+	items := []ListQuestionOptionsRow{}
+	for rows.Next() {
+		var i ListQuestionOptionsRow
+		if err := rows.Scan(&i.QuestionID, &i.ID, &i.Label); err != nil {
+			return nil, err
+		}
+		items = append(items, i)
+	}
+	if err := rows.Close(); err != nil {
+		return nil, err
+	}
+	if err := rows.Err(); err != nil {
+		return nil, err
+	}
+	return items, nil
+}
+
+const listQuestions = `-- name: ListQuestions :many
+SELECT q.id, q.slug, q.prompt, q.type, q.prediction_prompt
+FROM questions q
+JOIN categories c ON c.id = q.category_id
+WHERE c.slug = $1 AND c.active AND q.active
+ORDER BY q.slug
+`
+
+type ListQuestionsRow struct {
+	ID               uuid.UUID
+	Slug             string
+	Prompt           string
+	Type             string
+	PredictionPrompt sql.NullString
+}
+
+func (q *Queries) ListQuestions(ctx context.Context, slug string) ([]ListQuestionsRow, error) {
+	rows, err := q.db.QueryContext(ctx, listQuestions, slug)
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+	items := []ListQuestionsRow{}
+	for rows.Next() {
+		var i ListQuestionsRow
+		if err := rows.Scan(
+			&i.ID,
+			&i.Slug,
+			&i.Prompt,
+			&i.Type,
+			&i.PredictionPrompt,
 		); err != nil {
 			return nil, err
 		}
@@ -475,6 +633,15 @@ func (q *Queries) RenameUser(ctx context.Context, arg RenameUserParams) (User, e
 	return i, err
 }
 
+const revokePremiumEntitlement = `-- name: RevokePremiumEntitlement :exec
+UPDATE premium_entitlements SET status = 'revoked', updated_at = now() WHERE user_id = $1
+`
+
+func (q *Queries) RevokePremiumEntitlement(ctx context.Context, userID uuid.UUID) error {
+	_, err := q.db.ExecContext(ctx, revokePremiumEntitlement, userID)
+	return err
+}
+
 const revokeSession = `-- name: RevokeSession :exec
 UPDATE sessions SET revoked_at = statement_timestamp() WHERE id = $1 AND revoked_at IS NULL
 `
@@ -526,5 +693,36 @@ type SaveAvatarParams struct {
 
 func (q *Queries) SaveAvatar(ctx context.Context, arg SaveAvatarParams) error {
 	_, err := q.db.ExecContext(ctx, saveAvatar, arg.UserID, arg.Source, arg.Image)
+	return err
+}
+
+const upsertPremiumEntitlement = `-- name: UpsertPremiumEntitlement :exec
+INSERT INTO premium_entitlements (user_id, provider, product_id, purchase_token, status, verified_at)
+VALUES ($1, $2, $3, $4, 'active', $5)
+ON CONFLICT (user_id) DO UPDATE SET
+    provider = EXCLUDED.provider,
+    product_id = EXCLUDED.product_id,
+    purchase_token = EXCLUDED.purchase_token,
+    status = 'active',
+    verified_at = EXCLUDED.verified_at,
+    updated_at = now()
+`
+
+type UpsertPremiumEntitlementParams struct {
+	UserID        uuid.UUID
+	Provider      string
+	ProductID     string
+	PurchaseToken string
+	VerifiedAt    time.Time
+}
+
+func (q *Queries) UpsertPremiumEntitlement(ctx context.Context, arg UpsertPremiumEntitlementParams) error {
+	_, err := q.db.ExecContext(ctx, upsertPremiumEntitlement,
+		arg.UserID,
+		arg.Provider,
+		arg.ProductID,
+		arg.PurchaseToken,
+		arg.VerifiedAt,
+	)
 	return err
 }

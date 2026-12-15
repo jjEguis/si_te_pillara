@@ -1,6 +1,13 @@
 name = "si-te-pillara-beta"
+main = "worker/index.mjs"
 compatibility_date = "2026-01-01"
 
 [assets]
 directory = "./mobile/build/web"
+binding = "ASSETS"
 not_found_handling = "single-page-application"
+run_worker_first = ["/v1/*", "/media/*"]
+
+[vars]
+# URL pública de la API en Render. Sin valor, el Worker solo sirve la SPA.
+API_ORIGIN = ""

@@ -197,6 +197,29 @@ class OnlineRepository {
     );
   }
 
+  Future<bool> hasSession() async {
+    await (_restore ??= _load());
+    return _session != null;
+  }
+
+  Future<Map<String, dynamic>> entitlement() =>
+      _send('GET', '/v1/entitlements/me');
+
+  Future<Map<String, dynamic>> publicCatalog(CategoryId category) =>
+      _request('GET', '/v1/catalog/${category.name}', auth: false);
+
+  Future<Map<String, dynamic>> myCatalog(CategoryId category) =>
+      _send('GET', '/v1/me/catalog/${category.name}');
+
+  Future<Map<String, dynamic>> verifyPurchase({
+    required String productId,
+    required String purchaseToken,
+  }) => _send(
+    'POST',
+    '/v1/billing/google/verify',
+    data: {'productId': productId, 'purchaseToken': purchaseToken},
+  );
+
   Future<PartnerProfile?> partner() async {
     try {
       final value = await _send('GET', '/v1/couples/me');

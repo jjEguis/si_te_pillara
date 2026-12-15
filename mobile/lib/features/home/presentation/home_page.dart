@@ -8,6 +8,7 @@ import 'package:si_te_pillara/shared/widgets/pillara_icons.dart';
 import '../../../app/theme/pillara_theme.dart';
 import '../../../shared/app_info.dart';
 import '../../../shared/widgets/design_widgets.dart';
+import '../../monetization/presentation/paywall_sheet.dart';
 import 'home_drawer.dart';
 
 class HomePage extends StatefulWidget {
@@ -142,22 +143,7 @@ class _HomePageState extends State<HomePage> {
 
   void _openPremium() {
     _closeDrawer();
-    showDialog<void>(
-      context: context,
-      builder: (dialog) => AlertDialog(
-        backgroundColor: PillaraTokens.surface,
-        title: const Text('Premium'),
-        content: const Text(
-          'Muy pronto vas a poder quitar los anuncios con Premium.',
-        ),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.pop(dialog),
-            child: const Text('Entendido'),
-          ),
-        ],
-      ),
-    );
+    showPaywall(context, onLogin: widget.onProfile);
   }
 
   Future<void> _logout() async {

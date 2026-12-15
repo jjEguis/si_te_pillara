@@ -2,6 +2,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:si_te_pillara/features/catalog/data/asset_catalog_repository.dart';
 import 'package:si_te_pillara/features/catalog/domain/catalog.dart';
 import 'package:si_te_pillara/features/game/domain/local_game.dart';
+import 'package:si_te_pillara/features/monetization/domain/premium_categories.dart';
 
 const choice = MultipleChoiceQuestion(
   id: 'choice',
@@ -32,16 +33,28 @@ void main() {
 
   test('the official catalog supports ten multiple-choice rounds', () async {
     final repo = AssetCatalogRepository();
-    const counts = [19, 60, 32, 60, 18, 50];
+    const counts = {
+      CategoryId.history: 19,
+      CategoryId.knowledge: 60,
+      CategoryId.future: 60,
+      CategoryId.connection: 50,
+    };
     final categories = await repo.loadCategories();
     expect(categories.map((category) => category.id), CategoryId.values);
-    for (final (index, category) in categories.indexed) {
+    for (final category in categories.where(
+      (category) => counts.containsKey(category.id),
+    )) {
       final questions = await repo.loadQuestions(category.id);
-      expect(questions, hasLength(counts[index]));
+      expect(questions, hasLength(counts[category.id]));
       expect(questions.whereType<OpenQuestion>(), isEmpty);
       final selected = selectQuestions(questions, QuestionKind.multiple, 10);
       expect(selected.map((question) => question.id).toSet(), hasLength(10));
     }
+    // Las categorías premium no viajan en la app: se piden a la API.
+    expect(CategoryId.values.where((id) => id.requiresPremium), {
+      CategoryId.trick,
+      CategoryId.unfiltered,
+    });
     expect(selectQuestions([choice], QuestionKind.mixed, 10), isEmpty);
   });
 

@@ -9,6 +9,7 @@ servers:
 tags:
 - name: Operación
 - name: Cuentas
+- name: Monetización
 - name: Parejas
 - name: Catálogo
 - name: Partidas
@@ -322,6 +323,61 @@ paths:
           $ref: '#/components/responses/Error'
         default:
           $ref: '#/components/responses/Error'
+  /v1/entitlements/me:
+    get:
+      tags:
+      - Monetización
+      operationId: getEntitlement
+      summary: Consulta tu Plan Premium de por vida
+      security:
+      - bearerAuth: []
+      responses:
+        '200':
+          description: Solicitud completada.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Entitlement'
+        '401':
+          $ref: '#/components/responses/Error'
+        default:
+          $ref: '#/components/responses/Error'
+  /v1/billing/google/verify:
+    post:
+      tags:
+      - Monetización
+      operationId: verifyGooglePurchase
+      summary: Valida una compra de Google Play y activa el Plan Premium
+      description: Requiere una cuenta iniciada. La compra se verifica contra Google Play antes de guardar el entitlement.
+      security:
+      - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PurchaseVerification'
+      responses:
+        '200':
+          description: Compra validada.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Entitlement'
+        '400':
+          $ref: '#/components/responses/Error'
+        '401':
+          $ref: '#/components/responses/Error'
+        '409':
+          $ref: '#/components/responses/Error'
+        '429':
+          $ref: '#/components/responses/Error'
+        '502':
+          $ref: '#/components/responses/Error'
+        '503':
+          $ref: '#/components/responses/Error'
+        default:
+          $ref: '#/components/responses/Error'
   /v1/couples/invitations:
     post:
       tags:
@@ -436,6 +492,64 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/CategoryList'
+        default:
+          $ref: '#/components/responses/Error'
+  /v1/catalog/{slug}:
+    get:
+      tags:
+      - Catálogo
+      operationId: getCatalog
+      summary: Catálogo público de una categoría
+      description: Devuelve el catálogo completo de las categorías gratuitas y la muestra diaria de las premium. La respuesta es cacheable.
+      parameters:
+      - name: slug
+        in: path
+        required: true
+        schema:
+          type: string
+      responses:
+        '200':
+          description: Solicitud completada.
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Catalog'
+        '404':
+          $ref: '#/components/responses/Error'
+        default:
+          $ref: '#/components/responses/Error'
+  /v1/me/catalog/{slug}:
+    get:
+      tags:
+      - Catálogo
+      operationId: getMyCatalog
+      summary: Catálogo completo para tu cuenta
+      description: Las categorías premium requieren el Plan de por vida activo. La respuesta no se cachea.
+      security:
+      - bearerAuth: []
+      parameters:
+      - name: slug
+        in: path
+        required: true
+        schema:
+          type: string
+      responses:
+        '200':
+          description: Solicitud completada.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Catalog'
+        '401':
+          $ref: '#/components/responses/Error'
+        '403':
+          $ref: '#/components/responses/Error'
+        '404':
+          $ref: '#/components/responses/Error'
         default:
           $ref: '#/components/responses/Error'
   /v1/games:
@@ -1057,6 +1171,38 @@ components:
           type: string
           minLength: 1
           maxLength: 60
+    Entitlement:
+      type: object
+      additionalProperties: false
+      required:
+      - premium
+      properties:
+        premium:
+          type: boolean
+        productId:
+          type: string
+        status:
+          type: string
+          enum:
+          - active
+          - revoked
+        verifiedAt:
+          type: string
+          format: date-time
+    PurchaseVerification:
+      type: object
+      additionalProperties: false
+      required:
+      - productId
+      - purchaseToken
+      properties:
+        productId:
+          type: string
+          minLength: 1
+        purchaseToken:
+          type: string
+          minLength: 1
+          maxLength: 4096
     Invitation:
       type: object
       additionalProperties: false
@@ -1128,6 +1274,13 @@ components:
         multipleCount:
           type: integer
           minimum: 0
+        premium:
+          type: boolean
+          description: Requiere el Plan de por vida para el catálogo completo.
+        previewCount:
+          type: integer
+          minimum: 0
+          description: Preguntas de muestra disponibles sin el plan.
     CategoryList:
       type: object
       additionalProperties: false
@@ -1138,6 +1291,80 @@ components:
           type: array
           items:
             $ref: '#/components/schemas/Category'
+    Catalog:
+      type: object
+      additionalProperties: false
+      required:
+      - category
+      - questions
+      - preview
+      properties:
+        category:
+          $ref: '#/components/schemas/CatalogCategory'
+        questions:
+          type: array
+          items:
+            $ref: '#/components/schemas/CatalogQuestion'
+        preview:
+          type: boolean
+          description: La lista se limitó a la muestra gratuita.
+    CatalogCategory:
+      type: object
+      additionalProperties: false
+      required:
+      - slug
+      - title
+      - description
+      - premium
+      - previewCount
+      properties:
+        slug:
+          type: string
+        title:
+          type: string
+        description:
+          type: string
+        premium:
+          type: boolean
+        previewCount:
+          type: integer
+          minimum: 0
+    CatalogQuestion:
+      type: object
+      additionalProperties: false
+      required:
+      - id
+      - type
+      - prompt
+      properties:
+        id:
+          type: string
+          format: uuid
+        type:
+          type: string
+          enum:
+          - open
+          - multiple
+        prompt:
+          type: string
+        predictionPrompt:
+          type: string
+        options:
+          type: array
+          items:
+            $ref: '#/components/schemas/CatalogOption'
+    CatalogOption:
+      type: object
+      additionalProperties: false
+      required:
+      - id
+      - label
+      properties:
+        id:
+          type: string
+          format: uuid
+        label:
+          type: string
     GameCreate:
       type: object
       additionalProperties: false

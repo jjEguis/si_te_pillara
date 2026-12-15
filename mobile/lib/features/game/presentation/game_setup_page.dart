@@ -10,6 +10,11 @@ import '../../../shared/widgets/pillara_icons.dart';
 import '../../../shared/widgets/romantic_chrome_art.dart';
 import '../../catalog/domain/catalog.dart';
 import '../../catalog/presentation/category_art.dart';
+import '../../monetization/data/free_samples.dart';
+import '../../monetization/data/premium_catalog.dart';
+import '../../monetization/domain/premium_categories.dart';
+import '../../monetization/presentation/monetization_scope.dart';
+import '../../monetization/presentation/paywall_sheet.dart';
 import '../../online/data/online.dart';
 import '../domain/local_game.dart';
 import 'game_frame.dart';
@@ -68,6 +73,9 @@ class _GameSetupPageState extends State<GameSetupPage> {
   bool _pairLoading = false, _pairLoaded = false, _pairBusy = false;
   bool _inviteOpen = false, _codeOpen = false;
   String? _invite, _pairError;
+
+  late final _premiumCatalog = PremiumCatalog(widget.online);
+  late final _samples = FreeSamples();
 
   Future<List<_SetupCategory>>? _shownCatalog;
 
@@ -294,7 +302,14 @@ class _GameSetupPageState extends State<GameSetupPage> {
 
   Future<void> _spinLocal(List<_SetupCategory> sectors) async {
     if (_starting || sectors.isEmpty) return;
-    final target = math.Random().nextInt(sectors.length);
+    final premium =
+        MonetizationScope.maybeOf(context)?.premium.premium ?? false;
+    final allowed = [
+      for (var index = 0; index < sectors.length; index++)
+        if (premium || !sectors[index].id.requiresPremium) index,
+    ];
+    if (allowed.isEmpty) return;
+    final target = allowed[math.Random().nextInt(allowed.length)];
     setState(() {
       _starting = true;
       _spinning = true;
@@ -333,14 +348,14 @@ class _GameSetupPageState extends State<GameSetupPage> {
       _error = null;
     });
     try {
-      final catalog = await widget.repository.loadQuestions(category);
+      final (:questions, :count) = await _localQuestions(category);
       if (!mounted) return;
-      final questions = selectQuestions(
-        catalog.toList()..shuffle(),
+      final chosen = selectQuestions(
+        questions.toList()..shuffle(),
         _kind,
-        roundCount,
+        count,
       );
-      if (questions.length != roundCount) {
+      if (chosen.length != count || count == 0) {
         setState(
           () => _error = 'Esta categoría no tiene suficientes preguntas. Elige otra categoría.',
         );
@@ -351,11 +366,13 @@ class _GameSetupPageState extends State<GameSetupPage> {
           first: first,
           second: second,
           mode: GameMode.competitive,
-          questions: questions,
+          questions: chosen,
           categoryTitle: selected.title,
           questionKind: _kind,
         ),
       );
+    } on PremiumRequired {
+      if (mounted) showPaywall(context, onLogin: widget.onPair);
     } catch (_) {
       if (mounted) {
         setState(
@@ -365,6 +382,31 @@ class _GameSetupPageState extends State<GameSetupPage> {
     } finally {
       if (mounted) setState(() => _starting = false);
     }
+  }
+
+  /// Preguntas disponibles para una partida local y cuántas se juegan.
+  /// Las categorías premium usan el catálogo de la API y, sin el plan, la
+  /// muestra diaria.
+  Future<({List<CatalogQuestion> questions, int count})> _localQuestions(
+    CategoryId category,
+  ) async {
+    if (!category.requiresPremium) {
+      return (
+        questions: await widget.repository.loadQuestions(category),
+        count: roundCount,
+      );
+    }
+    final premium =
+        MonetizationScope.maybeOf(context)?.premium.premium ?? false;
+    final loaded = await _premiumCatalog.load(category, premium: premium);
+    if (premium) return (questions: loaded.questions, count: roundCount);
+    final remaining = await _samples.remaining(category);
+    if (remaining <= 0) throw const PremiumRequired();
+    final questions = loaded.questions
+        .take(math.min(remaining, category.dailyPreview))
+        .toList();
+    await _samples.consume(category, questions.length);
+    return (questions: questions, count: questions.length);
   }
 
   @override
@@ -823,6 +865,9 @@ class _GameSetupPageState extends State<GameSetupPage> {
 
   Widget _categoryTile(_SetupCategory category) => _CategoryTile(
     category: category,
+    locked:
+        category.id.requiresPremium &&
+        !(MonetizationScope.maybeOf(context)?.premium.premium ?? false),
     selected: _category == category.id,
     onTap: _starting
         ? null
@@ -867,11 +912,26 @@ class _GameSetupPageState extends State<GameSetupPage> {
                 label: 'Categoría',
                 value: selected?.title ?? 'Por elegir',
               ),
-              const _SummaryRow(
-                icon: PillaraIcons.clock,
-                label: 'Rondas',
-                value: '10 rondas',
-              ),
+              if (!_online &&
+                  selected != null &&
+                  selected.id.requiresPremium &&
+                  !(MonetizationScope.maybeOf(context)?.premium.premium ??
+                      false)) ...[
+                const _SummaryRow(
+                  icon: PillaraIcons.sparkle,
+                  label: 'Muestra gratis',
+                  value: 'Pocas preguntas por día',
+                ),
+                TextButton(
+                  onPressed: () => showPaywall(context, onLogin: widget.onPair),
+                  child: const Text('Desbloquear Premium'),
+                ),
+              ] else
+                const _SummaryRow(
+                  icon: PillaraIcons.clock,
+                  label: 'Rondas',
+                  value: '10 rondas',
+                ),
             ],
           ),
         ),
@@ -1330,10 +1390,12 @@ class _CategoryTile extends StatelessWidget {
     required this.category,
     required this.selected,
     required this.onTap,
+    this.locked = false,
   });
 
   final _SetupCategory category;
   final bool selected;
+  final bool locked;
   final VoidCallback? onTap;
 
   @override
@@ -1375,6 +1437,12 @@ class _CategoryTile extends StatelessWidget {
                 PillaraIcons.check,
                 color: PillaraTokens.pink,
                 size: 16,
+              )
+            else if (locked)
+              const Icon(
+                PillaraIcons.lock,
+                color: PillaraTokens.muted,
+                size: 15,
               ),
           ],
         ),

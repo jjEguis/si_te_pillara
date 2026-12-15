@@ -20,12 +20,14 @@ type Answer struct {
 }
 
 type Category struct {
-	ID          uuid.UUID
-	Slug        string
-	Title       string
-	Description string
-	Position    int32
-	Active      bool
+	ID           uuid.UUID
+	Slug         string
+	Title        string
+	Description  string
+	Position     int32
+	Active       bool
+	Premium      bool
+	PreviewCount int32
 }
 
 type Couple struct {
@@ -88,6 +90,17 @@ type Invitation struct {
 	CodeHash  []byte
 	ExpiresAt time.Time
 	UsedAt    sql.NullTime
+}
+
+type PremiumEntitlement struct {
+	UserID        uuid.UUID
+	Provider      string
+	ProductID     string
+	PurchaseToken string
+	Status        string
+	VerifiedAt    time.Time
+	CreatedAt     time.Time
+	UpdatedAt     time.Time
 }
 
 type Question struct {
