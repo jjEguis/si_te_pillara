@@ -350,8 +350,8 @@ class OnlineRepository {
     return _create(id as String, kind.name, key);
   }
 
-  Future<OnlineGame> rematch(OnlineGame game, String key) =>
-      _create(game.categoryId, QuestionKind.multiple.name, key);
+  Future<OnlineGame> rematch(OnlineGame game, String key) async =>
+      OnlineGame(await _send('POST', '/v1/games/${game.id}/rematch', key: key));
 
   Future<OnlineGame> _create(String? id, String kind, String key) async =>
       OnlineGame(

@@ -211,6 +211,18 @@ func TestRemoteGameWithPostgreSQL(t *testing.T) {
 	if err := db.QueryRowContext(t.Context(), "SELECT count(*) FROM answers").Scan(&kept); err != nil || kept != 0 {
 		t.Fatalf("terminal answers retained: %d %v", kept, err)
 	}
+	// Una revancha desde cualquiera de los dos lleva a ambos a la misma partida.
+	firstRematch := remoteRequest(h, "POST", path+"/rematch", a, "rematch-a", nil)
+	status(t, firstRematch, 200)
+	again := read[games.Snapshot](t, firstRematch)
+	if again.Status != "WAITING" || again.GameID == waiting.GameID {
+		t.Fatalf("invalid rematch invitation: %+v", again)
+	}
+	secondRematch := remoteRequest(h, "POST", path+"/rematch", b, "rematch-b", nil)
+	status(t, secondRematch, 200)
+	if got := read[games.Snapshot](t, secondRematch); got.GameID != again.GameID || got.Status != "ACTIVE" || got.Turn == nil {
+		t.Fatalf("players landed on different rematches: %+v vs %+v", got.GameID, again.GameID)
+	}
 	status(t, request(h, "DELETE", "/v1/couples/me", a, nil), 204)
 	status(t, request(h, "GET", path, b, nil), 404)
 	status(t, request(srv.Config.Handler, "POST", "/v1/auth/logout", b, nil), 204)
