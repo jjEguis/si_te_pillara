@@ -139,4 +139,5 @@ var (
 	closed        = &problem{409, "TURN_CLOSED", "El turno o la partida ya cambiaron. Actualiza para continuar."}
 	invalidAnswer = &problem{400, "INVALID_ANSWER", "Envía una respuesta válida para esta pregunta."}
 	keyConflict   = &problem{409, "IDEMPOTENCY_CONFLICT", "La clave de reintento corresponde a otra operación."}
+	notFinished   = &problem{409, "GAME_NOT_FINISHED", "La revancha solo está disponible cuando la partida terminó."}
 )

@@ -3,6 +3,7 @@ package games
 import (
 	"context"
 	"database/sql"
+	"errors"
 	"strings"
 	"unicode/utf8"
 
@@ -36,6 +37,8 @@ func apply(ctx context.Context, tx *sql.Tx, g *gameRow, viewer uuid.UUID, c Comm
 		}
 		g.Status = cancelled
 		return true, nil
+	case "rematch":
+		return rematch(ctx, tx, g, viewer)
 	}
 	if g.Status != active {
 		return false, closed
@@ -205,4 +208,49 @@ func acknowledge(ctx context.Context, tx *sql.Tx, g *gameRow, t turnRow, viewer 
 	}
 	g.current++
 	return true, openCurrent(ctx, tx, g)
+}
+
+// rematch lands the player on the shared rematch game: the first player to ask
+// creates a WAITING game, and the partner's request activates it right away so
+// nobody stays stuck on the invitation screen.
+func rematch(ctx context.Context, tx *sql.Tx, g *gameRow, viewer uuid.UUID) (bool, error) {
+	if g.Status != completed {
+		return false, notFinished
+	}
+	if _, err := tx.ExecContext(ctx, `SELECT pg_advisory_xact_lock(hashtextextended($1,0))`, "rematch:"+g.coupleID.String()); err != nil {
+		return false, err
+	}
+	var id uuid.UUID
+	err := tx.QueryRowContext(ctx, `SELECT id FROM games WHERE couple_id=$1 AND status='WAITING'
+AND id<>$2 AND created_at>=$3 ORDER BY created_at DESC LIMIT 1 FOR UPDATE`,
+		g.coupleID, g.GameID, *g.CompletedAt).Scan(&id)
+	if errors.Is(err, sql.ErrNoRows) {
+		id, err = startGame(ctx, tx, g.coupleID, viewer, CreateInput{
+			CategoryID: g.CategoryID, QuestionType: g.QuestionType, QuestionCount: newGameRounds,
+			Mode: "competitive", CategorySelection: "manual",
+		})
+	}
+	if err != nil {
+		return false, err
+	}
+	next, err := scanGame(tx.QueryRowContext(ctx, selectGame+" WHERE g.id=$1 FOR UPDATE", id))
+	if err != nil {
+		return false, err
+	}
+	if next.CreatedBy != viewer {
+		if next.Phase != "" {
+			if _, err = tx.ExecContext(ctx, `UPDATE turns SET status='OPEN' WHERE game_id=$1`, id); err != nil {
+				return false, err
+			}
+		} else if err = openCurrent(ctx, tx, &next); err != nil {
+			return false, err
+		}
+		next.Status = active
+	}
+	if err = tx.QueryRowContext(ctx, `UPDATE games SET status=$2,version=version+1 WHERE id=$1 RETURNING version`,
+		next.GameID, next.Status).Scan(&next.Version); err != nil {
+		return false, err
+	}
+	*g = next
+	return true, nil
 }

@@ -25,6 +25,7 @@ func (s Service) Bind(router chi.Router) {
 	router.Get("/games/{id}", s.get)
 	router.Post("/games/{id}/join", s.command("join"))
 	router.Post("/games/{id}/cancel", s.command("cancel"))
+	router.Post("/games/{id}/rematch", s.command("rematch"))
 	for segment, action := range map[string]string{"answers": "answer", "validate": "validate", "ack": "ack"} {
 		router.Post("/games/{id}/turns/{turnId}/"+segment, s.command(action))
 	}
@@ -66,7 +67,7 @@ func (s Service) command(action string) http.HandlerFunc {
 			return
 		}
 		var c Command
-		if action != "join" && action != "cancel" {
+		if action != "join" && action != "cancel" && action != "rematch" {
 			c.TurnID, err = uuid.Parse(chi.URLParam(r, "turnId"))
 			if err != nil {
 				failure(w, r, closed)

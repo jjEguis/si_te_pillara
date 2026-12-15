@@ -30,6 +30,7 @@ class GameResultsPage extends StatefulWidget {
 
 class _GameResultsPageState extends State<GameResultsPage> {
   bool _showDetails = false;
+  int _viewer = 0;
 
   @override
   Widget build(BuildContext context) {
@@ -92,9 +93,30 @@ class _GameResultsPageState extends State<GameResultsPage> {
                 ),
               ),
             ),
-            if (_showDetails)
+            if (_showDetails) ...[
+              Row(
+                children: [
+                  for (var player = 0; player < 2; player++) ...[
+                    if (player == 1) const SizedBox(width: 10),
+                    Expanded(
+                      child: PillButton(
+                        label: game.name(player),
+                        primary: _viewer == player,
+                        onPressed: () => setState(() => _viewer = player),
+                      ),
+                    ),
+                  ],
+                ],
+              ),
+              const SizedBox(height: 8),
+              const Text(
+                'Cada uno ve lo que respondió el otro y su propia predicción.',
+                textAlign: TextAlign.center,
+                style: TextStyle(color: PillaraTokens.muted),
+              ),
               for (final result in game.results)
                 _roundDetails(context, game, result),
+            ],
           ],
           if (widget.saved != null)
             FutureBuilder<bool>(
@@ -118,53 +140,47 @@ class _GameResultsPageState extends State<GameResultsPage> {
     BuildContext context,
     LocalGame game,
     LocalRoundResult result,
-  ) => Padding(
-    padding: const EdgeInsets.only(top: 16),
-    child: GlassCard(
-      radius: 16,
-      child: Padding(
-        padding: const EdgeInsets.all(16),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            Semantics(
-              header: true,
-              child: Text(
-                '${result.round}. ${result.prompt}',
-                style: Theme.of(context).textTheme.titleMedium,
-              ),
-            ),
-            for (final (player, turn) in [result.first, result.second].indexed)
-              Padding(
-                padding: const EdgeInsets.only(top: 12),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    GameResponsePair(
-                      prediction: (
-                        label: 'Predicción de ${game.name(1 - player)}',
-                        value: turn.guess,
-                      ),
-                      answer: (
-                        label: 'Respuesta de ${game.name(player)}',
-                        value: turn.answer,
-                      ),
-                      correct: turn.correct,
-                    ),
-                    const SizedBox(height: 6),
-                    if (turn.correct case final bool correct)
-                      Text(
-                        correct ? 'Acierto · +1 punto' : 'No coincidió',
-                        style: const TextStyle(color: PillaraTokens.pink),
-                      ),
-                  ],
+  ) {
+    // Solo el turno en el que la pareja respondió: su respuesta y mi predicción.
+    final partner = 1 - _viewer;
+    final turn = partner == 0 ? result.first : result.second;
+    return Padding(
+      padding: const EdgeInsets.only(top: 16),
+      child: GlassCard(
+        radius: 16,
+        child: Padding(
+          padding: const EdgeInsets.all(16),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Semantics(
+                header: true,
+                child: Text(
+                  '${result.round}. ${result.prompt}',
+                  style: Theme.of(context).textTheme.titleMedium,
                 ),
               ),
-          ],
+              const SizedBox(height: 12),
+              GameResponsePair(
+                prediction: (label: 'Tu predicción', value: turn.guess),
+                answer: (
+                  label: 'Respuesta de ${game.name(partner)}',
+                  value: turn.answer,
+                ),
+                correct: turn.correct,
+              ),
+              const SizedBox(height: 6),
+              if (turn.correct case final bool correct)
+                Text(
+                  correct ? 'Acierto · +1 punto' : 'No coincidió',
+                  style: const TextStyle(color: PillaraTokens.pink),
+                ),
+            ],
+          ),
         ),
       ),
-    ),
-  );
+    );
+  }
 }
 
 class _ResultsArt extends StatelessWidget {

@@ -494,15 +494,21 @@ class _OnlineGamePageState extends State<OnlineGamePage> {
         key: ValueKey(turn.id),
         prompt: turn.prompt,
         prediction: (
-          label: predictor == null
-              ? 'Predicción'
-              : 'Predicción de ${predictor.name}',
+          label: turn.subject
+              ? (predictor == null
+                    ? 'Predicción de tu pareja'
+                    : 'Predicción de ${predictor.name}')
+              : 'Tu predicción',
           value: reveal.prediction,
         ),
-        answer: (
-          label: subject == null ? 'Respuesta' : 'Respuesta de ${subject.name}',
-          value: reveal.answer,
-        ),
+        answer: turn.subject
+            ? null
+            : (
+                label: subject == null
+                    ? 'Respuesta de tu pareja'
+                    : 'Respuesta de ${subject.name}',
+                value: reveal.answer,
+              ),
         correct: reveal.accepted,
         points: game.competitive && reveal.accepted == true ? '+1 punto' : null,
         message: turn.acknowledged
@@ -707,36 +713,37 @@ class _OnlineGamePageState extends State<OnlineGamePage> {
           ),
           if (_showDetails)
             for (final detail in game.details)
-              Padding(
-                padding: const EdgeInsets.only(bottom: 16),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  children: [
-                    Text(
-                      detail.prompt,
-                      style: Theme.of(context).textTheme.titleMedium,
-                    ),
-                    const SizedBox(height: 8),
-                    GameResponsePair(
-                      prediction: (
-                        label:
-                            'Predicción de ${_name(game, detail.predictorId)}',
-                        value: detail.prediction,
+              if (detail.predictorId == _viewer)
+                Padding(
+                  padding: const EdgeInsets.only(bottom: 16),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      Text(
+                        detail.prompt,
+                        style: Theme.of(context).textTheme.titleMedium,
                       ),
-                      answer: (
-                        label: 'Respuesta de ${_name(game, detail.subjectId)}',
-                        value: detail.answer,
+                      const SizedBox(height: 8),
+                      GameResponsePair(
+                        prediction: (
+                          label: 'Tu predicción',
+                          value: detail.prediction,
+                        ),
+                        answer: (
+                          label:
+                              'Respuesta de ${_name(game, detail.subjectId)}',
+                          value: detail.answer,
+                        ),
+                        correct: detail.accepted,
                       ),
-                      correct: detail.accepted,
-                    ),
-                    const SizedBox(height: 6),
-                    Text(
-                      detail.accepted ? 'Acierto · +1 punto' : 'No coincidió',
-                      style: const TextStyle(color: PillaraTokens.muted),
-                    ),
-                  ],
+                      const SizedBox(height: 6),
+                      Text(
+                        detail.accepted ? 'Acierto · +1 punto' : 'No coincidió',
+                        style: const TextStyle(color: PillaraTokens.muted),
+                      ),
+                    ],
+                  ),
                 ),
-              ),
         ],
       ],
     );

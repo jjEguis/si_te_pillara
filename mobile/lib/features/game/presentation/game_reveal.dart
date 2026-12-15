@@ -10,7 +10,7 @@ class GameReveal extends StatelessWidget {
   const GameReveal({
     required this.prompt,
     required this.prediction,
-    required this.answer,
+    this.answer,
     required this.correct,
     required this.message,
     this.points,
@@ -19,7 +19,8 @@ class GameReveal extends StatelessWidget {
   });
 
   final String prompt;
-  final ({String label, String value}) prediction, answer;
+  final ({String label, String value}) prediction;
+  final ({String label, String value})? answer;
   final bool? correct;
   final String? message, points;
   final bool animate;
@@ -99,19 +100,22 @@ class GameReveal extends StatelessWidget {
 class GameResponsePair extends StatelessWidget {
   const GameResponsePair({
     required this.prediction,
-    required this.answer,
+    this.answer,
     this.correct,
     super.key,
   });
 
-  final ({String label, String value}) prediction, answer;
+  final ({String label, String value}) prediction;
+  final ({String label, String value})? answer;
   final bool? correct;
 
   @override
   Widget build(BuildContext context) {
     final predictionCard = _ResponseCard(response: prediction);
+    final response = answer;
+    if (response == null) return predictionCard;
     final answerCard = _ResponseCard(
-      response: answer,
+      response: response,
       accent: switch (correct) {
         true => PillaraTokens.pink,
         false => PillaraTokens.purple,
@@ -127,15 +131,26 @@ class GameResponsePair extends StatelessWidget {
             children: [predictionCard, const SizedBox(height: 10), answerCard],
           );
         }
-        return IntrinsicHeight(
-          child: Row(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              Expanded(child: predictionCard),
-              const SizedBox(width: 12),
-              Expanded(child: answerCard),
-            ],
-          ),
+        // Table sizes the row from the laid-out children and stretches both
+        // cells to it, so fractional text heights can't overflow like they did
+        // with IntrinsicHeight.
+        return Table(
+          columnWidths: const {0: FlexColumnWidth(), 1: FlexColumnWidth()},
+          defaultVerticalAlignment: TableCellVerticalAlignment.fill,
+          children: [
+            TableRow(
+              children: [
+                Padding(
+                  padding: const EdgeInsets.only(right: 6),
+                  child: predictionCard,
+                ),
+                Padding(
+                  padding: const EdgeInsets.only(left: 6),
+                  child: answerCard,
+                ),
+              ],
+            ),
+          ],
         );
       },
     );

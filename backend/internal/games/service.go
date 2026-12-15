@@ -119,29 +119,9 @@ func (s Service) Create(ctx context.Context, viewer uuid.UUID, in CreateInput, k
 	} else {
 		in.CategorySelection = "manual"
 	}
-	questions, err := pickQuestions(ctx, tx, in)
+	id, err := startGame(ctx, tx, couple, viewer, in)
 	if err != nil {
 		return Snapshot{}, err
-	}
-	var partner uuid.UUID
-	err = tx.QueryRowContext(ctx, `SELECT user_id FROM couple_members WHERE couple_id=$1 AND active AND user_id<>$2`, couple, viewer).Scan(&partner)
-	if err != nil {
-		return Snapshot{}, err
-	}
-	var id uuid.UUID
-	err = tx.QueryRowContext(ctx, `INSERT INTO games(couple_id,category_id,created_by,mode,question_type,question_count,phase,category_selection)
-VALUES($1,$2,$3,$4,$5,$6,$7,$8) RETURNING id`, couple, in.CategoryID, viewer, in.Mode, in.QuestionType, in.QuestionCount, answerPhase, in.CategorySelection).Scan(&id)
-	if err != nil {
-		return Snapshot{}, err
-	}
-	if _, err = tx.ExecContext(ctx, `INSERT INTO game_players(game_id,user_id) VALUES($1,$2),($1,$3)`, id, viewer, partner); err != nil {
-		return Snapshot{}, err
-	}
-	for i, q := range questions {
-		if _, err = tx.ExecContext(ctx, `INSERT INTO turns(game_id,question_id,ordinal,subject_id,predictor_id)
-VALUES($1,$2,$3,$4,$5),($1,$2,$3+1,$5,$4)`, id, q, i*2, viewer, partner); err != nil {
-			return Snapshot{}, err
-		}
 	}
 	g, err := findGame(ctx, tx, id, couple, viewer, false)
 	if err != nil {
@@ -155,6 +135,34 @@ VALUES($1,$2,$3,$4,$5),($1,$2,$3+1,$5,$4)`, id, q, i*2, viewer, partner); err !=
 		s.notify("game.invited", g, result.Players)
 	}
 	return result, err
+}
+
+func startGame(ctx context.Context, tx *sql.Tx, couple, viewer uuid.UUID, in CreateInput) (uuid.UUID, error) {
+	questions, err := pickQuestions(ctx, tx, in)
+	if err != nil {
+		return uuid.Nil, err
+	}
+	var partner uuid.UUID
+	err = tx.QueryRowContext(ctx, `SELECT user_id FROM couple_members WHERE couple_id=$1 AND active AND user_id<>$2`, couple, viewer).Scan(&partner)
+	if err != nil {
+		return uuid.Nil, err
+	}
+	var id uuid.UUID
+	err = tx.QueryRowContext(ctx, `INSERT INTO games(couple_id,category_id,created_by,mode,question_type,question_count,phase,category_selection)
+VALUES($1,$2,$3,$4,$5,$6,$7,$8) RETURNING id`, couple, in.CategoryID, viewer, in.Mode, in.QuestionType, in.QuestionCount, answerPhase, in.CategorySelection).Scan(&id)
+	if err != nil {
+		return uuid.Nil, err
+	}
+	if _, err = tx.ExecContext(ctx, `INSERT INTO game_players(game_id,user_id) VALUES($1,$2),($1,$3)`, id, viewer, partner); err != nil {
+		return uuid.Nil, err
+	}
+	for i, q := range questions {
+		if _, err = tx.ExecContext(ctx, `INSERT INTO turns(game_id,question_id,ordinal,subject_id,predictor_id)
+VALUES($1,$2,$3,$4,$5),($1,$2,$3+1,$5,$4)`, id, q, i*2, viewer, partner); err != nil {
+			return uuid.Nil, err
+		}
+	}
+	return id, nil
 }
 
 func rouletteCategory(ctx context.Context, tx *sql.Tx, couple uuid.UUID, kind string) (uuid.UUID, error) {
@@ -265,7 +273,7 @@ func (s Service) Change(ctx context.Context, viewer, id uuid.UUID, command Comma
 	if err != nil {
 		return Snapshot{}, err
 	}
-	if changed {
+	if changed && command.Action != "rematch" {
 		err = tx.QueryRowContext(ctx, `UPDATE games SET status=$2,current_turn=$3,version=version+1,phase=NULLIF($4,''),
 completed_at=CASE WHEN $2='COMPLETED' THEN statement_timestamp() ELSE NULL END
 WHERE id=$1 RETURNING version,completed_at`, id, g.Status, g.current, g.Phase).Scan(&g.Version, &g.CompletedAt)
@@ -282,7 +290,7 @@ WHERE id=$1 RETURNING version,completed_at`, id, g.Status, g.current, g.Phase).S
 			}
 		}
 	}
-	if err = retry.save(ctx, tx, viewer, id); err != nil {
+	if err = retry.save(ctx, tx, viewer, g.GameID); err != nil {
 		return Snapshot{}, err
 	}
 	result, err := finish(ctx, tx, g, viewer)
